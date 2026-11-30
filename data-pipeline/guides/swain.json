@@ -3,7 +3,7 @@
   "name": "Swain",
   "role": "Мид",
   "tier": "C",
-  "patch": "7.3f",
+  "patch": "7.3g",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -413,8 +413,8 @@
           "pr": 2.4
         },
         {
-          "name": "ДЖАКС",
-          "slug": "jax",
+          "name": "Доктор Мундо",
+          "slug": "dr-mundo",
           "wr": 46.2,
           "pr": 2.9
         }

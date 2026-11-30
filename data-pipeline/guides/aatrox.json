@@ -3,7 +3,7 @@
   "name": "Aatrox",
   "role": "Барон",
   "tier": "A",
-  "patch": "7.3f",
+  "patch": "7.3g",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -601,8 +601,8 @@
           "Long Sword"
         ],
         "core": [
+          "Youmuu's Ghostblade",
           "Eclipse",
-          "Trinity Force",
           "Serylda's Grudge"
         ],
         "boots": [
@@ -611,8 +611,8 @@
         ],
         "finalBuild": [
           "Boots of Dynamism",
+          "Youmuu's Ghostblade",
           "Eclipse",
-          "Trinity Force",
           "Serylda's Grudge",
           "Death's Dance",
           "Boots of Dynamism - Goredrinker"

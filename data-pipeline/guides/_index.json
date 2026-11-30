@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23T14:49:19.954Z",
+  "updated": "2026-11-30T15:38:30.551Z",
   "count": 143,
   "champions": [
     {
@@ -24,7 +24,7 @@
       "slug": "akshan",
       "name": "Akshan",
       "role": "Мид",
-      "tier": "D"
+      "tier": "B"
     },
     {
       "slug": "alistar",
@@ -36,7 +36,7 @@
       "slug": "ambessa",
       "name": "Ambessa",
       "role": "Барон",
-      "tier": "D"
+      "tier": "C"
     },
     {
       "slug": "amumu",
@@ -54,7 +54,7 @@
       "slug": "ashe",
       "name": "Ashe",
       "role": "Дракон",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "aurelion-sol",
@@ -138,7 +138,7 @@
       "slug": "draven",
       "name": "Draven",
       "role": "Дракон",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "ekko",
@@ -186,7 +186,7 @@
       "slug": "garen",
       "name": "Garen",
       "role": "Барон",
-      "tier": "A"
+      "tier": "S"
     },
     {
       "slug": "gnar",
@@ -228,7 +228,7 @@
       "slug": "hwei",
       "name": "Hwei",
       "role": "Мид",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "irelia",
@@ -264,13 +264,13 @@
       "slug": "jhin",
       "name": "Jhin",
       "role": "Дракон",
-      "tier": "A"
+      "tier": "S"
     },
     {
       "slug": "jinx",
       "name": "Jinx",
       "role": "Дракон",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "ksante",
@@ -288,7 +288,7 @@
       "slug": "kalista",
       "name": "Kalista",
       "role": "Дракон",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "karma",
@@ -336,7 +336,7 @@
       "slug": "kogmaw",
       "name": "Kog'Maw",
       "role": "Дракон",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "lee-sin",
@@ -366,13 +366,13 @@
       "slug": "lucian",
       "name": "Lucian",
       "role": "Дракон",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "lulu",
       "name": "Lulu",
       "role": "Саппорт",
-      "tier": "C"
+      "tier": "D"
     },
     {
       "slug": "lux",
@@ -384,7 +384,7 @@
       "slug": "malphite",
       "name": "Malphite",
       "role": "Барон",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "maokai",
@@ -402,7 +402,7 @@
       "slug": "mel",
       "name": "Mel",
       "role": "Мид",
-      "tier": "B"
+      "tier": "A"
     },
     {
       "slug": "milio",
@@ -414,7 +414,7 @@
       "slug": "miss-fortune",
       "name": "Miss Fortune",
       "role": "Дракон",
-      "tier": "A"
+      "tier": "S"
     },
     {
       "slug": "mordekaiser",
@@ -438,7 +438,7 @@
       "slug": "nasus",
       "name": "Nasus",
       "role": "Барон",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "nautilus",
@@ -510,7 +510,7 @@
       "slug": "pyke",
       "name": "Pyke",
       "role": "Саппорт",
-      "tier": "D"
+      "tier": "C"
     },
     {
       "slug": "rakan",
@@ -522,7 +522,7 @@
       "slug": "rammus",
       "name": "Rammus",
       "role": "Лес",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "rell",
@@ -534,7 +534,7 @@
       "slug": "renekton",
       "name": "Renekton",
       "role": "Барон",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "rengar",
@@ -570,7 +570,7 @@
       "slug": "senna",
       "name": "Senna",
       "role": "Саппорт",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "slug": "seraphine",
@@ -660,7 +660,7 @@
       "slug": "syndra",
       "name": "Syndra",
       "role": "Мид",
-      "tier": "A"
+      "tier": "S"
     },
     {
       "slug": "taliyah",
@@ -714,7 +714,7 @@
       "slug": "urgot",
       "name": "Urgot",
       "role": "Барон",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "varus",
@@ -726,7 +726,7 @@
       "slug": "vayne",
       "name": "Vayne",
       "role": "Дракон",
-      "tier": "B"
+      "tier": "A"
     },
     {
       "slug": "veigar",
@@ -756,7 +756,7 @@
       "slug": "viego",
       "name": "Viego",
       "role": "Лес",
-      "tier": "C"
+      "tier": "D"
     },
     {
       "slug": "viktor",
@@ -786,7 +786,7 @@
       "slug": "wukong",
       "name": "Wukong",
       "role": "Лес",
-      "tier": "C"
+      "tier": "D"
     },
     {
       "slug": "xayah",
@@ -797,14 +797,14 @@
     {
       "slug": "xin-zhao",
       "name": "Xin Zhao",
-      "role": "Лес",
-      "tier": "A"
+      "role": "ВОИН / ТАНК",
+      "tier": "S"
     },
     {
       "slug": "yasuo",
       "name": "Yasuo",
       "role": "Мид",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "yone",
@@ -816,7 +816,7 @@
       "slug": "yunara",
       "name": "Yunara",
       "role": "Дракон",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "slug": "yuumi",
