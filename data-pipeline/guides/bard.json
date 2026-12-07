@@ -299,8 +299,8 @@
         ],
         "core": [
           "Lich Bane",
-          "Infinity Orb",
-          "Rabadon's Deathcap"
+          "Rabadon's Deathcap",
+          "Void Staff"
         ],
         "boots": [
           "Boots of Mana"
@@ -309,8 +309,8 @@
           "Black Mist Scythe",
           "Boots of Mana",
           "Lich Bane",
-          "Infinity Orb",
           "Rabadon's Deathcap",
+          "Void Staff",
           "Boots of Mana"
         ]
       }

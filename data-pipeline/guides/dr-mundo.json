@@ -368,8 +368,8 @@
         ],
         "core": [
           "Heartsteel",
-          "Thornmail",
-          "Unending Despair"
+          "Unending Despair",
+          "Thornmail"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -377,8 +377,8 @@
         "finalBuild": [
           "Plated Steelcaps",
           "Heartsteel",
-          "Thornmail",
           "Unending Despair",
+          "Thornmail",
           "Amaranth's Twinguard",
           "Plated Steelcaps"
         ]
@@ -394,8 +394,8 @@
         ],
         "core": [
           "Heartsteel",
-          "Thornmail",
-          "Unending Despair"
+          "Sunfire Aegis",
+          "Thornmail"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -403,8 +403,8 @@
         "finalBuild": [
           "Heartsteel",
           "Plated Steelcaps",
+          "Sunfire Aegis",
           "Thornmail",
-          "Unending Despair",
           "Amaranth's Twinguard",
           "Plated Steelcaps"
         ]

@@ -437,8 +437,8 @@
         ],
         "core": [
           "Black Cleaver",
-          "Dead Man's Plate",
-          "Spear of Shojin"
+          "Hullbreaker",
+          "Dead Man's Plate"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -446,8 +446,8 @@
         "finalBuild": [
           "Plated Steelcaps",
           "Black Cleaver",
+          "Hullbreaker",
           "Dead Man's Plate",
-          "Spear of Shojin",
           "Force of Nature",
           "Plated Steelcaps"
         ]
@@ -455,11 +455,11 @@
     }
   ],
   "runes": [
-    "Grasp of the Undying",
-    "Unshakeable",
+    "Conqueror",
+    "Demolish",
     "Second Wind",
     "Perseverance",
-    "Nimbus Cloak"
+    "Celerity"
   ],
   "spells": [
     {

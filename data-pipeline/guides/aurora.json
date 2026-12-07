@@ -2,7 +2,7 @@
   "slug": "aurora",
   "name": "Aurora",
   "role": "Мид",
-  "tier": "C",
+  "tier": "D",
   "patch": "7.3g",
   "dataDate": "2026-04-20",
   "matchups": [
@@ -321,7 +321,7 @@
     "Sudden Impact",
     "Chain Assault",
     "Eyeball Collector",
-    "Absolute Focus"
+    "Bone Plating"
   ],
   "spells": [
     {

@@ -597,12 +597,12 @@
       "default": false,
       "items": {
         "starting": [
-          "Long Sword"
+          "Amplifying Tome"
         ],
         "core": [
           "Dusk and Dawn",
-          "Blade of the Ruined King",
-          "Riftmaker"
+          "Nashor's Tooth",
+          "Rabadon's Deathcap"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -610,9 +610,9 @@
         "finalBuild": [
           "Dusk and Dawn",
           "Plated Steelcaps",
-          "Blade of the Ruined King",
-          "Riftmaker",
-          "Zhonya's Hourglass",
+          "Nashor's Tooth",
+          "Rabadon's Deathcap",
+          "Void Staff",
           "Plated Steelcaps"
         ]
       }

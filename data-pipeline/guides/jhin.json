@@ -299,20 +299,20 @@
         ],
         "core": [
           "The Collector",
-          "Stormrazor",
+          "Infinity Edge",
           "Lord Dominik's Regard"
         ],
         "boots": [
-          "Boots of Dynamism",
+          "Gluttonous Greaves",
           "Galeforce"
         ],
         "finalBuild": [
           "The Collector",
-          "Boots of Dynamism",
-          "Stormrazor",
-          "Lord Dominik's Regard",
+          "Gluttonous Greaves",
           "Infinity Edge",
-          "Boots of Dynamism - Galeforce"
+          "Lord Dominik's Regard",
+          "Rapid Firecannon",
+          "Gluttonous Greaves - Galeforce"
         ]
       }
     }

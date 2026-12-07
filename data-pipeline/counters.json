@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30",
+ "built": "2026-12-07",
  "note": "ПАРЫ «кто кого контрит», собраны роботом. Данные РЕДАКЦИОННЫЕ — это мнение авторов сайтов-источников, не статистика матчей. Показывать вместе с источником и sourceDate: часть страниц отстаёт на несколько патчей. Winrate-проценты этих сайтов НЕ забираем — источник чисел там не указан. Текст «почему» берётся из champion-tags.json.",
  "sources": {
   "wildriftcounter": {
@@ -4480,7 +4480,7 @@
    "sources": {
     "wildriftcounter": {
      "url": "https://wildriftcounter.com/champions/kindred/",
-     "sourceDate": "2026-04-14",
+     "sourceDate": "2026-12-07",
      "kind": "editorial",
      "lanes": {
       "Jungle": {
@@ -4577,7 +4577,7 @@
    "sources": {
     "wildriftcounter": {
      "url": "https://wildriftcounter.com/champions/kogmaw/",
-     "sourceDate": "2026-04-14",
+     "sourceDate": "2026-12-06",
      "kind": "editorial",
      "lanes": {
       "Adc": {
@@ -4825,7 +4825,7 @@
    "sources": {
     "wildriftcounter": {
      "url": "https://wildriftcounter.com/champions/lillia/",
-     "sourceDate": "2026-04-12",
+     "sourceDate": "2026-12-04",
      "kind": "editorial",
      "lanes": {
       "Jungle": {
@@ -4905,7 +4905,7 @@
    "sources": {
     "wildriftcounter": {
      "url": "https://wildriftcounter.com/champions/lissandra/",
-     "sourceDate": null,
+     "sourceDate": "2026-12-03",
      "kind": "editorial",
      "lanes": {
       "Mid": {
@@ -5069,12 +5069,12 @@
       },
       "Mid": {
        "counteredBy": [
-        "brand",
         "diana",
-        "ekko",
+        "yasuo",
         "annie",
-        "vex",
-        "yasuo"
+        "brand",
+        "ekko",
+        "vex"
        ],
        "strongAgainst": [
         "katarina",
@@ -5660,7 +5660,7 @@
    "sources": {
     "wildriftcounter": {
      "url": "https://wildriftcounter.com/champions/milio/",
-     "sourceDate": "2026-06-01",
+     "sourceDate": "2026-12-05",
      "kind": "editorial",
      "lanes": {
       "Support": {
@@ -6005,7 +6005,7 @@
    "sources": {
     "wildriftcounter": {
      "url": "https://wildriftcounter.com/champions/nami/",
-     "sourceDate": "2026-04-11",
+     "sourceDate": "2026-12-02",
      "kind": "editorial",
      "lanes": {
       "Support": {
@@ -6751,9 +6751,9 @@
        "counteredBy": [
         "brand",
         "maokai",
-        "nami",
         "sona",
         "rakan",
+        "nami",
         "pyke"
        ],
        "strongAgainst": [
@@ -6767,12 +6767,12 @@
       },
       "Adc": {
        "counteredBy": [
+        "vayne",
+        "kaisa",
+        "aphelios",
         "kalista",
         "tristana",
-        "vayne",
-        "ashe",
-        "kaisa",
-        "aphelios"
+        "ashe"
        ],
        "strongAgainst": [
         "caitlyn",
@@ -9063,10 +9063,10 @@
        ],
        "strongAgainst": [
         "morgana",
-        "soraka",
+        "sona",
         "janna",
-        "brand",
-        "sona"
+        "soraka",
+        "brand"
        ]
       },
       "Jungle": {
@@ -9536,12 +9536,12 @@
         "rammus"
        ],
        "strongAgainst": [
-        "wukong",
-        "fiddlesticks",
-        "dr-mundo",
         "ekko",
+        "wukong",
+        "amumu",
+        "dr-mundo",
         "evelynn",
-        "amumu"
+        "fiddlesticks"
        ]
       },
       "Top": {
@@ -9554,12 +9554,12 @@
         "malphite"
        ],
        "strongAgainst": [
-        "volibear",
-        "dr-mundo",
-        "olaf",
         "darius",
         "gwen",
-        "teemo"
+        "olaf",
+        "teemo",
+        "dr-mundo",
+        "volibear"
        ]
       }
      }

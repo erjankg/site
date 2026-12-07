@@ -299,8 +299,8 @@
         ],
         "core": [
           "Knight's Vow",
-          "Warmog's Armor",
-          "Radiant Virtue"
+          "Radiant Virtue",
+          "Warmog's Armor"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -309,8 +309,8 @@
           "Bulwark of the Mountain",
           "Plated Steelcaps",
           "Knight's Vow",
-          "Warmog's Armor",
           "Radiant Virtue",
+          "Warmog's Armor",
           "Plated Steelcaps"
         ]
       }

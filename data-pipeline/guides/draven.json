@@ -298,20 +298,20 @@
           "Long Sword"
         ],
         "core": [
-          "Bloodthirster",
-          "Hexoptics C44",
+          "The Collector",
+          "Essence Reaver",
           "Lord Dominik's Regard"
         ],
         "boots": [
-          "Berserker's Greaves"
+          "Gluttonous Greaves"
         ],
         "finalBuild": [
-          "Bloodthirster",
-          "Berserker's Greaves",
-          "Hexoptics C44",
+          "The Collector",
+          "Gluttonous Greaves",
+          "Essence Reaver",
           "Lord Dominik's Regard",
           "Infinity Edge",
-          "Berserker's Greaves"
+          "Gluttonous Greaves"
         ]
       }
     }

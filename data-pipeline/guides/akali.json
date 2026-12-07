@@ -324,19 +324,19 @@
           "Amplifying Tome"
         ],
         "core": [
-          "Stormsurge",
           "Infinity Orb",
-          "Rabadon's Deathcap"
+          "Rabadon's Deathcap",
+          "Void Staff"
         ],
         "boots": [
           "Boots of Mana"
         ],
         "finalBuild": [
           "Boots of Mana",
-          "Stormsurge",
           "Infinity Orb",
           "Rabadon's Deathcap",
           "Void Staff",
+          "Banshee's Veil",
           "Boots of Mana"
         ]
       }

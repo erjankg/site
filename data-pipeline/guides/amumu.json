@@ -295,22 +295,22 @@
       "default": true,
       "items": {
         "starting": [
-          "Amplifying Tome"
+          "Ruby Crystal"
         ],
         "core": [
-          "Liandry's Torment",
-          "Sunfire Aegis",
-          "Abyssal Mask"
+          "Hollow Radiance",
+          "Thornmail",
+          "Amaranth's Twinguard"
         ],
         "boots": [
           "Plated Steelcaps"
         ],
         "finalBuild": [
-          "Liandry's Torment",
+          "Hollow Radiance",
           "Plated Steelcaps",
-          "Sunfire Aegis",
-          "Abyssal Mask",
+          "Thornmail",
           "Amaranth's Twinguard",
+          "Dawnshroud",
           "Plated Steelcaps"
         ]
       }
@@ -321,7 +321,7 @@
     "Unshakeable",
     "Second Wind",
     "Perseverance",
-    "Legend: Bloodline"
+    "Transcendence"
   ],
   "spells": [
     {

@@ -22,8 +22,8 @@
         ],
         "core": [
           "Heartsteel",
-          "Sunfire Aegis",
-          "Thornmail"
+          "Unending Despair",
+          "Gargoyle Stoneplate"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -31,9 +31,9 @@
         "finalBuild": [
           "Plated Steelcaps",
           "Heartsteel",
-          "Sunfire Aegis",
-          "Thornmail",
           "Unending Despair",
+          "Gargoyle Stoneplate",
+          "Thornmail",
           "Plated Steelcaps"
         ]
       }
@@ -48,8 +48,8 @@
         ],
         "core": [
           "Cosmic Drive",
-          "Riftmaker",
-          "Amaranth's Twinguard"
+          "Unending Despair",
+          "Thornmail"
         ],
         "boots": [
           "Ionian Boots of Lucidity"
@@ -57,9 +57,9 @@
         "finalBuild": [
           "Ionian Boots of Lucidity",
           "Cosmic Drive",
-          "Riftmaker",
-          "Amaranth's Twinguard",
           "Unending Despair",
+          "Thornmail",
+          "Amaranth's Twinguard",
           "Ionian Boots of Lucidity"
         ]
       }
@@ -67,7 +67,7 @@
   ],
   "runes": [
     "Grasp of the Undying",
-    "Demolish",
+    "Unshakeable",
     "Second Wind",
     "Overgrowth",
     "Transcendence"

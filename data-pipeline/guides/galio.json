@@ -575,8 +575,8 @@
         ],
         "core": [
           "Hollow Radiance",
-          "Thornmail",
-          "Unending Despair"
+          "Unending Despair",
+          "Riftmaker"
         ],
         "boots": [
           "Mercury's Treads"
@@ -584,9 +584,9 @@
         "finalBuild": [
           "Mercury's Treads",
           "Hollow Radiance",
-          "Thornmail",
           "Unending Despair",
           "Riftmaker",
+          "Thornmail",
           "Mercury's Treads"
         ]
       }

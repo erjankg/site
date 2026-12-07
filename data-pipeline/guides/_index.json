@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T15:38:30.551Z",
+  "updated": "2026-12-07T15:35:44.613Z",
   "count": 143,
   "champions": [
     {
@@ -12,7 +12,7 @@
       "slug": "ahri",
       "name": "Ahri",
       "role": "Мид",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "akali",
@@ -66,7 +66,7 @@
       "slug": "aurora",
       "name": "Aurora",
       "role": "Мид",
-      "tier": "C"
+      "tier": "D"
     },
     {
       "slug": "bard",
@@ -120,7 +120,7 @@
       "slug": "darius",
       "name": "Darius",
       "role": "Барон",
-      "tier": "S"
+      "tier": "S+"
     },
     {
       "slug": "diana",
@@ -168,7 +168,7 @@
       "slug": "fiora",
       "name": "Fiora",
       "role": "Барон",
-      "tier": "D"
+      "tier": "C"
     },
     {
       "slug": "fizz",
@@ -246,7 +246,7 @@
       "slug": "jarvan-iv",
       "name": "Jarvan IV",
       "role": "Лес",
-      "tier": "B"
+      "tier": "A"
     },
     {
       "slug": "jax",
@@ -360,7 +360,7 @@
       "slug": "lissandra",
       "name": "Lissandra",
       "role": "Мид",
-      "tier": "D"
+      "tier": "C"
     },
     {
       "slug": "lucian",
@@ -498,7 +498,7 @@
       "slug": "pantheon",
       "name": "Pantheon",
       "role": "Лес",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "slug": "poppy",
@@ -522,7 +522,7 @@
       "slug": "rammus",
       "name": "Rammus",
       "role": "Лес",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "rell",
@@ -534,7 +534,7 @@
       "slug": "renekton",
       "name": "Renekton",
       "role": "Барон",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "rengar",
@@ -570,7 +570,7 @@
       "slug": "senna",
       "name": "Senna",
       "role": "Саппорт",
-      "tier": "B"
+      "tier": "A"
     },
     {
       "slug": "seraphine",
@@ -618,7 +618,7 @@
       "slug": "sivir",
       "name": "Sivir",
       "role": "Дракон",
-      "tier": "B"
+      "tier": "A"
     },
     {
       "slug": "skarner",
@@ -660,7 +660,7 @@
       "slug": "syndra",
       "name": "Syndra",
       "role": "Мид",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "taliyah",
@@ -714,7 +714,7 @@
       "slug": "urgot",
       "name": "Urgot",
       "role": "Барон",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "varus",
@@ -726,13 +726,13 @@
       "slug": "vayne",
       "name": "Vayne",
       "role": "Дракон",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "slug": "veigar",
       "name": "Veigar",
       "role": "Мид",
-      "tier": "A"
+      "tier": "S"
     },
     {
       "slug": "velkoz",
@@ -840,13 +840,13 @@
       "slug": "ziggs",
       "name": "Ziggs",
       "role": "Мид",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "zilean",
       "name": "Zilean",
       "role": "Саппорт",
-      "tier": "D"
+      "tier": "S"
     },
     {
       "slug": "zoe",
