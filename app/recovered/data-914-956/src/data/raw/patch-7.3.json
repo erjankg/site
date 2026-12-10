@@ -1,0 +1,2908 @@
+{
+  "patch": "7.3f",
+  "range": [
+    "7.3",
+    "7.3f"
+  ],
+  "fetched": "2026-11-15",
+  "champions": [
+    {
+      "en": "Aatrox",
+      "ru": "Аатрокс",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Armor/lvl 4.5 → 5; Base MR 40 → 36"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Akali",
+      "ru": "Акали",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: больше AS за уровень и брони",
+      "details": [
+        "7.3: HP/lvl 140 → 150",
+        "7.3d: AS/lvl 0.02 → 0.04",
+        "7.3d: Base Armor 34 → 37"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Akshan",
+      "ru": "Акшан",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: больше магсопротивления",
+      "details": [
+        "7.3: AD/lvl 5.5 → 4.5",
+        "7.3: Q 10/40/70/100 + 85% AD → 60/110/160/210 + 70% bAD",
+        "7.3: R пуля (20-40 + 10% AD)–(80-160 + 40% AD) → (25-45 + 15% AD)–(75-135 + 45% AD)",
+        "7.3: Крит-скейлинг пассивки/E/R изменён",
+        "7.3f: Base MR 30 → 34"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Alistar",
+      "ru": "Алистар",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть ниже (базовые статы)",
+      "details": [
+        "7.3: Base HP 720 → 700"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Amumu",
+      "ru": "Амуму",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: HP/lvl 104 → 114"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Ashe",
+      "ru": "Эш",
+      "type": "nerf",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: меньше бонус-урона пассивки от крита",
+      "details": [
+        "7.3: Base AD 58 → 60; AD/lvl 2.65 → 4",
+        "7.3: Замедление пассивки 15-25% → 20-30%",
+        "7.3: Q мана 50 → 30",
+        "7.3: W КД 16/13.5/11/8.5 → 15/12/9/6; урон 20-65 + 115% AD → 70-190 + 100% bAD",
+        "7.3d: Бонус-урон пассивки от крита 0–130% → 0–123.5%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Aurora",
+      "ru": "Аврора",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: HP/lvl 120 → 132"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Blitzcrank",
+      "ru": "Блицкранк",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 660 → 630; Base Armor 49 → 45; HP/lvl 120 → 135"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Braum",
+      "ru": "Браум",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 630; Base Armor 52 → 46; HP/lvl 120 → 136"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Caitlyn",
+      "ru": "Кейтлин",
+      "type": "nerf",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: меньше AS за уровень и урон Headshot",
+      "details": [
+        "7.3: Base AD 54 → 60; AD/lvl 4.5 → 4.2",
+        "7.3: Headshot переработан под шанс/урон крита",
+        "7.3: Q урон 60/110/160/210 → 50/100/150/200",
+        "7.3: W: новый доп. урон Headshot по пойманным 40/90/140/190",
+        "7.3: E замедление 1.5с → 1с",
+        "7.3: R 200/375/550 + 200% bAD → (250/450/650 + 100% bAD) × крит-множитель",
+        "7.3a: AS/lvl 0.04 → 0.025",
+        "7.3a: Headshot 60–100% → 60–90%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Camille",
+      "ru": "Камилла",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: больше скорости атаки за уровень",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 128 → 132",
+        "7.3d: AS/lvl 0.016 → 0.028"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Corki",
+      "ru": "Корки",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: меньше AD за уровень, ниже AD-скейлы, выше AP-скейл Q",
+      "details": [
+        "7.3: AD/lvl 3 → 2.5",
+        "7.3: Q 65/125/185/245 + 125% bAD + 80% AP → 60/120/185/240 + 110% bAD + 100% AP",
+        "7.3: E снижение брони/МР 10/14/18/22 → 12/14/16/18",
+        "7.3: R ракета 70% → 65% bAD; Big One 140% → 130% bAD"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Darius",
+      "ru": "Дариус",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 650 → 660; Base Armor 52 → 45; HP/lvl 144 → 148"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Dr. Mundo",
+      "ru": "Доктор Мундо",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 720 → 680; HP/lvl 112 → 120"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Draven",
+      "ru": "Дрейвен",
+      "type": "buff",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: выше скейлы Q/R и AS от W",
+      "details": [
+        "7.3: AD/lvl 4.5 → 3.8",
+        "7.3: Награда пассивки 80 + 4×стак → 60 + 3×стак",
+        "7.3: Q 100/110/120/130% → 80/90/100/110%",
+        "7.3: R спад урона 8% (мин 40%) → 5% (мин 50%); новая казнь по стакам Adoration",
+        "7.3: Base HP 630 → 650; HP/lvl 128 → 132",
+        "7.3a: Q bAD 80/90/100/110% → 90/100/110/120%",
+        "7.3a: W AS 20/25/30/35% → 25/30/35/40%",
+        "7.3a: R bAD 130% → 150%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Ekko",
+      "ru": "Экко",
+      "type": "nerf",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: меньше урона по монстрам",
+      "details": [
+        "7.3: Base HP 630 → 650; HP/lvl 120 → 126",
+        "7.3d: Пассивка по монстрам 120% → 110%",
+        "7.3d: Q по монстрам 115% → 100%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Evelynn",
+      "ru": "Эвелинн",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: Base HP 600 → 630"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Ezreal",
+      "ru": "Эзреаль",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: Q слабее и дольше КД, R сильнее в лейте (реворк ADC)",
+      "details": [
+        "7.3: Base AD 58 → 60",
+        "7.3: Q (Mystic Shot) КД 4.5/4/3.5/3 → 5.5/5/4.5/4",
+        "7.3: Q урон 50/85/120/155 → 25/55/85/115 (+135% AD +30% AP)",
+        "7.3: Q теперь сокращает КД всех умений",
+        "7.3: R (Trueshot Barrage) КД 70/65/60 → 80/70/60",
+        "7.3: R урон 350/500/650 +90% AP → 300/500/700 +100% AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Fiora",
+      "ru": "Фиора",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 650 → 630; Base Armor 46 → 42; Armor/lvl 4.3 → 4.8; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Galio",
+      "ru": "Галио",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 660 → 630; HP/lvl 144 → 148"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Garen",
+      "ru": "Гарен",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 660 → 690; Base Armor 52 → 44; Armor/lvl 5.8 → 5"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Gragas",
+      "ru": "Грагас",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 720 → 660; HP/lvl 120 → 140"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Graves",
+      "ru": "Грейвз",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: больше брони",
+      "details": [
+        "7.3: Крит дробовика 1.3 → 1.5",
+        "7.3: Base HP 660 → 630; HP/lvl 128 → 136",
+        "7.3f: Base Armor 36 → 40; Armor/lvl 4.5 → 5"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Gwen",
+      "ru": "Гвен",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 640; Base Armor 52 → 48; HP/lvl 120 → 136"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Hecarim",
+      "ru": "Гекарим",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base Armor 46 → 42; Armor/lvl 5 → 5.4; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Hwei",
+      "ru": "Хвей",
+      "type": "new",
+      "patch": "7.3b",
+      "summary_ru": "Новый чемпион 7.3; затем нерфы урона в 7.3a и 7.3b",
+      "details": [
+        "7.3: Новый чемпион",
+        "7.3a: Пассивка 33–333 + 33% AP → 40–285 + 30% AP",
+        "7.3a: QQ (Devastating Fire) 50/90/130/170 + 75% AP → 50/85/120/155 + 70% AP",
+        "7.3a: QE (Severing Bolt) 150-300% → 100-250% от потерянного HP",
+        "7.3a: R взрыв 250/350/450 + 75% AP → 200/300/400 + 70% AP",
+        "7.3b: Пассивка 40–285 + 30% AP → 30–280 + 25% AP",
+        "7.3b: Щит Pool of Reflection 60–120 + 35% AP → 50–110 + 30% AP; макс. 108–168 + 71% AP → 98–158 + 60% AP",
+        "7.3b: Stirring Lights 30/40/50/60 → 20/30/40/50",
+        "7.3b: Crushing Maw дальность 7.5 → 7; урон 70–220 + 70% AP → 60–210 + 60% AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Irelia",
+      "ru": "Ирелия",
+      "type": "adjust",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: пассивка даёт больше AS, но меньше урона; Q сильнее бьёт, меньше лечит",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 128 → 138",
+        "7.3f: Пассивка AS 3–17% → 11–25%; урон 25–150 + 30% bAD → 10–80 + 20% bAD",
+        "7.3f: Q 65% → 80% AD; хил 11/14/17/20% → 9/11/13/15% AD"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Jarvan IV",
+      "ru": "Джарван IV",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Jax",
+      "ru": "Джакс",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 660; Base Armor 46 → 44; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Jhin",
+      "ru": "Джин",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: выше крит-урон и урон от недостающего HP",
+      "details": [
+        "7.3: Base AD 58 → 60; AD growth 4.55 → 5",
+        "7.3: Криты наносят 80% от обычного крит-урона",
+        "7.3: Конверсия AD: крит 45% → 40%, уровень 4.5% → 3%",
+        "7.3: R 4-й выстрел 200% → текущий урон крита",
+        "7.3: Base HP 600 → 630",
+        "7.3b: Крит пассивки 80% → 85%",
+        "7.3b: Урон от недост. HP 11–25% (макс. на 15 ур.) → 11.5–25% (макс. на 10 ур.)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Jinx",
+      "ru": "Джинкс",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: меньше AD за уровень, ульт слабее и дольше КД на ранних уровнях",
+      "details": [
+        "7.3: AD/lvl 4.5 → 4",
+        "7.3: R КД 50/45/40 → 60/50/40",
+        "7.3: R скейл 150% bAD → 120% bAD (макс.)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kai'Sa",
+      "ru": "Каиса",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: меньше базового AD, другие скейлы Q/R/пассивки",
+      "details": [
+        "7.3: Base AD 62 → 59",
+        "7.3: Q (Void Seeker) 110% AD + 60% AP → 130% AD + 50% AP",
+        "7.3: R щит 75/100/125 + 100/150/200% AD + 75% AP → 100/125/150 + 80/120/160% AD + 100% AP",
+        "7.3: Пассивка и E переработаны (формулы плазмы/скорости)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kalista",
+      "ru": "Калиста",
+      "type": "adjust",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: Q слабее на ранних уровнях, сильнее на макс. уровне",
+      "details": [
+        "7.3: Base AD 54 → 57; AD/lvl 5 → 5.2",
+        "7.3f: Q база 70/135/200/265 → 30/110/190/270"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Kassadin",
+      "ru": "Кассадин",
+      "type": "nerf",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: меньше МР и слабее E",
+      "details": [
+        "7.3: Base HP 630 → 650; HP/lvl 120 → 132",
+        "7.3f: Base MR 38 → 34",
+        "7.3f: E AP 60% → 50%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Katarina",
+      "ru": "Катарина",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: Base HP 630 → 660"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kennen",
+      "ru": "Кеннен",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 660 → 600; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kha'Zix",
+      "ru": "Каазикс",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: Base HP 630 → 640; HP/lvl 120 → 128"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kog'Maw",
+      "ru": "Ког'Мао",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: больше базового AD, новая модель AS",
+      "details": [
+        "7.3: Base AD 54 → 58",
+        "7.3: Новая модель скорости атаки (база 0.665, +0.03/lvl)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Lee Sin",
+      "ru": "Ли Син",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: больше AS за уровень и урон R",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 120 → 132",
+        "7.3d: AS/lvl 0.02 → 0.04",
+        "7.3d: R база 125/350/575 → 150/375/600"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Lissandra",
+      "ru": "Лиссандра",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Lucian",
+      "ru": "Люциан",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: выше AD-скейлы пассивки и Q",
+      "details": [
+        "7.3: Base AD 58 → 60; AD/lvl 4 → 3.5",
+        "7.3: Пассивка 2-й выстрел 35/50/65% → 40/50/60% AD",
+        "7.3: Q урон 80/125/170/215 → 75/125/175/225 (+100% bAD)",
+        "7.3: R (The Culling) переработан под крит: пули 22/26/30 → 20 + от крита; урон 20/35/50 → 20/25/30 + 25% AD + 15% AP",
+        "7.3f: Пассивка 2-й выстрел 40/50/60% → 45/55/65% AD",
+        "7.3f: Q bAD 100% → 120%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Malphite",
+      "ru": "Мальфит",
+      "type": "nerf",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: меньше щит пассивки и урон W",
+      "details": [
+        "7.3: HP/lvl 120 → 130",
+        "7.3a: W скейл брони 20% → 15%",
+        "7.3a: E скейл брони 45% → 40%",
+        "7.3a: R КД 75/70/65 → 85/80/75",
+        "7.3d: Щит пассивки 11% → 10% макс. HP",
+        "7.3d: W первый удар 40/60/80/100 → 30/45/60/75; броня 30% → 20%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Master Yi",
+      "ru": "Мастер Йи",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Miss Fortune",
+      "ru": "Мисс Фортуна",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: сильнее пассивка и крит ульты",
+      "details": [
+        "7.3: Пассивка (Love Tap) переработана под крит",
+        "7.3: Q второй удар 120% → 60% × урон крита",
+        "7.3: W нач. скорость 30-45 → 35-50; макс. 80-110 → 70-100",
+        "7.3: E замедление 30/40/50/60% → 40% + 0.06% AP",
+        "7.3: R 85% AD + 20% AP → 20/30/40 + 60% AD + 20% AP",
+        "7.3d: Пассивка bAD 40% → 50%",
+        "7.3d: R крит-урон 130–139% → 135–145.5%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Nasus",
+      "ru": "Насус",
+      "type": "adjust",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: больше AD и резистов в R, но E слабее",
+      "details": [
+        "7.3d: Base AD 58 → 62",
+        "7.3d: E база 55/110/165/220 → 50/90/130/170",
+        "7.3d: R броня/МР 40/50/60 → 40/55/70"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Nautilus",
+      "ru": "Наутилус",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть ниже (базовые статы)",
+      "details": [
+        "7.3: Base HP 720 → 690"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Nocturne",
+      "ru": "Ноктюрн",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: меньше HP за уровень, слабее Q, дольше КД R",
+      "details": [
+        "7.3: HP/lvl 120 → 134",
+        "7.3b: HP/lvl 134 → 128",
+        "7.3b: Q AD 20/30/40/50 → 10/25/40/55; урон 70/125/180/235 → 60/115/170/225",
+        "7.3b: R КД 110/90/70 → 120/100/80"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Nunu & Willump",
+      "ru": "Нуну и Виллумп",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: убран бонус урона E по монстрам, меньше базового HP",
+      "details": [
+        "7.3: E: убран модификатор урона по монстрам 150%",
+        "7.3: Base HP 690 → 630; HP/lvl 120 → 124"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Olaf",
+      "ru": "Олаф",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: меньше базового HP, больше роста; слабее Q и R",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 112 → 140",
+        "7.3: Q bAD 120% → 105%",
+        "7.3: R броня/МР 25/35/45 → 15/25/35"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Ornn",
+      "ru": "Орн",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 720 → 690; HP/lvl 120 → 132"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Pantheon",
+      "ru": "Пантеон",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 660; Base Armor 52 → 48; HP/lvl 120 → 132"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Poppy",
+      "ru": "Поппи",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 660 → 630; HP/lvl 128 → 136"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Rakan",
+      "ru": "Ракан",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base Armor 49 → 42; Base HP 660 → 640; HP/lvl 112 → 120"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Rammus",
+      "ru": "Раммус",
+      "type": "nerf",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: меньше брони и скейла W",
+      "details": [
+        "7.3: Base HP 690 → 670; Base Armor 49 → 45; HP/lvl 112 → 124",
+        "7.3a: Base Armor 45 → 40",
+        "7.3a: W скейл брони 45/50/55/60% → 30/40/50/60%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Rengar",
+      "ru": "Ренгар",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 660 → 630; HP/lvl 128 → 136"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Riven",
+      "ru": "Ривен",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 120 → 125; Base Armor 46 → 43"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Rumble",
+      "ru": "Рамбл",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: сильнее пассивка и ульт",
+      "details": [
+        "7.3f: Пассивка AP 20% → 25%",
+        "7.3f: R 700/1050/1400 + 200% AP → 800/1200/1600 + 220% AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Samira",
+      "ru": "Самира",
+      "type": "nerf",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: ниже AD-скейлы Q и R",
+      "details": [
+        "7.3: Base AD 62 → 60; AD/lvl 4 → 3.5",
+        "7.3: Q 100-145% AD → 110% AD, Q больше не даёт Life Steal",
+        "7.3: W bAD 80% → 50%",
+        "7.3: E AS 35-50% → 25-40%",
+        "7.3: R КД 8 → 6, мана 60/30/0 → 0, урон 5/20/35 + 60% AD → 20/40/60 + 40% AD, 66.7% Life Steal",
+        "7.3a: HP/lvl 128 → 136; Armor/lvl 5 → 5.5; MR/lvl 1.4 → 2",
+        "7.3a: Пассивка мили мин. 3.5–10.5% → 5.8–17%, макс. 7–21% → 11.6–34% AD",
+        "7.3a: Q 110% → 125% AD",
+        "7.3a: R 40% → 50% AD за выстрел",
+        "7.3d: Q 125% → 115% AD",
+        "7.3d: R 50% → 45% AD"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Senna",
+      "ru": "Сенна",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: меньше крит-урона, AD за стаки и урона Q",
+      "details": [
+        "7.3: Пассивка % от тек. HP 1.2-12% → 1-10%; крит за 20 Mist 15% → 10%",
+        "7.3: Криты автоатак 90% от обычного",
+        "7.3: Q база 50/90/130/170 → 50/80/110/140",
+        "7.3: R урон 250/375/500 + 50% AP → 250/400/550 + 70% AP; щит Mist×4 → Mist×2",
+        "7.3: Base HP 600 → 570",
+        "7.3a: Base AS 0.4 → 0.3; AS ratio 0.4 → 0.3; бонус AS 0.6 → 1.1; AS/lvl 0.05 → 0.025",
+        "7.3a: Бонусная AS меньше сокращает замах",
+        "7.3b: Крит 90% → 80%",
+        "7.3b: AD за стак Black Mist 1.25 → 0.9",
+        "7.3b: Q база 50/80/110/140 → 30/60/90/120"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Shen",
+      "ru": "Шен",
+      "type": "nerf",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: ульт дольше перезаряжается и даёт меньший щит",
+      "details": [
+        "7.3: HP/lvl 112 → 124",
+        "7.3f: R КД 110/100/90 → 120/110/100",
+        "7.3f: R щит 170/340/510 → 160/260/360"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Shyvana",
+      "ru": "Шивана",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: сильный ап статов и урона, мелкие нерфы MS и омнивампа",
+      "details": [
+        "7.3d: HP/lvl 120 → 130; HP regen/lvl 9 → 12; AS/lvl 0.012 → 0.024",
+        "7.3d: Q КД 8.5/7.5/6.5/5.5 → 7/6.5/6/5.5",
+        "7.3d: W КД 13/12/11/10 → 12/11/10/9; бонус MS (облако) 25% → 15%",
+        "7.3d: E КД 11/10/9/8 → 10/9/8/7; 30% AD + 40% AP → 50% AD + 80% AP",
+        "7.3d: Форма дракона: детонация 50% AD + 70% AP → 100% AD + 100% AP; выжженная земля 10% → 15% AD",
+        "7.3d: R омнивамп (океан) 20% → 10%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Singed",
+      "ru": "Синджед",
+      "type": "nerf",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: меньше HP/MS, дольше КД W и E",
+      "details": [
+        "7.3d: HP 690 → 660; MS 355 → 350",
+        "7.3d: W КД 11 → 14/13/12/11",
+        "7.3d: E КД 12 → 13"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Sivir",
+      "ru": "Сивир",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: Q под крит, больше MS пассивки, R переработан",
+      "details": [
+        "7.3: Base AD 58 → 60",
+        "7.3: Пассивка MS 31-45 → 55-70",
+        "7.3: Q → (70-160 + 70% bAD + 60% AP) × крит-множитель",
+        "7.3: W 4-10 + 15-24% AD → 37.5-45% AD",
+        "7.3: R переработан (КД-рефанд 30-40% → 20-30%)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Skarner",
+      "ru": "Скарнер",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 660; HP/lvl 128 → 132"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Swain",
+      "ru": "Свейн",
+      "type": "buff",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: больше лечения от пассивки, сильнее R",
+      "details": [
+        "7.3a: Пассивка хил 3–4.5% + 0.5% AP → 4.5–6% + 0.2% AP",
+        "7.3a: R повторный урон AP 25% → 40%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Sylas",
+      "ru": "Сайлас",
+      "type": "new",
+      "patch": "7.3f",
+      "summary_ru": "Новый чемпион в 7.3f",
+      "details": [
+        "7.3f: Новый чемпион"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Syndra",
+      "ru": "Синдра",
+      "type": "nerf",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: дороже улучшения умений, слабее W",
+      "details": [
+        "7.3a: Пороги улучшений 40/60/80/100/120 → 50/75/100/125/150",
+        "7.3a: W AP 60% → 50%; замедление 20/25/30/35% → 25%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Thresh",
+      "ru": "Треш",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: живучесть выше (базовые статы)",
+      "details": [
+        "7.3: HP/lvl 120 → 140"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Tristana",
+      "ru": "Тристана",
+      "type": "buff",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: короче КД W, сильнее E",
+      "details": [
+        "7.3: Base AD 54 → 60; AD/lvl 6 → 5",
+        "7.3: W КД 22/19/16/13 → 22/20/18/16; урон 85-295 + 50% AP → 80-200 + 80% bAD + 50% AP",
+        "7.3: E КД 15-12 → 16-13; активный урон под крит",
+        "7.3: R 350/450/550 + 100% AP → 300/350/400 + 70% bAD + 100% AP",
+        "7.3a: Q AS 50/75/100/125% → 60/80/100/120%",
+        "7.3a: W КД 22/20/18/16 → 20/18/16/14",
+        "7.3a: E база 80/100/120/140 → 80/110/140/170; bAD 100% → 120%; крит 40% → 50%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Tryndamere",
+      "ru": "Триндамир",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: стабильный крит от ярости, сильнее E",
+      "details": [
+        "7.3: Base AD 54 → 64; AD/lvl 5.5 → 5; Armor/lvl 3.9 → 4.5",
+        "7.3: Пассивка: убрано +30% AS по чемпионам; R больше не усиливает AS",
+        "7.3: Q: база AD 7-22 → 0; за 1% недост. HP 0.35-0.5 → 0.3-0.9",
+        "7.3: W снижение AD 40% → 20/40/60/80%",
+        "7.3: E 135% bAD + 100% AP → 100% bAD + 80% AP",
+        "7.3b: Крит за ярость 0.3–0.5% → 0.5%",
+        "7.3b: E 80/120/160/200 + 100% bAD → 80/130/180/230 + 110% bAD"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Twitch",
+      "ru": "Твич",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: реворк — AS перенесена с пассивки на Q, E получил AP-урон",
+      "details": [
+        "7.3: Реворк набора умений",
+        "7.3: Base AD 54 → 58; AD/lvl 4.5 → 4",
+        "7.3: Пассивка: убрана скорость атаки на макс. стаках; AP-скейл 2.5% → 3%",
+        "7.3: Q (Ambush): новые +35/40/45/50% AS на 6с",
+        "7.3: E: физ. урон за стак 42% bAD + 18% AP → 35% bAD, + новый маг. урон 35% AP",
+        "7.3: R КД 70/65/60 → 75/70/65"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Varus",
+      "ru": "Варус",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: больше базового AD",
+      "details": [
+        "7.3: Base AD 54 → 58"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Vayne",
+      "ru": "Вейн",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: больше AD и урона Q/R, W ровнее по уровням",
+      "details": [
+        "7.3: Base AD 54 → 60",
+        "7.3: Q 35/45/55/65% → 50/60/70/80% AD",
+        "7.3: W 2/5/8/11% → 6/7/8/9% макс. HP",
+        "7.3: R AD 15/25/35 → 30/40/50"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Vi",
+      "ru": "Ви",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 660; Base Armor 46 → 42; HP/lvl 112 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Viego",
+      "ru": "Виего",
+      "type": "buff",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: сильнее Q и крит-скейл R",
+      "details": [
+        "7.3: Base AD 62 → 60; AD growth 4.5 → 4.2",
+        "7.3: Пассивка хил 7% → 5%",
+        "7.3: Q/R переработаны под крит; W AS 45-60% → 35-50%",
+        "7.3: Base HP 660 → 630; HP/lvl 128 → 138",
+        "7.3a: Q пассивный урон 2/3/4/5% → 3/4/5/6%; крит 80% → 85%",
+        "7.3a: R скейл крита 50% → 70%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Viktor",
+      "ru": "Виктор",
+      "type": "adjust",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: больше AP-скейлов на Q/E, R слабее",
+      "details": [
+        "7.3f: Q 45/60/75/90 + 30% AP → 50/70/90/110 + 40% AP",
+        "7.3f: E 75/120/165/210 + 30% AP → 70/115/160/205 + 40% AP",
+        "7.3f: E афтершок 30/70/110/150 + 60% AP → 20/60/100/140 + 75% AP",
+        "7.3f: R урон за тик AP 40% → 35%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Volibear",
+      "ru": "Волибир",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: выше урон Q и лечение W",
+      "details": [
+        "7.3: Пассивка 11-80 → 12-68 (+40% AP)",
+        "7.3b: Q 100% → 110% AD; усиленный 160% → 176% AD",
+        "7.3b: W хил 5/6/7/8% → 5/8/11/14% недост. HP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Xayah",
+      "ru": "Заят",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: умения переведены на крит-скейлинг",
+      "details": [
+        "7.3: Base AD 54 → 60; AD/lvl 5 → 4.2",
+        "7.3: W AS 45-60% → 40-55%; доп. перо 20% → 25%; MS 25-40% → 30%",
+        "7.3: E 60-90 + 90% bAD → (70-100 + 50% bAD) × крит-множитель",
+        "7.3: R 125/250/375 → 150/250/350"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Xin Zhao",
+      "ru": "Син Жао",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: перераспределены базовые HP/броня",
+      "details": [
+        "7.3: Base HP 690 → 650; Armor/lvl 4.3 → 4.7; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Yasuo",
+      "ru": "Ясуо",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: больше брони за уровень и урона E",
+      "details": [
+        "7.3: Конверсия крита в AD 0.6 → 0.5",
+        "7.3: Криты автоатак и Q — 90% от обычного",
+        "7.3: R 250/400/550 + 160% bAD → 200/350/500 + 150% bAD",
+        "7.3b: Крит 90% → 95%",
+        "7.3b: Щит пассивки 77–529 → 77–630",
+        "7.3f: Armor/lvl 4.3 → 5.2",
+        "7.3f: E база 70/80/90/100 → 70/90/110/130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Yone",
+      "ru": "Йоне",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: меньше конверсия крита, W и R переработаны",
+      "details": [
+        "7.3: Конверсия крита в AD 0.6 → 0.5; криты 90%",
+        "7.3: Q по монстрам 65% → 70%",
+        "7.3: W 25-55 + 11-14% → 20-65 + 9-12% макс. HP",
+        "7.3: R 200/350/500 + 80% AD → 200/375/550 + 60% AD",
+        "7.3: Base HP 650 → 630; HP/lvl 120 → 130"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Yunara",
+      "ru": "Юнара",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: меньше урона Q, дольше КД R",
+      "details": [
+        "7.3: Пассивка крит-бонус 10% → 8%",
+        "7.3: Q AS 22.5/35/47.5/60% → 25/35/45/55%",
+        "7.3b: Q пассив/актив урон 10/15/20/25 → 5/10/15/20",
+        "7.3b: R КД 70/60/50 → 70/65/60"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Yuumi",
+      "ru": "Юми",
+      "type": "nerf",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: слабее усиление хила/щитов",
+      "details": [
+        "7.3a: W сила лечения/щитов 8/9/10/11% + 0.02% AP → 6/7/8/9% + 0.01% AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Zed",
+      "ru": "Зед",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: убраны штрафы урона Q/E по монстрам",
+      "details": [
+        "7.3: Q: убран модификатор урона по монстрам 80%",
+        "7.3: E: убран модификатор урона по монстрам 60%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Zeri",
+      "ru": "Зери",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработаны урон и крит-скейлинг умений",
+      "details": [
+        "7.3: Пассивка 13-21 + 105-125% AD → 20-36 + 102-110% AD",
+        "7.3: Q 35-110 + 55-100% AD → 70-160 + 80% bAD",
+        "7.3: W 30-150 + 80% AD + 40% AP → 60-180 + 100% AD + 50% AP",
+        "7.3: R нова 150/200/250 → 150/225/300; overload 1.5с → 2.5с",
+        "7.3: Base HP 630 → 600; HP/lvl 128 → 136"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "en": "Abyssal Mask",
+      "ru": "Маска пустоты",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3000 → 2400; HP 400 → 350; МР 55 → 45",
+      "details": [
+        "7.3: Цена 3000 → 2400; HP 400 → 350; МР 55 → 45"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Aether Wisp",
+      "ru": "Эфирный всполох",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — MS 5% → 4%",
+      "details": [
+        "7.3: MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Amaranth's Twinguard",
+      "ru": "Амарантовый доспех",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3100 → 3200; +300 HP; броня 60 → 50; МР 60 → 50",
+      "details": [
+        "7.3: Цена 3100 → 3200; +300 HP; броня 60 → 50; МР 60 → 50"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Ardent Censer",
+      "ru": "Пылающая кадильница",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2700 → 2400; AP 45 → 50; сила хила/щитов 5% → 8%; MS 5% → 4%; убраны 10 AH и 250 HP",
+      "details": [
+        "7.3: Цена 2700 → 2400; AP 45 → 50; сила хила/щитов 5% → 8%; MS 5% → 4%; убраны 10 AH и 250 HP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Bami's Cinder",
+      "ru": "Пепел Бами",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — Цена 1300 → 1200; +5 AH",
+      "details": [
+        "7.3: Цена 1300 → 1200; +5 AH"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Bandleglass Mirror",
+      "ru": "Зеркало йордлов",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новый в 7.3",
+      "details": [
+        "7.3: Новый компонент: 900 зол., 20 AP, 50% реген маны, 10 AH"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Black Mist Scythe",
+      "ru": "Коса черного тумана",
+      "type": "nerf",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: ослаблен — Soulcast золото/мин 75 → 60",
+      "details": [
+        "7.3f: Soulcast золото/мин 75 → 60"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Blade of the Ruined King",
+      "ru": "Клинок Падшего короля",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3200 → 3100; AS 35% → 30%; Omnivamp 10% → Lifesteal 12%",
+      "details": [
+        "7.3: Цена 3200 → 3100; AS 35% → 30%; Omnivamp 10% → Lifesteal 12%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Bloodthirster",
+      "ru": "Кровопийца",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3000 → 3200; AD 55 → 75; убраны 25% крит и 250 HP; Physical Vamp 8% → Lifesteal 15%",
+      "details": [
+        "7.3: Цена 3000 → 3200; AD 55 → 75; убраны 25% крит и 250 HP; Physical Vamp 8% → Lifesteal 15%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Bulwark of the Mountain",
+      "ru": "Оплот горы",
+      "type": "nerf",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: ослаблен — Soulcast золото/мин 75 → 60",
+      "details": [
+        "7.3f: Soulcast золото/мин 75 → 60"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Cosmic Drive",
+      "ru": "Космический ускоритель",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — MS 5% → 4%",
+      "details": [
+        "7.3: MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Dagger",
+      "ru": "Кинжал",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 500 → 400; AS 15% → 12%",
+      "details": [
+        "7.3: Цена 500 → 400; AS 15% → 12%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Dead Man's Plate",
+      "ru": "Броня мертвеца",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — MS 5% → 4%",
+      "details": [
+        "7.3: MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Death's Dance",
+      "ru": "Танец смерти",
+      "type": "nerf",
+      "patch": "7.3a",
+      "summary_ru": "7.3a: ослаблен — Цена 3200 → 3300",
+      "details": [
+        "7.3: Цена 3100 → 3200; AD 35 → 50; броня 40 → 45",
+        "7.3a: Цена 3200 → 3300"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+      ]
+    },
+    {
+      "en": "Diadem of Songs",
+      "ru": "Диадема песен",
+      "type": "new",
+      "patch": "7.3d",
+      "summary_ru": "Новый в 7.3; позже правки в 7.3a, 7.3d",
+      "details": [
+        "7.3: Новый предмет (апгрейд Whispering Circlet): 200 HP, 1200 маны, 8% сила хила/щитов; лечит союзника 0.8% макс. маны/с",
+        "7.3a: Harmony 0.5% → 0.25% макс. маны",
+        "7.3d: Сила хила/щитов 8% → 6%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Divine Sunderer",
+      "ru": "Сокрушитель богов",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: усилен — Цена 3400 → 3300",
+      "details": [
+        "7.3d: Цена 3400 → 3300"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Dusk and Dawn",
+      "ru": "Рассвет и закат",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — AP 70 → 60; HP 350 → 300; AS 25% → 20%",
+      "details": [
+        "7.3: AP 70 → 60; HP 350 → 300; AS 25% → 20%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Echoes of Helia",
+      "ru": "Эхо Гелии",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новый в 7.3",
+      "details": [
+        "7.3: Новый предмет: 2400 зол., 200 HP, 40 AP, 20 AH; Soul Siphon лечит союзников"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Eclipse",
+      "ru": "Затмение",
+      "type": "nerf",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: ослаблен — AD 65 → 60",
+      "details": [
+        "7.3f: AD 65 → 60"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Essence Reaver",
+      "ru": "Похититель сущности",
+      "type": "buff",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: усилен — AD 50 → 55",
+      "details": [
+        "7.3: AD 35 → 50; новый рецепт; Spellblade 135% base AD + 0–80",
+        "7.3d: AD 50 → 55"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Fiendhunter Bolts",
+      "ru": "Стрелы борца с демонами",
+      "type": "new",
+      "patch": "7.3d",
+      "summary_ru": "Новый в 7.3; позже правки в 7.3d",
+      "details": [
+        "7.3: Новый предмет: 2650 зол., 25% крит, 45% AS, 4% MS; Night Vigil 20 ult haste; Opening Barrage",
+        "7.3d: Opening Barrage крит-урон 80% → 85%; чистый урон 15% → 17.5%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Fimbulwinter",
+      "ru": "Великанская зима",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — HP 350 → 500",
+      "details": [
+        "7.3: HP 350 → 500"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Forbidden Idol",
+      "ru": "Запретный идол",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 900 → 700; сила хила/щитов 4% → 6%; убраны 100 HP и 5 AH",
+      "details": [
+        "7.3: Цена 900 → 700; сила хила/щитов 4% → 6%; убраны 100 HP и 5 AH"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Force of Nature",
+      "ru": "Сила природы",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2750 → 2800; HP 350 → 400; убрано % снижение маг. урона",
+      "details": [
+        "7.3: Цена 2750 → 2800; HP 350 → 400; убрано % снижение маг. урона"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Frozen Heart",
+      "ru": "Ледяное сердце",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — Цена 2650 → 2550; мана 250 → 400",
+      "details": [
+        "7.3: Цена 2650 → 2550; мана 250 → 400"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Galeforce",
+      "ru": "Сила шторма",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — AD 50 → 60; AS 15% убрана; MS 5% → 4%",
+      "details": [
+        "7.3: AD 50 → 60; AS 15% убрана; MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Goredrinker",
+      "ru": "Потрошитель",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: усилен — AD 40 → 45; HP 350 → 400",
+      "details": [
+        "7.3f: AD 40 → 45; HP 350 → 400"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Guinsoo's Rageblade",
+      "ru": "Клинок ярости Гинсу",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3100 → 3000; +35 AD; +30 AP; убрано 5% MS; снят запрет на крит",
+      "details": [
+        "7.3: Цена 3100 → 3000; +35 AD; +30 AP; убрано 5% MS; снят запрет на крит"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Gunmetal Greaves",
+      "ru": "Наголенники из орудийной стали",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Physical Vamp 5% → Lifesteal 5%",
+      "details": [
+        "7.3: Physical Vamp 5% → Lifesteal 5%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Harmonic Echo",
+      "ru": "Мелодичное эхо",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2800 → 2500; HP 100 → 200; AP 50 → 40; AH 15 → 20; убраны 300 маны и 5% силы хила",
+      "details": [
+        "7.3: Цена 2800 → 2500; HP 100 → 200; AP 50 → 40; AH 15 → 20; убраны 300 маны и 5% силы хила"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Hearthbound Axe",
+      "ru": "Топор Теплолюбивых",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новый в 7.3",
+      "details": [
+        "7.3: Новый компонент: 1200 зол., 20 AD, 15% AS"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Hexoptics C44",
+      "ru": "Хекс-прицел С44",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новый в 7.3",
+      "details": [
+        "7.3: Новый предмет: 2900 зол., 55 AD, 25% крит; до +10% урона от дистанции; +100 дальности после убийства"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Hextech Rocketbelt",
+      "ru": "Хекстековый ракетный ремень",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: усилен — Цена 2700 → 2650; HP 250 → 300; Protobelt 100 + 10% AP → 110 + 15% AP",
+      "details": [
+        "7.3f: Цена 2700 → 2650; HP 250 → 300; Protobelt 100 + 10% AP → 110 + 15% AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Immortal Shieldbow",
+      "ru": "Арбалет бессмертия",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новый в 7.3",
+      "details": [
+        "7.3: Возвращён/переработан: 3000 зол., 55 AD, 25% крит; Lifeline щит 350–650 (мили) / 300–550 (рейндж)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Imperial Mandate",
+      "ru": "Имперский мандат",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2500 → 2600; HP 200 → 0; AP 50 → 60; +50% реген маны",
+      "details": [
+        "7.3: Цена 2500 → 2600; HP 200 → 0; AP 50 → 60; +50% реген маны"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Infinity Edge",
+      "ru": "Грань Бесконечности",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — AD 65 → 75; крит-урон 200% → 230%; Limit Break убран",
+      "details": [
+        "7.3: AD 65 → 75; крит-урон 200% → 230%; Limit Break убран"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Infinity Orb",
+      "ru": "Сфера бесконечности",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — Порог крита Inevitable Demise 35% → 40%",
+      "details": [
+        "7.3: Порог крита Inevitable Demise 35% → 40%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kircheis Shard",
+      "ru": "Осколок Кирхайс",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 900 → 800; AD 15 убран; +20% AS",
+      "details": [
+        "7.3: Цена 900 → 800; AD 15 убран; +20% AS"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Knight's Vow",
+      "ru": "Клятва рыцаря",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2600 → 2450; HP 400 → 200",
+      "details": [
+        "7.3: Цена 2600 → 2450; HP 400 → 200"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Kraken Slayer",
+      "ru": "Убийца кракенов",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2800 → 2900; AD 40 → 45; AS 30% → 35%; MS 5% → 4%",
+      "details": [
+        "7.3: Цена 2800 → 2900; AD 40 → 45; AS 30% → 35%; MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Last Whisper",
+      "ru": "Предсмертный шепот",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 800 → 1200; +15 AD; Armor Pen 12% → 15%",
+      "details": [
+        "7.3: Цена 800 → 1200; +15 AD; Armor Pen 12% → 15%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Liandry's Torment",
+      "ru": "Мучения Лиандри",
+      "type": "nerf",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: ослаблен — AP 70 → 60",
+      "details": [
+        "7.3f: AP 70 → 60"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Lich Bane",
+      "ru": "Гроза Личей",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: усилен — MS 5% → 6%; Spellblade AP 45% → 50%",
+      "details": [
+        "7.3f: MS 5% → 6%; Spellblade AP 45% → 50%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Locket of the Iron Solari",
+      "ru": "Медальон Железных Солари",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: усилен — Цена 2600 → 2500; HP 200 → 300",
+      "details": [
+        "7.3b: Цена 2600 → 2500; HP 200 → 300"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Lord Dominik's Regards",
+      "ru": "Поклон лорда Доминика",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — AD 30 → 35; Armor Pen 36% → 35%",
+      "details": [
+        "7.3: AD 30 → 35; Armor Pen 36% → 35%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Luden's Echo",
+      "ru": "Эхо Людена",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: усилен — Первый снаряд 75 + 8% AP → 80 + 9% AP; доп. снаряды 20 + 1.2% AP → 22.5 + 1.4% AP",
+      "details": [
+        "7.3: Переработан: Echo 75 + 8% AP по цели и до 5 врагам, КД 9с",
+        "7.3f: Первый снаряд 75 + 8% AP → 80 + 9% AP; доп. снаряды 20 + 1.2% AP → 22.5 + 1.4% AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Manamune",
+      "ru": "Манамунэ",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2700 → 2900; AD 25 → 40; мана 300 → 500; AH 20 → 15",
+      "details": [
+        "7.3: Цена 2700 → 2900; AD 25 → 40; мана 300 → 500; AH 20 → 15"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Mantle of the Twelfth Hour",
+      "ru": "Мантия двенадцатого часа",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2700 → 2550; HP 200 → 600; убраны 40 брони и 40 МР; +20 AH",
+      "details": [
+        "7.3: Цена 2700 → 2550; HP 200 → 600; убраны 40 брони и 40 МР; +20 AH"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Mercurial Scimitar",
+      "ru": "Ртутный ятаган",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Physical Vamp 10% → Lifesteal 12%",
+      "details": [
+        "7.3: Physical Vamp 10% → Lifesteal 12%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Morellonomicon",
+      "ru": "Мореллономикон",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: усилен — Цена 2650 → 2550",
+      "details": [
+        "7.3f: Цена 2650 → 2550"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Mortal Reminder",
+      "ru": "Глашатай смерти",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3300 → 3000; AD 25 → 35; AS 15% убрана; +30% Armor Pen",
+      "details": [
+        "7.3: Цена 3300 → 3000; AD 25 → 35; AS 15% убрана; +30% Armor Pen"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Muramana",
+      "ru": "Мурамана",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2700 → 2900; AD 25 → 40; AH 20 → 15",
+      "details": [
+        "7.3: Цена 2700 → 2900; AD 25 → 40; AH 20 → 15"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Nashor's Tooth",
+      "ru": "Зуб Нашора",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2800 → 2900; AS 45% → 50%; +80 AP; AH 20 → 15",
+      "details": [
+        "7.3: Цена 2800 → 2900; AS 45% → 50%; +80 AP; AH 20 → 15"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Navori Quickblades",
+      "ru": "Быстрые клинки Навори",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2800 → 2650; AS 45% → 40%; MS 5% → 4%",
+      "details": [
+        "7.3: Цена 2800 → 2650; AS 45% → 40%; MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Noonquiver",
+      "ru": "Полуденный колчан",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 1350 → 1300; AD 25 → 20; AS 15% убрана; +15% крит",
+      "details": [
+        "7.3: Цена 1350 → 1300; AD 25 → 20; AS 15% убрана; +15% крит"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Phage",
+      "ru": "Поглотитель",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Rage: +20 MS на 2с при попадании (вдвое меньше для рейндж)",
+      "details": [
+        "7.3: Rage: +20 MS на 2с при попадании (вдвое меньше для рейндж)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Phantom Dancer",
+      "ru": "Призрачный Танцор",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2900 → 2650; убрано 20 AD; MS 5% → 7%",
+      "details": [
+        "7.3: Цена 2900 → 2650; убрано 20 AD; MS 5% → 7%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Pickaxe",
+      "ru": "Кирка",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Изменён рецепт: Long Sword + 300, 800 зол., 20 AD",
+      "details": [
+        "7.3: Изменён рецепт: Long Sword + 300, 800 зол., 20 AD"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Radiant Virtue",
+      "ru": "Сияющая добродетель",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2850 → 2650; броня 45 → 30; +30 МР; AH 15 → 10",
+      "details": [
+        "7.3: Цена 2850 → 2650; броня 45 → 30; +30 МР; AH 15 → 10"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Rapid Firecannon",
+      "ru": "Скорострельная пушка",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новый в 7.3",
+      "details": [
+        "7.3: Новый предмет: 2650 зол., 25% крит, 40% AS, 4% MS; Sharpshooter +80 урона и до +150 дальности"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Recurve Bow",
+      "ru": "Изогнутый лук",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 1400 → 900; AS 30% → 20%",
+      "details": [
+        "7.3: Цена 1400 → 900; AS 30% → 20%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Rod of Ages",
+      "ru": "Жезл веков",
+      "type": "buff",
+      "patch": "7.3f",
+      "summary_ru": "7.3f: усилен — Цена 2700 → 2600; Eternity 15% → 20%; HP за стак 15 → 20; мана за стак 30 → 40",
+      "details": [
+        "7.3f: Цена 2700 → 2600; Eternity 15% → 20%; HP за стак 15 → 20; мана за стак 30 → 40"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+      ]
+    },
+    {
+      "en": "Runaan's Hurricane",
+      "ru": "Ураган Рунаан",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2900 → 2650; AS 35% → 40%; +4% MS; Wind Blade убран",
+      "details": [
+        "7.3: Цена 2900 → 2650; AS 35% → 40%; +4% MS; Wind Blade убран"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Salvation",
+      "ru": "Спасение",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2600 → 2450; HP 150 → 0; AP 50 → 40; сила хила/щитов 5% → 8%; AH 15 → 10",
+      "details": [
+        "7.3: Цена 2600 → 2450; HP 150 → 0; AP 50 → 40; сила хила/щитов 5% → 8%; AH 15 → 10"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Serylda's Grudge",
+      "ru": "Злоба Серильды",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3300 → 3100; AD 40 → 50; +35% Armor Pen; Frostbite убран",
+      "details": [
+        "7.3: Цена 3300 → 3100; AD 40 → 50; +35% Armor Pen; Frostbite убран"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Shurelya's Battlesong",
+      "ru": "Боевая песнь Шурелии",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — MS 5% → 4%; рецепт через Bandleglass Mirror",
+      "details": [
+        "7.3: MS 5% → 4%; рецепт через Bandleglass Mirror"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Staff of Flowing Water",
+      "ru": "Посох водного потока",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2500 → 2400; HP 100 → 0; сила хила/щитов 5% → 8%; AH 15 → 10",
+      "details": [
+        "7.3: Цена 2500 → 2400; HP 100 → 0; сила хила/щитов 5% → 8%; AH 15 → 10"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Statikk Shiv",
+      "ru": "Заточка Статикка",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: усилен — Цена 3000 → 2900; стаки Energized за атаку 5 → 7",
+      "details": [
+        "7.3: Реворк под он-хит: 3000 зол., 40 AD, 40 AP, 30% AS, 4% MS; Electrospark 3–6 отскоков по 60 урона",
+        "7.3b: Цена 3000 → 2900; стаки Energized за атаку 5 → 7"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Sterak's Gage",
+      "ru": "Испытание Стерака",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — +20% стойкости в статах (убрано из Sterak's Fury)",
+      "details": [
+        "7.3: +20% стойкости в статах (убрано из Sterak's Fury)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Stormrazor",
+      "ru": "Грозовая бритва",
+      "type": "new",
+      "patch": "7.3d",
+      "summary_ru": "Новый в 7.3; позже правки в 7.3d",
+      "details": [
+        "7.3: Возвращён: 3000 зол., 50 AD, 25% крит, 20% AS; Bolt 120 маг. урона + 45% MS",
+        "7.3d: Bolt урон 120 → 100; MS 45% → 35%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Sunfire Aegis",
+      "ru": "Эгида солнечного пламени",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Immolate переработан (20 + 1.5% bonus HP/с); Flametouch убран",
+      "details": [
+        "7.3: Immolate переработан (20 + 1.5% bonus HP/с); Flametouch убран"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Tear of the Goddess",
+      "ru": "Слеза богини",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 500 → 400; убрано 5 AH",
+      "details": [
+        "7.3: Цена 500 → 400; убрано 5 AH"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Terminus",
+      "ru": "Светотень",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 3300 → 3000; AD 40 → 35; AS 30% → 35%",
+      "details": [
+        "7.3: Цена 3300 → 3000; AD 40 → 35; AS 30% → 35%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "The Collector",
+      "ru": "Сборщик долгов",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — AD 45 → 50; рецепт через Noonquiver",
+      "details": [
+        "7.3: AD 45 → 50; рецепт через Noonquiver"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Thornmail",
+      "ru": "Шипованный доспех",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: ослаблен — Цена 2700 → 2850",
+      "details": [
+        "7.3b: Цена 2700 → 2850"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Titanic Hydra",
+      "ru": "Титаническая гидра",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Новый рецепт: Pickaxe + Jaurim's Fist + Ruby Crystal",
+      "details": [
+        "7.3: Новый рецепт: Pickaxe + Jaurim's Fist + Ruby Crystal"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Trinity Force",
+      "ru": "Тройственный Союз",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — AD 30 → 36; AH 20 → 15; MS 5% → 0",
+      "details": [
+        "7.3: AD 30 → 36; AH 20 → 15; MS 5% → 0"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Vampiric Scepter",
+      "ru": "Вампирский скипетр",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Physical Vamp 8% → Lifesteal 8%",
+      "details": [
+        "7.3: Physical Vamp 8% → Lifesteal 8%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Warmog's Armor",
+      "ru": "Доспех Вармога",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: ослаблен — Порог Warmog's Heart 900 → 1250",
+      "details": [
+        "7.3b: Порог Warmog's Heart 900 → 1250"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Whispering Circlet",
+      "ru": "Шепчущая диадема",
+      "type": "nerf",
+      "patch": "7.3d",
+      "summary_ru": "7.3d: ослаблен — Сила хила/щитов 8% → 6%",
+      "details": [
+        "7.3: Переработан: 2400 зол., 200 HP, 500 маны, 8% сила хила/щитов; превращается в Diadem of Songs",
+        "7.3a: Harmony 0.5% → 0.25% макс. маны",
+        "7.3d: Сила хила/щитов 8% → 6%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+      ]
+    },
+    {
+      "en": "Winged Moonplate",
+      "ru": "Крылья луны",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — MS 5% → 4%",
+      "details": [
+        "7.3: MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Winter's Approach",
+      "ru": "Вестник зимы",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — HP 350 → 500",
+      "details": [
+        "7.3: HP 350 → 500"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Wit's End",
+      "ru": "Смерть Разума",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: усилен — AS 45% → 50%; +20% стойкости",
+      "details": [
+        "7.3: AS 45% → 50%; +20% стойкости"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Yordle Trap",
+      "ru": "Ловушка йордлов",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2600 → 2400; HP 350 → 200; броня 40 → 20; +20 МР",
+      "details": [
+        "7.3: Цена 2600 → 2400; HP 350 → 200; броня 40 → 20; +20 МР"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Youmuu's Ghostblade",
+      "ru": "Призрачный клинок Йомуу",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: усилен — Цена 3000 → 2900",
+      "details": [
+        "7.3: +4% MS; Spectral Haste убран, новый Momentum",
+        "7.3b: Цена 3000 → 2900"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Yun Tal Wildarrows",
+      "ru": "Дикие стрелы Юнталь",
+      "type": "new",
+      "patch": "7.3b",
+      "summary_ru": "Новый в 7.3; позже правки в 7.3a, 7.3b",
+      "details": [
+        "7.3: Новый предмет: 3100 зол., 50 AD, 25% AS; крит накапливается атаками до 25%; Flurry",
+        "7.3a: AS 25% → 35%; Flurry AS 25% → 35%; Flurry КД 20 → 25",
+        "7.3b: Цена 3100 → 3000"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Zeal",
+      "ru": "Рвение",
+      "type": "nerf",
+      "patch": "7.3",
+      "summary_ru": "7.3: ослаблен — MS 5% → 4%",
+      "details": [
+        "7.3: MS 5% → 4%"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Zeke's Convergence",
+      "ru": "Конвергенция Зика",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: переработан/перебалансирован — Цена 2700 → 2400; HP 400 → 300; мана убрана; броня 40 → 25; +25 МР; AH 15 → 10",
+      "details": [
+        "7.3: Цена 2700 → 2400; HP 400 → 300; мана убрана; броня 40 → 25; +25 МР; AH 15 → 10"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    }
+  ],
+  "runes": [
+    {
+      "en": "Lethal Tempo",
+      "ru": "Смертельный темп",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: реворк — стакающаяся скорость атаки и снаряд на макс. стаках",
+      "details": [
+        "7.3: AS за стак 8% (мили) / 6.4% (рейндж), до 6 стаков на 6с",
+        "7.3: на макс. стаках атаки выпускают снаряд 9–30 (мили) / 6–24 (рейндж) адаптивного урона"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Conqueror",
+      "ru": "Завоеватель",
+      "type": "buff",
+      "patch": "7.3",
+      "summary_ru": "7.3: AP за стак стандартизирован (1.667× от AD)",
+      "details": [
+        "7.3: за стак 3–5 bAD / 4–8 AP → 3–5 bAD / 5–8.33 AP"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Legend: Haste",
+      "ru": "Легенда: ускорение",
+      "type": "new",
+      "patch": "7.3",
+      "summary_ru": "Новая руна вместо Legend: Tenacity",
+      "details": [
+        "7.3: тейкдауны и убийства монстров/миньонов дают ускорение умений, 1.5 за стак, до 15"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Demolish",
+      "ru": "Снос",
+      "type": "adjust",
+      "patch": "7.3",
+      "summary_ru": "7.3: новый урон по башням, разный для мили и рейндж",
+      "details": [
+        "7.3: после 3 автоатак по башне: 85 + 28% макс. HP (мили) / 50 + 20% макс. HP (рейндж)"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+      ]
+    },
+    {
+      "en": "Electrocute",
+      "ru": "Казнь электричеством",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: выше минимальный урон",
+      "details": [
+        "7.3b: мин. урон 40 → 60"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Cheap Shot",
+      "ru": "Грязный прием",
+      "type": "buff",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: короче КД",
+      "details": [
+        "7.3b: КД 7с → 5с"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Grasp of the Undying",
+      "ru": "Хватка нежити",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: меньше урона и прироста HP",
+      "details": [
+        "7.3b: урон 3.3% → 3% макс. HP",
+        "7.3b: прирост макс. HP 10 → 8"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    },
+    {
+      "en": "Aery",
+      "ru": "Пушинка",
+      "type": "nerf",
+      "patch": "7.3b",
+      "summary_ru": "7.3b: меньше щит",
+      "details": [
+        "7.3b: щит 25–120 → 20–100"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b",
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+      ]
+    }
+  ],
+  "system": [
+    {
+      "title_ru": "Стрелки: системные изменения",
+      "summary_ru": "Базовый крит-урон 175% → 200%; кап скорости атаки 2.5 → 3; коэффициенты AS теперь у каждого чемпиона свои",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Предметы: вампиризм",
+      "summary_ru": "Physical Vamp/Omnivamp на ряде предметов заменён на Lifesteal (только автоатаки и он-хит)",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Удалённые предметы и руны",
+      "summary_ru": "Убраны: Magnetic Blaster, Soul Transfer, Cloak of Agility, Nashor's Talon, Searing Crown, Surging Scales, Stinger, Shimmering Spark; руны Legend: Tenacity и Ingenious Hunter",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Лес: Кара и монстры",
+      "summary_ru": "Кара улучшается на 8 и 20 стаках (1000/1400 чистого урона), стартовый урон 600; уровень монстров зависит от среднего уровня команды; новые свойства монстров; Eco Protection и догоняющее золото, базовое золото с монстров снижено",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Барон Нашор",
+      "summary_ru": "Уровни 9–15, HP 14000–18500; Hand of Baron: плоский бонус AD миньонам (мили +10, кастер +30, осадный +100)",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Башни",
+      "summary_ru": "HP внешних 3000 → 7000, внутренних 3000 → 4500, ингибиторных 3200 → 4250; плиты остаются навсегда; новая механика Crystalline Overgrowth",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Миньоны",
+      "summary_ru": "HP супер-миньона 800 → 1100; все миньоны наносят 60% урона чемпионам; миньоны ускоряются со временем",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Рейтинг S23",
+      "summary_ru": "Старт 23.09.2026; Платина–Алмаз: 3 → 5 банов на команду",
+      "patch": "7.3",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3"
+    },
+    {
+      "title_ru": "Кара: урон по монстрам",
+      "summary_ru": "Урон по лесным монстрам в секунду 30–198 → 22–162",
+      "patch": "7.3a",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+    },
+    {
+      "title_ru": "Нексус",
+      "summary_ru": "Макс. HP нексуса 5500 → 4000 (откат прошлого повышения)",
+      "patch": "7.3a",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+    },
+    {
+      "title_ru": "Плиты башен",
+      "summary_ru": "Броня/МР после падения плиты 30 → 20; длительность 20с → 10с",
+      "patch": "7.3a",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a"
+    },
+    {
+      "title_ru": "Рапторы",
+      "summary_ru": "Багровый раптор HP 1000 → 1100 (+110 → +125/ур.); раптор HP 500 → 550 (+55 → +65/ур.)",
+      "patch": "7.3b",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b"
+    },
+    {
+      "title_ru": "Hand of Baron",
+      "summary_ru": "Снижение урона миньонам выше: от чемпионов мили/кастер 50–70% → 55–75%, осадные 30% → 35%; от миньонов и башен тоже выше",
+      "patch": "7.3d",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+    },
+    {
+      "title_ru": "Миньоны: преимущество пуша",
+      "summary_ru": "Снижение урона Minion Push Advantage выше, когда команда впереди (без цифр)",
+      "patch": "7.3d",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+    },
+    {
+      "title_ru": "Башни: серия атак",
+      "summary_ru": "Множитель последовательных атак 100/150/215/300% → 100/150/210/270%",
+      "patch": "7.3d",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d"
+    },
+    {
+      "title_ru": "Лес: ранние зачистки",
+      "summary_ru": "Ранние зачистки леса замедлены, чтобы сблизить классы лесников (без цифр)",
+      "patch": "7.3f",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+    },
+    {
+      "title_ru": "Кара: горение",
+      "summary_ru": "Базовый урон горения 22–162 → 18–158; скейл от бонусной брони и МР 25% → 20%",
+      "patch": "7.3f",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+    },
+    {
+      "title_ru": "Conservation (золото леса)",
+      "summary_ru": "Золото 40 → 30; когда отстаёшь 65 → 55",
+      "patch": "7.3f",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f"
+    }
+  ],
+  "notes": [
+    "Все 7 официальных EN-страниц (7.3, 7.3a–7.3f) прочитаны через WebFetch (en-us). Страница 7.3 очень длинная (~129k символов) — читалась частями; таблицы скорости атаки в приложении показаны без стрелок старое→новое, поэтому не включены.",
+    "ru-ru версии официальных страниц недоступны (блок allowlist). Русские названия взяты из src/data/glossary.json (сверено ранее с ru-ru 7.3) и raw/drafter-champions.json. Для Sylas, Hwei, Yunara, Skarner, Kog'Maw, Nunu & Willump RU-имена (Сайлас, Хвей, Юнара, Скарнер, Ког'Мао, Нуну и Виллумп) — по локализации LoL PC, в WR не проверены.",
+    "riftpatchnotes.com: прочитаны latest (=7.3f), 7.3e, 7.3d, 7.3c — совпадают с официальными; 7.3, 7.3a, 7.3b недоступны (блок allowlist).",
+    "Официальные заметки не помечают изменения как бафф/нерф. Тип определён по цифрам; смешанные изменения = adjust. При нескольких изменениях в диапазоне type/patch = направление ПОСЛЕДНЕГО изменения, details содержат все с префиксом патча.",
+    "7.3: переработка всех стрелков (крит 175% → 200%, кап AS 3) — их изменения в 7.3 помечены adjust, т.к. направление отдельно от системных правок оценить нельзя.",
+    "Предметы, новые в 7.3 (Fiendhunter Bolts, Yun Tal Wildarrows, Stormrazor и др.), оставлены type=new даже если позже правились; последующие правки — в details.",
+    "7.3c и 7.3e: изменений для Ущелья (5v5) нет — только режим AAA ARAM (модификаторы урона Jarvan IV, Taliyah, Ryze, Kayn, Vladimir в 7.3c; Fiddlesticks/Nasus в 7.3a; аугменты). ARAM-правки в этот файл не включены.",
+    "Miss Fortune 7.3d: riftpatchnotes.com помечает как adjusted, но обе цифры официальных заметок растут — здесь buff.",
+    "Shyvana 7.3d: 9 усилений и 2 мелких ослабления (MS облака, омнивамп) — помечена buff.",
+    "Salvation: RU-название «Спасение» не найдено в glossary.json — рабочий перевод, сверить в клиенте.",
+    "Поле sources (массив) — все патчи, в которых объект менялся; source — страница последнего изменения."
+  ]
+}

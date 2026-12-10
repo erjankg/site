@@ -1,0 +1,195 @@
+// min: ux — "Свой" mode: build your own tier list per role, drag&drop, share link.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom"; // min: ra
+import { Share2, Trash2 } from "lucide-react"; // min: zg (share icon), Fp (clear icon) — exact lucide names unverified
+import { cn } from "@/lib/utils"; // min: E
+import { toast } from "sonner"; // min: ya (ya.success)
+import { Card } from "@/components/ui/Card"; // min: q
+import { Button } from "@/components/ui/Button"; // min: Z
+import { Segmented } from "@/components/Segmented"; // min: Xe
+import { SearchInput } from "@/components/SearchInput"; // min: Jt
+import { RoleIcon } from "@/components/RoleIcon"; // min: qa
+import { ChampIcon } from "@/components/ChampIcon"; // min: Ie
+import { TierBadge } from "@/components/TierBadge"; // min: Qt
+import { ROLES } from "@/data/roles"; // min: dt
+import { champions } from "@/data/champions"; // min: ma (list with .roles, .search)
+import { normalizeSearch } from "@/lib/search"; // min: ca
+import { TIERS } from "@/data/tiers"; // min: Ht
+import { loadMyTiers, MY_TIER_KEY, type MyTierBoard, type MyTierBoards } from "@/lib/myTierStorage"; // min: px, A5
+import { useDragToTier } from "@/hooks/useDragToTier"; // min: cx
+import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
+import { DraggableChamp } from "./DraggableChamp"; // min: Sm
+import { TierPickerSheet } from "./TierPickerSheet"; // min: mx
+
+export function MyTierList() {
+  const [boards, setBoards] = useState<MyTierBoards>(loadMyTiers);
+  const [role, setRole] = useState<string>(() => {
+    try {
+      const g = new URLSearchParams(location.hash.split("?")[1] ?? "").get("t");
+      if (g) return JSON.parse(decodeURIComponent(atob(g))).r ?? "top";
+    } catch {}
+    return "top";
+  });
+  const board: MyTierBoard = boards[role] ?? {};
+  const setBoard = (g: MyTierBoard | ((b: MyTierBoard) => MyTierBoard)) =>
+    setBoards((k) => ({ ...k, [role]: typeof g == "function" ? g(k[role] ?? {}) : g }));
+  const [query, setQuery] = useState("");
+  const [picking, setPicking] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MY_TIER_KEY + "-roles", JSON.stringify(boards));
+    } catch {}
+  }, [boards]);
+
+  const roleRef = useRef(role);
+  roleRef.current = role;
+
+  // stable callbacks for the drag hook
+  const place = useMemo(
+    () => (g: string, k: string) =>
+      setBoards((y) => {
+        const S = roleRef.current,
+          x = { ...(y[S] ?? {}) };
+        k === "pool" ? delete x[g] : (x[g] = k);
+        return { ...y, [S]: x };
+      }),
+    [],
+  );
+  const onTap = useMemo(() => (g: string) => setPicking(g), []);
+  const { drag, over, start } = useDragToTier(place, onTap);
+
+  const pool = useMemo(() => {
+    const g = normalizeSearch(query);
+    return champions.filter((k) => k.roles.includes(role) && !board[k.id] && (!g || k.search.includes(g)));
+  }, [board, query, role]);
+
+  const share = async () => {
+    const g = btoa(encodeURIComponent(JSON.stringify({ r: role, b: board }))),
+      k = `${location.href.split("#")[0]}#tiers?t=${g}`;
+    try {
+      navigator.share
+        ? await navigator.share({ title: "Мой тир-лист Wild Rift", url: k })
+        : (await navigator.clipboard.writeText(k), toast.success("Ссылка скопирована"));
+    } catch {}
+  };
+
+  return (
+    <>
+      <div className="sticky top-[var(--sticky-top)] z-[6]">
+        <div className="surface rounded-lg p-1 shadow-raised">
+          <Segmented
+            fullWidth
+            label="Роль"
+            value={role}
+            onChange={(g) => setRole(g)}
+            options={ROLES.map((g) => ({ value: g.key, label: <RoleIcon role={g.key} />, ariaLabel: g.label }))}
+          />
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="primary" onClick={share}>
+          <Share2 />
+          Поделиться
+        </Button>
+        <Button variant="secondary" onClick={() => setBoard({})}>
+          <Trash2 />
+          Очистить
+        </Button>
+        <span className="text-sm text-txt-3">
+          Расставлено: {Object.keys(board).length} из {champions.filter((g) => g.roles.includes(role)).length}
+        </span>
+      </div>
+      <Card>
+        <TierRows>
+          {TIERS.map((g) => {
+            const k = Object.keys(board).filter((y) => board[y] === g);
+            return (
+              <div key={g} data-drop={g}>
+                <TierRow tier={g} count={k.length} dropOn={over === g}>
+                  {k.length ? (
+                    k.map((y) => <DraggableChamp key={y} id={y} start={start} ghost={drag?.id === y} />)
+                  ) : (
+                    <span className="py-4 text-sm text-txt-3">перетащи сюда</span>
+                  )}
+                </TierRow>
+              </div>
+            );
+          })}
+        </TierRows>
+      </Card>
+      <Card
+        title="Чемпионы"
+        subtitle="Тащи чемпа вбок или подержи — справа появятся все тиры, брось в нужный. Тап — выбрать тир из списка."
+        actions={<SearchInput label="Поиск" placeholder="Имя…" value={query} onValueChange={setQuery} className="w-56" />}
+      >
+        <div
+          data-drop="pool"
+          className={cn(
+            "grid grid-cols-6 gap-1.5 rounded-md sm:grid-cols-[repeat(auto-fill,minmax(56px,1fr))]",
+            over === "pool" && "bg-surface-2",
+          )}
+        >
+          {pool.map((g) => (
+            <DraggableChamp key={g.id} id={g.id} start={start} ghost={drag?.id === g.id} />
+          ))}
+        </div>
+      </Card>
+      {drag &&
+        createPortal(
+          <div
+            className="fixed inset-y-0 right-1.5 z-[85] flex flex-col justify-center gap-1.5 sm:right-4"
+            aria-label="Тиры: брось сюда"
+          >
+            {[...TIERS, "pool"].map((g) => {
+              const k = g === "pool" ? null : Object.values(board).filter((y) => y === g).length;
+              return (
+                <div
+                  key={g}
+                  data-drop={g}
+                  className={cn(
+                    "grid h-[54px] w-[68px] place-items-center rounded-lg border-2 shadow-pop transition-transform duration-100",
+                    over === g ? "scale-110 border-txt bg-[rgb(40_44_52/0.97)]" : "border-line-strong bg-[rgb(18_20_24/0.94)]",
+                  )}
+                >
+                  {g === "pool" ? (
+                    <span className="text-xs text-txt-2">убрать</span>
+                  ) : (
+                    <span className="flex flex-col items-center gap-0.5">
+                      <TierBadge tier={g} size="sm" />
+                      <span className="tnum text-[10px] text-txt-3">{k}</span>
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
+      {drag &&
+        createPortal(
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed z-[90] -translate-x-[115%] -translate-y-1/2 drop-shadow-2xl"
+            style={{ left: drag.x, top: drag.y }}
+          >
+            <span className="block scale-110 rounded-md ring-2 ring-txt">
+              <ChampIcon id={drag.id} size={48} />
+            </span>
+          </div>,
+          document.body,
+        )}
+      {picking && (
+        <TierPickerSheet
+          id={picking}
+          current={board[picking]}
+          onPick={(g) => {
+            place(picking, g);
+            setPicking(null);
+          }}
+          onClose={() => setPicking(null)}
+        />
+      )}
+    </>
+  );
+}

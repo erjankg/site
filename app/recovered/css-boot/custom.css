@@ -1,0 +1,899 @@
+/*
+ * custom.css — hand-written (non-generated) rules, recovered from the v43 bundle <style> block.
+ * Values are copied from the compiled output. The minifier (Lightning CSS) turned literal
+ * `rgb(R G B / a)` colours into 8-digit hex (e.g. #ffffff12 = rgb(255 255 255 / .07));
+ * these are kept as-is so the output is identical.
+ *
+ * Layer placement is inferred from position in the compiled CSS:
+ *   - @layer base        → rules #49–#57 (right after preflight)
+ *   - @layer components  → rules #63–#119 (right after .container, before utilities)
+ *   - @layer utilities   → rules #785–#795 (.scroll-thin … .caps; before the arbitrary-property utilities)
+ *   - unlayered          → rules #801–#818 (appear … nested-glass), after `@tailwind utilities;`
+ * Proof that `.grid > *` lives in a layer: Tailwind generated `@media (min-width:1600px){.xl\:grid>*{min-width:0}}`.
+ */
+
+/* ============================== BASE ============================== */
+@layer base {
+  * {
+    border-color: var(--c-line);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--c-bg);
+    color: rgb(var(--txt));
+    font-family: var(--font-ui);
+    font-size: var(--fs-base);
+    line-height: var(--lh-normal);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  .grid > * {
+    min-width: 0;
+  }
+
+  /* Sticky offset under the top bar; 0 on short landscape screens */
+  :root {
+    --sticky-top: 76px;
+  }
+
+  @media (max-height: 480px) and (orientation: landscape) {
+    :root {
+      --sticky-top: 0px;
+    }
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* ============================ COMPONENTS ============================ */
+@layer components {
+  /* ---- top veils (behind the top bar) ---- */
+  .topbar-veil {
+    background: var(--c-bg);
+  }
+
+  .top-veil {
+    background: var(--c-bg);
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+    mask-image: linear-gradient(180deg, #000 72%, transparent);
+  }
+
+  /* <html data-art> — splash art behind the page */
+  :root[data-art] .top-veil {
+    background: #08090b99;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  :root[data-art] .topbar-veil {
+    background: #08090b8c;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  :root[data-art] body {
+    background: #08090b;
+  }
+
+  /* ---- surface (panel material) ---- */
+  .surface {
+    background: var(--c-surface-1);
+    -webkit-backdrop-filter: var(--surface-blur);
+    backdrop-filter: var(--surface-blur);
+  }
+
+  /* ---- press feedback (see src/lib/press-fx.ts) ---- */
+  .press {
+    --press-r: var(--r-md);
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      box-shadow .32s var(--ease-out),
+      border-color var(--dur-fast) var(--ease);
+  }
+
+  .press:active {
+    transition-duration: var(--dur-fast), var(--dur-fast), 60ms, var(--dur-fast);
+  }
+
+  .press:active {
+    box-shadow: inset 0 0 0 999px #ffffff1f;
+  }
+
+  :root[data-material=glass-light] .press:active {
+    box-shadow: inset 0 0 0 999px #00000014;
+  }
+
+  /* <html data-press="ripple"> */
+  :root[data-press=ripple] .press {
+    overflow: hidden;
+  }
+
+  :root[data-press=ripple] .press:active {
+    box-shadow: none;
+  }
+
+  .press-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    --rip: 255 255 255;
+  }
+
+  :root[data-material=glass-light] .press-ripple {
+    --rip: 0 0 0;
+  }
+
+  /* <html data-ripple="basic"> (default) */
+  .rip-basic {
+    background: rgb(var(--rip) / .22);
+    transform: scale(0);
+    animation: rip-basic .62s var(--ease-out) forwards;
+  }
+
+  @keyframes rip-basic {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  /* <html data-ripple="hold"> */
+  .rip-hold {
+    background: rgb(var(--rip) / .18);
+    transform: scale(0);
+    animation: rip-grow .42s var(--ease-out) forwards;
+    transition: opacity .28s var(--ease);
+  }
+
+  .rip-hold.rip-out {
+    opacity: 0;
+  }
+
+  @keyframes rip-grow {
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* <html data-ripple="soft"> */
+  .rip-soft {
+    background: radial-gradient(circle, rgb(var(--rip) / .34), rgb(var(--rip) / .14) 45%, rgb(var(--rip) / 0) 70%);
+    transform: scale(0);
+    animation: rip-basic .78s var(--ease-out) forwards;
+  }
+
+  /* <html data-ripple="double"> */
+  .rip-ring {
+    border: 2px solid rgb(var(--rip) / .45);
+    transform: scale(0);
+    opacity: 0;
+    animation: rip-ring .64s var(--ease-out) forwards;
+  }
+
+  @keyframes rip-ring {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  /* <html data-press="sink|ring|pulse"> */
+  :root[data-press=sink] .press:active {
+    box-shadow: inset 0 2px 5px #00000080, inset 0 0 0 999px #00000014;
+  }
+
+  :root[data-press=ring] .press:active {
+    box-shadow: 0 0 0 2px rgb(var(--accent) / .55), inset 0 0 0 999px #ffffff0d;
+  }
+
+  :root[data-press=pulse] .press:active {
+    box-shadow: inset 0 0 0 999px #ffffff0f;
+  }
+
+  .press.press-pulse {
+    animation: press-pulse .48s var(--ease-out);
+  }
+
+  @keyframes press-pulse {
+    0% {
+      box-shadow: 0 0 rgb(var(--accent) / .45);
+    }
+    to {
+      box-shadow: 0 0 0 10px rgb(var(--accent) / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press-ripple,
+    .press.press-pulse {
+      animation: none;
+      display: none;
+    }
+  }
+
+  /* ---- sticky table head ---- */
+  .sticky-head {
+    background: var(--c-pop);
+  }
+
+  :root[data-material^=glass] .sticky-head {
+    background: var(--c-surface-1);
+    -webkit-backdrop-filter: var(--surface-blur);
+    backdrop-filter: var(--surface-blur);
+  }
+
+  :root[data-material=glass-light] .sticky-head {
+    background: #ffffffbf;
+  }
+
+  /* ---- sorted-column highlight: [data-sort=<col>] on the table, <html data-sorthl=...> picks the style ----
+   * Columns: tier, wr, pr, br, trend, hp, ad, armor, mr, as, range, ms, mana
+   * Default (no data-sorthl) == "band".
+   */
+  :root:not([data-sorthl]) :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ),
+  :root[data-sorthl=band] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    background: #ffffff12;
+  }
+
+  :root:not([data-sorthl]) :is(
+    [data-sort=tier] [role=columnheader][data-col=tier],
+    [data-sort=wr] [role=columnheader][data-col=wr],
+    [data-sort=pr] [role=columnheader][data-col=pr],
+    [data-sort=br] [role=columnheader][data-col=br],
+    [data-sort=trend] [role=columnheader][data-col=trend],
+    [data-sort=hp] [role=columnheader][data-col=hp],
+    [data-sort=ad] [role=columnheader][data-col=ad],
+    [data-sort=armor] [role=columnheader][data-col=armor],
+    [data-sort=mr] [role=columnheader][data-col=mr],
+    [data-sort=as] [role=columnheader][data-col=as],
+    [data-sort=range] [role=columnheader][data-col=range],
+    [data-sort=ms] [role=columnheader][data-col=ms],
+    [data-sort=mana] [role=columnheader][data-col=mana]
+  ),
+  :root[data-sorthl=band] :is(
+    [data-sort=tier] [role=columnheader][data-col=tier],
+    [data-sort=wr] [role=columnheader][data-col=wr],
+    [data-sort=pr] [role=columnheader][data-col=pr],
+    [data-sort=br] [role=columnheader][data-col=br],
+    [data-sort=trend] [role=columnheader][data-col=trend],
+    [data-sort=hp] [role=columnheader][data-col=hp],
+    [data-sort=ad] [role=columnheader][data-col=ad],
+    [data-sort=armor] [role=columnheader][data-col=armor],
+    [data-sort=mr] [role=columnheader][data-col=mr],
+    [data-sort=as] [role=columnheader][data-col=as],
+    [data-sort=range] [role=columnheader][data-col=range],
+    [data-sort=ms] [role=columnheader][data-col=ms],
+    [data-sort=mana] [role=columnheader][data-col=mana]
+  ) {
+    color: rgb(var(--txt));
+  }
+
+  :root[data-sorthl=bar] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    box-shadow: -8px 0 0 -6px rgb(var(--accent));
+    font-weight: 600;
+  }
+
+  :root[data-sorthl=head] :is(
+    [data-sort=tier] [role=columnheader][data-col=tier],
+    [data-sort=wr] [role=columnheader][data-col=wr],
+    [data-sort=pr] [role=columnheader][data-col=pr],
+    [data-sort=br] [role=columnheader][data-col=br],
+    [data-sort=trend] [role=columnheader][data-col=trend],
+    [data-sort=hp] [role=columnheader][data-col=hp],
+    [data-sort=ad] [role=columnheader][data-col=ad],
+    [data-sort=armor] [role=columnheader][data-col=armor],
+    [data-sort=mr] [role=columnheader][data-col=mr],
+    [data-sort=as] [role=columnheader][data-col=as],
+    [data-sort=range] [role=columnheader][data-col=range],
+    [data-sort=ms] [role=columnheader][data-col=ms],
+    [data-sort=mana] [role=columnheader][data-col=mana]
+  ) {
+    background: rgb(var(--accent));
+    color: rgb(var(--accent-ink));
+    border-radius: 8px;
+    box-shadow: 0 0 0 4px rgb(var(--accent));
+  }
+
+  :root[data-sorthl=head] :is(
+    [data-sort=tier] [role=columnheader][data-col=tier],
+    [data-sort=wr] [role=columnheader][data-col=wr],
+    [data-sort=pr] [role=columnheader][data-col=pr],
+    [data-sort=br] [role=columnheader][data-col=br],
+    [data-sort=trend] [role=columnheader][data-col=trend],
+    [data-sort=hp] [role=columnheader][data-col=hp],
+    [data-sort=ad] [role=columnheader][data-col=ad],
+    [data-sort=armor] [role=columnheader][data-col=armor],
+    [data-sort=mr] [role=columnheader][data-col=mr],
+    [data-sort=as] [role=columnheader][data-col=as],
+    [data-sort=range] [role=columnheader][data-col=range],
+    [data-sort=ms] [role=columnheader][data-col=ms],
+    [data-sort=mana] [role=columnheader][data-col=mana]
+  ) * {
+    color: inherit;
+  }
+
+  :root[data-sorthl=head] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    font-weight: 700;
+  }
+
+  :root[data-sorthl=dim] [data-sort] [role=cell][data-col] {
+    opacity: .45;
+  }
+
+  :root[data-sorthl=dim] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  :root[data-sorthl=glow] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    text-shadow: 0 0 12px rgb(255 255 255 / .55);
+    font-weight: 600;
+  }
+
+  :root[data-sorthl=frame] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ),
+  :root[data-sorthl=frame] :is(
+    [data-sort=tier] [role=columnheader][data-col=tier],
+    [data-sort=wr] [role=columnheader][data-col=wr],
+    [data-sort=pr] [role=columnheader][data-col=pr],
+    [data-sort=br] [role=columnheader][data-col=br],
+    [data-sort=trend] [role=columnheader][data-col=trend],
+    [data-sort=hp] [role=columnheader][data-col=hp],
+    [data-sort=ad] [role=columnheader][data-col=ad],
+    [data-sort=armor] [role=columnheader][data-col=armor],
+    [data-sort=mr] [role=columnheader][data-col=mr],
+    [data-sort=as] [role=columnheader][data-col=as],
+    [data-sort=range] [role=columnheader][data-col=range],
+    [data-sort=ms] [role=columnheader][data-col=ms],
+    [data-sort=mana] [role=columnheader][data-col=mana]
+  ) {
+    box-shadow: -8px 0 0 -7px #ffffff59, 8px 0 0 -7px #ffffff59;
+  }
+
+  :root[data-sorthl=big] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    font-size: 1.08em;
+    font-weight: 700;
+  }
+
+  :root[data-sorthl=fade] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .07));
+  }
+
+  :root[data-sorthl=underline] :is(
+    [data-sort=tier] [role=columnheader][data-col=tier],
+    [data-sort=wr] [role=columnheader][data-col=wr],
+    [data-sort=pr] [role=columnheader][data-col=pr],
+    [data-sort=br] [role=columnheader][data-col=br],
+    [data-sort=trend] [role=columnheader][data-col=trend],
+    [data-sort=hp] [role=columnheader][data-col=hp],
+    [data-sort=ad] [role=columnheader][data-col=ad],
+    [data-sort=armor] [role=columnheader][data-col=armor],
+    [data-sort=mr] [role=columnheader][data-col=mr],
+    [data-sort=as] [role=columnheader][data-col=as],
+    [data-sort=range] [role=columnheader][data-col=range],
+    [data-sort=ms] [role=columnheader][data-col=ms],
+    [data-sort=mana] [role=columnheader][data-col=mana]
+  ) {
+    box-shadow: inset 0 -2px rgb(var(--accent));
+  }
+
+  :root[data-sorthl=underline] :is(
+    [data-sort=tier] [role=cell][data-col=tier],
+    [data-sort=wr] [role=cell][data-col=wr],
+    [data-sort=pr] [role=cell][data-col=pr],
+    [data-sort=br] [role=cell][data-col=br],
+    [data-sort=trend] [role=cell][data-col=trend],
+    [data-sort=hp] [role=cell][data-col=hp],
+    [data-sort=ad] [role=cell][data-col=ad],
+    [data-sort=armor] [role=cell][data-col=armor],
+    [data-sort=mr] [role=cell][data-col=mr],
+    [data-sort=as] [role=cell][data-col=as],
+    [data-sort=range] [role=cell][data-col=range],
+    [data-sort=ms] [role=cell][data-col=ms],
+    [data-sort=mana] [role=cell][data-col=mana]
+  ) {
+    -webkit-text-decoration: underline dotted rgb(255 255 255 / .4);
+    text-decoration: underline dotted rgb(255 255 255 / .4);
+    text-underline-offset: 4px;
+  }
+
+  /* ---- growth tooltip ---- */
+  .growth-tip {
+    background: var(--c-pop);
+  }
+
+  :root[data-material^=glass] .growth-tip {
+    background: #16181cdb;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .growth-tip .tip-big {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .growth-tip .tip-up {
+    color: rgb(var(--good));
+    font-weight: 600;
+  }
+
+  .growth-tip .tip-dim {
+    color: rgb(var(--txt-3));
+    font-size: .8rem;
+  }
+
+  /* ---- hovered stat column: [data-hcol=<col>] ---- */
+  [data-hcol=hp] [data-col=hp],
+  [data-hcol=ad] [data-col=ad],
+  [data-hcol=armor] [data-col=armor],
+  [data-hcol=mr] [data-col=mr],
+  [data-hcol=as] [data-col=as],
+  [data-hcol=range] [data-col=range],
+  [data-hcol=mana] [data-col=mana],
+  [data-hcol=ms] [data-col=ms] {
+    background: #ffffff0f;
+    color: rgb(var(--txt));
+  }
+
+  /* ---- glass controls / insets ---- */
+  .glass-ctl {
+    background: var(--c-surface-3);
+  }
+
+  .glass-inset {
+    background: var(--c-surface-2);
+  }
+
+  :root[data-material^=glass] .glass-ctl {
+    background: #16191eeb;
+    -webkit-backdrop-filter: blur(14px) saturate(105%);
+    backdrop-filter: blur(14px) saturate(105%);
+  }
+
+  :root[data-material^=glass] .glass-inset {
+    background: #06080bb8;
+    -webkit-backdrop-filter: blur(20px) saturate(105%);
+    backdrop-filter: blur(20px) saturate(105%);
+  }
+
+  /* ---- ARIA grid tables ---- */
+  [role=row] > [role=cell][data-col],
+  [role=row] > [role=columnheader][data-col] {
+    padding-inline: 3px;
+    align-self: stretch;
+  }
+
+  [role=row][data-pin] {
+    background: #ffffff14;
+  }
+}
+
+/* ============================ UTILITIES ============================ */
+@layer utilities {
+  /* ---- scrollbars ---- */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--txt-3) / .35) transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgb(var(--txt-3) / .3);
+    border-radius: 999px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--txt-3) / .5);
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---- misc helpers ---- */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 64px auto 88px;
+  }
+
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caps {
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+}
+
+/* ======================= UNLAYERED (after @tailwind utilities) =======================
+ * These come AFTER the arbitrary-property utilities ([--hdr:0px], [hyphens:auto] …) but BEFORE
+ * the responsive/state variants in the compiled CSS → plain CSS written after `@tailwind utilities;`,
+ * not inside @layer (verified by rebuilding with tailwindcss 3.4 + esbuild).
+ */
+/* ---- animations ---- */
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.appear {
+  animation: appear var(--dur-slow) var(--ease-out);
+}
+
+@keyframes soft-pulse {
+  0%,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: .55;
+  }
+}
+
+.timer-low {
+  animation: soft-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-low,
+  .appear {
+    animation: none;
+  }
+}
+
+@keyframes zoom-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.zoom-pop {
+  animation: zoom-pop .34s var(--ease-out);
+}
+
+/* ---- glass control tint: <html data-ctl="t18|t28|t40|rich"> ---- */
+:root[data-material^=glass][data-ctl] .glass-ctl {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:root[data-material^=glass][data-ctl=t18] .glass-ctl {
+  background: #0000002e;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+:root[data-material^=glass][data-ctl=t28] .glass-ctl {
+  background: #00000047;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+:root[data-material^=glass][data-ctl=t40] .glass-ctl {
+  background: #0006;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+:root[data-material^=glass][data-ctl=rich] .glass-ctl {
+  background: #00000047;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+:root[data-material^=glass][data-ctl=t18] .glass-inset {
+  background: #00000024;
+}
+
+:root[data-material^=glass][data-ctl=t28] .glass-inset {
+  background: #00000038;
+}
+
+:root[data-material^=glass][data-ctl=t40] .glass-inset {
+  background: #00000052;
+}
+
+:root[data-material^=glass][data-ctl=rich] .glass-inset {
+  background: #00000038;
+}
+
+/* ---- compact density on phones: <html data-density="compact"> ---- */
+@media (max-width: 599px) {
+  html[data-density=compact] [data-page] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  html[data-density=compact] [data-page] main {
+    gap: 14px;
+  }
+
+  html[data-density=compact] [data-panel=""] {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  html[data-density=compact] [data-panel=inset] {
+    padding: 10px;
+  }
+
+  html[data-density=compact] [data-panel] > header {
+    margin-bottom: 10px;
+  }
+
+  html[data-density=compact] [data-sh-text] {
+    display: none;
+  }
+
+  html[data-density=compact] [data-sh]:not(:has([data-sh-act])) {
+    display: none;
+  }
+
+  html[data-density=compact] [data-sh-act] {
+    justify-content: space-between;
+  }
+
+  html[data-density=compact] [data-sh-sub] {
+    font-size: 13px;
+    line-height: 18px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  html[data-density=compact] [data-topbar] {
+    padding: 8px 10px 4px;
+  }
+
+  html[data-density=compact] [data-topbar] > .surface {
+    height: 44px;
+  }
+
+  html[data-density=compact] {
+    --sticky-top: calc(env(safe-area-inset-top, 0px) + 8px) ;
+  }
+
+  html[data-density=compact] [data-page] {
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  html[data-density=compact] [data-item-grid] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    -moz-column-gap: 4px;
+    column-gap: 4px;
+  }
+
+  html[data-density=compact] [data-item-grid] [data-zoom] img,
+  html[data-density=compact] [data-item-grid] [data-zoom] > span {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  html[data-density=compact] [data-item-grid] span[lang] {
+    -webkit-line-clamp: 1;
+    height: 16px;
+    font-size: 10.5px;
+  }
+
+  html[data-density=compact] [data-metrics] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  html[data-density=compact] [data-metrics] > div {
+    height: 62px;
+    padding: 6px 7px;
+    border-radius: 10px;
+  }
+
+  html[data-density=compact] [data-metrics] dd > * {
+    font-size: 1.05rem !important;
+  }
+
+  html[data-density=compact] [data-map] {
+    margin-left: -10px;
+    margin-right: -10px;
+    width: calc(100% + 20px);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+/* Nested glass: controls inside an already-blurred surface don't blur again */
+:root[data-material^=glass] :is(.surface, .sticky-head, .topbar-veil, .growth-tip) :is(.glass-ctl, .glass-inset) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

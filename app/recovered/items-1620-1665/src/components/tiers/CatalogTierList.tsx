@@ -1,0 +1,45 @@
+// min: Pm — items/runes "tier" by popularity (usedN across builds)
+import { Card } from "@/components/ui/Card"; // min: q
+import { GameIcon } from "@/components/GameIcon"; // min: be
+import { items, runes } from "@/data/catalog"; // min: va, on
+import { TIERS } from "@/data/tiers"; // min: Ht
+import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
+
+export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; go: (route: string) => void }) {
+  const n = (e === "items" ? items.filter((s) => s.cat !== "Прочее" || s.usedN > 0) : runes).filter((s) => s.usedN > 0);
+  const tierOf = (s: number) => (s >= 25 ? "S+" : s >= 15 ? "S" : s >= 8 ? "A" : s >= 4 ? "B" : s >= 2 ? "C" : "D");
+  return (
+    <Card>
+      <TierRows>
+        {TIERS.map((s) => {
+          const o = n.filter((i) => tierOf(i.usedN) === s).sort((i, l) => l.usedN - i.usedN);
+          return (
+            <TierRow key={s} tier={s} count={o.length}>
+              {o.length ? (
+                o.map((i) => (
+                  <button
+                    key={i.id}
+                    type="button"
+                    title={`${i.ru} · в ${i.usedN} сборках`}
+                    onClick={() => a(`${e === "items" ? "item" : "rune"}-${i.id}`)}
+                    className="flex w-14 flex-col items-center gap-1"
+                  >
+                    <span className="block overflow-hidden rounded-md" data-zoom="">
+                      <GameIcon kind={e} name={i.en} size={44} round={e === "runes"} />
+                    </span>
+                    <span className="tnum text-[11px] text-txt-3">{i.usedN}</span>
+                  </button>
+                ))
+              ) : (
+                <span className="py-3 text-sm text-txt-3">—</span>
+              )}
+            </TierRow>
+          );
+        })}
+      </TierRows>
+      <p className="mt-3 text-xs text-txt-3">
+        S+ — в 25+ сборках · S — 15+ · A — 8+ · B — 4+ · C — 2+ · D — в одной. Цифра под иконкой — число сборок.
+      </p>
+    </Card>
+  );
+}

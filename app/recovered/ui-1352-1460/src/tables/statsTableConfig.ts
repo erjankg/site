@@ -1,0 +1,18 @@
+// Stats table columns + row grid. min: si (columns), u5 (grid). Bundle line 1451.
+import type { BaseStatKey } from "@/data/champBaseStats";
+
+// min: si
+export const STATS_COLUMNS: { key: BaseStatKey; label: string; icon: string; vis: string }[] = [
+  { key: "hp", label: "Здоровье", icon: "hp", vis: "" },
+  { key: "ad", label: "Сила атаки", icon: "ad", vis: "" },
+  { key: "armor", label: "Броня", icon: "armor", vis: "" },
+  { key: "mr", label: "Сопр. магии", icon: "mr", vis: "" },
+  { key: "mana", label: "Мана", icon: "mana", vis: "" },
+  { key: "as", label: "Скор. атаки", icon: "as", vis: "hidden sm:flex" },
+  { key: "range", label: "Дальность", icon: "range", vis: "hidden sm:flex" },
+  { key: "ms", label: "Скорость", icon: "ms", vis: "hidden sm:flex" },
+];
+
+// min: u5
+export const STATS_GRID =
+  "grid grid-cols-[minmax(0,1fr)_repeat(5,40px)] sm:grid-cols-[minmax(120px,1.4fr)_repeat(8,minmax(44px,1fr))] lg:grid-cols-[minmax(160px,2fr)_repeat(8,minmax(56px,1fr))] items-center gap-x-1 sm:gap-x-2 lg:gap-x-3";
