@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"; // min: F6
 import { AppToaster as Toaster } from "@/components/AppToaster"; // min: ay
 import { installPressFx as bootstrap } from "@/lib/press-fx"; // min: S4
 import { Shell } from "@/app/Shell"; // min: jS
+import { loadImgPack } from "@/lib/resolveImg";
 
 export function App() {
   return (
@@ -18,8 +19,10 @@ export function App() {
 }
 
 bootstrap();
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+loadImgPack().then(() =>
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  ),
 );
