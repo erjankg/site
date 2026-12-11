@@ -77,7 +77,7 @@ export function WinrateTable({ stickyTop, headExtra, only }: WinrateTableProps) 
                       title={col.title}
                       onClick={() => setSort(on ? { key: col.key, dir: (sort.dir * -1) as 1 | -1 } : { key: col.key, dir: -1 })}
                       className={cn(
-                        "-mx-1 inline-flex h-9 coarse:h-11 items-center gap-1 rounded-sm px-1 hover:text-txt",
+                        "press -mx-1 inline-flex h-9 coarse:h-11 items-center gap-1 rounded-sm px-1 hover:text-txt",
                         on && "font-semibold text-txt",
                       )}
                     >

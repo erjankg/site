@@ -89,7 +89,7 @@ export function SegmentedControl<T extends string = string>({
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "relative z-[1] inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--r-md)-4px)] px-2 font-medium sm:px-3 transition-colors duration-fast focus-visible:outline-offset-0",
+              "press relative z-[1] inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--r-md)-4px)] [--press-r:calc(var(--r-md)-4px)] px-2 font-medium sm:px-3 transition-colors duration-fast focus-visible:outline-offset-0",
               size === "sm" ? "h-8 text-sm coarse:h-10" : "h-9 text-base",
               checked ? "text-txt-inv" : "text-txt-2 hover:text-txt",
             )}
