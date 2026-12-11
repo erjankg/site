@@ -1,6 +1,7 @@
 // min: b9 — segmented tab bar (role=tablist) with optional "soon" dot. Source: index.html line 1739.
 // Probably used by the calculator (next range, 1745+) — not used inside 1715–1745.
 import { cn } from "@/lib/utils"; // min: E
+import { MineBadge } from "@/components/MineBadge";
 
 export function TabBar<T extends string>({
   tabs,
@@ -16,7 +17,8 @@ export function TabBar<T extends string>({
   cols?: string;
 }) {
   return (
-    <div role="tablist" aria-label={label} className={cn("surface grid gap-1 rounded-lg p-1 shadow-raised", cols)}>
+    <div role="tablist" aria-label={label} data-tabs-var="" className={cn("surface relative grid gap-1 rounded-lg p-1 shadow-raised", cols)}>
+      <MineBadge n={2} abs />
       {tabs.map((o) => (
         <button
           key={o.value}

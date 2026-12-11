@@ -33,6 +33,7 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
           <>
             <Segmented
               label="Режим"
+              tabs
               size="sm"
               value={mode}
               onChange={setMode}

@@ -1,5 +1,6 @@
 // min: QS — корень приложения + точка входа (последние строки бандла перед </script>).
 import "./index.css";
+import "./lab.css";
 import { StrictMode } from "react"; // min: b.StrictMode
 import { createRoot } from "react-dom/client"; // min: Pg
 import { TooltipProvider } from "@/components/ui/tooltip"; // min: F6

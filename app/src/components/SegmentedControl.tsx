@@ -2,6 +2,7 @@
 // Bundle line 1353.
 import * as React from "react";
 import { cn } from "@/lib/utils"; // min: E
+import { MineBadge } from "@/components/MineBadge";
 
 export interface SegmentedOption<T extends string = string> {
   value: T;
@@ -18,6 +19,8 @@ interface SegmentedControlProps<T extends string = string> {
   size?: "sm" | "md";
   className?: string;
   fullWidth?: boolean;
+  /** Страничные вкладки: на ПК при «Подчёркнутые» (Дизайн-полоса) рисуются подчёркнутыми — улучшение Claude №2 */
+  tabs?: boolean;
 }
 
 // min: Xe
@@ -29,6 +32,7 @@ export function SegmentedControl<T extends string = string>({
   size = "md",
   className,
   fullWidth,
+  tabs,
 }: SegmentedControlProps<T>) {
   const activeIndex = Math.max(0, options.findIndex((o) => o.value === value));
   const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
@@ -43,6 +47,7 @@ export function SegmentedControl<T extends string = string>({
     <div
       role="radiogroup"
       aria-label={label}
+      data-tabs-var={tabs ? "" : undefined}
       className={cn(
         "glass-ctl relative grid max-w-full rounded-md border border-line-strong p-1",
         fullWidth ? "w-full" : "w-max",
@@ -60,6 +65,7 @@ export function SegmentedControl<T extends string = string>({
         }
       }}
     >
+      {tabs && <MineBadge n={2} abs />}
       <span
         aria-hidden="true"
         className="absolute bottom-1 left-1 top-1 rounded-[calc(var(--r-md)-4px)] bg-txt shadow-raised transition-transform duration ease"

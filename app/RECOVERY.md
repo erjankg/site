@@ -87,3 +87,19 @@ npm run preview
 3. Иконки заклинаний: откуда брать?
 4. `_old-src/` и `recovered/`: удалить после проверки или оставить как архив?
 5. Портреты новых чемпионов: стоит ли поднять ddragon-версию в ростере? Сейчас там 14.24.1, оставлено дословно.
+
+## Навигация ПК: Дизайн-полоса (улучшения Claude №1–4)
+Только ≥600px (телефон не затронут, проверено diff скриншотов 390×844 для `#winrate`, `#champion-Ahri`). Реестр: `src/lib/mine.ts`
+(номер, что, где, как откатить). Зелёные значки `.wr-mine[data-mine=N]` скрываются тумблером «Значки Claude» в полосе.
+- **Дизайн-полоса** (`src/app/lab.tsx`) сверху страницы, сворачивается («Свернуть настройки»). Видна при `?lab` в хэше
+  (`#winrate?lab`) или пока `localStorage["wr-lab"] !== "0"` (по умолчанию включена). Выключить: `localStorage["wr-lab"]="0"`.
+  Настройки в localStorage: `wr-lab-nav` (top|rail|two), `wr-lab-tabs` (underline|segments), `wr-lab-width` (1200|1440|full),
+  `wr-lab-mine`, `wr-lab-rail`, `wr-lab-min`. Shell ставит их атрибутами на `<html>` (`data-wr-nav/tabs/width/mine/rail`).
+- **Навигация** (№1): `top` — `src/nav/TopNav.tsx` (логотип, 6 ссылок, «Ещё ▾» = стеклянный поповер, поиск из `TopBar` через
+  `useSiteSearch`, Ctrl K и `/`); `two` — то же + вторая строка «Инструменты»; `rail` — `src/nav/RailLabeled.tsx` (240px,
+  сворачивается до 76px) + прежняя `TopBar`. `--sticky-top`: top 64px, two 108px, rail 76px (как раньше).
+- **Вкладки** (№2): атрибут `data-tabs-var` (`TabBar`, вкладки чемпиона, `SegmentedControl tabs` — режим тир-листов); стиль в `src/lab.css`.
+- **Ширина** (№3): `data-shell` на обёртке Shell + `--wr-cw` (1200/1440/без лимита). Стили лаба: `src/lab.css`.
+- Скриншоты: `shots/nav/<variant>_<route>_<width>.png` (1280/1440/1920). Откат всего: удалить `TopNav.tsx`, `RailLabeled.tsx`,
+  `lab.tsx`, `MineBadge.tsx`, `lab.css`, `lib/mine.ts` и правки в Shell/TabBar/SegmentedControl/ChampionPage/TierListsPage/TopBar.
+- Винрейт|Статы как вкладок на ПК нет (это разделы навигации; на телефоне — сдвоенная кнопка нижнего бара), отдельных вкладок не добавлялось.

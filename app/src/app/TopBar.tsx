@@ -1,5 +1,5 @@
 // min: XS — верхняя панель (≥sm): глобальный поиск (Ctrl K или "/"), дата данных, ссылки «карта сайта», «черновики».
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { CHAMPIONS } from "@/data/champions"; // min: ma
 import { items as ITEMS } from "@/data/catalog"; // min: va
@@ -9,9 +9,10 @@ import { SearchField as SearchInput } from "@/components/SearchField"; // min: J
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { GameIcon } from "@/components/GameIcon"; // min: be
 
-type Hit = { key: string; href: string; name: string; kind: string; icon: ReactNode };
+export type Hit = { key: string; href: string; name: string; kind: string; icon: ReactNode };
 
-export function TopBar({ go }: { go: (route: string) => void }) {
+// Поиск вынесен в хук/компонент, чтобы его же использовала новая верхняя навигация (TopNav).
+export function useSiteSearch() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -48,6 +49,49 @@ export function TopBar({ go }: { go: (route: string) => void }) {
     return [...champs, ...items, ...runes];
   }, [query]);
 
+  return { query, setQuery, inputRef, hits };
+}
+
+export function SearchHits({
+  hits,
+  go,
+  inputRef,
+  setQuery,
+  className = "absolute inset-x-2 top-full z-30 mt-2 flex flex-col gap-0.5 rounded-lg bg-pop p-2 shadow-pop",
+}: {
+  hits: Hit[];
+  go: (route: string) => void;
+  inputRef: RefObject<HTMLInputElement>;
+  setQuery: (q: string) => void;
+  className?: string;
+}) {
+  if (!hits.length) return null;
+  return (
+    <ul className={className}>
+      {hits.map((h) => (
+        <li key={h.key}>
+          <button
+            type="button"
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => {
+              inputRef.current?.blur();
+              setQuery("");
+              go(h.href);
+            }}
+            className="press flex h-12 w-full items-center gap-3 rounded-md px-2 text-left hover:bg-surface-2"
+          >
+            {h.icon}
+            <span className="min-w-0 truncate font-medium">{h.name}</span>
+            <span className="ml-auto shrink-0 text-sm text-txt-3">{h.kind}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TopBar({ go }: { go: (route: string) => void }) {
+  const { query, setQuery, inputRef, hits } = useSiteSearch();
   return (
     <div data-topbar="" className="sticky top-0 z-20 hidden px-4 pb-2 pt-3 sm:block sm:pl-3 sm:pr-6 short:static short:block">
       <div className="surface relative flex h-14 items-center gap-3 rounded-lg shadow-raised">
@@ -69,28 +113,7 @@ export function TopBar({ go }: { go: (route: string) => void }) {
         >
           черновики
         </a>
-        {hits.length > 0 && (
-          <ul className="absolute inset-x-2 top-full z-30 mt-2 flex flex-col gap-0.5 rounded-lg bg-pop p-2 shadow-pop">
-            {hits.map((h) => (
-              <li key={h.key}>
-                <button
-                  type="button"
-                  onPointerDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    inputRef.current?.blur();
-                    setQuery("");
-                    go(h.href);
-                  }}
-                  className="press flex h-12 w-full items-center gap-3 rounded-md px-2 text-left hover:bg-surface-2"
-                >
-                  {h.icon}
-                  <span className="min-w-0 truncate font-medium">{h.name}</span>
-                  <span className="ml-auto shrink-0 text-sm text-txt-3">{h.kind}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        <SearchHits hits={hits} go={go} inputRef={inputRef} setQuery={setQuery} />
       </div>
     </div>
   );

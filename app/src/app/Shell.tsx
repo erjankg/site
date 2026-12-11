@@ -23,7 +23,10 @@ import { RunesPage } from "@/pages/RunesPage"; // min: yx
 import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: H9
 import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage"; // min: f9
+import { RailLabeled } from "@/nav/RailLabeled";
+import { TopNav } from "@/nav/TopNav";
 import { BackgroundArt } from "./BackgroundArt";
+import { DesignStrip, useLab } from "./lab";
 import { TopBar } from "./TopBar";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
@@ -71,6 +74,9 @@ export function Shell() {
                 : route;
 
   const railMode = useRailMode();
+  const lab = useLab();
+  const topNav = lab.desktop && (lab.nav === "top" || lab.nav === "two");
+  const labRail = lab.desktop && lab.nav === "rail";
   const [ctl] = useCtlStyle();
   useEffect(() => {
     document.documentElement.setAttribute("data-ctl", ctl);
@@ -87,17 +93,30 @@ export function Shell() {
   return (
     <>
       <BackgroundArt champ={champ} />
-      <div className="relative z-[1] mx-auto min-h-dvh max-w-[1840px] sm:flex short:flex">
+      {lab.desktop && lab.visible && <DesignStrip lab={lab} />}
+      {topNav && <TopNav active={active} go={go} two={lab.nav === "two"} />}
+      <div data-shell="" className="relative z-[1] mx-auto min-h-dvh max-w-[1840px] sm:flex short:flex">
         <div
           aria-hidden="true"
           className="top-veil pointer-events-none fixed inset-x-0 top-0 z-[15] hidden h-[80px] sm:block short:hidden"
         />
-        <aside className="sticky top-0 z-20 hidden h-svh shrink-0 p-3 sm:block short:block short:p-2">
-          <Rail active={active} onSelect={(r) => go(r)} mode={railMode} />
-        </aside>
+        {!topNav && (
+          <aside className="sticky top-0 z-20 hidden h-svh shrink-0 p-3 sm:block short:block short:p-2">
+            {labRail ? (
+              <RailLabeled
+                active={active}
+                onSelect={(r) => go(r)}
+                collapsed={lab.railOpen === "closed"}
+                onToggle={() => lab.setRailOpen(lab.railOpen === "closed" ? "open" : "closed")}
+              />
+            ) : (
+              <Rail active={active} onSelect={(r) => go(r)} mode={railMode} />
+            )}
+          </aside>
+        )}
         <div className="min-w-0 flex-1">
           <div className="w-full">
-            <TopBar go={go} />
+            {!topNav && <TopBar go={go} />}
             <div
               data-page=""
               className={cn(

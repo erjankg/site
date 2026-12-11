@@ -1,0 +1,161 @@
+// Дизайн-полоса (лаб) для ПК: подбор навигации, вида вкладок и ширины контента. Только ≥600px (не телефон).
+// Видна при ?lab в хэше или если localStorage "wr-lab" != "0" (по умолчанию включена, пока подбираем дизайн).
+// На боевой переносится только выбранный вариант (см. src/lib/mine.ts, номер 4).
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
+import { useLocalStorageString as useLS } from "@/hooks/useLocalStorageString"; // min: Rd
+import { MineBadge } from "@/components/MineBadge";
+import { useMediaQuery } from "./useRailMode";
+
+export type NavVariant = "top" | "rail" | "two";
+export type TabsVariant = "underline" | "segments";
+export type WidthVariant = "1200" | "1440" | "full";
+
+// ≥600px и не «короткий» ландшафт телефона (там остаётся старая раскладка)
+export function useDesktop() {
+  const wide = useMediaQuery("(min-width: 600px)");
+  const shortLandscape = useMediaQuery("(max-height: 480px) and (orientation: landscape)");
+  return wide && !shortLandscape;
+}
+
+function hashHasLab() {
+  return /[?&]lab(=1|&|$)/.test(location.hash);
+}
+
+export function useLab() {
+  const [nav, setNav] = useLS<NavVariant>("wr-lab-nav", "top");
+  const [tabs, setTabs] = useLS<TabsVariant>("wr-lab-tabs", "underline");
+  const [width, setWidth] = useLS<WidthVariant>("wr-lab-width", "1440");
+  const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
+  const [railOpen, setRailOpen] = useLS<"open" | "closed">("wr-lab-rail", "open");
+  const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
+  const [flag] = useLS<string>("wr-lab", "1");
+  const [forced, setForced] = useState(hashHasLab);
+  useEffect(() => {
+    const on = () => setForced(hashHasLab());
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  const visible = forced || flag !== "0";
+  const desktop = useDesktop();
+  useEffect(() => {
+    const r = document.documentElement;
+    r.setAttribute("data-wr-nav", desktop ? nav : "phone");
+    r.setAttribute("data-wr-tabs", tabs);
+    r.setAttribute("data-wr-width", width);
+    r.setAttribute("data-wr-mine", mine);
+    r.setAttribute("data-wr-rail", railOpen);
+  }, [desktop, nav, tabs, width, mine, railOpen]);
+  return { nav, setNav, tabs, setTabs, width, setWidth, mine, setMine, railOpen, setRailOpen, min, setMin, visible, desktop };
+}
+export type Lab = ReturnType<typeof useLab>;
+
+export { MineBadge };
+
+export function DesignStrip({ lab }: { lab: Lab }) {
+  const collapsed = lab.min === "1";
+  const ref = useRef<HTMLDivElement>(null);
+  // высота полосы нужна, чтобы липкий рельс помещался в экран, пока полоса не уехала вверх
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--wr-strip-h", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      document.documentElement.style.removeProperty("--wr-strip-h");
+    };
+  }, []);
+  const row = (title: string, n: number | null, node: React.ReactNode) => (
+    <div className="flex items-center gap-2">
+      <span className="flex items-center gap-1.5 whitespace-nowrap text-xs text-txt-3">
+        {title}
+        {n && <MineBadge n={n} />}
+      </span>
+      {node}
+    </div>
+  );
+  return (
+    <div ref={ref} data-wr-strip="" className="wr-strip hidden sm:block short:hidden">
+      <div className="wr-strip-in mx-auto flex max-w-[1840px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-1.5">
+        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-txt-2">
+          Дизайн-полоса <MineBadge n={4} />
+        </span>
+        {!collapsed && (
+          <>
+            {row(
+              "Навигация ПК",
+              1,
+              <Segmented<NavVariant>
+                size="sm"
+                label="Навигация ПК"
+                value={lab.nav}
+                onChange={lab.setNav}
+                options={[
+                  { value: "top", label: "Верхняя полоса" },
+                  { value: "rail", label: "Рельс с подписями" },
+                  { value: "two", label: "Две строки" },
+                ]}
+              />,
+            )}
+            {row(
+              "Вкладки страницы",
+              2,
+              <Segmented<TabsVariant>
+                size="sm"
+                label="Вкладки страницы"
+                value={lab.tabs}
+                onChange={lab.setTabs}
+                options={[
+                  { value: "underline", label: "Подчёркнутые" },
+                  { value: "segments", label: "Сегменты" },
+                ]}
+              />,
+            )}
+            {row(
+              "Ширина контента",
+              3,
+              <Segmented<WidthVariant>
+                size="sm"
+                label="Ширина контента"
+                value={lab.width}
+                onChange={lab.setWidth}
+                options={[
+                  { value: "1200", label: "Узко 1200" },
+                  { value: "1440", label: "Обычно 1440" },
+                  { value: "full", label: "Во всю ширину" },
+                ]}
+              />,
+            )}
+            {row(
+              "Значки Claude",
+              null,
+              <Segmented<"show" | "hide">
+                size="sm"
+                label="Значки Claude"
+                value={lab.mine}
+                onChange={lab.setMine}
+                options={[
+                  { value: "show", label: "показать" },
+                  { value: "hide", label: "скрыть" },
+                ]}
+              />,
+            )}
+          </>
+        )}
+        <button
+          type="button"
+          aria-expanded={!collapsed}
+          onClick={() => lab.setMin(collapsed ? "0" : "1")}
+          className="press glass-ctl ml-auto inline-flex h-8 items-center gap-1 rounded-md px-3 text-sm text-txt-2 hover:text-txt"
+        >
+          {collapsed ? "Развернуть настройки" : "Свернуть настройки"}
+          {collapsed ? <ChevronDown aria-hidden="true" className="size-4" /> : <ChevronUp aria-hidden="true" className="size-4" />}
+        </button>
+      </div>
+    </div>
+  );
+}

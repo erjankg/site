@@ -1,0 +1,194 @@
+/* Лаб ПК-навигации (улучшения Claude №1–4, реестр: src/lib/mine.ts). Всё действует только при html[data-wr-nav=top|two|rail]
+   и/или в @media (min-width:600px); телефон (<600px) не затрагивается. Токены не меняются. */
+
+/* ---------- значки «моё улучшение» ---------- */
+.wr-mine {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #052e12;
+  font: 800 10px/1 ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 0 0 2px rgb(8 10 12 / 0.6);
+  pointer-events: none;
+  flex: none;
+}
+.wr-mine-abs {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  z-index: 6;
+}
+@media (max-width: 599px) {
+  .wr-mine { display: none; }
+}
+html[data-wr-mine="hide"] .wr-mine { display: none; }
+html[data-wr-tabs="segments"] .wr-mine-abs[data-mine="2"] { display: none; }
+
+/* ---------- Дизайн-полоса (№4) ---------- */
+.wr-strip {
+  position: relative;
+  z-index: 40;
+  background: rgb(8 10 12 / 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--c-line);
+}
+/* в полосе сегменты компактные: ширина по тексту (плашку рисует сама кнопка, бегунок скрыт) */
+.wr-strip [role="radiogroup"] { display: inline-flex; padding: 2px; }
+.wr-strip [role="radiogroup"] > span:not(.wr-mine) { display: none; }
+.wr-strip [role="radio"] { height: 28px; padding: 0 10px; font-size: 13px; border-radius: 6px; }
+.wr-strip [role="radio"][aria-checked="true"] { background: rgb(var(--txt)); }
+.wr-topnav input.glass-ctl { border-color: rgb(255 255 255 / 0.22) !important; border-radius: 10px; }
+html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-strip-h, 0px)); }
+
+@media (min-width: 600px) {
+  /* ---------- ширина контента (№3) ---------- */
+  html[data-wr-width="1200"] { --wr-cw: 1200px; }
+  html[data-wr-width="1440"] { --wr-cw: 1440px; }
+  html[data-wr-width="full"] { --wr-cw: 100000px; }
+  html[data-wr-nav="top"], html[data-wr-nav="two"] { --wr-extra: 0px; }
+  html[data-wr-nav="rail"] { --wr-extra: 264px; }
+  html[data-wr-nav="rail"][data-wr-rail="closed"] { --wr-extra: 100px; }
+  html[data-wr-nav="top"] [data-shell],
+  html[data-wr-nav="two"] [data-shell],
+  html[data-wr-nav="rail"] [data-shell] {
+    max-width: calc(var(--wr-cw, 1440px) + var(--wr-extra, 0px));
+  }
+
+  /* ---------- верхняя навигация (№1) ---------- */
+  html[data-wr-nav="top"] { --sticky-top: 64px; }
+  html[data-wr-nav="two"] { --sticky-top: 108px; }
+  html[data-wr-nav="top"] .top-veil { height: 68px; }
+  html[data-wr-nav="two"] .top-veil { height: 112px; }
+  html[data-wr-nav="top"] [data-page],
+  html[data-wr-nav="two"] [data-page] { padding-left: 24px; padding-top: 12px; }
+
+  .wr-topnav {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: var(--c-surface-1);
+    -webkit-backdrop-filter: var(--surface-blur);
+    backdrop-filter: var(--surface-blur);
+    border-bottom: 1px solid var(--c-line);
+  }
+  /* под полупрозрачной полосой — сплошная подложка, чтобы текст страницы не просвечивал */
+  .wr-topnav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(8 10 12 / 0.62);
+  }
+  .wr-topnav-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    max-width: var(--wr-cw, 1440px);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .wr-topnav-row2 {
+    height: 44px;
+    border-top: 1px solid var(--c-line);
+  }
+  .wr-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: rgb(var(--txt-2));
+    transition: color 0.12s, background-color 0.12s;
+  }
+  .wr-nav-link:hover { color: rgb(var(--txt)); background: rgb(255 255 255 / 0.06); }
+  .wr-nav-link[aria-current="page"],
+  .wr-nav-link[data-active] { color: rgb(var(--txt)); }
+  .wr-nav-link[aria-current="page"]::after,
+  .wr-nav-link[data-active]::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: -10px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(var(--txt));
+  }
+  @media (max-width: 839px) {
+    .wr-nav-link.wr-hide-md { display: none; }
+  }
+  @media (min-width: 840px) {
+    .wr-menu-item.wr-only-narrow { display: none; }
+  }
+  .wr-nav-static { cursor: default; }
+  .wr-nav-static:hover { background: transparent; color: rgb(var(--txt-2)); }
+  .wr-nav-sub { height: 32px; font-size: 14px; }
+  .wr-nav-sub[aria-current="page"]::after { bottom: -6px; }
+  .wr-nav-sub[aria-current="page"] { background: rgb(255 255 255 / 0.08); }
+
+  /* поповеры = стекло: размывают сплэш-арт сайта за ними */
+  .wr-glass-pop {
+    background: rgb(18 20 24 / 0.86);
+    -webkit-backdrop-filter: blur(22px) saturate(115%);
+    backdrop-filter: blur(22px) saturate(115%);
+    border: 1px solid var(--c-line-strong);
+    box-shadow: var(--sh-pop, 0 12px 32px rgb(0 0 0 / 0.45));
+  }
+  .wr-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: rgb(var(--txt-2));
+  }
+  .wr-menu-item:hover { background: rgb(255 255 255 / 0.08); color: rgb(var(--txt)); }
+  .wr-menu-item[aria-current="page"] { color: rgb(var(--txt)); background: rgb(255 255 255 / 0.06); }
+}
+.wr-topnav { z-index: 25; }
+
+/* ---------- подчёркнутые вкладки (№2) — только ПК ---------- */
+@media (min-width: 600px) {
+  html[data-wr-tabs="underline"] [data-tabs-var] {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid var(--c-line-strong);
+    border-radius: 0;
+    padding: 0;
+    gap: 2px;
+  }
+  html[data-wr-tabs="underline"] [data-tabs-var] > button {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-radius: 6px 6px 0 0;
+    color: rgb(var(--txt-2));
+    height: 42px;
+    margin-bottom: -1px;
+    box-shadow: inset 0 -2px 0 transparent;
+  }
+  html[data-wr-tabs="underline"] [data-tabs-var] > button:hover { color: rgb(var(--txt)); background: rgb(255 255 255 / 0.05); }
+  html[data-wr-tabs="underline"] [data-tabs-var] > button[aria-selected="true"],
+  html[data-wr-tabs="underline"] [data-tabs-var] > button[aria-checked="true"] {
+    background: transparent;
+    color: rgb(var(--txt));
+    box-shadow: inset 0 -2px 0 rgb(var(--txt));
+  }
+  html[data-wr-tabs="underline"] [data-tabs-var] > span:not(.wr-mine) { display: none; }
+}

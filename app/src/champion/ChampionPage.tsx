@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"; // min: Z
 import { Panel } from "@/components/Panel"; // min: q
 import { EmptyState } from "@/components/EmptyState"; // min: bl
 import { SegmentedControl } from "@/components/SegmentedControl"; // min: Xe
+import { MineBadge } from "@/components/MineBadge";
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
 import { WinRateValue } from "@/components/WinRateValue"; // min: Lt
 import { RoleIcon } from "@/components/RoleIcon"; // min: qa
@@ -80,8 +81,10 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
         <div
           role="tablist"
           aria-label="Раздел чемпиона"
-          className="surface grid min-w-0 flex-1 grid-cols-6 gap-0.5 rounded-lg p-1 shadow-raised sm:max-w-3xl"
+          data-tabs-var=""
+          className="surface relative grid min-w-0 flex-1 grid-cols-6 gap-0.5 rounded-lg p-1 shadow-raised sm:max-w-3xl"
         >
+          <MineBadge n={2} abs />
           {N.map((B) => {
             const H = y === B.value,
               J = B.icon;
