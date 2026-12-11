@@ -2,6 +2,7 @@
 // Source: index.html line ~952 (be).
 import { memo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { resolveImg } from "@/lib/resolveImg";
 import { resolveIcon, type IconKind } from "@/lib/icons";
 import { getPatchChange } from "@/lib/patchLookup";
 import { PatchBadge } from "@/components/PatchBadge";
@@ -62,7 +63,7 @@ export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, c
 
   return (
     <img
-      src={src}
+      src={resolveImg(src)}
       alt=""
       width={size}
       height={size}

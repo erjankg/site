@@ -3,6 +3,7 @@
 import { TEAM_COLORS } from "@/map/MapBase"; // min: jt
 import { CHAMPION_ICON_OVERRIDES } from "@/data/championIconOverrides"; // min: Rg
 import { CHAMPION_BY_ID } from "@/data/champions"; // min: Se
+import { resolveImg } from "@/lib/resolveImg";
 import { ROLES } from "@/data/roles"; // min: dt
 import { ROLE_LETTER, type Token } from "./boardConfig"; // min: hS
 import { type Pt } from "./navGrid";
@@ -25,7 +26,7 @@ export function BoardToken({ t: e, p: a, sel }: { t: Token; p: Pt | undefined; s
       <rect x={x - 0.15} y={y - 0.15} width={size + 0.3} height={size + 0.3} rx="1.05" fill="rgb(10 12 15)" stroke={color} strokeWidth="0.5" />
       {icon ? (
         <image
-          href={icon}
+          href={resolveImg(icon)}
           x={x + 0.25}
           y={y + 0.25}
           width={size - 0.5}

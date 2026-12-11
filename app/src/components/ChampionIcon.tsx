@@ -2,6 +2,7 @@
 // min: Kp (component), mw (fallbackIconUrl), hw (initials)
 import { memo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
+import { resolveImg } from "@/lib/resolveImg";
 import { CHAMPION_BY_ID } from "@/data/champions"; // min: Se
 // EXTERNAL: Rg — map champId -> local/embedded icon override (defined outside this span)
 import { CHAMPION_ICON_OVERRIDES } from "@/data/championIconOverrides"; // min: Rg
@@ -60,7 +61,7 @@ export const ChampionIcon = memo(function ChampionIcon({ id, size, className, ro
   return (
     <img
       key={srcIndex}
-      src={sources[srcIndex]}
+      src={resolveImg(sources[srcIndex])}
       alt=""
       width={size ?? 120}
       height={size ?? 120}

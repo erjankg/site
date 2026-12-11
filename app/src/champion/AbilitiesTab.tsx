@@ -15,6 +15,7 @@ import { Panel as Card } from "@/components/Panel"; // min: q
 import { LevelSlider } from "@/components/LevelSlider"; // min: eo
 import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
 import { LabeledSlider as NumberSlider } from "@/components/LabeledSlider"; // min: Gi
+import { resolveImg } from "@/lib/resolveImg";
 import { ABILITY_ICONS } from "@/data/abilityIcons"; // min: Bg
 import { CC_LABELS } from "./ccLabels"; // min: Fx
 import { EmptyCard, Footnote } from "./shared"; // min: Lr, E5
@@ -169,7 +170,7 @@ function AbilityIcon({ champ, slot, k }: { champ: string; slot: string; k: strin
         </span>
       ) : (
         <img
-          src={src}
+          src={resolveImg(src)}
           alt=""
           width={48}
           height={48}

@@ -1,6 +1,7 @@
 // min: U9 — иконка умения (img; при ошибке/для АА/руны — плашка с буквой или иконкой)
 import { useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
+import { resolveImg } from "@/lib/resolveImg";
 import { Swords as SwordsIcon, Sparkles as SparkIcon } from "lucide-react"; // min: Ka, Dt
 import { ABILITY_ICONS } from "@/data/abilityIcons"; // min: Bg
 
@@ -20,7 +21,7 @@ export function AbilityIcon({ champ, k }: { champ: string; k: string }) {
     </span>
   ) : (
     <img
-      src={src}
+      src={resolveImg(src)}
       alt=""
       width={40}
       height={40}

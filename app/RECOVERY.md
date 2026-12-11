@@ -103,3 +103,16 @@ npm run preview
 - Скриншоты: `shots/nav/<variant>_<route>_<width>.png` (1280/1440/1920). Откат всего: удалить `TopNav.tsx`, `RailLabeled.tsx`,
   `lab.tsx`, `MineBadge.tsx`, `lab.css`, `lib/mine.ts` и правки в Shell/TabBar/SegmentedControl/ChampionPage/TierListsPage/TopBar.
 - Винрейт|Статы как вкладок на ПК нет (это разделы навигации; на телефоне — сдвоенная кнопка нижнего бара), отдельных вкладок не добавлялось.
+
+## Сборка-артефакт с локальными картинками (VITE_LOCAL_IMG=1)
+Артефакт грузит только свои файлы по относительному URL, внешние картинки заблокированы. Боевой сайт по-прежнему берёт удалённые URL.
+- `node scripts/fetch-images.mjs` → `public-img/img/*` (webp ≤96px, ~395 файлов) + `public-img/manifest.json {remoteUrl: "img/<file>"}`.
+  Чемпионы: ddragon 14.24.1 → communitydragon → Tencent `avatar` (Norra); в манифесте оба URL чемпиона ведут на один файл. Предметы/руны: wildriftfire.
+  Заклинания: `wildriftfire.com/images/summoners/<slug>.png`; нет у них clarity/dash/mark/hexflash → фолбэки (ddragon SummonerMana / SummonerSnowball×2 / flash).
+  Постер Thresh: Tencent `Posters/Thresh_0.jpg` (heroId 10130, 1024×568, WR). Умения и сплэши чемпионов не качаются (инициалы/фолбэк).
+  ~30 новых предметов/рун отдают 404 и на wildriftfire (в приложении там тоже инициалы); список печатает скрипт.
+- `src/lib/resolveImg.ts`: `resolveImg(url)`; манифест приходит через виртуальный модуль `virtual:img-manifest` (vite.config.ts) — пустой, если нет VITE_LOCAL_IMG=1, поэтому в обычную сборку не попадает. Нет в манифесте → `data:,` (onError → инициалы).
+  Применено в ChampionIcon, GameIcon, AbilityIcon, AbilitiesTab, BoardToken, BackgroundArt.
+- Фон по умолчанию: `SPLASH_ART.Thresh` = постер Thresh (Tencent), `src/styles/splash-thresh.jpg` = та же картинка как запасная (раньше там было PC-арт).
+- Сборка: `VITE_LOCAL_IMG=1 npx vite build --mode single --outDir dist-single && cp -r public-img/img dist-single/img`, затем `<title>PRO-WILDRIFT: сайт</title>` + `meta claude:search`.
+  `dist-single/PUBLISH_FILES.json` — список для publish_files. Проверка: `shots/img/` (по http из подпапки; по file:// иконки ролей через CSS-mask блокируются CORS — это особенность file://).

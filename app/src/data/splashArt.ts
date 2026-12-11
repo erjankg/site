@@ -4,9 +4,10 @@
 import { roster } from "./roster";
 import threshLocal from "@/styles/splash-thresh.jpg";
 
-// Локальный Thresh: фон по умолчанию и запасной, если картинка с Data Dragon не загрузилась.
+// Локальный постер WR Thresh (та же картинка): запасной, если картинка с Data Dragon не загрузилась.
 export const SPLASH_FALLBACK = threshLocal;
 
 const SPLASH_BASE = "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/";
 export const SPLASH_ART: Record<string, string> = Object.fromEntries(roster.map((c) => [c.key, `${SPLASH_BASE}${c.key}_0.jpg`]));
-SPLASH_ART.Thresh = threshLocal;
+// Дефолт — постер Thresh из Wild Rift (Tencent, hero_list.js → heroId 10130). Если не загрузится — локальная копия (SPLASH_FALLBACK).
+SPLASH_ART.Thresh = "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Thresh_0.jpg";
