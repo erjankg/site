@@ -66,6 +66,15 @@ jobs:
         if: steps.patch.outcome != 'success'
         run: echo "::warning::Вышел новый патч — тайминги карты помечены «требуют сверки». Смотри лог шага «Patch sentinel»."
 
+      # НОВЫЙ САЙТ (app/): пересобрать данные для него из свежих JSON. Для старого сайта шаг пропускается.
+      - name: Rebuild new-site data (app/)
+        run: |
+          if [ -f app/scripts/build-data.mjs ]; then
+            cd app && npm ci --no-audit --no-fund && npm run data
+          else
+            echo "app/ нет — пропуск."
+          fi
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -73,7 +82,8 @@ jobs:
           git add data-pipeline/wr-stats.json data-pipeline/base-stats.json data-pipeline/guides \
                   data-pipeline/abilities.json data-pipeline/champion-qualities.json \
                   data-pipeline/champion-abilities.json data-pipeline/champion-tags.json \
-                  data-pipeline/patch-watch.json data-pipeline/jungle-economy.json
+                  data-pipeline/patch-watch.json data-pipeline/jungle-economy.json \
+                  data-pipeline/wr-stats app/src/data/generated
           if git diff --cached --quiet; then
             echo "Нет изменений в данных."
           else
