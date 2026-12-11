@@ -1,0 +1,7 @@
+// min: Zl — in v43: champion key → embedded splash (base64). Here: Data Dragon splash URLs for every roster champion.
+// NOTE: v43 embedded only a subset of splashes (exact key list not recovered); with a full map the champion page
+// shows that champion's own splash where v43 may have fallen back to the global default (Thresh).
+import { roster } from "./roster";
+
+const SPLASH_BASE = "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/";
+export const SPLASH_ART: Record<string, string> = Object.fromEntries(roster.map((c) => [c.key, `${SPLASH_BASE}${c.key}_0.jpg`]));

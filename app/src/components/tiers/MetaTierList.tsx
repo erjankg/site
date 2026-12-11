@@ -1,0 +1,139 @@
+// min: ix — "Мета" mode of the tier-lists page
+import { useMemo, useState } from "react";
+import { cn } from "@/lib/utils"; // min: E
+import { Panel as Card } from "@/components/Panel"; // min: q
+import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
+import { RoleIcon } from "@/components/RoleIcon"; // min: qa
+import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
+import { TierBadge } from "@/components/TierBadge"; // min: Qt
+import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
+import { ROLES } from "@/data/roles"; // min: dt
+import { RANKS, getWinrateRows as getTierRows, PREV_SNAPSHOT_LABEL as PREV_DATE, LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/data/winrates";
+import { rankOption } from "@/components/rankOption"; // min: Cr, gc, po, _s, yr
+import { TIERS, tierDelta } from "@/data/tiers"; // min: Ht, h5
+import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
+import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
+import { BuildPreview } from "./BuildPreview"; // min: lx
+import { TierListRow } from "./TierListRow"; // min: dx
+
+export function MetaTierList({ view: e }: { view: string }) {
+  const [rank, setRank] = useState("diamond_plus");
+  const [role, setRole] = useState("mid");
+  const rows = useMemo(() => getTierRows(rank).filter((c) => c.role === role), [rank, role]);
+  const [selId, setSelId] = useState<string | null>(null);
+  const d = rows.find((c) => c.id === selId) ?? null;
+  const changed = rows.filter((c) => tierDelta(c).k !== "same").length;
+
+  return (
+    <>
+      <div className="grid gap-3 md:grid-cols-2">
+        <Segmented
+          fullWidth
+          label="Роль"
+          value={role}
+          onChange={setRole}
+          options={ROLES.map((c) => ({
+            value: c.key,
+            label: (
+              <>
+                <span className="xl:hidden">
+                  <RoleIcon role={c.key} />
+                </span>
+                <span className="hidden items-center gap-1.5 xl:inline-flex">
+                  <RoleIcon role={c.key} />
+                  {c.label}
+                </span>
+              </>
+            ),
+            ariaLabel: c.label,
+          }))}
+        />
+        <Segmented fullWidth label="Ранг" value={rank} onChange={setRank} options={RANKS.map(rankOption)} />
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="text-sm text-txt-3">
+          Блёклые — мало игр. <span className="font-bold text-good">▲</span>{" "}
+          <span className="font-bold text-bad">▼</span> NEW — сравнение со снимком {PREV_DATE} · изменилось у {changed}
+        </span>
+      </div>
+      <div className="sticky top-[var(--sticky-top)] z-[6]">
+        <div className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">
+          {d ? (
+            <>
+              <ChampIcon id={d.id} size={40} />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-1.5">
+                  <b className="truncate">{d.ru}</b>
+                  <TierBadge tier={d.tier} size="sm" />
+                  <TierDeltaBadge r={d} />
+                </span>
+                <span className="tnum flex gap-3 text-xs text-txt-3">
+                  <span>
+                    WR <WinRate value={d.wr} className="text-xs" />
+                  </span>
+                  <span>пик {d.pr}%</span>
+                  <span>бан {d.br}%</span>
+                </span>
+              </span>
+              <BuildPreview id={d.id} />
+            </>
+          ) : (
+            <span className="text-sm text-txt-3">Нажми на чемпа — тут его цифры и сборка</span>
+          )}
+        </div>
+      </div>
+      <Card>
+        <TierRows>
+          {TIERS.map((c) => {
+            const m = rows.filter((u) => u.tier === c).sort((u, h) => h.wr - u.wr);
+            return (
+              <TierRow key={c} tier={c} count={m.length}>
+                {m.length ? (
+                  e === "grid" ? (
+                    m.map((u) => (
+                      <button
+                        key={u.id}
+                        type="button"
+                        aria-pressed={selId === u.id}
+                        title={`${u.ru} · ${u.wr.toFixed(1)}%${u.pr < LOW_PICK_RATE ? " · мало игр, неточно" : ""}`}
+                        onClick={() => setSelId(selId === u.id ? null : u.id)}
+                        className={cn(
+                          "relative flex w-14 flex-col items-center gap-1",
+                          u.pr < LOW_PICK_RATE && selId !== u.id && "opacity-40",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "block overflow-hidden rounded-md transition-transform duration-200",
+                            selId === u.id && "z-[1] scale-[1.15] ring-2 ring-txt",
+                          )}
+                        >
+                          <ChampIcon id={u.id} size={48} />
+                        </span>
+                        <TierDeltaBadge r={u} className="absolute -right-0.5 -top-1" />
+                        <WinRate value={u.wr} className="text-[11px]" />
+                      </button>
+                    ))
+                  ) : (
+                    <div className="flex w-full flex-col">
+                      {m.map((u) => (
+                        <TierListRow
+                          key={u.id}
+                          r={u}
+                          sel={selId === u.id}
+                          onSel={() => setSelId(selId === u.id ? null : u.id)}
+                        />
+                      ))}
+                    </div>
+                  )
+                ) : (
+                  <span className="py-3 text-sm text-txt-3">—</span>
+                )}
+              </TierRow>
+            );
+          })}
+        </TierRows>
+      </Card>
+    </>
+  );
+}

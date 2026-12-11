@@ -1,0 +1,238 @@
+/*
+ * tokens.css — design tokens (recovered from v43 bundle, <style> block, rules #0–#7)
+ *
+ * In the compiled CSS these rules come BEFORE Tailwind's preflight (`*,:before,:after{--tw-...}`),
+ * so in the source they were plain (unlayered) CSS placed before `@tailwind base;`
+ * (e.g. `@import "./tokens.css";` at the top of src/index.css).
+ *
+ * Colour channels are stored as bare "R G B" triplets so Tailwind can use
+ * `rgb(var(--x) / <alpha-value>)`. The `--c-*` vars are full colours that the
+ * glass materials override (with alpha), and are used as plain values (no opacity modifier).
+ */
+
+:root {
+  /* surfaces / lines (RGB channels) */
+  --bg: 15 16 19;
+  --surface-1: 22 24 28;
+  --surface-2: 28 31 36;
+  --surface-3: 36 40 46;
+  --line: 38 42 48;
+  --line-strong: 54 59 66;
+
+  /* text */
+  --txt: 237 239 242;
+  --txt-2: 166 172 181;
+  --txt-3: 138 145 155;
+  --txt-inv: 15 16 19;
+
+  /* accent */
+  --accent: 244 245 247;
+  --accent-ink: 15 16 19;
+
+  /* semantic */
+  --good: 76 195 138;
+  --bad: 240 122 115;
+  --neutral: 166 172 181;
+
+  /* tiers */
+  --tier-splus: 240 106 106;
+  --tier-s: 240 144 110;
+  --tier-a: 232 180 96;
+  --tier-b: 217 207 110;
+  --tier-c: 115 201 150;
+  --tier-d: 142 166 194;
+
+  /* roles */
+  --role-top: 229 156 108;
+  --role-jungle: 115 201 150;
+  --role-mid: 120 173 227;
+  --role-adc: 239 130 145;
+  --role-support: 185 160 236;
+
+  /* teams */
+  --team-blue: 82 146 255;
+  --team-red: 229 150 132;
+  --gold: 210 166 74;
+
+  /* stats */
+  --stat-ad: 232 160 92;
+  --stat-ap: 185 160 236;
+  --stat-hp: 115 201 150;
+  --stat-armor: 222 186 96;
+  --stat-mr: 150 132 245;
+  --stat-as: 230 204 110;
+  --stat-ah: 110 196 224;
+  --stat-crit: 239 68 68;
+  --stat-mana: 120 160 240;
+  --stat-ms: 150 210 190;
+  --stat-ls: 232 110 130;
+
+  /* damage types */
+  --dmg-phys: 232 160 92;
+  --dmg-magic: 120 173 227;
+  --dmg-true: 237 239 242;
+
+  /* typography */
+  --font-ui: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", "Onest", system-ui, sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --fs-4xl: 44px;
+  --lh-tight: 1.15;
+  --lh-normal: 1.5;
+
+  /* spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* shadows */
+  --sh-raised: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .5);
+  --sh-pop: 0 12px 32px -8px rgb(0 0 0 / .6), 0 0 0 1px rgb(var(--line-strong));
+
+  /* motion */
+  --dur-fast: .12s;
+  --dur-base: .18s;
+  --dur-slow: .26s;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+
+  /* layout */
+  --content-max: 1400px;
+  --rail-w: 240px;
+  --rail-min: 72px;
+  --sticky-gap: 16px;
+  --tap: 44px;
+
+  /* z-index scale */
+  --z-sticky: 20;
+  --z-rail: 30;
+  --z-popover: 50;
+  --z-toast: 70;
+  --z-tooltip: 80;
+}
+
+/* Resolved colours (overridden by glass materials below) */
+:root {
+  --c-bg: rgb(var(--bg));
+  --c-surface-1: rgb(var(--surface-1));
+  --c-surface-2: rgb(var(--surface-2));
+  --c-surface-3: rgb(var(--surface-3));
+  --c-line: rgb(var(--line));
+  --c-line-strong: rgb(var(--line-strong));
+  --surface-blur: none;
+  --c-pop: rgb(var(--surface-3));
+  --page-art: none;
+}
+
+/* ---------- Materials: <html data-material="glass-dark|glass-grey|glass-light"> ---------- */
+
+:root[data-material=glass-dark] {
+  --c-bg: rgb(8 10 12);
+  --c-surface-1: rgb(10 12 15 / .72);
+  --c-surface-2: rgb(0 0 0 / .28);
+  --c-surface-3: rgb(255 255 255 / .08);
+  --c-line: rgb(255 255 255 / .09);
+  --c-line-strong: rgb(255 255 255 / .18);
+  --surface-blur: blur(24px) saturate(105%);
+  --c-pop: rgb(30 34 39);
+}
+
+:root[data-material=glass-grey] {
+  --c-bg: rgb(10 11 13);
+  --c-surface-1: rgb(46 50 56 / .62);
+  --c-surface-2: rgb(255 255 255 / .05);
+  --c-surface-3: rgb(255 255 255 / .1);
+  --c-line: rgb(255 255 255 / .08);
+  --c-line-strong: rgb(255 255 255 / .15);
+  --surface-blur: blur(28px) saturate(115%);
+  --c-pop: rgb(40 44 50);
+}
+
+:root[data-material=glass-light] {
+  --c-bg: rgb(8 10 12);
+  --c-surface-1: rgb(244 246 247 / .72);
+  --c-surface-2: rgb(255 255 255 / .55);
+  --c-surface-3: rgb(16 20 24 / .07);
+  --c-line: rgb(16 20 24 / .09);
+  --c-line-strong: rgb(16 20 24 / .18);
+  --surface-blur: blur(22px) saturate(160%);
+  --c-pop: rgb(250 251 252);
+
+  --txt: 18 21 25;
+  --txt-2: 64 70 79;
+  --txt-3: 88 95 105;
+  --txt-inv: 244 245 247;
+  --accent: 18 21 25;
+  --accent-ink: 244 245 247;
+  --good: 22 128 78;
+  --bad: 196 58 50;
+  --neutral: 64 70 79;
+
+  --tier-splus: 200 48 48;
+  --tier-s: 196 86 50;
+  --tier-a: 160 105 20;
+  --tier-b: 130 120 10;
+  --tier-c: 30 130 80;
+  --tier-d: 60 92 130;
+
+  --role-top: 170 92 40;
+  --role-jungle: 30 130 80;
+  --role-mid: 40 100 170;
+  --role-adc: 190 60 80;
+  --role-support: 110 80 180;
+
+  --team-blue: 50 100 170;
+  --team-red: 180 80 60;
+  --gold: 140 100 20;
+
+  --stat-ad: 170 100 30;
+  --stat-ap: 110 80 180;
+  --stat-hp: 30 130 80;
+  --stat-armor: 150 110 20;
+  --stat-mr: 96 70 200;
+  --stat-as: 140 115 10;
+  --stat-ah: 20 120 150;
+  --stat-crit: 196 58 50;
+  --stat-mana: 50 80 180;
+  --stat-ms: 30 120 100;
+  --stat-ls: 180 50 80;
+}
+
+/* ---------- Accent: <html data-accent="sand"> ---------- */
+
+:root[data-material=glass-light][data-accent=sand] {
+  --accent: 150 108 30;
+  --accent-ink: 255 255 255;
+}
+
+:root[data-accent=sand] {
+  --accent: 227 196 126;
+  --accent-ink: 26 21 9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

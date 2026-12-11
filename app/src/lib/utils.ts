@@ -1,15 +1,15 @@
-import { type ClassValue, clsx } from "clsx";
+// Source: index.html lines ~942–947.
+// Mg/Tg = clsx (library, inlined); U4…f2/$4 = tailwind-merge v2 default config (library, inlined); b2 = twMerge.
+import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+// min: E
+export function cn(...e: ClassValue[]) {
+  return twMerge(clsx(e));
 }
 
-/** Дев-счётчик ререндеров: открой страницу с ?debug — window.__renders покажет,
- *  сколько раз перерисовался каждый тип компонента. В проде без ?debug — пустая функция. */
-const DEBUG = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("debug");
-const counts: Record<string, number> = {};
-if (DEBUG) (window as unknown as { __renders: typeof counts }).__renders = counts;
-export function countRender(name: string) {
-  if (DEBUG) counts[name] = (counts[name] ?? 0) + 1;
-}
+// min: w2 — ?debug in URL enables render counters on window.__renders
+export const DEBUG = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("debug");
+// min: k2
+export const renderCounters: Record<string, number> = {};
+if (DEBUG) (window as unknown as { __renders: typeof renderCounters }).__renders = renderCounters;

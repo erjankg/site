@@ -1,76 +1,162 @@
-import animate from "tailwindcss-animate";
-import cq from "@tailwindcss/container-queries";
+/**
+ * tailwind.config.recovered.js — inferred from the utilities in the compiled v43 CSS.
+ * Tailwind v3.4 (preflight includes `-webkit-tap-highlight-color`, `size-*`, `:where([hidden]...)`).
+ *
+ * Evidence notes:
+ *  - Colors defined as `rgb(var(--x) / <alpha-value>)` compile to `--tw-*-opacity` form
+ *    (e.g. `.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent) / var(--tw-bg-opacity,1))}`).
+ *  - Colors defined as `var(--c-*)` compile to a plain value (e.g. `.bg-surface-2{background-color:var(--c-surface-2)}`).
+ *  - `.bg-blue-soft{background-color:rgb(var(--team-blue) / .14)}` → literal colour string.
+ *  - `hover:` compiles to `@media (hover: hover) and (pointer: fine)` → future.hoverOnlyWhenSupported.
+ *  - `.container` breakpoints are 600/840/1200/1600 only (no 2xl) → screens replaced, not extended.
+ *  - `@[36rem]:` + `.@container` → @tailwindcss/container-queries.
+ *  - `.animate-in`, `.fade-in-0`, `@keyframes enter/exit`, `.duration-*` also emitting animation-duration,
+ *    `.paused` → tailwindcss-animate.
+ *  - Default theme values remain (spacing, `rounded` = .25rem, `max-w-*`, opacity, z-index, …) → overrides go in `extend`.
+ */
 
-/* Tailwind читает ТОЛЬКО токены из src/styles/tokens.css. Своих цветов/чисел тут нет.
-   Старые shadcn-имена (background, card, accent…) сохранены алиасами — компоненты драфтера
-   перекрашиваются автоматически. */
-const c = (v) => `rgb(var(${v}) / <alpha-value>)`;
+import animate from "tailwindcss-animate";
+import containerQueries from "@tailwindcss/container-queries";
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ["class"],
+  darkMode: ["class"], // unknown — no `dark:` utilities in the bundle
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
-    /* ЕДИНАЯ ШКАЛА (LAYOUT.md). Классы размеров окна Android/M3: 600 / 840 / 1200 / 1600.
-       base <600 — телефон · sm — фолд/планшет портрет · md — планшет ландшафт/малый ноут · lg — ноут · xl — большой монитор.
-       short — телефон боком (низкий экран). coarse/fine — палец/мышь (тач-зоны, ховеры). */
     screens: {
       sm: "600px",
       md: "840px",
       lg: "1200px",
       xl: "1600px",
+      // order of variant blocks in output: sm, md, lg, xl, short, coarse, fine
       short: { raw: "(max-height: 480px) and (orientation: landscape)" },
       coarse: { raw: "(pointer: coarse)" },
       fine: { raw: "(hover: hover) and (pointer: fine)" },
     },
     extend: {
       colors: {
-        // поверхности — готовые цвета (их подменяет материал); модификатор /alpha к ним не применять
+        /* plain (material-aware) colours — no opacity modifier support */
         bg: "var(--c-bg)",
-        "surface-1": "var(--c-surface-1)",
+        background: "var(--c-bg)",
         "surface-2": "var(--c-surface-2)",
         "surface-3": "var(--c-surface-3)",
-        line: "var(--c-line)",
-        pop: "var(--c-pop)",
-        "line-strong": "var(--c-line-strong)",
-        txt: c("--txt"),
-        "txt-2": c("--txt-2"),
-        "txt-3": c("--txt-3"),
-        "txt-inv": c("--txt-inv"),
-        good: c("--good"),
-        bad: c("--bad"),
-        neutral: c("--neutral"),
-        gold: c("--gold"),
-        tier: { splus: c("--tier-splus"), s: c("--tier-s"), a: c("--tier-a"), b: c("--tier-b"), c: c("--tier-c"), d: c("--tier-d") },
-        stat: { ad: c("--stat-ad"), ap: c("--stat-ap"), hp: c("--stat-hp"), armor: c("--stat-armor"), mr: c("--stat-mr"), as: c("--stat-as"), ah: c("--stat-ah"), crit: c("--stat-crit"), mana: c("--stat-mana"), ms: c("--stat-ms"), ls: c("--stat-ls") },
-        role: { top: c("--role-top"), jungle: c("--role-jungle"), mid: c("--role-mid"), adc: c("--role-adc"), support: c("--role-support") },
-
-        // алиасы shadcn → токены
-        background: "var(--c-bg)",
-        foreground: c("--txt"),
-        card: { DEFAULT: c("--surface-1"), foreground: c("--txt") },
-        popover: { DEFAULT: c("--surface-2"), foreground: c("--txt") },
-        secondary: { DEFAULT: c("--surface-3"), foreground: c("--txt") },
-        muted: { DEFAULT: c("--surface-2"), foreground: c("--txt-2") },
-        accent: { DEFAULT: c("--accent"), foreground: c("--accent-ink") },
+        line: { DEFAULT: "var(--c-line)", strong: "var(--c-line-strong)" },
         border: "var(--c-line)",
-        input: "var(--c-line-strong)",
-        ring: c("--accent"),
-        blue: { DEFAULT: c("--team-blue"), soft: "rgb(var(--team-blue) / 0.14)" },
-        red: { DEFAULT: c("--team-red"), soft: "rgb(var(--team-red) / 0.14)" },
+        pop: "var(--c-pop)",
+
+        /* shadcn-style aliases */
+        card: "rgb(var(--surface-1) / <alpha-value>)",
+        secondary: "rgb(var(--surface-3) / <alpha-value>)",
+        foreground: "rgb(var(--txt) / <alpha-value>)",
+        "muted-foreground": "rgb(var(--txt-2) / <alpha-value>)",
+        ring: "rgb(var(--accent) / <alpha-value>)",
+
+        /* text */
+        txt: {
+          DEFAULT: "rgb(var(--txt) / <alpha-value>)",
+          2: "rgb(var(--txt-2) / <alpha-value>)",
+          3: "rgb(var(--txt-3) / <alpha-value>)",
+          inv: "rgb(var(--txt-inv) / <alpha-value>)",
+        },
+
+        accent: {
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          foreground: "rgb(var(--accent-ink) / <alpha-value>)",
+        },
+
+        good: "rgb(var(--good) / <alpha-value>)",
+        bad: "rgb(var(--bad) / <alpha-value>)",
+        gold: "rgb(var(--gold) / <alpha-value>)",
+
+        blue: {
+          DEFAULT: "rgb(var(--team-blue) / <alpha-value>)",
+          soft: "rgb(var(--team-blue) / .14)",
+        },
+        red: {
+          DEFAULT: "rgb(var(--team-red) / <alpha-value>)",
+          soft: "rgb(var(--team-red) / .14)",
+        },
+
+        tier: {
+          splus: "rgb(var(--tier-splus) / <alpha-value>)",
+          s: "rgb(var(--tier-s) / <alpha-value>)",
+          a: "rgb(var(--tier-a) / <alpha-value>)",
+          b: "rgb(var(--tier-b) / <alpha-value>)",
+          c: "rgb(var(--tier-c) / <alpha-value>)",
+          d: "rgb(var(--tier-d) / <alpha-value>)",
+        },
+
+        role: {
+          top: "rgb(var(--role-top) / <alpha-value>)",
+          jungle: "rgb(var(--role-jungle) / <alpha-value>)",
+          mid: "rgb(var(--role-mid) / <alpha-value>)",
+          adc: "rgb(var(--role-adc) / <alpha-value>)",
+          support: "rgb(var(--role-support) / <alpha-value>)",
+        },
+
+        stat: {
+          ad: "rgb(var(--stat-ad) / <alpha-value>)",
+          ap: "rgb(var(--stat-ap) / <alpha-value>)",
+          hp: "rgb(var(--stat-hp) / <alpha-value>)",
+          armor: "rgb(var(--stat-armor) / <alpha-value>)",
+          mr: "rgb(var(--stat-mr) / <alpha-value>)",
+          as: "rgb(var(--stat-as) / <alpha-value>)",
+          ah: "rgb(var(--stat-ah) / <alpha-value>)",
+          crit: "rgb(var(--stat-crit) / <alpha-value>)",
+          mana: "rgb(var(--stat-mana) / <alpha-value>)",
+          ms: "rgb(var(--stat-ms) / <alpha-value>)",
+          ls: "rgb(var(--stat-ls) / <alpha-value>)",
+        },
+        // Unverifiable (not used by any class in the bundle): neutral, dmg-*, surface-1, txt-inv variants etc.
       },
-      fontFamily: { sans: ["var(--font-ui)"], display: ["var(--font-display)"] },
+
+      fontFamily: {
+        // preflight `html{font-family:var(--font-ui)}` → `sans` is replaced
+        sans: ["var(--font-ui)"],
+        display: ["var(--font-display)"],
+      },
+
       fontSize: {
-        xs: ["var(--fs-xs)", "1.4"], sm: ["var(--fs-sm)", "1.45"], base: ["var(--fs-base)", "1.5"],
-        md: ["var(--fs-md)", "1.45"], lg: ["var(--fs-lg)", "1.35"], xl: ["var(--fs-xl)", "1.3"],
-        "2xl": ["var(--fs-2xl)", "1.2"], "3xl": ["var(--fs-3xl)", "1.1"], "4xl": ["var(--fs-4xl)", "1.05"],
+        xs: ["var(--fs-xs)", { lineHeight: "1.4" }],
+        sm: ["var(--fs-sm)", { lineHeight: "1.45" }],
+        base: ["var(--fs-base)", { lineHeight: "1.5" }],
+        md: ["var(--fs-md)", { lineHeight: "1.45" }],
+        lg: ["var(--fs-lg)", { lineHeight: "1.35" }],
+        xl: ["var(--fs-xl)", { lineHeight: "1.3" }],
+        "2xl": ["var(--fs-2xl)", { lineHeight: "1.2" }],
+        "3xl": ["var(--fs-3xl)", { lineHeight: "1.1" }],
+        "4xl": ["var(--fs-4xl)", { lineHeight: "1.05" }],
       },
-      borderRadius: { sm: "var(--r-sm)", md: "var(--r-md)", lg: "var(--r-lg)", xl: "var(--r-xl)", "2xl": "var(--r-xl)", "3xl": "var(--r-xl)", pill: "var(--r-pill)" },
-      boxShadow: { soft: "var(--sh-raised)", raised: "var(--sh-raised)", pop: "var(--sh-pop)" },
-      transitionTimingFunction: { DEFAULT: "var(--ease)", out: "var(--ease-out)" },
-      transitionDuration: { DEFAULT: "var(--dur-base)", fast: "var(--dur-fast)", slow: "var(--dur-slow)" },
-      maxWidth: { content: "var(--content-max)" },
+
+      borderRadius: {
+        // DEFAULT stays .25rem (`.rounded{border-radius:.25rem}`)
+        sm: "var(--r-sm)",
+        md: "var(--r-md)",
+        lg: "var(--r-lg)",
+        xl: "var(--r-xl)",
+        "2xl": "var(--r-xl)",
+        pill: "var(--r-pill)",
+      },
+
+      boxShadow: {
+        raised: "var(--sh-raised)",
+        soft: "var(--sh-raised)",
+        pop: "var(--sh-pop)",
+      },
+
+      transitionDuration: {
+        DEFAULT: "var(--dur-base)",
+        fast: "var(--dur-fast)",
+      },
+
+      transitionTimingFunction: {
+        DEFAULT: "var(--ease)",
+        out: "var(--ease-out)",
+      },
     },
   },
-  plugins: [animate, cq],
+  plugins: [animate, containerQueries],
 };
