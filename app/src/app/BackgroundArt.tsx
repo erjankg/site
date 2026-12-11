@@ -1,6 +1,6 @@
 // Сплэш-арт за всем сайтом (фон под стеклом) + стабильная высота вьюпорта.
 import { useEffect, useState } from "react";
-import { SPLASH_ART } from "@/data/splashArt"; // min: Zl
+import { SPLASH_ART, SPLASH_FALLBACK } from "@/data/splashArt"; // min: Zl
 import { useVariants } from "./variants";
 
 // min: CS — высота окна, которая НЕ прыгает при скрытии адресной строки на телефоне:
@@ -28,7 +28,7 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
   const dim = Number(v.dim) / 100;
   return (
     <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 w-full" style={{ height }}>
-      <img src={src} alt="" className="size-full object-cover" />
+      <img src={src} alt="" className="size-full object-cover" onError={(e) => { const i = e.currentTarget; if (i.src !== new URL(SPLASH_FALLBACK, location.href).href) i.src = SPLASH_FALLBACK; }} />
       <div
         className="absolute inset-0"
         style={{
