@@ -19,10 +19,15 @@ export function App() {
 }
 
 bootstrap();
-loadImgPack().then(() =>
-  createRoot(document.getElementById("root")!).render(
+// Рисуем сразу (страница не должна быть пустой, пока грузится пачка картинок), после загрузки — перерисовка.
+const root = createRoot(document.getElementById("root")!);
+const paint = (k: number) =>
+  root.render(
     <StrictMode>
-      <App />
+      <div key={k} style={{ display: "contents" }}>
+        <App />
+      </div>
     </StrictMode>,
-  ),
-);
+  );
+paint(0);
+loadImgPack().then(() => paint(1));
