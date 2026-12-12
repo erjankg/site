@@ -4,9 +4,13 @@ import { cn } from "@/lib/utils"; // min: E
 import { Ellipsis as MoreIcon } from "lucide-react"; // min: L2
 import { NAV_LEFT, NAV_RIGHT, NAV_TABLES, NAV_BAR_ROUTES, type NavItem } from "./navConfig"; // min: Q5, V5, Ud, Y9
 import { MoreSheet } from "./MoreSheet"; // min: Z9
+import { MoreFull, MoreVariantPicker, useMoreVariant } from "./MoreFull";
+import { LayoutGrid } from "lucide-react";
 
 export function MobileTabBar({ active, go }: { active: string; go: (r: string) => void }) {
   const [open, setOpen] = useState(false);
+  const mv = useMoreVariant();
+  const full = mv.v !== "sheet";
 
   // Внешнее открытие листа: window.dispatchEvent(new Event("wr-more-open"))
   useEffect(() => {
@@ -46,13 +50,15 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
 
   return (
     <>
-      {open && <div className="fixed inset-0 z-[25] bg-black/40 sm:hidden short:hidden" onClick={() => setOpen(false)} />}
+      <MoreVariantPicker m={mv} />
+      {open && full && <MoreFull variant={mv.v as "full" | "tools"} active={active} go={go} close={() => setOpen(false)} pad={mv.done !== "1"} />}
+      {open && !full && <div className="fixed inset-0 z-[25] bg-black/40 sm:hidden short:hidden" onClick={() => setOpen(false)} />}
       <nav
         aria-label="Разделы"
         className="topbar-veil pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line sm:hidden short:hidden"
       >
-        {open && (
-          <div className="max-h-[calc(100dvh-120px)] overflow-y-auto overscroll-contain border-b border-line px-3 pb-3 pt-2">
+        {open && !full && (
+          <div className="wr-sheet-in max-h-[calc(100dvh-120px)] overflow-y-auto overscroll-contain border-b border-line px-3 pb-3 pt-2">
             <div className="mx-auto mb-2 h-1 w-10 rounded-pill bg-line-strong" aria-hidden="true" />
             <MoreSheet active={active} go={go} close={() => setOpen(false)} />
           </div>
@@ -98,9 +104,9 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
             className={cn(base, "transition-colors", state(open || inMore))}
           >
             <span className={iconBox()}>
-              <MoreIcon className="size-5" strokeWidth={1.75} />
+              {mv.v === "tools" ? <LayoutGrid className="size-5" strokeWidth={1.75} /> : <MoreIcon className="size-5" strokeWidth={1.75} />}
             </span>
-            Ещё
+            {mv.v === "tools" ? "Инструм." : "Ещё"}
           </button>
         </div>
       </nav>

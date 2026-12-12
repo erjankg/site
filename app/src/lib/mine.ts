@@ -36,4 +36,10 @@ export const MINE: MineEntry[] = [
     revert:
       "Скрыть: localStorage wr-lab=0 (показать снова: ?lab в хэше, напр. #winrate?lab). Полностью: убрать <DesignStrip/> из Shell.tsx и удалить src/app/lab.tsx.",
   },
+  {
+    n: 5,
+    title: "Варианты «Ещё» на телефоне (A лист с анимацией, B во весь экран, C «Инструменты»)",
+    where: "src/nav/MoreFull.tsx, src/nav/MobileTabBar.tsx; стили «Ещё» в src/lab.css",
+    revert: "Плашка «ВЫБЕРИ» вверху на телефоне: A / B / C, затем «✓ беру». Полностью: удалить MoreFull.tsx и ветки mv/full в MobileTabBar.tsx.",
+  },
 ];

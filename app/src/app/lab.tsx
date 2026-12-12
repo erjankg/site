@@ -24,15 +24,15 @@ function hashHasLab() {
 }
 
 export function useLab() {
-  const [nav, setNav] = useLS<NavVariant>("wr-lab-nav", "rail");
+  const [nav, setNav] = useLS<NavVariant>("wr-lab-nav2", "rail");
   const [tabs, setTabs] = useLS<TabsVariant>("wr-lab-tabs", "underline");
   const [width, setWidth] = useLS<WidthVariant>("wr-lab-width", "1440");
   const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
   const [railOpen, setRailOpen] = useLS<"open" | "closed">("wr-lab-rail", "open");
   const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
-  const [flag] = useLS<string>("wr-lab", "0");
+  const [flag] = useLS<string>("wr-lab2", "0");
   // какие из настроек Эржан уже выбрал сам (жёлтое «ВЫБЕРИ» → зелёное «выбрано»)
-  const [decidedRaw, setDecidedRaw] = useLS<string>("wr-lab-decided", "nav,tabs,width");
+  const [decidedRaw, setDecidedRaw] = useLS<string>("wr-lab-decided2", "nav,tabs,width");
   const decided = decidedRaw ? decidedRaw.split(",") : [];
   const decide = (k: string) => {
     if (!decided.includes(k)) setDecidedRaw([...decided, k].join(","));
