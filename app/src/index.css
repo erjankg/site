@@ -554,10 +554,23 @@
     background: var(--c-pop);
   }
 
+  /* стекло как у всех окон сайта: полупрозрачное + blur */
+  .growth-tip,
   :root[data-material^=glass] .growth-tip {
-    background: #16181cdb;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background: rgb(18 20 24 / .6);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    backdrop-filter: blur(22px) saturate(120%);
+    border-color: rgb(255 255 255 / .16);
+  }
+
+  /* число, к которому привязан тултип */
+  [role=cell][data-tipcell] {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: rgb(var(--txt));
+  }
+  [data-tipon] [role=row][data-pin] {
+    background: transparent;
   }
 
   .growth-tip .tip-big {
@@ -576,18 +589,6 @@
     font-size: .8rem;
   }
 
-  /* ---- hovered stat column: [data-hcol=<col>] ---- */
-  [data-hcol=hp] [data-col=hp],
-  [data-hcol=ad] [data-col=ad],
-  [data-hcol=armor] [data-col=armor],
-  [data-hcol=mr] [data-col=mr],
-  [data-hcol=as] [data-col=as],
-  [data-hcol=range] [data-col=range],
-  [data-hcol=mana] [data-col=mana],
-  [data-hcol=ms] [data-col=ms] {
-    background: #ffffff0f;
-    color: rgb(var(--txt));
-  }
 
   /* ---- glass controls / insets ---- */
   .glass-ctl {

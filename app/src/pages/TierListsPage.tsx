@@ -44,7 +44,6 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
                 { value: "runes", label: "Руны" },
               ]}
             />
-            <span className="flex-1" />
             {mode === "meta" && (
               <Segmented
                 label="Вид"

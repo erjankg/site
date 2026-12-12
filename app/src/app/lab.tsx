@@ -31,6 +31,12 @@ export function useLab() {
   const [railOpen, setRailOpen] = useLS<"open" | "closed">("wr-lab-rail", "open");
   const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
   const [flag] = useLS<string>("wr-lab", "1");
+  // какие из настроек Эржан уже выбрал сам (жёлтое «ВЫБЕРИ» → зелёное «выбрано»)
+  const [decidedRaw, setDecidedRaw] = useLS<string>("wr-lab-decided", "");
+  const decided = decidedRaw ? decidedRaw.split(",") : [];
+  const decide = (k: string) => {
+    if (!decided.includes(k)) setDecidedRaw([...decided, k].join(","));
+  };
   const [forced, setForced] = useState(hashHasLab);
   useEffect(() => {
     const on = () => setForced(hashHasLab());
@@ -47,7 +53,7 @@ export function useLab() {
     r.setAttribute("data-wr-mine", mine);
     r.setAttribute("data-wr-rail", railOpen);
   }, [desktop, nav, tabs, width, mine, railOpen]);
-  return { nav, setNav, tabs, setTabs, width, setWidth, mine, setMine, railOpen, setRailOpen, min, setMin, visible, desktop };
+  return { nav, setNav, tabs, setTabs, width, setWidth, mine, setMine, railOpen, setRailOpen, min, setMin, visible, desktop, decided, decide };
 }
 export type Lab = ReturnType<typeof useLab>;
 
@@ -69,20 +75,30 @@ export function DesignStrip({ lab }: { lab: Lab }) {
       document.documentElement.style.removeProperty("--wr-strip-h");
     };
   }, []);
-  const row = (title: string, n: number | null, node: React.ReactNode) => (
-    <div className="flex items-center gap-2">
-      <span className="flex items-center gap-1.5 whitespace-nowrap text-xs text-txt-3">
-        {title}
-        {n && <MineBadge n={n} />}
-      </span>
-      {node}
-    </div>
-  );
+  const row = (title: string, n: number | null, node: React.ReactNode, key?: string) => {
+    const pending = key ? !lab.decided.includes(key) : false;
+    const done = key ? !pending : false;
+    return (
+      <div className="wr-choose flex items-center gap-2" data-pending={pending ? "" : undefined}>
+        <span className="flex items-center gap-1.5 whitespace-nowrap text-xs text-txt-3">
+          {title}
+          {n && <MineBadge n={n} />}
+        </span>
+        {node}
+        {pending && <span className="wr-choose-pill">ВЫБЕРИ</span>}
+        {done && <span className="wr-chosen-pill">✓ выбрано</span>}
+      </div>
+    );
+  };
+  const left = ["nav", "tabs", "width"].filter((k) => !lab.decided.includes(k)).length;
   return (
     <div ref={ref} data-wr-strip="" className="wr-strip hidden sm:block short:hidden">
       <div className="wr-strip-in mx-auto flex max-w-[1840px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-1.5">
         <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-txt-2">
           Дизайн-полоса <MineBadge n={4} />
+        </span>
+        <span className="wr-choose-legend">
+          {left ? <><span className="wr-choose-pill">ВЫБЕРИ</span> осталось выбрать: {left}</> : <span className="wr-chosen-pill">✓ всё выбрано</span>}
         </span>
         {!collapsed && (
           <>
@@ -93,13 +109,14 @@ export function DesignStrip({ lab }: { lab: Lab }) {
                 size="sm"
                 label="Навигация ПК"
                 value={lab.nav}
-                onChange={lab.setNav}
+                onChange={(v) => { lab.decide("nav"); lab.setNav(v); }}
                 options={[
                   { value: "top", label: "Верхняя полоса" },
                   { value: "rail", label: "Рельс с подписями" },
                   { value: "two", label: "Две строки" },
                 ]}
               />,
+              "nav",
             )}
             {row(
               "Вкладки страницы",
@@ -108,12 +125,13 @@ export function DesignStrip({ lab }: { lab: Lab }) {
                 size="sm"
                 label="Вкладки страницы"
                 value={lab.tabs}
-                onChange={lab.setTabs}
+                onChange={(v) => { lab.decide("tabs"); lab.setTabs(v); }}
                 options={[
                   { value: "underline", label: "Подчёркнутые" },
                   { value: "segments", label: "Сегменты" },
                 ]}
               />,
+              "tabs",
             )}
             {row(
               "Ширина контента",
@@ -122,13 +140,14 @@ export function DesignStrip({ lab }: { lab: Lab }) {
                 size="sm"
                 label="Ширина контента"
                 value={lab.width}
-                onChange={lab.setWidth}
+                onChange={(v) => { lab.decide("width"); lab.setWidth(v); }}
                 options={[
                   { value: "1200", label: "Узко 1200" },
                   { value: "1440", label: "Обычно 1440" },
                   { value: "full", label: "Во всю ширину" },
                 ]}
               />,
+              "width",
             )}
             {row(
               "Значки Claude",

@@ -26,9 +26,8 @@ export function MetaTierList({ view: e }: { view: string }) {
 
   return (
     <>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-2 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
         <Segmented
-          fullWidth
           label="Роль"
           value={role}
           onChange={setRole}

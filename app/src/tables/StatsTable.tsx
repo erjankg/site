@@ -34,7 +34,9 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
 
   const hideTip = React.useCallback(() => {
     if (tipRef.current) tipRef.current.style.opacity = "0";
-    tableRef.current?.removeAttribute("data-hcol");
+    const t = tableRef.current;
+    t?.removeAttribute("data-tipon");
+    t?.querySelector("[data-tipcell]")?.removeAttribute("data-tipcell");
   }, []);
 
   React.useEffect(() => {
@@ -53,7 +55,10 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
       const col = cell.dataset.col as BaseStatKey;
       const champ = CHAMP_BASE_BY_ID[row.dataset.id!];
       if (!champ) return hideTip();
-      table.dataset.hcol = col;
+      // Без подсветки столбца/строки: цифра под тултипом просто чуть увеличивается.
+      table.querySelector("[data-tipcell]")?.removeAttribute("data-tipcell");
+      cell.setAttribute("data-tipcell", "");
+      table.dataset.tipon = "";
       lvlRef.current; // no-op read left in the bundle
       const def = STATS_COLUMNS.find((c) => c.key === col)!;
       tip.innerHTML = champ.grow[col]
