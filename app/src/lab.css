@@ -209,3 +209,10 @@ html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-s
 .wr-choose-legend { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: rgb(var(--txt-2)); }
 @keyframes wr-choose-pulse { 50% { box-shadow: 0 0 0 1.5px #fbbf24, 0 0 22px rgb(251 191 36 / .6); } }
 @media (prefers-reduced-motion: reduce) { .wr-choose[data-pending] { animation: none; } }
+
+.wr-choose-fab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 8px;
+  border-radius: 999px; font-size: 14px; color: rgb(var(--txt)); cursor: pointer;
+  background: rgb(18 20 24 / .85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 0 0 1.5px #fbbf24, 0 6px 24px rgb(0 0 0 / .5); animation: wr-choose-pulse 1.6s ease-in-out infinite;
+}

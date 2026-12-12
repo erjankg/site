@@ -91,7 +91,17 @@ export function DesignStrip({ lab }: { lab: Lab }) {
     );
   };
   const left = ["nav", "tabs", "width"].filter((k) => !lab.decided.includes(k)).length;
+  const goStrip = () => {
+    lab.setMin("0");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   return (
+    <>
+    {left > 0 && (
+      <button type="button" onClick={goStrip} className="wr-choose-fab hidden sm:inline-flex short:hidden">
+        <span className="wr-choose-pill">ВЫБЕРИ</span> дизайн: осталось {left} — нажми, покажу где
+      </button>
+    )}
     <div ref={ref} data-wr-strip="" className="wr-strip hidden sm:block short:hidden">
       <div className="wr-strip-in mx-auto flex max-w-[1840px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-1.5">
         <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-txt-2">
@@ -176,5 +186,6 @@ export function DesignStrip({ lab }: { lab: Lab }) {
         </button>
       </div>
     </div>
+    </>
   );
 }
