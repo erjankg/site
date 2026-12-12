@@ -38,7 +38,7 @@ export function RailLabeled({
         aria-label={collapsed ? label : undefined}
         title={collapsed ? label : undefined}
         className={cn(
-          "press flex h-10 shrink-0 items-center rounded-md transition-colors duration-fast",
+          "press flex h-10 [@media(max-height:860px)]:h-8 shrink-0 items-center rounded-md transition-colors duration-fast",
           collapsed ? "justify-center" : "gap-3 px-3 text-left",
           on
             ? "bg-surface-3 text-txt"
@@ -112,7 +112,7 @@ export function RailLabeled({
           aria-label={collapsed ? "Развернуть меню" : "Свернуть меню"}
           title={collapsed ? "Развернуть меню" : "Свернуть меню"}
           className={cn(
-            "press flex h-10 shrink-0 items-center rounded-md text-txt-3 hover:bg-surface-2 hover:text-txt",
+            "press flex h-10 [@media(max-height:860px)]:h-8 shrink-0 items-center rounded-md text-txt-3 hover:bg-surface-2 hover:text-txt",
             collapsed ? "justify-center" : "gap-3 px-3",
           )}
         >
