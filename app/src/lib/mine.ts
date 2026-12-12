@@ -38,8 +38,8 @@ export const MINE: MineEntry[] = [
   },
   {
     n: 5,
-    title: "Варианты «Ещё» на телефоне (A лист с анимацией, B во весь экран, C «Инструменты»)",
+    title: "«Ещё» на телефоне: во весь экран над таб-баром, карточки с пояснениями, анимация выезда",
     where: "src/nav/MoreFull.tsx, src/nav/MobileTabBar.tsx; стили «Ещё» в src/lab.css",
-    revert: "Плашка «ВЫБЕРИ» вверху на телефоне: A / B / C, затем «✓ беру». Полностью: удалить MoreFull.tsx и ветки mv/full в MobileTabBar.tsx.",
+    revert: "Вернуть лист: в MobileTabBar.tsx вместо <MoreFull/> снова блок с <MoreSheet/> внутри <nav> (MoreSheet.tsx сохранён).",
   },
 ];

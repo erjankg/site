@@ -1,16 +1,23 @@
 // min: eS — нижний таб-бар (мобилка): Чемпионы, Предметы, [Винрейт|Статы], Тир-лист, Ещё (лист разворачивается вверх)
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { Ellipsis as MoreIcon } from "lucide-react"; // min: L2
 import { NAV_LEFT, NAV_RIGHT, NAV_TABLES, NAV_BAR_ROUTES, type NavItem } from "./navConfig"; // min: Q5, V5, Ud, Y9
-import { MoreSheet } from "./MoreSheet"; // min: Z9
-import { MoreFull, MoreVariantPicker, useMoreVariant } from "./MoreFull";
-import { LayoutGrid } from "lucide-react";
+import { MoreFull } from "./MoreFull";
 
 export function MobileTabBar({ active, go }: { active: string; go: (r: string) => void }) {
   const [open, setOpen] = useState(false);
-  const mv = useMoreVariant();
-  const full = mv.v !== "sheet";
+  const navRef = useRef<HTMLElement>(null);
+  // высота таб-бара нужна, чтобы лист «Ещё» заканчивался прямо над ним (бар остаётся видимым)
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--wr-nav-h", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Внешнее открытие листа: window.dispatchEvent(new Event("wr-more-open"))
   useEffect(() => {
@@ -50,19 +57,12 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
 
   return (
     <>
-      <MoreVariantPicker m={mv} />
-      {open && full && <MoreFull variant={mv.v as "full" | "tools"} active={active} go={go} close={() => setOpen(false)} pad={mv.done !== "1"} />}
-      {open && !full && <div className="fixed inset-0 z-[25] bg-black/40 sm:hidden short:hidden" onClick={() => setOpen(false)} />}
+      {open && <MoreFull active={active} go={go} close={() => setOpen(false)} />}
       <nav
+        ref={navRef}
         aria-label="Разделы"
         className="topbar-veil pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line sm:hidden short:hidden"
       >
-        {open && !full && (
-          <div className="wr-sheet-in max-h-[calc(100dvh-120px)] overflow-y-auto overscroll-contain border-b border-line px-3 pb-3 pt-2">
-            <div className="mx-auto mb-2 h-1 w-10 rounded-pill bg-line-strong" aria-hidden="true" />
-            <MoreSheet active={active} go={go} close={() => setOpen(false)} />
-          </div>
-        )}
         <div className="grid grid-cols-[1fr_1fr_2.1fr_1fr_1fr] items-center gap-0.5 px-1.5 py-1.5">
           {NAV_LEFT.map(tab)}
           <div
@@ -104,9 +104,9 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
             className={cn(base, "transition-colors", state(open || inMore))}
           >
             <span className={iconBox()}>
-              {mv.v === "tools" ? <LayoutGrid className="size-5" strokeWidth={1.75} /> : <MoreIcon className="size-5" strokeWidth={1.75} />}
+              <MoreIcon className="size-5" strokeWidth={1.75} />
             </span>
-            {mv.v === "tools" ? "Инструм." : "Ещё"}
+            Ещё
           </button>
         </div>
       </nav>
