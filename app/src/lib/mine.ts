@@ -42,4 +42,10 @@ export const MINE: MineEntry[] = [
     where: "src/nav/MoreFull.tsx, src/nav/MobileTabBar.tsx; стили «Ещё» в src/lab.css",
     revert: "Вернуть лист: в MobileTabBar.tsx вместо <MoreFull/> снова блок с <MoreSheet/> внутри <nav> (MoreSheet.tsx сохранён).",
   },
+  {
+    n: 6,
+    title: "Страница «До / после»: сравнение любых двух патчей для чемпионов, предметов, рун и системы",
+    where: "src/pages/DiffPage.tsx, src/lib/patchHistory.ts; маршрут #diff в Shell.tsx; пункт в sections.ts и navConfig.ts",
+    revert: "Убрать ветку active === \"diff\" в Shell.tsx и пункты diff в sections.ts / navConfig.ts / MoreFull.tsx; удалить DiffPage.tsx и patchHistory.ts.",
+  },
 ];

@@ -23,6 +23,7 @@ import { RunesPage } from "@/pages/RunesPage"; // min: yx
 import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: H9
 import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage"; // min: f9
+import { DiffPage } from "@/pages/DiffPage";
 import { RailLabeled } from "@/nav/RailLabeled";
 import { TopNav } from "@/nav/TopNav";
 import { BackgroundArt } from "./BackgroundArt";
@@ -173,6 +174,8 @@ export function Shell() {
                   <MapPage />
                 ) : active === "patch" ? (
                   <PatchPage favs={favs} />
+                ) : active === "diff" ? (
+                  <DiffPage />
                 ) : active === "tournaments" ? (
                   <Placeholder
                     title="Турниры"
