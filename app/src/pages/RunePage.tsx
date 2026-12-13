@@ -7,6 +7,7 @@ import { GameIcon } from "@/components/GameIcon"; // min: be
 import { BackLink } from "@/components/BackLink"; // min: kc
 import { runes, runesById } from "@/data/catalog"; // min: on, Bd
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
+import { CompareButton } from "@/components/compare/CompareHost";
 
 export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => void }) {
   const n = runesById[e];
@@ -25,6 +26,7 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
             <p className={cn("mt-1 text-base", t?.color ?? "text-txt-3")}>
               {t ? t.ru : "ветка не подтверждена"} · {n.key ? "ключевая руна" : "обычная руна"}
             </p>
+            <CompareButton kind="runes" keyName={n.en} className="mt-2 !h-8" />
           </div>
         </div>
       </Card>

@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { CHANGE_TYPE_LABEL } from "@/lib/patchLookup";
 import { type ChangeType } from "@/data/patch73";
+import { openPatchInfo, type EntRef } from "@/lib/compareBus";
 
 // min: y2
 const BADGE_COLORS: Record<ChangeType, string> = {
@@ -17,17 +18,38 @@ interface PatchBadgeProps {
   patch?: string;
   size?: number;
   className?: string;
+  /** Если задано — значок кликабелен и открывает окно «что изменилось» */
+  entity?: EntRef;
 }
 
 // min: Ir
-export function PatchBadge({ type, patch, size = 16, className }: PatchBadgeProps) {
+export function PatchBadge({ type, patch, size = 16, className, entity }: PatchBadgeProps) {
   const label = `${CHANGE_TYPE_LABEL[type]}${patch ? ` в ${patch}` : ""}`;
   return (
     <span
       title={label}
       aria-label={label}
+      {...(entity
+        ? {
+            role: "button",
+            tabIndex: 0,
+            onClick: (e: React.MouseEvent) => {
+              e.preventDefault();
+              e.stopPropagation();
+              openPatchInfo(entity);
+            },
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                openPatchInfo(entity);
+              }
+            },
+          }
+        : {})}
       className={cn(
-        "pointer-events-none grid place-items-center rounded-pill font-black leading-none ring-2 ring-[rgb(10_12_15)]",
+        "grid place-items-center rounded-pill font-black leading-none ring-2 ring-[rgb(10_12_15)]",
+        entity ? "cursor-pointer before:absolute before:-inset-2 before:content-['']" : "pointer-events-none",
         BADGE_COLORS[type],
         className,
       )}

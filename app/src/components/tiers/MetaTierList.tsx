@@ -8,9 +8,9 @@ import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
 import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
 import { ROLES } from "@/data/roles"; // min: dt
-import { RANKS, getWinrateRows as getTierRows, PREV_SNAPSHOT_LABEL as PREV_DATE, LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/data/winrates";
+import { RANKS, getWinrateRows as getTierRows, LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/data/winrates";
 import { rankOption } from "@/components/rankOption"; // min: Cr, gc, po, _s, yr
-import { TIERS, tierDelta } from "@/data/tiers"; // min: Ht, h5
+import { TIERS } from "@/data/tiers"; // min: Ht, h5
 import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { BuildPreview } from "./BuildPreview"; // min: lx
@@ -22,7 +22,6 @@ export function MetaTierList({ view: e }: { view: string }) {
   const rows = useMemo(() => getTierRows(rank).filter((c) => c.role === role), [rank, role]);
   const [selId, setSelId] = useState<string | null>(null);
   const d = rows.find((c) => c.id === selId) ?? null;
-  const changed = rows.filter((c) => tierDelta(c).k !== "same").length;
 
   return (
     <>
@@ -48,12 +47,6 @@ export function MetaTierList({ view: e }: { view: string }) {
           }))}
         />
         <Segmented fullWidth label="Ранг" value={rank} onChange={setRank} options={RANKS.map(rankOption)} />
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-sm text-txt-3">
-          Блёклые — мало игр. <span className="font-bold text-good">▲</span>{" "}
-          <span className="font-bold text-bad">▼</span> NEW — сравнение со снимком {PREV_DATE} · изменилось у {changed}
-        </span>
       </div>
       <div className="sticky top-[var(--sticky-top)] z-[6]">
         <div className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">

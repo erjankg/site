@@ -1,5 +1,4 @@
 // min: a1 — страницы «Винрейт» (#winrate) и «Статы» (#stats): шапка с переключателем «★ Мои» + таблица.
-import { SNAPSHOT_DATE_LABEL as DATA_DATE } from "@/data/winrates"; // min: Dr
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { WinrateTable } from "@/tables/WinrateTable"; // min: cy
@@ -17,7 +16,6 @@ export function StatsPage({ kind }: { kind: "winrate" | "stats"; favs?: string[]
             ? "Тир, винрейт, пикрейт и банрейт по рангам и ролям. Серым — мало игр, цифры неточные."
             : "ХП, урон, броня, сопротивление магии, скорость атаки, дальность и скорость бега — на любом уровне."
         }
-        meta={`данные ${DATA_DATE}`}
       />
       <Card>
         {kind === "winrate" ? (

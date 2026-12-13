@@ -28,7 +28,7 @@ export const MORE_GROUPS: { title: string; items: NavItem[] }[] = [
       ["runes", "Руны", RunesIcon],
       ["calc", "Калькулятор", CalcIcon],
       ["patch", "Патч", PatchIcon],
-      ["diff", "До / после", DiffIcon],
+      ["diff", "Сравнение", DiffIcon],
     ],
   },
   {

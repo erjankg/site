@@ -21,7 +21,7 @@ export const SECTIONS: Section[] = [
   { key: "items", label: "Предметы", icon: Package, group: "tools" },
   { key: "runes", label: "Руны", icon: Hexagon, group: "tools" },
   { key: "calc", label: "Калькулятор", icon: Calculator, group: "tools" },
-  { key: "diff", label: "До / после", icon: GitCompare, group: "tools" },
+  { key: "diff", label: "Сравнение", icon: GitCompare, group: "tools" },
   { key: "draft", label: "Драфт", icon: Swords, group: "tools" },
   { key: "map", label: "Карта", icon: Map, group: "tools" },
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },

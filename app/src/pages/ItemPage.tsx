@@ -10,6 +10,7 @@ import { ItemStat } from "@/components/items/ItemStat"; // min: w5
 import { items, itemsById } from "@/data/catalog"; // min: va, Mn
 import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories"; // min: xm
 import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
+import { CompareButton } from "@/components/compare/CompareHost";
 
 // min: Ax — feature flag; rendered as `{Ax}` (false => nothing) after the "Статы" card.
 // Probably a disabled "used by champions" block stripped at build time.
@@ -40,6 +41,7 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
                 {ITEM_CATEGORY_LABEL[n.cat]}
                 {n.catInferred ? " · по сборкам" : ""}
               </span>
+              <CompareButton kind="items" keyName={n.en} className="!h-8" />
               {n.demo && (
                 <span className="inline-flex h-8 items-center rounded-sm border border-dashed border-line-strong px-2.5 text-xs text-txt-3">
                   часть цифр — демо

@@ -4,7 +4,6 @@ import { LayoutGrid, List } from "lucide-react"; // min: Q2, O2
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
 import { useLocalStorageString as useLocalStorageState } from "@/hooks/useLocalStorageString"; // min: Rd
-import { SNAPSHOT_DATE_LABEL as DATA_DATE } from "@/data/winrates"; // min: Dr
 import { BUILDS_TOTAL } from "@/data/catalog"; // min: vm
 import { MetaTierList } from "@/components/tiers/MetaTierList"; // min: ix
 import { MyTierList } from "@/components/tiers/MyTierList"; // min: ux
@@ -17,7 +16,7 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
   const [view, setView] = useLocalStorageState("wr-tier-view", "grid");
 
   const subtitles: Record<Mode, string> = {
-    meta: `Тиры из данных источника · снимок ${DATA_DATE}. Клик по чемпу — его страница.`,
+    meta: `Тиры из данных источника. Клик по чемпу — его страница.`,
     mine: "Собери свой тир-лист: перетащи чемпов мышкой или тапни по чемпу и выбери тир. Сохраняется в браузере, ссылкой можно поделиться.",
     items: `Тир по тому, как часто предмет стоит в ${BUILDS_TOTAL} сборках. Это популярность, а не сила.`,
     runes: `Тир по тому, как часто руна стоит в ${BUILDS_TOTAL} сборках. Это популярность, а не сила.`,
@@ -28,7 +27,6 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
       <PageHeader
         title="Тир-листы"
         subtitle={subtitles[mode]}
-        meta={`данные ${DATA_DATE}`}
         actions={
           <>
             <Segmented

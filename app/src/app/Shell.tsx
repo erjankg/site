@@ -24,6 +24,7 @@ import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: 
 import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage"; // min: f9
 import { DiffPage } from "@/pages/DiffPage";
+import { CompareHost } from "@/components/compare/CompareHost";
 import { RailLabeled } from "@/nav/RailLabeled";
 import { TopNav } from "@/nav/TopNav";
 import { BackgroundArt } from "./BackgroundArt";
@@ -204,6 +205,7 @@ export function Shell() {
           </div>
         )}
         <PhoneNav active={active} go={go} />
+        <CompareHost />
       </div>
     </>
   );

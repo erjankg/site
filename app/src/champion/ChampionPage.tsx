@@ -14,6 +14,8 @@ import { WinRateValue } from "@/components/WinRateValue"; // min: Lt
 import { RoleIcon } from "@/components/RoleIcon"; // min: qa
 import { ChampAvatar } from "@/components/ChampAvatar"; // min: Ie
 import { PatchBadge } from "@/components/PatchBadge"; // min: Ir
+import { openCompare } from "@/lib/compareBus";
+import { CompareButton } from "@/components/compare/CompareHost";
 import { BackLink } from "@/components/BackLink"; // min: kc
 import { rankOption } from "@/components/rankOption"; // min: gc
 import { useLocalStorageString } from "@/hooks/useLocalStorageString"; // min: Rd
@@ -130,7 +132,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
                   href={`#champion-${e}:patches`}
                   className="mt-1 flex min-w-0 items-center gap-1.5 text-sm text-txt-2 hover:text-txt"
                 >
-                  <PatchBadge type={p.type} patch={p.patch} size={16} />
+                  <PatchBadge type={p.type} patch={p.patch} size={16} entity={{ kind: "champions", key: e }} />
                   <span className="truncate">
                     {CHANGE_TYPE_LABEL[p.type]} в {p.patch}: {p.summary_ru.replace(/^[\d.a-z]+:\s*/, "")}
                   </span>
@@ -146,6 +148,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
                 </ul>
               )}
             </div>
+            <CompareButton kind="champions" keyName={e} />
             <Button
               variant="secondary"
               size="icon"
@@ -278,7 +281,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
                 subtitle="Из официальных патчноутов Riot. История старых патчей подключится позже."
               >
                 <div className="mb-3 flex items-center gap-2">
-                  <PatchBadge type={p.type} patch={p.patch} size={20} />
+                  <PatchBadge type={p.type} patch={p.patch} size={20} entity={{ kind: "champions", key: e }} />
                   <b>{CHANGE_TYPE_LABEL[p.type]}</b>
                   <span className="text-txt-3">· последнее в {p.patch}</span>
                 </div>
@@ -291,7 +294,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
                 </ul>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   {p.details.some((B: string) => B.includes("→")) && (
-                    <Button variant="secondary" size="sm" onClick={() => m(!0)}>
+                    <Button variant="secondary" size="sm" onClick={() => openCompare({ kind: "champions", key: e }, "patch")}>
                       Сравнить до и после
                     </Button>
                   )}
