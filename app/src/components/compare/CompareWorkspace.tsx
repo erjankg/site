@@ -7,6 +7,7 @@ import type { DiffKind } from "@/lib/patchHistory";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { PatchCompare } from "./PatchCompare";
 import { ItemOnChampion, PairCompare } from "./EntityCompare";
+import { BuildDuel } from "./BuildDuel";
 import { EntIcon, FullPicker, KIND_OPTS, KIND_ONE, findEnt } from "./shared";
 import { PATCHES } from "@/lib/patchHistory";
 import { useMemo } from "react";
@@ -130,6 +131,7 @@ export function CompareWorkspace({
           {single || same ? (
             <>
               <PatchCompare key={`p${kind}${entA.key}`} kind={kind} ent={entA} onRange={(from, to) => setRange({ from, to })} />
+              {kind === "champions" && <BuildDuel key={`bd${entA.id}`} champId={entA.id} />}
               {kind === "items" && <ItemOnChampion itemKey={entA.key} from={range.from} to={range.to} />}
             </>
           ) : (
