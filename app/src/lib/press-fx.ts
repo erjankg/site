@@ -51,25 +51,25 @@ export function installPressFx(): void {
   const root = document.documentElement; // min: e
 
   // 1) Icon "zoom pop": pressing a button/link that contains [data-zoom] > * bounces the icon.
-  document.addEventListener(
-    "pointerdown",
-    (ev) => {
-      const target = (ev.target as Element | null)
-        ?.closest("button, a")
-        ?.querySelector<HTMLElement>("[data-zoom] > *");
-      if (!target || prefersReducedMotion() || !target.animate) return;
-      target.getAnimations().forEach((a) => a.cancel());
-      target.animate(
-        [
-          { transform: "scale(1)" },
-          { transform: "scale(1.12)", offset: 0.4 },
-          { transform: "scale(1)" },
-        ],
-        { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)", fill: "none" },
-      );
-    },
-    { passive: true },
-  );
+  // На телефоне пальцем скроллят список: пружинить иконку надо только по настоящему тапу (click), а не при касании.
+  const pop = (ev: Event) => {
+    const target = (ev.target as Element | null)
+      ?.closest("button, a")
+      ?.querySelector<HTMLElement>("[data-zoom] > *");
+    if (!target || prefersReducedMotion() || !target.animate) return;
+    target.getAnimations().forEach((a) => a.cancel());
+    target.animate(
+      [
+        { transform: "scale(1)" },
+        { transform: "scale(1.12)", offset: 0.4 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)", fill: "none" },
+    );
+  };
+  // мышь — сразу при нажатии, палец — только по click (после тапа, не при касании для скролла)
+  document.addEventListener("pointerdown", (ev) => ev.pointerType !== "touch" && pop(ev), { passive: true });
+  document.addEventListener("click", (ev) => (ev as PointerEvent).pointerType === "touch" && pop(ev), { passive: true });
 
   // 2) Haptics + ripple on .press elements.
   document.addEventListener(

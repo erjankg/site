@@ -9,10 +9,8 @@ import { historyOf } from "@/lib/patchHistory";
 import { openCompare, type CompareMode, type EntRef } from "@/lib/compareBus";
 import { PatchBadge } from "@/components/PatchBadge";
 import { PatchLine } from "@/components/PatchLine";
-import { SegmentedControl } from "@/components/SegmentedControl";
-import { PatchCompare } from "./PatchCompare";
-import { EntityCompare } from "./EntityCompare";
-import { EntIcon, KIND_ONE, findEnt } from "./shared";
+import { CompareWorkspace } from "./CompareWorkspace";
+import { EntIcon, findEnt } from "./shared";
 
 function useEsc(on: boolean, close: () => void) {
   useEffect(() => {
@@ -31,8 +29,8 @@ function Shell({ title, onClose, children, wide }: { title: React.ReactNode; onC
         aria-label="Окно"
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "surface pb-safe scroll-thin flex max-h-[92dvh] w-full flex-col gap-3 overflow-y-auto rounded-t-xl border border-line-strong p-4 shadow-pop sm:rounded-xl",
-          wide ? "max-w-2xl" : "max-w-md",
+          "surface pb-safe scroll-thin flex w-full flex-col gap-3 overflow-y-auto border border-line-strong p-4 shadow-pop sm:rounded-xl",
+          wide ? "h-[100dvh] max-w-4xl sm:h-auto sm:max-h-[92dvh]" : "max-h-[92dvh] max-w-md rounded-t-xl",
         )}
       >
         <div className="flex items-center gap-2">
@@ -143,24 +141,13 @@ export function CompareHost() {
             </span>
           }
         >
-          {cmp.kind !== "system" && (
-            <SegmentedControl
-              size="sm"
-              fullWidth
-              label="Что сравнивать"
-              value={cmp.mode}
-              onChange={(m) => setCmp({ ...cmp, mode: m as CompareMode })}
-              options={[
-                { value: "other", label: `С другим: ${KIND_ONE[cmp.kind]}` },
-                { value: "patch", label: "Он же: до и после" },
-              ]}
-            />
-          )}
-          {cmp.mode === "patch" || cmp.kind === "system" ? (
-            <PatchCompare key={`p${cmp.key}`} kind={cmp.kind} ent={ent} />
-          ) : (
-            <EntityCompare key={`e${cmp.key}`} kind={cmp.kind} ent={ent} />
-          )}
+          <CompareWorkspace
+            key={`${cmp.kind}${cmp.key}${cmp.mode}`}
+            kind={cmp.kind}
+            lockKind
+            presetA={cmp.key}
+            presetB={cmp.mode === "patch" ? cmp.key : null}
+          />
         </Shell>
       );
   }

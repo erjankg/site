@@ -29,6 +29,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
   const [pinned, onRowsClick] = usePinnedRow();
   const tableRef = React.useRef<HTMLDivElement>(null);
   const tipRef = React.useRef<HTMLDivElement>(null);
+  const offCell = React.useRef<HTMLElement | null>(null); // ячейка, которую только что закрыли повторным нажатием
   const lvlRef = React.useRef(lvl);
   lvlRef.current = lvl;
 
@@ -52,6 +53,12 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
       const tip = tipRef.current;
       const table = tableRef.current;
       if (!cell || !row || !tip || !table) return hideTip();
+      if (e.type === "pointermove" && cell === offCell.current) return;
+      if (e.type === "pointerdown" && cell.hasAttribute("data-tipcell")) {
+        offCell.current = cell; // повторное нажатие на то же число: окно уходит
+        return hideTip();
+      }
+      offCell.current = null;
       const col = cell.dataset.col as BaseStatKey;
       const champ = CHAMP_BASE_BY_ID[row.dataset.id!];
       if (!champ) return hideTip();
@@ -122,6 +129,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
           data-sort={sort.key}
           onPointerMove={showTip}
           onPointerLeave={(e) => {
+            offCell.current = null;
             if (e.pointerType === "mouse") hideTip();
           }}
           onPointerDown={showTip}

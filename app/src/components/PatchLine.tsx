@@ -83,11 +83,18 @@ export function DirIcon({ dir: e, className: a }: { dir: ChangeDir; className?: 
   );
 }
 
+// Цвет строки изменения: бафф — зелёный, нерф — красный, смена/реворк — синий (улучшение Claude №6)
+export const LINE_TINT: Record<ChangeDir, string> = {
+  up: "border-good bg-good/10",
+  down: "border-bad bg-bad/10",
+  flat: "border-[rgb(60_130_220)] bg-[rgb(60_130_220/0.13)]",
+};
+
 // min: R5
 export function PatchLine({ d: e }: { d: string }) {
   const a = splitChange(e);
   return (
-    <span>
+    <span className={cn("block rounded-sm border-l-[3px] py-0.5 pl-2", LINE_TINT[a.dir])}>
       {a.patch && <span className="mr-1.5 text-xs text-txt-3">{a.patch}</span>}
       {a.label && <b className="mr-1">{a.label}</b>}
       {a.before != null && (

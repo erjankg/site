@@ -7,6 +7,9 @@ import { items as ITEMS, runes as RUNES } from "@/data/catalog";
 import { patchLog } from "@/data/patch73";
 import { normalizeSearch } from "@/lib/normalizeSearch";
 import { historyOf, type DiffKind } from "@/lib/patchHistory";
+import { ROLES } from "@/data/roles";
+import { ITEM_CATEGORY_TABS } from "@/data/itemCategories";
+import { RUNE_TREES } from "@/data/runeTrees";
 import { SearchField } from "@/components/SearchField";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
@@ -136,6 +139,114 @@ export function EntPicker({
           <p className="p-3 text-sm text-txt-3">Ничего не нашлось.</p>
         )}
       </div>
+    </div>
+  );
+}
+
+// ───────── Полноэкранный выбор (по странице, без маленького окошка) ─────────
+
+export function FullPicker({
+  kind,
+  title,
+  hint,
+  exclude,
+  onPick,
+}: {
+  kind: DiffKind;
+  title: string;
+  hint?: string;
+  exclude?: string | null;
+  onPick: (key: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [f, setF] = useState<string>("all");
+  const [onlyChanged, setOnlyChanged] = useState(false);
+
+  const filters: { value: string; label: string }[] =
+    kind === "champions"
+      ? ROLES.map((r) => ({ value: r.key, label: r.label }))
+      : kind === "items"
+        ? ITEM_CATEGORY_TABS.map((c) => ({ value: c.key, label: c.label }))
+        : kind === "runes"
+          ? RUNE_TREES.map((t) => ({ value: t.key, label: t.ru }))
+          : [];
+
+  const shown = useMemo(() => {
+    const nq = normalizeSearch(query);
+    return [...ENTS[kind]]
+      .filter((x) => {
+        if (x.key === exclude) return false;
+        if (onlyChanged && entSize(kind, x) === 0) return false;
+        if (nq && !normalizeSearch(x.label).includes(nq) && !normalizeSearch(x.en).includes(nq)) return false;
+        if (f === "all") return true;
+        if (kind === "champions") return CHAMPIONS.find((c) => c.id === x.id)?.roles.includes(f) ?? false;
+        if (kind === "items") return ITEMS.find((i) => i.id === x.id)?.cat === f;
+        if (kind === "runes") return RUNES.find((r) => r.id === x.id)?.tree === f;
+        return true;
+      })
+      .sort((a, b) => a.label.localeCompare(b.label, "ru"));
+  }, [kind, query, f, onlyChanged, exclude]);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <h3 className="font-display text-lg font-bold">{title}</h3>
+        {hint && <p className="text-sm text-txt-3">{hint}</p>}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchField
+          className="min-w-0 flex-1 basis-48"
+          label="Найти"
+          placeholder="Найти по имени…"
+          value={query}
+          onValueChange={setQuery}
+          shortcut=""
+        />
+        <button
+          type="button"
+          aria-pressed={onlyChanged}
+          onClick={() => setOnlyChanged(!onlyChanged)}
+          className={cn("press h-10 rounded-md px-3 text-sm", onlyChanged ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+        >
+          Только менявшиеся
+        </button>
+      </div>
+      {filters.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {[{ value: "all", label: "Все" }, ...filters].map((o) => (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={f === o.value}
+              onClick={() => setF(o.value)}
+              className={cn("press h-9 rounded-md px-3 text-sm", f === o.value ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {shown.length ? (
+        <ul className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 sm:gap-2 lg:grid-cols-8">
+          {shown.map((x) => (
+            <li key={x.key}>
+              <button
+                type="button"
+                onClick={() => onPick(x.key)}
+                className="press relative flex w-full min-w-0 flex-col items-center gap-1 rounded-md p-1 text-center hover:bg-white/5"
+              >
+                <EntIcon kind={kind} e={x} px={52} />
+                {entSize(kind, x) > 0 && (
+                  <span aria-label="менялся" className="absolute right-1.5 top-1.5 size-2 rounded-full bg-good ring-2 ring-[rgb(10_12_15)]" />
+                )}
+                <span className="line-clamp-2 h-8 w-full text-[11px] leading-4 text-txt-2">{x.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="p-3 text-sm text-txt-3">Ничего не нашлось.</p>
+      )}
     </div>
   );
 }

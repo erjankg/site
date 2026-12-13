@@ -190,6 +190,7 @@ export function DamageCalculator() {
                 physVamp={null}
                 magicVamp={null}
                 hsp={null}
+                champ={C}
               />
             ) : (
               <ShortStats A={A} demo={!!bonus.demo} />
@@ -282,6 +283,7 @@ export function DamageCalculator() {
                   physVamp={null}
                   magicVamp={null}
                   hsp={null}
+                  champ={C}
                 />
               </Card>
             </>

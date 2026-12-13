@@ -74,6 +74,7 @@ export function StatsTab({
             magicVamp={0}
             hsp={0}
             cells
+            champ={full}
           />
         </Card>
       )}

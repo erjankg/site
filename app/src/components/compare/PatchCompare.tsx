@@ -1,9 +1,9 @@
 // Одна сущность в двух патчах: слева «ДО», справа «ПОСЛЕ», у каждого свой выбор патча (выпадающий список).
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PATCHES, changedBetween, deltaPct, dirOf, historyOf, stateLabel, valueAt, type DiffKind } from "@/lib/patchHistory";
-import { colorize, DirIcon } from "@/components/PatchLine";
+import { colorize, DirIcon, LINE_TINT } from "@/components/PatchLine";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { EntIcon, type Ent } from "./shared";
 
@@ -45,11 +45,12 @@ function PatchSelect({
   );
 }
 
-export function PatchCompare({ kind, ent }: { kind: DiffKind; ent: Ent }) {
+export function PatchCompare({ kind, ent, onRange }: { kind: DiffKind; ent: Ent; onRange?: (from: number, to: number) => void }) {
   const hist = useMemo(() => historyOf(kind, ent.key), [kind, ent.key]);
   const [from, setFrom] = useState(-1);
   const [to, setTo] = useState(NN - 1);
   const [view, setView] = useState<"net" | "chain">("net");
+  useEffect(() => onRange?.(from, to), [from, to]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const changed = useMemo(() => {
     const s = new Set<number>();
@@ -134,7 +135,7 @@ export function PatchCompare({ kind, ent }: { kind: DiffKind; ent: Ent }) {
             const p = deltaPct(b, a);
             return (
               <Fragment key={r.key}>
-                <b className="mt-1 break-words border-t border-line pt-2">{r.label}</b>
+                <b className={cn("mt-1 break-words border-l-[3px] border-t border-t-line py-1.5 pl-2", LINE_TINT[dirs[i]])}>{r.label}</b>
                 <span className="mt-1 break-words border-t border-line pt-2 text-txt-2">{colorize(b)}</span>
                 <span className="mt-1 flex gap-1 break-words border-t border-line pt-2">
                   <DirIcon dir={dirs[i]} className="mt-0.5" />
@@ -155,7 +156,7 @@ export function PatchCompare({ kind, ent }: { kind: DiffKind; ent: Ent }) {
       ) : (
         <ul className="flex flex-col gap-2">
           {rows.map((r) => (
-            <li key={r.key} className="glass-inset rounded-md px-3 py-2">
+            <li key={r.key} className={cn("glass-inset rounded-md border-l-[3px] px-3 py-2", LINE_TINT[dirOf(r.label, r.steps[0].before, r.steps[r.steps.length - 1].after)])}>
               <b className="text-sm">{r.label}</b>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm">
                 <span className="rounded-sm bg-black/10 px-1.5 py-0.5 text-txt-3">
@@ -187,7 +188,7 @@ export function PatchCompare({ kind, ent }: { kind: DiffKind; ent: Ent }) {
           <p className="caps mb-1 text-txt-3">Прочие правки без «было → стало»</p>
           <ul className="flex flex-col gap-1 text-sm text-txt-2">
             {notes.map((n, i) => (
-              <li key={i}>
+              <li key={i} className={cn("rounded-sm border-l-[3px] py-0.5 pl-2", LINE_TINT.flat)}>
                 <span className="mr-1.5 text-xs text-txt-3">{PATCHES[n.s]}</span>
                 {colorize(n.text)}
               </li>
