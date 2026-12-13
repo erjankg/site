@@ -72,6 +72,24 @@ export function applyChampion(C: CalcChampion, champKey: string, state: number):
         ab.ranks.forEach((r: any) => (r[f] = c));
         done = true;
       }
+    } else if (/^(мана|mana)$/.test(tail)) {
+      const l = leadList(v);
+      if (l && ab.mp && (l.length === ab.mp.length || l.length === 1)) {
+        ab.mp = l.length === 1 ? ab.mp.map(() => l[0]) : l;
+        done = true;
+      }
+    } else if (/^(щит|shield|хил|heal)$/.test(tail)) {
+      // Плоская часть по рангам; если в строке есть ещё скейлы (+ N% AP) — они не считаются, отмечаем «только база».
+      const kind = /щит|shield/.test(tail) ? "shield" : "heal";
+      const l = leadList(v);
+      if (l && l.length === ab.ranks.length && !/[–]/.test(v)) {
+        ab.fx = { ...(ab.fx ?? {}), [kind]: l };
+        done = true;
+        if (/[+%]/.test(v)) {
+          info.applied.push(`${row.label} ${v} (только база, скейл не считается)`);
+          continue;
+        }
+      }
     } else if (/^(bad|ad|ap)$/.test(tail)) {
       const n = num(v);
       if (n != null) {
@@ -92,7 +110,7 @@ const ITEM_STAT: [RegExp, string, ((n: number) => number)?][] = [
   [/^ah$/i, "ah"],
   [/^(броня|armor)$/i, "armor"],
   [/^(мр|mr)$/i, "mr"],
-  [/^physical vamp$/i, "ls"],
+  [/^(physical vamp|lifesteal)$/i, "ls"],
   [/^omnivamp$/i, "omni"],
   [/^(сила хила\/щитов)$/i, "hsp"],
 ];
@@ -112,6 +130,11 @@ export function applyItem(calcItem: any, en: string | undefined, state: number):
     }
     if (/^ms$/i.test(row.label) && !v.includes("%")) {
       out.s.ms = n;
+      continue;
+    }
+    if (/^armor pen$/i.test(row.label)) {
+      if (v.includes("%")) out.s.arPenPct = n / 100;
+      else out.s.arPenFlat = n;
       continue;
     }
     const hit = ITEM_STAT.find(([re]) => re.test(row.label));
