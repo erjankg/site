@@ -2,8 +2,8 @@
   "slug": "lillia",
   "name": "Lillia",
   "role": "Лес",
-  "tier": "B",
-  "patch": "7.3g",
+  "tier": "C",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,8 +299,8 @@
         ],
         "core": [
           "Liandry's Torment",
-          "Riftmaker",
-          "Rabadon's Deathcap"
+          "Rabadon's Deathcap",
+          "Riftmaker"
         ],
         "boots": [
           "Boots of Mana"
@@ -308,8 +308,8 @@
         "finalBuild": [
           "Boots of Mana",
           "Liandry's Torment",
-          "Riftmaker",
           "Rabadon's Deathcap",
+          "Riftmaker",
           "Bloodletter's Curse",
           "Boots of Mana"
         ]
@@ -320,7 +320,7 @@
     "Phase Rush",
     "Battle Zeal",
     "Cut Down",
-    "Legend: Bloodline",
+    "Legend: Haste",
     "Transcendence"
   ],
   "spells": [

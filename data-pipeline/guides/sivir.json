@@ -2,8 +2,8 @@
   "slug": "sivir",
   "name": "Sivir",
   "role": "Дракон",
-  "tier": "A",
-  "patch": "7.3g",
+  "tier": "B",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,7 +298,7 @@
           "Long Sword"
         ],
         "core": [
-          "Yun Tal Wildarrows",
+          "The Collector",
           "Navori Quickblades",
           "Lord Dominik's Regard"
         ],
@@ -306,7 +306,7 @@
           "Gluttonous Greaves"
         ],
         "finalBuild": [
-          "Yun Tal Wildarrows",
+          "The Collector",
           "Gluttonous Greaves",
           "Navori Quickblades",
           "Lord Dominik's Regard",

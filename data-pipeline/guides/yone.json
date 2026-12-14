@@ -3,7 +3,7 @@
   "name": "Yone",
   "role": "Мид",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -851,7 +851,7 @@
         ],
         "core": [
           "Blade of the Ruined King",
-          "Immortal Shieldbow",
+          "Essence Reaver",
           "Lord Dominik's Regard"
         ],
         "boots": [
@@ -860,9 +860,9 @@
         "finalBuild": [
           "Berserker's Greaves",
           "Blade of the Ruined King",
-          "Immortal Shieldbow",
+          "Essence Reaver",
           "Lord Dominik's Regard",
-          "Infinity Edge",
+          "Navori Quickblades",
           "Berserker's Greaves"
         ]
       }
@@ -877,8 +877,8 @@
         ],
         "core": [
           "Blade of the Ruined King",
-          "Immortal Shieldbow",
-          "Infinity Edge"
+          "Essence Reaver",
+          "Lord Dominik's Regard"
         ],
         "boots": [
           "Berserker's Greaves"
@@ -886,9 +886,9 @@
         "finalBuild": [
           "Berserker's Greaves",
           "Blade of the Ruined King",
-          "Immortal Shieldbow",
-          "Infinity Edge",
+          "Essence Reaver",
           "Lord Dominik's Regard",
+          "Infinity Edge",
           "Berserker's Greaves"
         ]
       }
@@ -914,7 +914,7 @@
           "Blade of the Ruined King",
           "Essence Reaver",
           "Lord Dominik's Regard",
-          "Infinity Edge",
+          "Death's Dance",
           "Berserker's Greaves"
         ]
       }

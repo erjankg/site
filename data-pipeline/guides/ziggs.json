@@ -2,8 +2,8 @@
   "slug": "ziggs",
   "name": "Ziggs",
   "role": "Мид",
-  "tier": "B",
-  "patch": "7.3g",
+  "tier": "C",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,7 +298,7 @@
           "Amplifying Tome"
         ],
         "core": [
-          "Luden's Echo",
+          "Blackfire Torch",
           "Horizon Focus",
           "Rabadon's Deathcap"
         ],
@@ -307,7 +307,7 @@
         ],
         "finalBuild": [
           "Boots of Mana",
-          "Luden's Echo",
+          "Blackfire Torch",
           "Horizon Focus",
           "Rabadon's Deathcap",
           "Cryptbloom",
@@ -317,11 +317,11 @@
     }
   ],
   "runes": [
-    "First Strike",
+    "Arcane Comet",
     "Manaflow Band",
     "Absolute Focus",
     "Gathering Storm",
-    "Bone Plating"
+    "Legend: Haste"
   ],
   "spells": [
     {

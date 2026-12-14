@@ -3,7 +3,7 @@
   "name": "Lee Sin",
   "role": "Лес",
   "tier": "S",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,19 +298,19 @@
           "Long Sword"
         ],
         "core": [
-          "Youmuu's Ghostblade",
-          "Trinity Force",
-          "Serylda's Grudge"
+          "Eclipse",
+          "Sundered Sky",
+          "Death's Dance"
         ],
         "boots": [
           "Gluttonous Greaves"
         ],
         "finalBuild": [
           "Gluttonous Greaves",
-          "Youmuu's Ghostblade",
-          "Trinity Force",
-          "Serylda's Grudge",
-          "Serpent's Fang",
+          "Eclipse",
+          "Sundered Sky",
+          "Death's Dance",
+          "Mortal Reminder",
           "Gluttonous Greaves"
         ]
       }
@@ -321,7 +321,7 @@
     "Battle Zeal",
     "Cut Down",
     "Legend: Alacrity",
-    "Absolute Focus"
+    "Sudden Impact"
   ],
   "spells": [
     {

@@ -3,7 +3,7 @@
   "name": "Norra",
   "role": "Мид",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-19",
   "matchups": [
     {
@@ -506,7 +506,7 @@
         ],
         "core": [
           "Luden's Echo",
-          "Stormsurge",
+          "Infinity Orb",
           "Rabadon's Deathcap"
         ],
         "boots": [
@@ -515,20 +515,20 @@
         "finalBuild": [
           "Boots of Mana",
           "Luden's Echo",
-          "Stormsurge",
+          "Infinity Orb",
           "Rabadon's Deathcap",
-          "Cryptbloom",
+          "Void Staff",
           "Boots of Mana"
         ]
       }
     }
   ],
   "runes": [
-    "First Strike",
-    "Sudden Impact",
-    "Tyrant",
-    "Eyeball Collector",
-    "Bone Plating"
+    "Arcane Comet",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Scorch",
+    "Legend: Haste"
   ],
   "spells": [
     {

@@ -2,8 +2,8 @@
   "slug": "nasus",
   "name": "Nasus",
   "role": "Барон",
-  "tier": "B",
-  "patch": "7.3g",
+  "tier": "A",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -513,7 +513,7 @@
     "Unshakeable",
     "Second Wind",
     "Perseverance",
-    "Transcendence"
+    "Legend: Haste"
   ],
   "spells": [
     {

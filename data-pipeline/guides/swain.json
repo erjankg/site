@@ -2,8 +2,8 @@
   "slug": "swain",
   "name": "Swain",
   "role": "Мид",
-  "tier": "C",
-  "patch": "7.3g",
+  "tier": "B",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -575,8 +575,8 @@
         ],
         "core": [
           "Malignance",
-          "Rylai's Crystal Scepter",
-          "Abyssal Mask"
+          "Liandry's Torment",
+          "Bloodletter's Curse"
         ],
         "boots": [
           "Boots of Mana"
@@ -584,9 +584,9 @@
         "finalBuild": [
           "Boots of Mana",
           "Malignance",
-          "Rylai's Crystal Scepter",
-          "Abyssal Mask",
+          "Liandry's Torment",
           "Bloodletter's Curse",
+          "Rabadon's Deathcap",
           "Boots of Mana"
         ]
       }

@@ -3,7 +3,7 @@
   "name": "Sona",
   "role": "Саппорт",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,9 +298,9 @@
           "Spectral Sickle"
         ],
         "core": [
-          "Whispering Circlet",
+          "Tear of the Goddess",
           "Echoes of Helia",
-          "Harmonic Echo"
+          "Whispering Circlet"
         ],
         "boots": [
           "Ionian Boots of Lucidity"
@@ -310,7 +310,7 @@
           "Ionian Boots of Lucidity",
           "Diadem of Songs",
           "Echoes of Helia",
-          "Harmonic Echo",
+          "Ardent Censer",
           "Ionian Boots of Lucidity"
         ]
       }

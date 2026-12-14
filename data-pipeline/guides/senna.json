@@ -3,7 +3,7 @@
   "name": "Senna",
   "role": "Саппорт",
   "tier": "A",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,7 +298,7 @@
           "Spectral Sickle"
         ],
         "core": [
-          "Statikk Shiv",
+          "Stormrazor",
           "Hexoptics C44",
           "Mortal Reminder"
         ],
@@ -308,7 +308,7 @@
         ],
         "finalBuild": [
           "Black Mist Scythe",
-          "Statikk Shiv",
+          "Stormrazor",
           "Boots of Dynamism",
           "Hexoptics C44",
           "Mortal Reminder",
@@ -337,7 +337,7 @@
           "Berserker's Greaves",
           "Hexoptics C44",
           "Mortal Reminder",
-          "Infinity Edge",
+          "Rapid Firecannon",
           "Berserker's Greaves"
         ]
       }

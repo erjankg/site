@@ -3,7 +3,7 @@
   "name": "Morgana",
   "role": "Саппорт",
   "tier": "S",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -612,7 +612,7 @@
           "Blackfire Torch",
           "Liandry's Torment",
           "Rylai's Crystal Scepter",
-          "Zhonya's Hourglass",
+          "Cryptbloom",
           "Boots of Mana"
         ]
       }

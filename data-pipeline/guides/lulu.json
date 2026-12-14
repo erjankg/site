@@ -2,8 +2,8 @@
   "slug": "lulu",
   "name": "Lulu",
   "role": "Саппорт",
-  "tier": "D",
-  "patch": "7.3g",
+  "tier": "B",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -300,7 +300,7 @@
         "core": [
           "Ardent Censer",
           "Harmonic Echo",
-          "Redemption"
+          "Knight's Vow"
         ],
         "boots": [
           "Ionian Boots of Lucidity"
@@ -310,7 +310,7 @@
           "Ardent Censer",
           "Ionian Boots of Lucidity",
           "Harmonic Echo",
-          "Redemption",
+          "Knight's Vow",
           "Ionian Boots of Lucidity"
         ]
       }

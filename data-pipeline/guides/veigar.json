@@ -3,7 +3,7 @@
   "name": "Veigar",
   "role": "Мид",
   "tier": "S",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -575,8 +575,8 @@
         ],
         "core": [
           "Stormsurge",
-          "Rabadon's Deathcap",
-          "Horizon Focus"
+          "Cryptbloom",
+          "Rabadon's Deathcap"
         ],
         "boots": [
           "Boots of Mana"
@@ -584,9 +584,9 @@
         "finalBuild": [
           "Boots of Mana",
           "Stormsurge",
-          "Rabadon's Deathcap",
-          "Horizon Focus",
           "Cryptbloom",
+          "Rabadon's Deathcap",
+          "Infinity Orb",
           "Boots of Mana"
         ]
       }
@@ -596,8 +596,8 @@
     "Electrocute",
     "Axiom Arcanist",
     "Transcendence",
-    "Nimbus Cloak",
-    "Bone Plating"
+    "Gathering Storm",
+    "Legend: Haste"
   ],
   "spells": [
     {

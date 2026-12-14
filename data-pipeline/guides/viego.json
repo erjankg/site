@@ -2,8 +2,8 @@
   "slug": "viego",
   "name": "Viego",
   "role": "Лес",
-  "tier": "D",
-  "patch": "7.3g",
+  "tier": "B",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,8 +298,8 @@
           "Long Sword"
         ],
         "core": [
+          "Essence Reaver",
           "The Collector",
-          "Infinity Edge",
           "Lord Dominik's Regard"
         ],
         "boots": [
@@ -307,10 +307,10 @@
         ],
         "finalBuild": [
           "Berserker's Greaves",
+          "Essence Reaver",
           "The Collector",
-          "Infinity Edge",
           "Lord Dominik's Regard",
-          "Immortal Shieldbow",
+          "Infinity Edge",
           "Berserker's Greaves"
         ]
       }

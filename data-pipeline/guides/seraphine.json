@@ -2,8 +2,8 @@
   "slug": "seraphine",
   "name": "Seraphine",
   "role": "Саппорт",
-  "tier": "B",
-  "patch": "7.3g",
+  "tier": "C",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,8 +298,8 @@
           "Spectral Sickle"
         ],
         "core": [
-          "Whispering Circlet",
           "Echoes of Helia",
+          "Ardent Censer",
           "Harmonic Echo"
         ],
         "boots": [
@@ -308,8 +308,8 @@
         "finalBuild": [
           "Black Mist Scythe",
           "Ionian Boots of Lucidity",
-          "Diadem of Songs",
           "Echoes of Helia",
+          "Ardent Censer",
           "Harmonic Echo",
           "Ionian Boots of Lucidity"
         ]

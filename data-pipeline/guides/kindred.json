@@ -3,7 +3,7 @@
   "name": "Kindred",
   "role": "Лес",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,8 +298,8 @@
           "Long Sword"
         ],
         "core": [
-          "Kraken Slayer",
-          "The Collector",
+          "Essence Reaver",
+          "Stormrazor",
           "Lord Dominik's Regard"
         ],
         "boots": [
@@ -307,10 +307,10 @@
         ],
         "finalBuild": [
           "Berserker's Greaves",
-          "Kraken Slayer",
-          "The Collector",
-          "Lord Dominik's Regard",
+          "Essence Reaver",
           "Stormrazor",
+          "Lord Dominik's Regard",
+          "Infinity Edge",
           "Berserker's Greaves"
         ]
       }

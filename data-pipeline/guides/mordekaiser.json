@@ -3,7 +3,7 @@
   "name": "Mordekaiser",
   "role": "Барон",
   "tier": "S+",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,27 +298,27 @@
           "Ruby Crystal"
         ],
         "core": [
-          "Liandry's Torment",
-          "Riftmaker",
-          "Hextech Rocketbelt"
-        ],
-        "boots": [
-          "Boots of Mana"
-        ],
-        "finalBuild": [
-          "Boots of Mana",
-          "Liandry's Torment",
           "Riftmaker",
           "Hextech Rocketbelt",
-          "Bloodletter's Curse",
-          "Boots of Mana"
+          "Void Staff"
+        ],
+        "boots": [
+          "Plated Steelcaps"
+        ],
+        "finalBuild": [
+          "Plated Steelcaps",
+          "Riftmaker",
+          "Hextech Rocketbelt",
+          "Void Staff",
+          "Rabadon's Deathcap",
+          "Plated Steelcaps"
         ]
       }
     }
   ],
   "runes": [
     "Conqueror",
-    "Demolish",
+    "Courage of the Colossus",
     "Second Wind",
     "Overgrowth",
     "Transcendence"

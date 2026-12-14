@@ -3,7 +3,7 @@
   "name": "Master Yi",
   "role": "Лес",
   "tier": "S",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -318,7 +318,7 @@
   ],
   "runes": [
     "Lethal Tempo",
-    "Triumph",
+    "Brutal",
     "Cut Down",
     "Legend: Alacrity",
     "Perseverance"

@@ -3,7 +3,7 @@
   "name": "Rammus",
   "role": "Лес",
   "tier": "C",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -295,7 +295,7 @@
       "default": true,
       "items": {
         "starting": [
-          "Cloth Armor"
+          "Ruby Crystal"
         ],
         "core": [
           "Thornmail",
@@ -306,8 +306,8 @@
           "Plated Steelcaps"
         ],
         "finalBuild": [
-          "Thornmail",
           "Plated Steelcaps",
+          "Thornmail",
           "Iceborn Gauntlet",
           "Amaranth's Twinguard",
           "Dawnshroud",

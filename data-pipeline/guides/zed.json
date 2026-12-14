@@ -3,7 +3,7 @@
   "name": "Zed",
   "role": "Мид",
   "tier": "C",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -574,17 +574,17 @@
           "Long Sword"
         ],
         "core": [
+          "Youmuu's Ghostblade",
           "Eclipse",
-          "Trinity Force",
           "Serylda's Grudge"
         ],
         "boots": [
           "Ionian Boots of Lucidity"
         ],
         "finalBuild": [
-          "Eclipse",
+          "Youmuu's Ghostblade",
           "Ionian Boots of Lucidity",
-          "Trinity Force",
+          "Eclipse",
           "Serylda's Grudge",
           "Spear of Shojin",
           "Ionian Boots of Lucidity"
@@ -612,7 +612,7 @@
           "Gluttonous Greaves",
           "Eclipse",
           "Serylda's Grudge",
-          "Serpent's Fang",
+          "Edge of Night",
           "Gluttonous Greaves"
         ]
       }

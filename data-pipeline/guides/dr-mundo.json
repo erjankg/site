@@ -3,7 +3,7 @@
   "name": "Dr. Mundo",
   "role": "Барон",
   "tier": "A",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -360,7 +360,7 @@
   "builds": [
     {
       "title": "Solo Build",
-      "tier": "A",
+      "tier": "B",
       "default": true,
       "items": {
         "starting": [

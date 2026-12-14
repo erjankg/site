@@ -3,7 +3,7 @@
   "name": "Sylas",
   "role": "Мид",
   "tier": "S+",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": null,
   "matchups": [],
   "counters": [
@@ -13,9 +13,35 @@
   ],
   "builds": [
     {
-      "title": "Build 1",
-      "tier": null,
+      "title": "Mid Build",
+      "tier": "A",
       "default": true,
+      "items": {
+        "starting": [
+          "Amplifying Tome"
+        ],
+        "core": [
+          "Lich Bane",
+          "Infinity Orb",
+          "Rabadon's Deathcap"
+        ],
+        "boots": [
+          "Boots of Mana"
+        ],
+        "finalBuild": [
+          "Boots of Mana",
+          "Lich Bane",
+          "Infinity Orb",
+          "Rabadon's Deathcap",
+          "Void Staff",
+          "Boots of Mana"
+        ]
+      }
+    },
+    {
+      "title": "Jungle Build",
+      "tier": "A",
+      "default": false,
       "items": {
         "starting": [
           "Amplifying Tome"
@@ -40,11 +66,11 @@
     }
   ],
   "runes": [
-    "Electrocute",
-    "Sudden Impact",
-    "Chain Assault",
-    "Eyeball Collector",
-    "Legend: Haste"
+    "Conqueror",
+    "Triumph",
+    "Last Stand",
+    "Legend: Haste",
+    "Transcendence"
   ],
   "spells": [],
   "skillOrder": [

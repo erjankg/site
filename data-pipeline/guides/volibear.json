@@ -3,7 +3,7 @@
   "name": "Volibear",
   "role": "Лес",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -567,26 +567,26 @@
   "builds": [
     {
       "title": "Jungle Build",
-      "tier": "A",
+      "tier": "B",
       "default": true,
       "items": {
         "starting": [
-          "Amplifying Tome"
+          "Ruby Crystal"
         ],
         "core": [
-          "Dusk and Dawn",
           "Heartsteel",
-          "Riftmaker"
+          "Dusk and Dawn",
+          "Warmog's Armor"
         ],
         "boots": [
           "Plated Steelcaps"
         ],
         "finalBuild": [
-          "Dusk and Dawn",
-          "Plated Steelcaps",
           "Heartsteel",
+          "Plated Steelcaps",
+          "Dusk and Dawn",
+          "Warmog's Armor",
           "Riftmaker",
-          "Amaranth's Twinguard",
           "Plated Steelcaps"
         ]
       }
@@ -612,18 +612,18 @@
           "Plated Steelcaps",
           "Dusk and Dawn",
           "Hullbreaker",
-          "Unending Despair",
+          "Riftmaker",
           "Plated Steelcaps"
         ]
       }
     }
   ],
   "runes": [
-    "Lethal Tempo",
-    "Triumph",
-    "Last Stand",
-    "Legend: Haste",
-    "Overgrowth"
+    "Grasp of the Undying",
+    "Unshakeable",
+    "Second Wind",
+    "Overgrowth",
+    "Celerity"
   ],
   "spells": [
     {

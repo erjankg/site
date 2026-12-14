@@ -3,7 +3,7 @@
   "name": "Talon",
   "role": "Лес",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -310,7 +310,7 @@
           "Youmuu's Ghostblade",
           "Serpent's Fang",
           "Serylda's Grudge",
-          "Trinity Force",
+          "Edge of Night",
           "Gluttonous Greaves"
         ]
       }

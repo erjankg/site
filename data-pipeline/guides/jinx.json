@@ -3,7 +3,7 @@
   "name": "Jinx",
   "role": "Дракон",
   "tier": "A",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,8 +298,8 @@
           "Long Sword"
         ],
         "core": [
+          "The Collector",
           "Stormrazor",
-          "Yun Tal Wildarrows",
           "Lord Dominik's Regard"
         ],
         "boots": [
@@ -307,9 +307,9 @@
           "Galeforce"
         ],
         "finalBuild": [
-          "Stormrazor",
+          "The Collector",
           "Berserker's Greaves",
-          "Yun Tal Wildarrows",
+          "Stormrazor",
           "Lord Dominik's Regard",
           "Runaan's Hurricane",
           "Berserker's Greaves - Galeforce"

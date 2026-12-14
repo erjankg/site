@@ -3,7 +3,7 @@
   "name": "Lissandra",
   "role": "Мид",
   "tier": "C",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,7 +299,7 @@
         ],
         "core": [
           "Malignance",
-          "Cryptbloom",
+          "Stormsurge",
           "Rabadon's Deathcap"
         ],
         "boots": [
@@ -308,9 +308,9 @@
         "finalBuild": [
           "Boots of Mana",
           "Malignance",
-          "Cryptbloom",
+          "Stormsurge",
           "Rabadon's Deathcap",
-          "Infinity Orb",
+          "Void Staff",
           "Boots of Mana"
         ]
       }
@@ -318,10 +318,10 @@
   ],
   "runes": [
     "Electrocute",
-    "Cheap Shot",
-    "Chain Assault",
-    "Eyeball Collector",
-    "Bone Plating"
+    "Axiom Arcanist",
+    "Transcendence",
+    "Gathering Storm",
+    "Legend: Haste"
   ],
   "spells": [
     {

@@ -3,7 +3,7 @@
   "name": "Singed",
   "role": "Барон",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -448,7 +448,7 @@
           "Liandry's Torment",
           "Dead Man's Plate",
           "Rylai's Crystal Scepter",
-          "Bloodletter's Curse",
+          "Force of Nature",
           "Boots of Mana"
         ]
       }

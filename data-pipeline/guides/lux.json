@@ -3,7 +3,7 @@
   "name": "Lux",
   "role": "Саппорт",
   "tier": "S",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -575,7 +575,7 @@
         ],
         "core": [
           "Luden's Echo",
-          "Infinity Orb",
+          "Horizon Focus",
           "Void Staff"
         ],
         "boots": [
@@ -585,7 +585,7 @@
           "Black Mist Scythe",
           "Boots of Mana",
           "Luden's Echo",
-          "Infinity Orb",
+          "Horizon Focus",
           "Void Staff",
           "Boots of Mana"
         ]

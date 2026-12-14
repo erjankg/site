@@ -3,7 +3,7 @@
   "name": "Orianna",
   "role": "Мид",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -321,7 +321,7 @@
     "Manaflow Band",
     "Transcendence",
     "Nimbus Cloak",
-    "Bone Plating"
+    "Legend: Haste"
   ],
   "spells": [
     {

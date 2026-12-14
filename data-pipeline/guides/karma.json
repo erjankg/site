@@ -3,7 +3,7 @@
   "name": "Karma",
   "role": "Саппорт",
   "tier": "C",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,9 +298,9 @@
           "Spectral Sickle"
         ],
         "core": [
+          "Echoes of Helia",
           "Ardent Censer",
-          "Harmonic Echo",
-          "Echoes of Helia"
+          "Harmonic Echo"
         ],
         "boots": [
           "Ionian Boots of Lucidity"
@@ -308,9 +308,9 @@
         "finalBuild": [
           "Black Mist Scythe",
           "Ionian Boots of Lucidity",
+          "Echoes of Helia",
           "Ardent Censer",
           "Harmonic Echo",
-          "Echoes of Helia",
           "Ionian Boots of Lucidity"
         ]
       }

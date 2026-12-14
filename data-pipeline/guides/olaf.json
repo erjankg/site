@@ -3,7 +3,7 @@
   "name": "Olaf",
   "role": "Лес",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,8 +299,8 @@
         ],
         "core": [
           "Trinity Force",
-          "Death's Dance",
-          "Force of Nature"
+          "Zeke's Convergence",
+          "Death's Dance"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -308,8 +308,8 @@
         "finalBuild": [
           "Trinity Force",
           "Plated Steelcaps",
+          "Zeke's Convergence",
           "Death's Dance",
-          "Force of Nature",
           "Sterak's Gage",
           "Plated Steelcaps"
         ]
@@ -326,7 +326,7 @@
         "core": [
           "Trinity Force",
           "Zeke's Convergence",
-          "Hullbreaker"
+          "Death's Dance"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -335,7 +335,7 @@
           "Plated Steelcaps",
           "Trinity Force",
           "Zeke's Convergence",
-          "Hullbreaker",
+          "Death's Dance",
           "Sterak's Gage",
           "Plated Steelcaps"
         ]

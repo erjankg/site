@@ -3,7 +3,7 @@
   "name": "Maokai",
   "role": "Саппорт",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,7 +298,7 @@
           "Relic Shield"
         ],
         "core": [
-          "Radiant Virtue",
+          "Warmog's Armor",
           "Thornmail",
           "Force of Nature"
         ],
@@ -308,7 +308,7 @@
         "finalBuild": [
           "Bulwark of the Mountain",
           "Plated Steelcaps",
-          "Radiant Virtue",
+          "Warmog's Armor",
           "Thornmail",
           "Force of Nature",
           "Plated Steelcaps"

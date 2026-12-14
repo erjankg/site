@@ -3,7 +3,7 @@
   "name": "Miss Fortune",
   "role": "Дракон",
   "tier": "S",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,7 +299,7 @@
         ],
         "core": [
           "The Collector",
-          "Stormrazor",
+          "Essence Reaver",
           "Lord Dominik's Regard"
         ],
         "boots": [
@@ -308,7 +308,7 @@
         "finalBuild": [
           "The Collector",
           "Boots of Dynamism",
-          "Stormrazor",
+          "Essence Reaver",
           "Lord Dominik's Regard",
           "Infinity Edge",
           "Boots of Dynamism"

@@ -3,7 +3,7 @@
   "name": "Rell",
   "role": "Саппорт",
   "tier": "C",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,8 +298,8 @@
           "Relic Shield"
         ],
         "core": [
-          "Warmog's Armor",
           "Radiant Virtue",
+          "Warmog's Armor",
           "Thornmail"
         ],
         "boots": [
@@ -308,8 +308,8 @@
         "finalBuild": [
           "Bulwark of the Mountain",
           "Plated Steelcaps",
-          "Warmog's Armor",
           "Radiant Virtue",
+          "Warmog's Armor",
           "Thornmail",
           "Plated Steelcaps"
         ]

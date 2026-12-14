@@ -3,7 +3,7 @@
   "name": "Mel",
   "role": "Мид",
   "tier": "A",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -367,19 +367,19 @@
           "Amplifying Tome"
         ],
         "core": [
-          "Luden's Echo",
-          "Infinity Orb",
-          "Rabadon's Deathcap"
+          "Blackfire Torch",
+          "Liandry's Torment",
+          "Infinity Orb"
         ],
         "boots": [
           "Boots of Mana"
         ],
         "finalBuild": [
           "Boots of Mana",
-          "Luden's Echo",
+          "Blackfire Torch",
+          "Liandry's Torment",
           "Infinity Orb",
-          "Rabadon's Deathcap",
-          "Cryptbloom",
+          "Void Staff",
           "Boots of Mana"
         ]
       }
@@ -389,8 +389,8 @@
     "Arcane Comet",
     "Manaflow Band",
     "Transcendence",
-    "Nimbus Cloak",
-    "Bone Plating"
+    "Scorch",
+    "Legend: Haste"
   ],
   "spells": [
     {

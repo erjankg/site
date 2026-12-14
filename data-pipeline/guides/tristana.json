@@ -2,8 +2,8 @@
   "slug": "tristana",
   "name": "Tristana",
   "role": "Дракон",
-  "tier": "B",
-  "patch": "7.3g",
+  "tier": "A",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -436,19 +436,19 @@
           "Long Sword"
         ],
         "core": [
+          "Stormrazor",
           "Yun Tal Wildarrows",
-          "Infinity Edge",
           "Lord Dominik's Regard"
         ],
         "boots": [
           "Berserker's Greaves"
         ],
         "finalBuild": [
-          "Yun Tal Wildarrows",
+          "Stormrazor",
           "Berserker's Greaves",
-          "Infinity Edge",
+          "Yun Tal Wildarrows",
           "Lord Dominik's Regard",
-          "Navori Quickblades",
+          "Infinity Edge",
           "Berserker's Greaves"
         ]
       }

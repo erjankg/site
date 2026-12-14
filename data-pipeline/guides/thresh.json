@@ -3,7 +3,7 @@
   "name": "Thresh",
   "role": "Саппорт",
   "tier": "S+",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,8 +299,8 @@
         ],
         "core": [
           "Warmog's Armor",
-          "Force of Nature",
-          "Thornmail"
+          "Radiant Virtue",
+          "Force of Nature"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -309,8 +309,8 @@
           "Bulwark of the Mountain",
           "Plated Steelcaps",
           "Warmog's Armor",
+          "Radiant Virtue",
           "Force of Nature",
-          "Thornmail",
           "Plated Steelcaps"
         ]
       }

@@ -2,8 +2,8 @@
   "slug": "syndra",
   "name": "Syndra",
   "role": "Мид",
-  "tier": "A",
-  "patch": "7.3g",
+  "tier": "S",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -310,7 +310,7 @@
           "Stormsurge",
           "Infinity Orb",
           "Rabadon's Deathcap",
-          "Cryptbloom",
+          "Void Staff",
           "Boots of Mana"
         ]
       }
@@ -319,7 +319,7 @@
   "runes": [
     "Electrocute",
     "Hextech Flashtraption",
-    "Absolute Focus",
+    "Transcendence",
     "Scorch",
     "Legend: Haste"
   ],

@@ -3,7 +3,7 @@
   "name": "Viktor",
   "role": "Мид",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,18 +298,18 @@
           "Amplifying Tome"
         ],
         "core": [
-          "Luden's Echo",
-          "Rabadon's Deathcap",
-          "Infinity Orb"
+          "Stormsurge",
+          "Lich Bane",
+          "Rabadon's Deathcap"
         ],
         "boots": [
           "Boots of Mana"
         ],
         "finalBuild": [
           "Boots of Mana",
-          "Luden's Echo",
+          "Stormsurge",
+          "Lich Bane",
           "Rabadon's Deathcap",
-          "Infinity Orb",
           "Void Staff",
           "Boots of Mana"
         ]

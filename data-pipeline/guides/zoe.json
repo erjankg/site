@@ -3,7 +3,7 @@
   "name": "Zoe",
   "role": "Мид",
   "tier": "A",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -300,7 +300,7 @@
         "core": [
           "Lich Bane",
           "Rabadon's Deathcap",
-          "Infinity Orb"
+          "Cryptbloom"
         ],
         "boots": [
           "Boots of Mana"
@@ -309,8 +309,8 @@
           "Boots of Mana",
           "Lich Bane",
           "Rabadon's Deathcap",
-          "Infinity Orb",
           "Cryptbloom",
+          "Infinity Orb",
           "Boots of Mana"
         ]
       }

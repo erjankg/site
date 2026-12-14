@@ -3,7 +3,7 @@
   "name": "Rumble",
   "role": "Барон",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,8 +299,8 @@
         ],
         "core": [
           "Liandry's Torment",
-          "Hextech Rocketbelt",
-          "Bloodletter's Curse"
+          "Stormsurge",
+          "Infinity Orb"
         ],
         "boots": [
           "Boots of Mana"
@@ -308,9 +308,9 @@
         "finalBuild": [
           "Boots of Mana",
           "Liandry's Torment",
-          "Hextech Rocketbelt",
-          "Bloodletter's Curse",
-          "Riftmaker",
+          "Stormsurge",
+          "Infinity Orb",
+          "Void Staff",
           "Boots of Mana"
         ]
       }
@@ -318,10 +318,10 @@
   ],
   "runes": [
     "Phase Rush",
-    "Battle Zeal",
-    "Cut Down",
-    "Legend: Haste",
-    "Nimbus Cloak"
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
   ],
   "spells": [
     {

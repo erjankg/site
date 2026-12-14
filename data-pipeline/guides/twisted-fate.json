@@ -2,8 +2,8 @@
   "slug": "twisted-fate",
   "name": "Twisted Fate",
   "role": "Мид",
-  "tier": "C",
-  "patch": "7.3g",
+  "tier": "D",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,8 +298,8 @@
           "Amplifying Tome"
         ],
         "core": [
-          "Lich Bane",
           "Nashor's Tooth",
+          "Lich Bane",
           "Rabadon's Deathcap"
         ],
         "boots": [
@@ -307,8 +307,8 @@
         ],
         "finalBuild": [
           "Boots of Mana",
-          "Lich Bane",
           "Nashor's Tooth",
+          "Lich Bane",
           "Rabadon's Deathcap",
           "Void Staff",
           "Boots of Mana"

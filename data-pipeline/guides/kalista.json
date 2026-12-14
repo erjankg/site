@@ -3,7 +3,7 @@
   "name": "Kalista",
   "role": "Дракон",
   "tier": "A",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -436,8 +436,8 @@
           "Long Sword"
         ],
         "core": [
-          "Blade of the Ruined King",
           "Guinsoo's Rageblade",
+          "Blade of the Ruined King",
           "Runaan's Hurricane"
         ],
         "boots": [
@@ -445,8 +445,8 @@
         ],
         "finalBuild": [
           "Berserker's Greaves",
-          "Blade of the Ruined King",
           "Guinsoo's Rageblade",
+          "Blade of the Ruined King",
           "Runaan's Hurricane",
           "Terminus",
           "Berserker's Greaves"
@@ -458,7 +458,7 @@
     "Lethal Tempo",
     "Brutal",
     "Cut Down",
-    "Legend: Alacrity",
+    "Legend: Bloodline",
     "Bone Plating"
   ],
   "spells": [

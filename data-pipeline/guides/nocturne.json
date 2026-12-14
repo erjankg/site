@@ -3,7 +3,7 @@
   "name": "Nocturne",
   "role": "Лес",
   "tier": "S+",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -299,8 +299,8 @@
         ],
         "core": [
           "Duskblade of Draktharr",
-          "Serpent's Fang",
-          "Serylda's Grudge"
+          "The Collector",
+          "Lord Dominik's Regard"
         ],
         "boots": [
           "Boots of Dynamism",
@@ -309,9 +309,9 @@
         "finalBuild": [
           "Boots of Dynamism",
           "Duskblade of Draktharr",
-          "Serpent's Fang",
-          "Serylda's Grudge",
-          "Eclipse",
+          "The Collector",
+          "Lord Dominik's Regard",
+          "Fiendhunter Bolts",
           "Boots of Dynamism - Stridebreaker"
         ]
       }

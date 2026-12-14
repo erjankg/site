@@ -2,8 +2,8 @@
   "slug": "akali",
   "name": "Akali",
   "role": "Мид",
-  "tier": "B",
-  "patch": "7.3g",
+  "tier": "C",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -317,7 +317,7 @@
     },
     {
       "title": "Solo Build",
-      "tier": "B",
+      "tier": "A",
       "default": false,
       "items": {
         "starting": [

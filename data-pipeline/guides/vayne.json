@@ -3,7 +3,7 @@
   "name": "Vayne",
   "role": "Дракон",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -459,7 +459,7 @@
         "core": [
           "Kraken Slayer",
           "Guinsoo's Rageblade",
-          "Terminus"
+          "Blade of the Ruined King"
         ],
         "boots": [
           "Berserker's Greaves"
@@ -468,8 +468,8 @@
           "Kraken Slayer",
           "Berserker's Greaves",
           "Guinsoo's Rageblade",
-          "Terminus",
           "Blade of the Ruined King",
+          "Terminus",
           "Berserker's Greaves"
         ]
       }
@@ -483,19 +483,19 @@
           "Long Sword"
         ],
         "core": [
-          "Stormrazor",
-          "Yun Tal Wildarrows",
-          "Lord Dominik's Regard"
+          "Kraken Slayer",
+          "Guinsoo's Rageblade",
+          "Blade of the Ruined King"
         ],
         "boots": [
           "Berserker's Greaves"
         ],
         "finalBuild": [
-          "Stormrazor",
+          "Kraken Slayer",
           "Berserker's Greaves",
-          "Yun Tal Wildarrows",
-          "Lord Dominik's Regard",
-          "Infinity Edge",
+          "Guinsoo's Rageblade",
+          "Blade of the Ruined King",
+          "Terminus",
           "Berserker's Greaves"
         ]
       }
@@ -550,18 +550,18 @@
       "ability": "Tumble",
       "levels": [
         1,
-        4,
-        6,
-        7
+        8,
+        10,
+        11
       ]
     },
     {
       "ability": "Silver Bolts",
       "levels": [
         2,
-        8,
-        10,
-        11
+        4,
+        6,
+        7
       ]
     },
     {

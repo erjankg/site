@@ -3,7 +3,7 @@
   "name": "Yuumi",
   "role": "Саппорт",
   "tier": "B",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -298,19 +298,19 @@
           "Spectral Sickle"
         ],
         "core": [
+          "Tear of the Goddess",
           "Ardent Censer",
-          "Harmonic Echo",
-          "Redemption"
+          "Whispering Circlet"
         ],
         "boots": [
           "Ionian Boots of Lucidity"
         ],
         "finalBuild": [
           "Black Mist Scythe",
+          "Diadem of Songs",
           "Ardent Censer",
-          "Harmonic Echo",
           "Ionian Boots of Lucidity",
-          "Redemption",
+          "Harmonic Echo",
           "Ionian Boots of Lucidity"
         ]
       }

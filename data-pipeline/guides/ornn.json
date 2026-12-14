@@ -3,7 +3,7 @@
   "name": "Ornn",
   "role": "Барон",
   "tier": "D",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "dataDate": "2026-04-20",
   "matchups": [
     {
@@ -533,7 +533,7 @@
         "core": [
           "Warmog's Armor",
           "Radiant Virtue",
-          "Knight's Vow"
+          "Dawnshroud"
         ],
         "boots": [
           "Plated Steelcaps"
@@ -543,7 +543,7 @@
           "Plated Steelcaps",
           "Warmog's Armor",
           "Radiant Virtue",
-          "Knight's Vow",
+          "Dawnshroud",
           "Plated Steelcaps"
         ]
       }
@@ -554,7 +554,7 @@
     "Demolish",
     "Second Wind",
     "Overgrowth",
-    "Legend: Haste"
+    "Transcendence"
   ],
   "spells": [
     {
