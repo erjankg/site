@@ -5,7 +5,6 @@ import { Panel } from "@/components/Panel";
 import { MineBadge } from "@/components/MineBadge";
 import { CompareWorkspace } from "@/components/compare/CompareWorkspace";
 import { KIND_OPTS } from "@/components/compare/shared";
-import { PATCHES } from "@/lib/patchHistory";
 import type { DiffKind } from "@/lib/patchHistory";
 
 export function DiffPage() {
@@ -21,7 +20,7 @@ export function DiffPage() {
             Сравнение <MineBadge n={6} />
           </span>
         }
-        subtitle={`Выбери первого, потом второго. Выберешь того же: сравню его версии по патчам ${PATCHES[0]}–${PATCHES[PATCHES.length - 1]}.`}
+        subtitle="Сборки одного чемпиона рядом, чемпион или предмет до и после патча, базовые статы двух чемпионов."
       />
       <Panel>
         <CompareWorkspace kind={k} />
