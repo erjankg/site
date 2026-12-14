@@ -42,14 +42,14 @@ function Slot({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "press glass-inset flex min-w-0 items-center gap-3 rounded-lg p-2.5 text-left",
+        "press glass-inset flex min-w-0 items-center gap-2 rounded-lg p-1.5 text-left",
         active && "ring-2 ring-txt",
       )}
     >
       {ent ? (
-        <EntIcon kind={kind} e={ent} px={44} />
+        <EntIcon kind={kind} e={ent} px={32} />
       ) : (
-        <span className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-line-strong text-xl text-txt-3">?</span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full border border-dashed border-line-strong text-xl text-txt-3">?</span>
       )}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="caps text-txt-3">{tag}</span>
@@ -84,7 +84,6 @@ export function CompareWorkspace({
   const kind: DiffKind = mode === "item" ? itemKind : "champions";
   const entA = a ? findEnt(kind, a) : null;
   const entB = b ? findEnt("champions", b) : null;
-  const info = MODES.find((m) => m.value === mode)!;
 
   const changeMode = (m: Mode) => {
     const toChamp = m !== "item";
@@ -108,7 +107,7 @@ export function CompareWorkspace({
   const ready = useMemo(() => !!entA && (mode !== "vs" || !!entB), [entA, entB, mode]);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4" role="radiogroup" aria-label="Что сравнивать">
         {MODES.map((m) => (
           <button
@@ -117,13 +116,12 @@ export function CompareWorkspace({
             role="radio"
             aria-checked={mode === m.value}
             onClick={() => changeMode(m.value)}
-            className={cn("press min-h-11 rounded-md px-2 py-1.5 text-sm font-semibold leading-tight", mode === m.value ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+            className={cn("press min-h-10 rounded-md px-2 py-1 text-sm font-semibold leading-tight", mode === m.value ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
           >
             {m.label}
           </button>
         ))}
       </div>
-      <p className="-mt-2 text-xs text-txt-3">{info.hint}</p>
 
       {mode === "item" && (
         <SegmentedControl

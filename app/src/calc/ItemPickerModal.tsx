@@ -27,7 +27,7 @@ import { GameIcon } from "@/components/GameIcon"; // min: be
 import { itemPrice, itemStats } from "./calcCatalog"; // min: Pc, S9
 
 // min: P9
-const SHOP_CATEGORIES = [
+export const SHOP_CATEGORIES = [
   { key: "warrior", ru: "Воин" },
   { key: "assassin", ru: "Убийца" },
   { key: "marksman", ru: "Стрелок" },
@@ -56,7 +56,7 @@ function shopCategory(e: any) {
 }
 
 // min: B9
-const SHOP_ITEMS = ITEMS.map((e: any) => ({ it: e, cat: shopCategory(e), price: itemPrice(e), active: !!e.act || e.cat === "Чары" }));
+export const SHOP_ITEMS = ITEMS.map((e: any) => ({ it: e, cat: shopCategory(e), price: itemPrice(e), active: !!e.act || e.cat === "Чары" }));
 
 export function ItemPickerModal({
   value,

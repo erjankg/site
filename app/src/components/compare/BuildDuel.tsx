@@ -1,13 +1,13 @@
 // Сборка против сборки одного чемпиона: у каждой стороны свой патч, предметы и ключевая руна.
 // Считает тем же движком, что калькулятор: урон каждого умения по цели, КД, щит, лечение, мана, общий урон и время убийства.
 import { useMemo, useState } from "react";
-import { Copy, X, Plus } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CALC_BY_ID, CALC_ITEM_BY_IMG, fmt } from "@/calc/calcData";
 import { CALC } from "@/calc/calcData";
 import { itemsById } from "@/data/catalog";
 import { recommendedBuild } from "@/calc/buildPresets";
-import { ItemPickerModal } from "@/calc/ItemPickerModal";
+import { BuildSheet } from "./BuildSheet";
 import {
   abilityDamage,
   abilityUnlocked,
@@ -20,14 +20,15 @@ import {
 import { applyChampion, applyItem } from "@/lib/patchApply";
 import { PATCHES, stateLabel } from "@/lib/patchHistory";
 import { GameIcon } from "@/components/GameIcon";
+import { itemsById as ITEMS_BY_ID } from "@/data/catalog";
 
 interface Side {
   patch: number;
   items: (string | null)[];
   ks: string; // ключ KEYSTONES или ""
+  buffs: string[];
 }
 
-const SLOT_NAMES = ["Ботинки", "1", "2", "3", "4", "5", "Актив"];
 const NN = PATCHES.length;
 
 function compute(champId: string, side: Side, lvl: number, T: any) {
@@ -79,15 +80,15 @@ const COLS = ["A", "B", "C"];
 export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champId: string; preset?: "builds" | "patch"; fixedPatches?: [number, number] }) {
   const C0 = CALC_BY_ID[champId];
   const [lvl, setLvl] = useState(11);
-  const [dummy, setDummy] = useState("fighter");
+  const dummy = "fighter";
   const base = useMemo(() => recommendedBuild(champId), [champId]);
   const lock = preset === "patch"; // одна сборка, отличаются только патчи
   const [raw, setSides] = useState<Side[]>(
     lock
-      ? [{ patch: -1, items: base, ks: "" }, { patch: NN - 1, items: base, ks: "" }]
-      : [{ patch: NN - 1, items: base, ks: "" }, { patch: NN - 1, items: base, ks: "" }],
+      ? [{ patch: -1, items: base, ks: "", buffs: [] }, { patch: NN - 1, items: base, ks: "", buffs: [] }]
+      : [{ patch: NN - 1, items: base, ks: "", buffs: [] }, { patch: NN - 1, items: base, ks: "", buffs: [] }],
   );
-  const [slot, setSlot] = useState<{ side: number; i: number } | null>(null);
+  const [edit, setEdit] = useState<number | null>(null);
   const sides = useMemo(() => (fixedPatches ? raw.map((x, i) => ({ ...x, patch: fixedPatches[i] ?? x.patch })) : raw), [raw, fixedPatches]);
 
   const T = useMemo(() => {
@@ -153,112 +154,67 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
     },
   ];
 
-  const gridCols = { gridTemplateColumns: `minmax(120px,1.3fr) repeat(${res.length}, minmax(0,1fr))` };
-  const buildEditor = (i: number) => (
-    <>
-      <div className="grid grid-cols-4 gap-1">
-        {sides[i].items.map((id, k) => (
-          <button
-            key={k}
-            type="button"
-            title={SLOT_NAMES[k]}
-            onClick={() => setSlot({ side: i, i: k })}
-            className="press glass-ctl grid aspect-square place-items-center overflow-hidden rounded-md"
-          >
-            {id && itemsById[id] ? <GameIcon kind="items" name={itemsById[id].en} size={36} /> : <span className="text-[10px] text-txt-3">{SLOT_NAMES[k]}</span>}
-          </button>
-        ))}
-      </div>
-      <label className="flex flex-col gap-1">
-        <span className="text-xs text-txt-3">Ключевая руна</span>
-        <select
-          value={sides[i].ks}
-          onChange={(e) => set(i, { ks: e.target.value })}
-          className="glass-ctl h-9 w-full min-w-0 rounded-md border border-line-strong bg-transparent px-2 text-sm text-txt"
-        >
-          <option value="" className="bg-[#14171c] text-white">без руны</option>
-          {Object.entries(CALC.KEYSTONES).map(([k, v]: [string, any]) => (
-            <option key={k} value={k} className="bg-[#14171c] text-white">{v.n}</option>
-          ))}
-        </select>
-      </label>
-    </>
+  const n = res.length;
+  const gridCols = { gridTemplateColumns: `minmax(0,1.15fr) repeat(${n}, minmax(0,1fr))` };
+  const colName = (i: number) => (lock ? (i === 0 ? "До" : "После") : COLS[i]);
+  const miniBuild = (i: number) => (
+    <div className="grid grid-cols-4 gap-1">
+      {sides[i].items.map((id, k) => (
+        <span key={k} className="grid aspect-square place-items-center overflow-hidden rounded bg-white/5">
+          {id && ITEMS_BY_ID[id] ? <GameIcon kind="items" name={ITEMS_BY_ID[id].en} size={26} /> : null}
+        </span>
+      ))}
+      <span className="grid aspect-square place-items-center overflow-hidden rounded-full bg-white/5 text-[9px] text-txt-3">
+        {sides[i].ks && CALC.KEYSTONES[sides[i].ks] ? CALC.KEYSTONES[sides[i].ks].n.slice(0, 3) : "—"}
+      </span>
+    </div>
   );
-
-  const patchSelect = (i: number) => (
-    <label className="flex flex-col gap-1">
-      <span className="text-xs text-txt-3">Патч</span>
-      <select
-        value={sides[i].patch}
-        onChange={(e) => set(i, { patch: Number(e.target.value) })}
-        className="glass-ctl h-10 w-full min-w-0 rounded-md border border-line-strong bg-transparent px-2 text-base text-txt"
-      >
-        {Array.from({ length: NN + 1 }, (_, k) => k - 1).map((v) => (
-          <option key={v} value={v} className="bg-[#14171c] text-white">{stateLabel(v)}</option>
-        ))}
-      </select>
-    </label>
-  );
-
-  function sd0(i: number) {
-    return sides[i].patch;
-  }
   const skipped = [...new Set(res.flatMap((r) => r.info.skipped))];
+  const addCol = () => setSides((a) => [...a, { ...a[a.length - 1], items: [...a[a.length - 1].items] }]);
+  const cur = edit !== null ? sides[Math.min(edit, n - 1)] : null;
   return (
-    <section className="flex flex-col gap-3">
-      {lock && (
-        <div className="glass-inset flex flex-col gap-2 rounded-lg p-2.5">
-          <span className="caps text-txt-3">Одна сборка для обоих патчей</span>
-          {buildEditor(0)}
-        </div>
-      )}
-      <div className="scroll-thin flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 md:overflow-visible">
-        {sides.map((_, i) => (
-          <div key={i} className="glass-inset flex min-w-0 shrink-0 basis-[85%] snap-start flex-col gap-2 rounded-lg p-2.5 md:flex-1 md:basis-0">
-            <div className="flex items-center justify-between">
-              <span className="caps text-txt-3">Колонка {COLS[i]}</span>
-              <span className="flex gap-1">
-                {sides.length < 3 && (
-                  <button type="button" aria-label="Копировать колонку" onClick={() => setSides((a) => [...a, { ...a[i], items: [...a[i].items] }])} className="press glass-ctl grid size-8 place-items-center rounded-md">
-                    <Copy className="size-4" />
-                  </button>
-                )}
-                {sides.length > 2 && (
-                  <button type="button" aria-label="Убрать колонку" onClick={() => setSides((a) => a.filter((_, j) => j !== i))} className="press glass-ctl grid size-8 place-items-center rounded-md">
-                    <X className="size-4" />
-                  </button>
-                )}
+    <section className="flex flex-col gap-2.5">
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${lock ? 1 : n}, minmax(0,1fr))` }}>
+        {(lock ? [0] : sides.map((_, i) => i)).map((i) => (
+          <div key={i} className="glass-inset flex min-w-0 flex-col gap-1.5 rounded-lg p-2">
+            <button type="button" onClick={() => setEdit(i)} className="press flex min-w-0 flex-col gap-1.5 text-left" aria-label={`Изменить сборку ${colName(i)}`}>
+              <span className="flex items-center justify-between gap-1">
+                <b className="caps text-txt-2">{lock ? "Сборка" : COLS[i]}</b>
+                <Pencil className="size-3.5 text-txt-3" />
               </span>
-            </div>
-            {fixedPatches ? <p className="text-sm font-semibold">{stateLabel(sd0(i))}</p> : patchSelect(i)}
-            {!lock && buildEditor(i)}
+              <div className={lock ? "max-w-[220px]" : undefined}>{miniBuild(i)}</div>
+            </button>
+            {!lock && (
+              <select
+                aria-label={`Патч, колонка ${COLS[i]}`}
+                value={sides[i].patch}
+                onChange={(e) => set(i, { patch: Number(e.target.value) })}
+                className="glass-ctl h-8 w-full min-w-0 rounded-md border border-line-strong bg-transparent px-1 text-sm text-txt"
+              >
+                {Array.from({ length: NN + 1 }, (_, k) => k - 1).map((v) => (
+                  <option key={v} value={v} className="bg-[#14171c] text-white">{stateLabel(v)}</option>
+                ))}
+              </select>
+            )}
           </div>
         ))}
-        {sides.length < 3 && (
-          <button type="button" onClick={() => setSides((a) => [...a, { ...a[a.length - 1], items: [...a[a.length - 1].items] }])} className="press glass-ctl hidden shrink-0 place-items-center rounded-lg px-4 text-sm text-txt-2 md:grid">
-            <Plus className="mb-1 size-5" /> Колонка
+      </div>
+      <div className="flex items-center gap-3">
+        <span className="caps w-16 shrink-0 text-txt-3">Ур. {lvl}</span>
+        <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Уровень" />
+        {!lock && n < 3 && (
+          <button type="button" onClick={addCol} className="press glass-ctl flex h-9 shrink-0 items-center gap-1 rounded-md px-2 text-sm text-txt-2">
+            <Plus className="size-4" /> колонка
           </button>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="flex min-w-0 flex-1 basis-48 items-center gap-3 text-sm">
-          <span className="caps w-20 shrink-0 text-txt-3">Уровень {lvl}</span>
-          <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Уровень" />
-        </label>
-        <div className="flex gap-1" role="radiogroup" aria-label="Цель">
-          {Object.entries(CALC.DUMMY).map(([k, d]: [string, any]) => (
-            <button key={k} type="button" role="radio" aria-checked={dummy === k} onClick={() => setDummy(k)} className={cn("press h-9 rounded-md px-3 text-sm", dummy === k ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}>
-              {d.n}
-            </button>
-          ))}
-        </div>
-      </div>
 
-      <div className="sticky top-0 z-10 grid items-center gap-x-2 border-b border-line bg-[#0b0e12]/80 py-1.5 backdrop-blur" style={gridCols}>
-        <span className="caps text-txt-3">Результат</span>
-        {sides.map((_, i) => (
-          <span key={i} className="tnum truncate text-right text-xs font-semibold text-txt-2">
-            {COLS[i]} · {stateLabel(sides[i].patch)}
+      <div className="sticky top-0 z-10 grid items-center gap-x-2 border-b border-line bg-[#0b0e12]/85 py-1.5 backdrop-blur" style={gridCols}>
+        <span />
+        {sides.map((s, i) => (
+          <span key={i} className="min-w-0 text-right">
+            <b className="block truncate text-sm">{colName(i)}</b>
+            <span className="block truncate text-[11px] text-txt-3">{stateLabel(s.patch)}</span>
           </span>
         ))}
       </div>
@@ -266,8 +222,8 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
         (sec) =>
           sec.rows.some((r) => res.some((x) => r.get(x))) && (
             <div key={sec.title}>
-              <p className="caps mb-1 text-txt-3">{sec.title}</p>
-              <div className="grid items-center gap-x-2 text-base" style={gridCols}>
+              <p className="caps mb-0.5 mt-1 text-txt-3">{sec.title}</p>
+              <div className="grid items-start gap-x-2" style={gridCols}>
                 {sec.rows
                   .filter((r) => res.some((x) => r.get(x)))
                   .map((r) => {
@@ -282,13 +238,14 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
                           const d = v - vals[0];
                           const good = r.lower ? d < 0 : d > 0;
                           return (
-                            <span key={i} className={cn("tnum border-t border-line py-2 text-right", unique && Math.abs(v - best) < 0.05 ? "font-bold text-good" : "text-txt-2")}>
+                            <span key={i} className={cn("tnum border-t border-line py-1.5 text-right text-lg leading-tight", unique && Math.abs(v - best) < 0.05 ? "font-bold text-good" : "text-txt")}>
                               {f(v)}
-                              {i > 0 && Math.abs(d) >= 0.05 && (
-                                <span className={cn("ml-1 text-[11px] font-semibold", r.neutral ? "text-txt-3" : good ? "text-good" : "text-bad")}>
-                                  {d > 0 ? "▲" : "▼"}
-                                  {f(Math.abs(d))}
+                              {i > 0 && Math.abs(d) >= 0.05 ? (
+                                <span className={cn("block text-[11px] font-semibold", r.neutral ? "text-txt-3" : good ? "text-good" : "text-bad")}>
+                                  {d > 0 ? "▲" : "▼"} {f(Math.abs(d))}
                                 </span>
+                              ) : (
+                                <span className="block text-[11px]">&nbsp;</span>
                               )}
                             </span>
                           );
@@ -301,34 +258,30 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
           ),
       )}
 
-      <p className="text-xs text-txt-3">
-        Цель: {T.name} (приблизительные цифры), урон по одной цели. Зелёным выделено лучшее значение, стрелка показывает разницу с колонкой A (для КД, маны и времени убийства лучше меньше).
-        ЭХП со щитами умений считает только щиты, которые есть в данных. Щит и лечение показаны, только если они есть в данных умения.
-      </p>
+      <p className="text-xs text-txt-3">Цифры приблизительные (одна цель, боец). Зелёное лучше, ▲▼ разница с первой колонкой.</p>
       {res.some((r) => r.info.applied.length || r.itemInfo.length) && (
         <details className="glass-inset rounded-md px-3 py-2 text-xs text-txt-2">
           <summary className="cursor-pointer font-semibold text-txt">Что применено из патчей</summary>
           {res.map((r, i) => (
             <p key={i} className="mt-1">
-              {COLS[i]} ({stateLabel(sides[i].patch)}): {r.info.applied.join("; ") || "—"}
+              {colName(i)} ({stateLabel(sides[i].patch)}): {r.info.applied.join("; ") || "—"}
               {r.itemInfo.length ? `. Предметы: ${r.itemInfo.join(", ")}` : ""}
             </p>
           ))}
-          {skipped.length > 0 && <p className="mt-1 text-txt-3">Не применено автоматически (формат не разобран, в расчёте не участвует): {skipped.join("; ")}</p>}
+          {skipped.length > 0 && <p className="mt-1 text-txt-3">Не применено автоматически (в расчёте не участвует): {skipped.join("; ")}</p>}
         </details>
       )}
 
-      {slot && (
-        <ItemPickerModal
-          title={`Слот: ${SLOT_NAMES[slot.i]}`}
-          slotHint={slot.i === 0 ? "boots" : undefined}
-          value={sides[slot.side].items[slot.i]}
-          onClose={() => setSlot(null)}
-          onPick={(id) => {
-            const items = sides[slot.side].items.map((x, k) => (k === slot.i ? id : x));
-            set(slot.side, { items });
-            setSlot(null);
-          }}
+      {edit !== null && cur && (
+        <BuildSheet
+          title={lock ? "Сборка" : `Сборка ${COLS[Math.min(edit, n - 1)]}`}
+          items={cur.items}
+          ks={cur.ks}
+          buffs={cur.buffs}
+          onChange={(p) => set(Math.min(edit, n - 1), p)}
+          onClose={() => setEdit(null)}
+          onCopy={!lock && n < 3 ? () => setSides((a) => [...a, { ...a[edit], items: [...a[edit].items] }]) : undefined}
+          onRemove={!lock && n > 2 ? () => setSides((a) => a.filter((_, j) => j !== edit)) : undefined}
         />
       )}
     </section>
