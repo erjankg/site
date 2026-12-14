@@ -2,7 +2,7 @@
 // Lucide mapping (span-956-1352/lucide-used.txt): yt=Users, Yg=Percent, Jp=ChartColumn, Vg=ListOrdered,
 // Wp=Package, Jg=Hexagon, Up=Calculator, Ka=Swords, Og=Map, Ni=Radio, Yp=ScrollText, Kg=Trophy, pl=UserPlus.
 import { type LucideIcon } from "lucide-react";
-import { Calculator, ChartColumn, GitCompare, Hexagon, ListOrdered, Map, Package, Percent, Radio, ScrollText, Swords, Trophy, UserPlus, Users } from "lucide-react";
+import { Calculator, ChartColumn, Coins, GitCompare, Hexagon, ListOrdered, Map, Package, Percent, Radio, ScrollText, Swords, Trophy, UserPlus, Users } from "lucide-react";
 
 export type SectionGroup = "main" | "tools" | "social";
 export interface Section {
@@ -22,6 +22,7 @@ export const SECTIONS: Section[] = [
   { key: "runes", label: "Руны", icon: Hexagon, group: "tools" },
   { key: "calc", label: "Калькулятор", icon: Calculator, group: "tools" },
   { key: "diff", label: "Сравнение", icon: GitCompare, group: "tools" },
+  { key: "gold", label: "Золото", icon: Coins, group: "tools" },
   { key: "draft", label: "Драфт", icon: Swords, group: "tools" },
   { key: "map", label: "Карта", icon: Map, group: "tools" },
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },

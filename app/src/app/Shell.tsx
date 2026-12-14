@@ -24,6 +24,7 @@ import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: 
 import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage"; // min: f9
 import { DiffPage } from "@/pages/DiffPage";
+import { GoldPage } from "@/pages/GoldPage";
 import { CompareHost } from "@/components/compare/CompareHost";
 import { RailLabeled } from "@/nav/RailLabeled";
 import { TopNav } from "@/nav/TopNav";
@@ -177,6 +178,8 @@ export function Shell() {
                   <PatchPage favs={favs} />
                 ) : active === "diff" ? (
                   <DiffPage />
+                ) : active === "gold" ? (
+                  <GoldPage go={go} />
                 ) : active === "tournaments" ? (
                   <Placeholder
                     title="Турниры"

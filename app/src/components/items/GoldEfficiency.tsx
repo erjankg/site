@@ -7,7 +7,7 @@ import { applyItem } from "@/lib/patchApply";
 import { PATCHES, stateLabel } from "@/lib/patchHistory";
 
 /** золото за 1 единицу стата (для крита/AS/вампиризма — за 1 %) */
-const GOLD_PER: Record<string, { g: number; label: string }> = {
+export const GOLD_PER: Record<string, { g: number; label: string }> = {
   ad: { g: 35, label: "Сила атаки" },
   ap: { g: 21.75, label: "Сила умений" },
   hp: { g: 2.67, label: "Здоровье" },
@@ -25,7 +25,7 @@ const GOLD_PER: Record<string, { g: number; label: string }> = {
 
 const STATES = [-1, ...PATCHES.map((_, i) => i)];
 
-function calc(stats: Record<string, number>, price: number, en: string, state: number) {
+export function calc(stats: Record<string, number>, price: number, en: string, state: number) {
   const it = applyItem({ g: price, s: { ...stats } }, en, state);
   const rows = Object.entries(GOLD_PER)
     .filter(([k]) => (it.s?.[k] ?? 0) > 0)
@@ -112,6 +112,9 @@ export function GoldEfficiency({ en, stats, price }: { en: string; stats: Record
         Демо: цены статов — общий ориентир (например, 35 золота за 1 AD). Пассивки и активки предмета не оцениваются.
         Сценарии («анти-хил за 800 на второй минуте») пока не считаются.
       </p>
+      <a href="#gold" className="press mt-3 inline-flex h-9 items-center rounded-sm border border-line px-3 text-sm text-txt-2">
+        Рейтинг всех предметов по золоту
+      </a>
     </Card>
   );
 }

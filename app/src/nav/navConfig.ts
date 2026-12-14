@@ -1,7 +1,7 @@
 // Конфиг нижней мобильной навигации и листа «Ещё».
 import { type LucideIcon } from "lucide-react";
 // Иконки — минифицированные имена из сборки (точные lucide-имена по этому диапазону не определить):
-import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon } from "lucide-react"; // min: yt, Wp, Vg, Yg, Jp, Jg, Up, Yp, Og, Ni, Ka, pl, Kg, cd, z2, Wg
+import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon, Coins as GoldIcon } from "lucide-react"; // min: yt, Wp, Vg, Yg, Jp, Jg, Up, Yp, Og, Ni, Ka, pl, Kg, cd, z2, Wg
 
 export type NavItem = [route: string, label: string, icon: LucideIcon];
 
@@ -29,6 +29,7 @@ export const MORE_GROUPS: { title: string; items: NavItem[] }[] = [
       ["calc", "Калькулятор", CalcIcon],
       ["patch", "Патч", PatchIcon],
       ["diff", "Сравнение", DiffIcon],
+      ["gold", "Золото", GoldIcon],
     ],
   },
   {
