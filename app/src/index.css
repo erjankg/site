@@ -892,3 +892,29 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* ПК: при наведении плитка чуть растёт, а картинка внутри ещё немного приближается */
+@media (hover: hover) and (pointer: fine) {
+  [data-zoom] {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  [data-zoom] img {
+    transition: transform 220ms ease;
+  }
+  a:hover [data-zoom],
+  button:hover [data-zoom],
+  [data-zoom]:hover {
+    transform: scale(1.08);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
+  }
+  a:hover [data-zoom] img,
+  button:hover [data-zoom] img,
+  [data-zoom]:hover img {
+    transform: scale(1.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-zoom], [data-zoom] img { transition: none; }
+  }
+}
