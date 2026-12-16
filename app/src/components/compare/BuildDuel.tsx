@@ -158,10 +158,10 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
   const gridCols = { gridTemplateColumns: `minmax(0,1.15fr) repeat(${n}, minmax(0,1fr))` };
   const colName = (i: number) => (lock ? (i === 0 ? "До" : "После") : COLS[i]);
   const miniBuild = (i: number) => (
-    <div className="grid grid-cols-4 gap-1">
+    <div className="grid max-w-[200px] grid-cols-4 gap-1">
       {sides[i].items.map((id, k) => (
         <span key={k} className="grid aspect-square place-items-center overflow-hidden rounded bg-white/5">
-          {id && ITEMS_BY_ID[id] ? <GameIcon kind="items" name={ITEMS_BY_ID[id].en} size={26} /> : null}
+          {id && ITEMS_BY_ID[id] ? <GameIcon kind="items" name={ITEMS_BY_ID[id].en} size={36} className="max-w-full" /> : null}
         </span>
       ))}
       <span className="grid aspect-square place-items-center overflow-hidden rounded-full bg-white/5 text-[9px] text-txt-3">
@@ -182,7 +182,7 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
                 <b className="caps text-txt-2">{lock ? "Сборка" : COLS[i]}</b>
                 <Pencil className="size-3.5 text-txt-3" />
               </span>
-              <div className={lock ? "max-w-[220px]" : undefined}>{miniBuild(i)}</div>
+              <div>{miniBuild(i)}</div>
             </button>
             {!lock && (
               <select
