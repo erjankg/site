@@ -898,9 +898,7 @@
   [data-zoom] {
     transition: box-shadow 160ms ease;
   }
-  [data-zoom] img {
-    transition: transform 220ms ease;
-  }
+  /* без анимации масштаба: пока картинка едет, браузер показывает её размытой */
   a:hover [data-zoom],
   button:hover [data-zoom],
   [data-zoom]:hover {
