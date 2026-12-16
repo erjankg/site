@@ -91,11 +91,12 @@ export function RailLabeled({
               gi > 0 && "mt-1 border-t border-line pt-2",
             )}
           >
-            {!collapsed && (
-              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-txt-3">
-                {g.title}
-              </div>
-            )}
+            <div
+              aria-hidden={collapsed || undefined}
+              className={cn("px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-txt-3", collapsed && "invisible overflow-hidden whitespace-nowrap")}
+            >
+              {g.title}
+            </div>
             {SECTIONS.filter((s) => s.group === g.key).map((s) =>
               item(s.key, s.label, s.icon),
             )}

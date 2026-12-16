@@ -45,6 +45,14 @@ html[data-wr-tabs="segments"] .wr-mine-abs[data-mine="2"] { display: none; }
 .wr-topnav input.glass-ctl { border-color: rgb(255 255 255 / 0.22) !important; border-radius: 10px; }
 html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-strip-h, 0px)); }
 
+/* рельс прижат к левому краю окна, а не к центрированной колонке контента */
+@media (min-width: 600px) {
+  [data-shell] > aside { margin-left: min(0px, calc((min(1840px, 100vw) - 100vw) / 2 + 8px)); }
+  html[data-wr-nav="rail"] [data-shell] > aside {
+    margin-left: min(0px, calc((min(var(--wr-cw, 1440px) + var(--wr-extra, 0px), 100vw) - 100vw) / 2 + 8px));
+  }
+}
+
 @media (min-width: 600px) {
   /* ---------- ширина контента (№3) ---------- */
   html[data-wr-width="1200"] { --wr-cw: 1200px; }

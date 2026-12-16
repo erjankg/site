@@ -98,13 +98,13 @@ export function Shell() {
       <BackgroundArt champ={champ} />
       {lab.desktop && lab.visible && <DesignStrip lab={lab} />}
       {topNav && <TopNav active={active} go={go} two={lab.nav === "two"} />}
-      <div data-shell="" className="relative z-[1] mx-auto min-h-dvh max-w-[1840px] sm:flex short:flex">
+      <div data-shell="" className="relative z-[1] mx-auto min-h-dvh w-full max-w-[1840px] sm:flex short:flex">
         <div
           aria-hidden="true"
           className="top-veil pointer-events-none fixed inset-x-0 top-0 z-[15] hidden h-[80px] sm:block short:hidden"
         />
         {!topNav && (
-          <aside className="sticky top-0 z-20 hidden h-svh shrink-0 p-3 sm:block short:block short:p-2">
+          <aside className="sticky top-0 z-20 hidden h-svh shrink-0 py-3 pl-2 pr-3 sm:block short:block short:p-2">
             {labRail ? (
               <RailLabeled
                 active={active}
