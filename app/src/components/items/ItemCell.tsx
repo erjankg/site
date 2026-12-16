@@ -20,6 +20,7 @@ export const ItemCell = memo(function ItemCell({ it: a, go: n }: { it: CatalogIt
       >
         {a.ru}
       </span>
+      <span className="tnum h-3.5 text-[11px] leading-[14px] text-gold">{a.price ?? ""}</span>
     </button>
   );
 });

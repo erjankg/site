@@ -5,6 +5,7 @@ import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { FilterChip as Chip } from "@/components/FilterChip"; // min: Ad
 import { EmptyState } from "@/components/EmptyState"; // min: bl
+import { SearchField } from "@/components/SearchField";
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { items, itemsById, type ItemCategory } from "@/data/catalog"; // min: va, Mn
 import { ITEM_CATEGORY_TABS } from "@/data/itemCategories"; // min: rx
@@ -13,7 +14,7 @@ import { ItemTooltip, type ItemTooltipHandle } from "@/components/items/ItemTool
 
 export function ItemsPage({ go: e }: { go: (route: string) => void }) {
   const [cat, setCat] = useState<ItemCategory>("AD");
-  const query = ""; // search box removed; constant kept in build
+  const [query, setQuery] = useState("");
   const counts = useMemo(() => {
     const l: Record<string, number> = { all: items.length };
     for (const d of items) l[d.cat] = (l[d.cat] ?? 0) + 1;
@@ -34,7 +35,8 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
         subtitle={`${items.length} предметов · официальные названия · сначала то, что чаще собирают. Клик — страница предмета.`}
       />
       <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div className="surface rounded-lg p-1 shadow-raised">
+        <div className="surface flex flex-col gap-1 rounded-lg p-1 shadow-raised">
+          <SearchField value={query} onValueChange={setQuery} label="Поиск предмета" placeholder="Найти предмет…" />
           <div role="group" aria-label="Категория" className="grid grid-cols-7 gap-0.5 sm:flex sm:flex-wrap sm:gap-1.5">
             {ITEM_CATEGORY_TABS.map((l) => (
               <Chip

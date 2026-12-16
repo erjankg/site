@@ -8,6 +8,9 @@ import { BackLink } from "@/components/BackLink"; // min: kc
 import { runes, runesById } from "@/data/catalog"; // min: on, Bd
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
 import { CompareButton } from "@/components/compare/CompareHost";
+import { UsedBy } from "@/components/items/UsedBy";
+import { PatchCompare } from "@/components/compare/PatchCompare";
+import { findEnt } from "@/components/compare/shared";
 
 export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => void }) {
   const n = runesById[e];
@@ -31,9 +34,17 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
         </div>
       </Card>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <Card title="Описание">
-          <p className="text-base text-txt-2">Описание и цифры руны подключатся из админки.</p>
-        </Card>
+        <div className="flex min-w-0 flex-col gap-6">
+          <Card title="Описание">
+            <p className="text-base text-txt-2">Описание и цифры руны подключатся из админки.</p>
+          </Card>
+          <UsedBy title="Кто берёт" ids={n.used} total={n.usedN} />
+          {findEnt("runes", n.en) && (
+            <Card title="Изменения по патчам" subtitle="Выбери два патча: слева до, справа после">
+              <PatchCompare kind="runes" ent={findEnt("runes", n.en)!} />
+            </Card>
+          )}
+        </div>
         <Card inset title={n.key ? "Другие ключевые руны ветки" : "Другие руны ветки"}>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-2">
             {s.map((o) => (

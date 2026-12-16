@@ -9,7 +9,7 @@ import { runes, type CatalogRune } from "@/data/catalog"; // min: on
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
 
 // Build signature is `function yx(e)` — props received but unused.
-export function RunesPage(_props: { go?: (route: string) => void }) {
+export function RunesPage({ go }: { go?: (route: string) => void }) {
   const trees = RUNE_TREES.map((p) => ({
     ...p,
     keys: runes.filter((c) => c.tree === p.key && c.key),
@@ -50,11 +50,9 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
                 </span>
                 <span className="block truncate text-xs text-txt-3">Описание появится, когда добавим тексты рун</span>
               </span>
-              <span className="tnum shrink-0 text-right text-xs text-txt-3">
-                берут
-                <br />
-                {sel.usedN} чемп.
-              </span>
+              <button type="button" onClick={() => go?.(`rune-${sel.id}`)} className="press glass-ctl h-10 shrink-0 rounded-md px-3 text-sm font-semibold text-txt">
+                Открыть
+              </button>
             </>
           ) : (
             <span className="text-sm text-txt-3">Нажми на руну — тут будет её название и ветка</span>
