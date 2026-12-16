@@ -11,7 +11,7 @@ import { useMediaQuery } from "./useRailMode";
 export type NavVariant = "top" | "rail" | "two";
 export type TabsVariant = "underline" | "segments";
 export type WidthVariant = "1200" | "1440" | "full";
-export type ZoomVariant = "a" | "b" | "c" | "d" | "e";
+export type ZoomVariant = "a" | "b" | "c" | "d" | "e" | "f";
 
 // ≥600px и не «короткий» ландшафт телефона (там остаётся старая раскладка)
 export function useDesktop() {
@@ -26,9 +26,9 @@ function hashHasLab() {
 
 export function useLab() {
   const [nav, setNav] = useLS<NavVariant>("wr-lab-nav2", "rail");
-  const [tabs, setTabs] = useLS<TabsVariant>("wr-lab-tabs", "underline");
+  const [tabs, setTabs] = useLS<TabsVariant>("wr-lab-tabs2", "segments");
   const [width, setWidth] = useLS<WidthVariant>("wr-lab-width", "1440");
-  const [zoom, setZoom] = useLS<ZoomVariant>("wr-lab-zoom", "b");
+  const [zoom, setZoom] = useLS<ZoomVariant>("wr-lab-zoom2", "c");
   const [railX, setRailX] = useLS<string>("wr-lab-railx", "0");
   const [railW, setRailW] = useLS<string>("wr-lab-railw", "240");
   const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
@@ -36,7 +36,7 @@ export function useLab() {
   const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
   const [flag] = useLS<string>("wr-lab3", "1");
   // какие из настроек Эржан уже выбрал сам (жёлтое «ВЫБЕРИ» → зелёное «выбрано»)
-  const [decidedRaw, setDecidedRaw] = useLS<string>("wr-lab-decided2", "nav,tabs,width");
+  const [decidedRaw, setDecidedRaw] = useLS<string>("wr-lab-decided3", "nav,tabs,width");
   const decided = decidedRaw ? decidedRaw.split(",") : [];
   const decide = (k: string) => {
     if (!decided.includes(k)) setDecidedRaw([...decided, k].join(","));
@@ -97,7 +97,7 @@ export function DesignStrip({ lab }: { lab: Lab }) {
       </div>
     );
   };
-  const left = ["nav", "tabs", "width", "zoom"].filter((k) => !lab.decided.includes(k)).length;
+  const left = ["nav", "width", "zoom"].filter((k) => !lab.decided.includes(k)).length;
   const goStrip = () => {
     lab.setMin("0");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -136,21 +136,6 @@ export function DesignStrip({ lab }: { lab: Lab }) {
               "nav",
             )}
             {row(
-              "Вкладки страницы",
-              2,
-              <Segmented<TabsVariant>
-                size="sm"
-                label="Вкладки страницы"
-                value={lab.tabs}
-                onChange={(v) => { lab.decide("tabs"); lab.setTabs(v); }}
-                options={[
-                  { value: "underline", label: "Подчёркнутые" },
-                  { value: "segments", label: "Сегменты" },
-                ]}
-              />,
-              "tabs",
-            )}
-            {row(
               "Ширина контента",
               3,
               <Segmented<WidthVariant>
@@ -175,11 +160,12 @@ export function DesignStrip({ lab }: { lab: Lab }) {
                 value={lab.zoom}
                 onChange={(v) => { lab.decide("zoom"); lab.setZoom(v); }}
                 options={[
-                  { value: "a", label: "Тень" },
-                  { value: "b", label: "Зум внутри" },
-                  { value: "c", label: "Подсветка" },
-                  { value: "d", label: "Приподнять" },
-                  { value: "e", label: "Ничего" },
+                  { value: "a", label: "Лёгкий ×1.1" },
+                  { value: "b", label: "Средний ×1.25" },
+                  { value: "c", label: "Сильный ×1.5" },
+                  { value: "d", label: "Очень сильный ×1.8" },
+                  { value: "e", label: "Огромный ×2.2" },
+                  { value: "f", label: "Без зума" },
                 ]}
               />,
               "zoom",

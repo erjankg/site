@@ -39,7 +39,7 @@ export function RailLabeled({
         title={collapsed ? label : undefined}
         className={cn(
           "press flex h-10 [@media(max-height:960px)]:h-8 [@media(max-height:780px)]:h-7 shrink-0 items-center rounded-md transition-colors duration-fast",
-          collapsed ? "justify-center" : "gap-3 px-3 text-left",
+          "gap-3 px-3 text-left",
           on
             ? "bg-surface-3 text-txt"
             : "text-txt-2 hover:bg-surface-2 hover:text-txt",
@@ -50,7 +50,7 @@ export function RailLabeled({
           className="size-5 shrink-0"
           strokeWidth={on ? 2.1 : 1.75}
         />
-        {!collapsed && <span className="truncate text-base">{label}</span>}
+        <span className={cn("whitespace-nowrap text-base transition-opacity duration-200", collapsed && "opacity-0")}>{label}</span>
       </button>
     );
   };
@@ -59,12 +59,11 @@ export function RailLabeled({
       aria-label="Разделы"
       data-wr-rail=""
       className="surface flex h-full flex-col gap-1 overflow-hidden rounded-xl p-2.5 shadow-raised transition-[width] duration-300 ease-out"
-      style={{ width: collapsed ? "76px" : "var(--wr-rail-w, 240px)" }}
+      style={{ width: collapsed ? "64px" : "var(--wr-rail-w, 240px)" }}
     >
       <div
         className={cn(
-          "mb-1 flex h-11 shrink-0 items-center",
-          collapsed ? "justify-center" : "gap-3 px-2",
+          "mb-1 flex h-11 shrink-0 items-center gap-3 px-1.5",
         )}
       >
         <span
@@ -73,14 +72,10 @@ export function RailLabeled({
         >
           P
         </span>
-        {!collapsed && (
-          <>
-            <span className="whitespace-nowrap font-display font-extrabold tracking-tight">
-              PRO-WILDRIFT
-            </span>
-            <MineBadge n={1} className="ml-auto" />
-          </>
-        )}
+        <span className={cn("whitespace-nowrap font-display font-extrabold tracking-tight transition-opacity duration-200", collapsed && "opacity-0")}>
+          PRO-WILDRIFT
+        </span>
+        <MineBadge n={1} className={cn("ml-auto transition-opacity duration-200", collapsed && "opacity-0")} />
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none]">
         {GROUPS.map((g, gi) => (
@@ -93,7 +88,7 @@ export function RailLabeled({
           >
             <div
               aria-hidden={collapsed || undefined}
-              className={cn("px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-txt-3", collapsed && "invisible overflow-hidden whitespace-nowrap")}
+              className={cn("px-3 pb-1 text-[11px] transition-opacity duration-200 font-semibold uppercase tracking-wider text-txt-3", collapsed && "overflow-hidden whitespace-nowrap opacity-0")}
             >
               {g.title}
             </div>
@@ -114,7 +109,7 @@ export function RailLabeled({
           title={collapsed ? "Развернуть меню" : "Свернуть меню"}
           className={cn(
             "press flex h-10 [@media(max-height:960px)]:h-8 [@media(max-height:780px)]:h-7 shrink-0 items-center rounded-md text-txt-3 hover:bg-surface-2 hover:text-txt",
-            collapsed ? "justify-center" : "gap-3 px-3",
+            "gap-3 px-3",
           )}
         >
           {collapsed ? (
@@ -122,7 +117,7 @@ export function RailLabeled({
           ) : (
             <PanelLeftClose aria-hidden="true" className="size-5" />
           )}
-          {!collapsed && <span className="text-base">Свернуть</span>}
+          <span className={cn("whitespace-nowrap text-base transition-opacity duration-200", collapsed && "opacity-0")}>Свернуть</span>
         </button>
       </div>
     </nav>

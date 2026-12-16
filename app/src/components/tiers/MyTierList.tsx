@@ -128,41 +128,12 @@ export function MyTierList() {
         </div>
       </Card>
       {drag &&
-        createPortal(
-          <div
-            className="fixed inset-y-0 right-1.5 z-[85] flex flex-col justify-center gap-1.5 sm:right-4"
-            aria-label="Тиры: брось сюда"
-          >
-            {[...TIERS, "pool"].map((g) => {
-              const k = g === "pool" ? null : Object.values(board).filter((y) => y === g).length;
-              return (
-                <div
-                  key={g}
-                  data-drop={g}
-                  className={cn(
-                    "grid h-[54px] w-[68px] place-items-center rounded-lg border-2 shadow-pop transition-transform duration-100",
-                    over === g ? "scale-110 border-txt bg-[rgb(40_44_52/0.97)]" : "border-line-strong bg-[rgb(18_20_24/0.94)]",
-                  )}
-                >
-                  {g === "pool" ? (
-                    <span className="text-xs text-txt-2">убрать</span>
-                  ) : (
-                    <span className="flex flex-col items-center gap-0.5">
-                      <TierBadge tier={g} size="sm" />
-                      <span className="tnum text-[10px] text-txt-3">{k}</span>
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>,
-          document.body,
-        )}
+        createPortal(<RadialTiers cx={drag.ox} cy={drag.oy} over={over} board={board} />, document.body)}
       {drag &&
         createPortal(
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed z-[90] -translate-x-[115%] -translate-y-1/2 drop-shadow-2xl"
+            className="pointer-events-none fixed z-[90] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl"
             style={{ left: drag.x, top: drag.y }}
           >
             <span className="block scale-110 rounded-md ring-2 ring-txt">
@@ -183,5 +154,49 @@ export function MyTierList() {
         />
       )}
     </>
+  );
+}
+
+// Круговое меню тиров вокруг зажатого чемпиона (как колесо в игре): тяни на сектор и отпусти.
+function RadialTiers({ cx, cy, over, board }: { cx: number; cy: number; over: string | null; board: MyTierBoard }) {
+  const items = [...TIERS, "pool"];
+  const R = 92,
+    half = 34;
+  const x = Math.min(Math.max(cx, R + half), window.innerWidth - R - half);
+  const y = Math.min(Math.max(cy, R + half), window.innerHeight - R - half);
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[85]" aria-label="Тиры: отпусти на нужном">
+      <span
+        aria-hidden="true"
+        className="absolute rounded-full border border-line-strong bg-[rgb(10_12_16/0.55)] backdrop-blur-sm"
+        style={{ left: x - R - 6, top: y - R - 6, width: (R + 6) * 2, height: (R + 6) * 2 }}
+      />
+      {items.map((g, i) => {
+        const ang = (-90 + (360 / items.length) * i) * (Math.PI / 180);
+        const px = x + R * Math.cos(ang),
+          py = y + R * Math.sin(ang);
+        const n = g === "pool" ? null : Object.values(board).filter((v) => v === g).length;
+        return (
+          <div
+            key={g}
+            data-drop={g}
+            className={cn(
+              "pointer-events-auto absolute grid size-[60px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 shadow-pop transition-transform duration-100",
+              over === g ? "scale-125 border-txt bg-[rgb(40_44_52/0.97)]" : "border-line-strong bg-[rgb(18_20_24/0.94)]",
+            )}
+            style={{ left: px, top: py }}
+          >
+            {g === "pool" ? (
+              <span className="text-[11px] text-txt-2">убрать</span>
+            ) : (
+              <span className="flex flex-col items-center gap-0.5">
+                <TierBadge tier={g} size="sm" />
+                <span className="tnum text-[10px] text-txt-3">{n}</span>
+              </span>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }

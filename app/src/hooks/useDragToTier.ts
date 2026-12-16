@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 
 type Gesture = { id: string; x0: number; y0: number; on: boolean; timer: number; mouse: boolean };
-export type DragState = { id: string; x: number; y: number } | null;
+export type DragState = { id: string; x: number; y: number; ox: number; oy: number } | null;
 
 export function useDragToTier(onDrop: (id: string, target: string) => void, onTap: (id: string) => void) {
   const [drag, setDrag] = useState<DragState>(null);
@@ -35,7 +35,7 @@ export function useDragToTier(onDrop: (id: string, target: string) => void, onTa
           } else return;
         }
         y?.cancelable && y.preventDefault();
-        setDrag({ id: S.id, x: g, y: k });
+        setDrag({ id: S.id, x: g, y: k, ox: S.x0, oy: S.y0 });
         setOver(dropAt(g, k));
       }
     };
@@ -121,7 +121,7 @@ export function useDragToTier(onDrop: (id: string, target: string) => void, onTa
           if (gesture.current === w) {
             w.on = true;
             "vibrate" in navigator && navigator.vibrate?.(10);
-            setDrag({ id, x: w.x0, y: w.y0 });
+            setDrag({ id, x: w.x0, y: w.y0, ox: w.x0, oy: w.y0 });
             setOver(dropAt(w.x0, w.y0));
           }
         }, 100));
