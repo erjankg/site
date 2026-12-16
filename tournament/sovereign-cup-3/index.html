@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBpJd2cSFeyAxdz8HzexvrHlT8T6v_Bfq0",
+    authDomain: "wildrift-stats-600c0.firebaseapp.com",
+    projectId: "wildrift-stats-600c0",
+    storageBucket: "wildrift-stats-600c0.firebasestorage.app",
+    messagingSenderId: "616595917443",
+    appId: "1:616595917443:web:fc9feae1309ae42a8ce9b6"
+  });
+</script>
+<title>Прогноз Sovereign Cup III</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Канон PRO-WILDRIFT (canon-tokens.css + DESIGN.md): фулл-стекло над ОДНИМ сплэшем,
+   акцент = белый, цвет несут только данные (тиры, победа/вылет). Шрифт = system-ui.
+   Раскладка: фикс. каркас на 100% высоты (шапка+вкладки+панель / контент со своим скроллом / подвал). */
+:root{
+  color-scheme:dark;
+  /* отступы */
+  --sp-1:4px;--sp-2:6px;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;
+  /* шрифты */
+  --fs-2xs:10px;--fs-xs:11px;--fs-sm:12px;--fs-base:13px;--fs-md:14px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:20px;--fs-3xl:24px;--fs-4xl:28px;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* скругления */
+  --r-xs:6px;--r-sm:8px;--r-md:11px;--r-lg:15px;--r-xl:20px;--r-pill:999px;
+  /* текст */
+  --txt:#ffffff;--txt-dim:#cfe4f0;--txt-mute:rgba(255,255,255,.72);--txt-faint:rgba(255,255,255,.42);
+  --txt-shadow:0 2px 14px rgba(1,10,19,.8);--on-accent:#0a1016;
+  /* белая шкала выделения */
+  --sel-05:rgba(255,255,255,.06);--sel-09:rgba(255,255,255,.09);--sel-12:rgba(255,255,255,.12);
+  --sel-18:rgba(255,255,255,.18);--sel-45:rgba(255,255,255,.45);
+  --accent:#ffffff;
+  /* данные */
+  --data-good:#4ade80;--data-bad:#ff5470;
+  --t-splus:#ff3a3a;--t-s:#ff5470;--t-aplus:#ffb454;--t-a:#4ade80;--t-b:#7aa2c4;--t-none:rgba(255,255,255,.16);
+  /* стекло — канон «вложенное темнее» */
+  --glass-tint:255,255,255;--glass-op:.06;--glass-blur:12px;--glass-sat:1.55;--glass-dark:.58;--glass-dark-strong:.66;
+  --glass-bd-c:var(--sel-12);--g-rgb:2,9,15;--g-op:var(--glass-dark);
+  --g-inner:rgba(2,9,15,.30);
+  /* тени */
+  --sh-md:0 8px 24px rgba(0,0,0,.4);--sh-lg:0 16px 48px rgba(0,0,0,.5);--sh-inset:inset 0 1px 0 rgba(255,255,255,.08);
+  /* движение */
+  --dur-fast:130ms;--dur-base:200ms;--ease-standard:cubic-bezier(.4,0,.2,1);--ease-out-expo:cubic-bezier(.16,1,.3,1);
+  /* фон */
+  --bg-page:#05090d;
+  /* ★ ЕДИНСТВЕННЫЙ канал сплэша. На боевом поставь url(...Thresh_0.jpg) — артефакт внешние картинки не пускает. */
+  --splash-img:radial-gradient(ellipse 80% 60% at 75% 10%,rgba(60,140,130,.22),transparent 70%),radial-gradient(ellipse 70% 60% at 10% 90%,rgba(50,80,150,.20),transparent 70%),linear-gradient(160deg,#071318,#070c14); /* на боевом: url(https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg) — перекроет canvas-подложку */
+  /* каркас */
+  --top-h:164px;--foot-h:60px;--shell:1180px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg-page);color:var(--txt);font:var(--fs-base)/1.4 var(--font-ui);text-shadow:var(--txt-shadow);overflow:hidden}
+button{font:inherit;color:inherit;text-shadow:inherit}
+button:focus-visible,.chip:focus-visible{outline:2px solid var(--sel-45);outline-offset:2px}
+.splash{position:fixed;inset:0;z-index:0;background-image:var(--splash-img);background-size:cover;background-position:center 16%}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,4,9,.78) 100%)}
+
+.glass{
+  background:linear-gradient(rgba(var(--g-rgb),var(--g-op)),rgba(var(--g-rgb),var(--g-op))),rgba(var(--glass-tint),var(--glass-op));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border:1px solid var(--glass-bd-c);border-radius:var(--r-lg);box-shadow:var(--sh-inset),var(--sh-md);
+}
+.glass--strong{--g-op:var(--glass-dark-strong)}
+
+/* ---------- общие ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;
+  border:1px solid var(--glass-bd-c);background:var(--sel-05);font-size:var(--fs-base);font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-base),transform var(--dur-base),box-shadow var(--dur-base)}
+.btn:hover{background:var(--sel-09);transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{background:rgba(255,255,255,.92);color:var(--on-accent);text-shadow:none;border-color:transparent}
+.btn.pri:hover{background:#fff}
+.btn.danger{border-color:rgba(255,84,112,.45)}
+.btn.danger:hover{background:rgba(255,84,112,.14)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn svg{width:17px;height:17px;flex:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.demo{font-size:var(--fs-2xs);font-weight:700;color:var(--on-accent);text-shadow:none;background:rgba(255,255,255,.75);
+  padding:2px 6px;border-radius:6px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:20px;padding:0 6px;border-radius:6px;
+  font-size:var(--fs-xs);font-weight:800;color:var(--on-accent);text-shadow:none;font-variant-numeric:tabular-nums}
+.tag.none{background:var(--t-none);color:var(--txt)}
+.cap-mark{font-size:var(--fs-2xs);font-weight:800;letter-spacing:.3px;opacity:.85;white-space:nowrap}
+.muted{color:var(--txt-mute)}
+.lbl-up{font-size:var(--fs-xs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--txt-mute)}
+.scroll-thin{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.scroll-thin::-webkit-scrollbar{width:6px;height:6px}
+.scroll-thin::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:6px}
+
+/* ---------- ЛОГИН ---------- */
+#login{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.login-card{width:100%;max-width:400px;padding:28px 24px 22px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--sel-09);border:1px solid var(--sel-12)}
+.brand-mark svg{width:26px;height:26px}
+.brand h1{margin:0;font-size:var(--fs-2xl);font-weight:800;letter-spacing:.4px;line-height:1.15}
+.brand p{margin:2px 0 0;font-size:var(--fs-sm);color:var(--txt-mute)}
+.login-card .lead{margin:0;font-size:var(--fs-md);line-height:1.55;color:var(--txt-dim)}
+.login-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fact{padding:10px;border-radius:var(--r-md);background:var(--g-inner);border:1px solid var(--sel-05);text-align:center}
+.fact b{display:block;font-size:var(--fs-xl);font-weight:800;font-variant-numeric:tabular-nums}
+.fact span{font-size:var(--fs-xs);color:var(--txt-mute)}
+.login-card .btn.pri{height:46px;font-size:var(--fs-md)}
+.login-note{display:flex;align-items:center;gap:8px;justify-content:center;font-size:var(--fs-xs);color:var(--txt-faint)}
+
+/* ---------- КАРКАС ---------- */
+#app{position:fixed;inset:0;z-index:1;display:grid;grid-template-rows:var(--top-h) 1fr var(--foot-h);gap:8px;
+  padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
+  padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+#app>*{width:100%;max-width:var(--shell);margin-inline:auto;min-width:0}
+.top{display:grid;grid-template-rows:56px 52px 1fr;overflow:hidden}
+.hdr{display:flex;align-items:center;gap:10px;padding:0 12px 0 14px}
+.hdr .brand-mark{width:34px;height:34px;border-radius:10px}
+.hdr .brand-mark svg{width:20px;height:20px}
+.hdr-t{min-width:0;flex:1}
+.hdr-t b{display:block;font-size:var(--fs-lg);font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-t span{display:block;font-size:var(--fs-xs);color:var(--txt-mute);white-space:nowrap}
+.save{width:104px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:var(--fs-xs);color:var(--txt-mute)}
+.save i{width:7px;height:7px;border-radius:50%;background:var(--sel-45);flex:none}
+.save[data-s="ok"] i{background:var(--data-good)}
+.save[data-s="err"] i{background:var(--data-bad)}
+.ava{width:36px;height:36px;flex:none;border-radius:11px;border:1px solid var(--sel-12);background:var(--sel-09);display:grid;place-items:center;
+  font-weight:800;font-size:var(--fs-md);cursor:pointer;transition:background var(--dur-base)}
+.ava:hover{background:var(--sel-18)}
+
+/* вкладки — скользящая пилюля */
+.tabs-row{padding:0 10px;display:flex;align-items:center;border-top:1px solid var(--sel-05)}
+.pill{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;padding:3px;border-radius:12px;background:var(--sel-05);border:1px solid var(--glass-bd-c)}
+.pill .knob{position:absolute;top:3px;bottom:3px;left:3px;border-radius:9px;background:var(--sel-18);
+  transition:transform var(--dur-base) var(--ease-standard);pointer-events:none}
+.pill button{position:relative;z-index:1;border:0;background:transparent;height:34px;padding:0 6px;border-radius:9px;font-size:var(--fs-base);font-weight:600;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.78;transition:opacity var(--dur-base)}
+.pill button:hover{opacity:1}
+.pill button.on{opacity:1}
+.pill button .long{display:none}
+@media (min-width:720px){.pill button .long{display:inline}.pill button .short{display:none}}
+.pill.sm{width:auto;flex:none}
+.pill.sm button{width:44px;height:30px;font-weight:700}
+
+/* панель инструментов вкладки (фикс. высота) */
+.tool{position:relative;border-top:1px solid var(--sel-05)}
+.tool>div{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 10px}
+.tool .hint{font-size:var(--fs-xs);color:var(--txt-mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool .grow{flex:1;min-width:0}
+
+/* контент со своим скроллом */
+.main{position:relative;overflow:hidden;border-radius:var(--r-lg)}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 2px 24px}
+.sect{display:flex;flex-direction:column;gap:10px}
+
+/* подвал */
+.foot{display:flex;align-items:center;gap:8px;padding:0 10px}
+.prog{flex:1;min-width:0;display:flex;gap:12px;font-size:var(--fs-xs);color:var(--txt-mute);white-space:nowrap;overflow:hidden}
+.t-po{display:none}@media (min-width:520px){.t-po{display:inline}.t-po-s{display:none}}
+.prog b{color:var(--txt);font-size:var(--fs-base);font-variant-numeric:tabular-nums}
+.foot .btn .t{display:none}
+@media (min-width:520px){.foot .btn .t{display:inline}}
+
+/* ---------- ВКЛАДКА 1: тирлист игроков ---------- */
+.panel{padding:12px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.str-list{display:grid;gap:4px}
+.str-row{display:grid;grid-template-columns:20px minmax(0,1fr) 110px 52px 30px;gap:10px;align-items:center;height:38px;padding:0 10px;border-radius:9px;background:var(--g-inner)}
+.str-row .pos{color:var(--txt-faint);font-weight:800;font-variant-numeric:tabular-nums}
+.str-row .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.str-row .nm small{font-weight:600;color:var(--txt-mute);margin-left:6px}
+.bar{height:6px;border-radius:6px;background:var(--sel-09);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:rgba(255,255,255,.85);transition:width var(--dur-base) var(--ease-standard)}
+.str-row .pts{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.str-row .pts small{color:var(--txt-faint);font-weight:600}
+@media (max-width:420px){.str-row{grid-template-columns:18px minmax(0,1fr) 54px 46px 30px}}
+
+.teams{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:860px){.teams{grid-template-columns:1fr 1fr}}
+.team{overflow:hidden}
+.team-h{display:flex;align-items:center;gap:10px;height:50px;padding:0 12px;border-bottom:1px solid var(--sel-05)}
+.team-h .tn{flex:1;min-width:0}
+.team-h .tn b{display:block;font-size:var(--fs-lg);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-h .tn span{display:block;font-size:var(--fs-xs);color:var(--txt-mute)}
+.team-h .sc{font-size:var(--fs-md);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.team-h .sc small{color:var(--txt-faint);font-weight:600}
+.trow{display:flex;height:46px;border-top:1px solid var(--sel-05);cursor:pointer;transition:background var(--dur-fast)}
+.trow:first-of-type{border-top:0}
+.trow .tl{flex:0 0 44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--fs-md);color:var(--on-accent);text-shadow:none}
+.trow[data-tier="—"] .tl{background:var(--t-none);color:var(--txt-mute);font-size:var(--fs-2xs);line-height:1.1;text-align:center;text-shadow:var(--txt-shadow)}
+.trow .drop{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.trow .drop::-webkit-scrollbar{display:none}
+.team.targeting .trow{background:rgba(255,255,255,.03)}
+.team.targeting .trow:hover,.trow.hot{background:var(--sel-12)!important}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;background:var(--sel-09);border:1px solid var(--sel-12);
+  font-size:var(--fs-sm);font-weight:700;white-space:nowrap;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  transition:background var(--dur-fast),opacity var(--dur-fast)}
+.chip:hover{background:var(--sel-12)}
+.chip.sel{background:rgba(255,255,255,.88);color:var(--on-accent);text-shadow:none;border-color:transparent}
+.chip .cap-mark{color:inherit}
+.ghost{position:fixed;z-index:100;pointer-events:none;left:0;top:0;box-shadow:0 10px 28px rgba(0,0,0,.55);background:rgba(20,30,38,.96)}
+.note{font-size:var(--fs-xs);color:var(--txt-mute);line-height:1.55;padding:0 4px}
+
+/* ---------- матчи (GSL + плей-офф) ---------- */
+.mt{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:var(--g-inner);border:1px solid var(--sel-05)}
+.mt-h{display:flex;align-items:center;gap:6px;height:16px;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--txt-mute)}
+.mt-h .id{color:var(--txt);font-weight:800}
+.mt-h .bo{margin-left:auto;opacity:.75;text-transform:none}
+.slot{display:grid;grid-template-columns:22px minmax(0,1fr) 18px;align-items:center;gap:8px;height:46px;padding:0 8px;border-radius:9px;border:1px solid transparent;
+  background:var(--sel-05);text-align:left;cursor:pointer;transition:background var(--dur-fast),opacity var(--dur-fast)}
+.slot:hover{background:var(--sel-12)}
+.slot .sd{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--sel-09);font-size:var(--fs-2xs);font-weight:800;color:var(--txt-mute)}
+.slot .tx{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.slot .tx b{font-size:var(--fs-base);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .tx small{font-size:var(--fs-2xs);font-weight:600;color:var(--txt-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot svg{width:18px;height:18px;opacity:0;stroke:var(--data-good)}
+.slot.win{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.45)}
+.slot.win svg{opacity:1}
+.slot.win .tx b{font-weight:800}
+.slot.lose{opacity:.45}
+.slot.lose .tx b{text-decoration:line-through;text-decoration-color:rgba(255,84,112,.7)}
+.slot.tbd{cursor:default;background:transparent;border:1px dashed var(--sel-09)}
+.slot.tbd:hover{background:transparent}
+.slot.tbd .tx b{font-weight:500;color:var(--txt-faint);font-style:italic}
+.slot.wait{cursor:default}
+
+.gsl{padding:12px}
+.gsl-grid{display:grid;gap:10px;grid-template-columns:1fr}
+.gsl-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.gsl-col .lbl-up{height:16px}
+@media (min-width:760px){.gsl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.place{display:flex;flex-direction:column;justify-content:center;gap:2px;height:64px;padding:0 12px;border-radius:12px;background:var(--sel-05);border:1px solid var(--sel-12);min-width:0}
+.place .lbl-up{font-size:var(--fs-2xs)}
+.place b{font-size:var(--fs-lg);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place small{font-size:var(--fs-2xs);color:var(--txt-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place.empty b{color:var(--txt-faint);font-weight:500;font-style:italic;font-size:var(--fs-base)}
+.place.q{border-color:rgba(74,222,128,.45)}
+
+/* ---------- ВКЛАДКА 3 ---------- */
+.tl-board{display:flex;flex-direction:column;gap:6px}
+.tl-row{display:flex;min-height:58px;border-radius:12px;overflow:hidden;background:var(--g-inner);border:1px solid var(--sel-05)}
+.tl-row .tl{flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-xl);font-weight:800;color:var(--on-accent);text-shadow:none}
+.tl-row[data-tier="—"] .tl{background:var(--t-none);color:var(--txt-mute);font-size:var(--fs-sm);text-shadow:var(--txt-shadow)}
+.tl-row .items{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center}
+.tchip{display:flex;flex-direction:column;justify-content:center;gap:2px;height:44px;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);min-width:0;max-width:100%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:background var(--dur-fast)}
+.tchip:hover{background:rgba(255,255,255,.12)}
+.tchip.sel{background:rgba(255,255,255,.9);color:var(--on-accent)}
+.tchip.sel small{color:rgba(10,16,22,.7)}
+.tchip.man{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.tl-row .items:empty::before{content:"пусто";font-size:var(--fs-xs);color:var(--txt-faint)}
+.tl-board.targeting .tl-row{cursor:pointer}
+.tl-board.targeting .tl-row:hover,.tl-row.hot{background:var(--sel-12)}
+.tchip b{display:block;font-size:var(--fs-sm);font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchip small{display:block;font-size:var(--fs-2xs);line-height:1.2;color:var(--txt-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.tl-row .empty{font-size:var(--fs-xs);color:var(--txt-faint)}
+.qual{display:grid;gap:6px}
+.qual-row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.qual-row .g{font-weight:800;color:var(--txt-mute);font-size:var(--fs-sm)}
+.qual-row .place{height:52px}
+
+/* ---------- ВКЛАДКА 4 ---------- */
+.po-sec{padding:12px}
+.po-sec+.po-sec{margin-top:0}
+.po-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.po-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.po-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.po-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.po-grid .gsl-col{gap:8px}
+.champ{display:flex;align-items:center;gap:12px;height:72px;padding:0 14px;margin-top:10px;border-radius:12px;background:var(--sel-05);border:1px solid var(--sel-12)}
+.champ .cup{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sel-09);flex:none}
+.champ .cup svg{width:24px;height:24px}
+.champ .tx{min-width:0}
+.champ b{display:block;font-size:var(--fs-xl);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.champ.empty b{color:var(--txt-faint);font-weight:500;font-style:italic;font-size:var(--fs-base)}
+.wait-box{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 8px}
+.wait-card{max-width:420px;width:100%;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wait-card .cup{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--sel-09);border:1px solid var(--sel-12)}
+.wait-card .cup svg{width:28px;height:28px}
+.wait-card h2{margin:0;font-size:var(--fs-2xl);font-weight:800}
+.wait-card p{margin:0;color:var(--txt-dim);font-size:var(--fs-md);line-height:1.55}
+
+/* ---------- ОКНО (своё, не нативный confirm) ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(2,9,15,.62);
+  padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-standard)}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet-box{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh-inset),var(--sh-lg)}
+.sheet-box.tall{height:min(620px,100%)}
+.sheet-h{display:flex;align-items:center;gap:10px;height:56px;padding:0 10px 0 16px;border-bottom:1px solid var(--sel-05);flex:none}
+.sheet-h b{flex:1;font-size:var(--fs-lg);font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x{width:36px;height:36px;border-radius:11px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background var(--dur-base),transform var(--dur-base) var(--ease-standard)}
+.x:hover{background:var(--sel-09);transform:rotate(90deg)}
+.sheet-b{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sheet-b p{margin:0;color:var(--txt-dim);font-size:var(--fs-md);line-height:1.55}
+.sheet-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--sel-05);flex:none}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.pair .n{font-size:var(--fs-xs);font-weight:800;color:var(--txt-mute);width:22px}
+.pair .vs{font-size:var(--fs-2xs);font-weight:800;color:var(--txt-faint)}
+.pick-slot{height:48px;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 10px;border-radius:10px;border:1px dashed var(--sel-18);background:transparent;cursor:pointer;text-align:left;transition:background var(--dur-fast)}
+.pick-slot:hover{background:var(--sel-09)}
+.pick-slot.set{border-style:solid;border-color:var(--sel-12);background:var(--sel-05)}
+.pick-slot b{font-size:var(--fs-sm);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-slot small{font-size:var(--fs-2xs);color:var(--txt-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-slot:not(.set) b{color:var(--txt-faint);font-weight:500}
+.plist{display:flex;flex-direction:column;gap:12px}
+.plist-g{display:grid;gap:4px}
+.popt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--sel-05);background:var(--sel-05);cursor:pointer;text-align:left}
+.popt:hover{background:var(--sel-12)}
+.popt b{font-size:var(--fs-base);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.popt small{display:block;font-size:var(--fs-2xs);color:var(--txt-mute);font-weight:600}
+.popt .st{font-size:var(--fs-2xs);color:var(--txt-faint);font-weight:700}
+.popt.taken{opacity:.4;cursor:not-allowed}
+.popt.cur{background:var(--sel-18)}
+.copy-area{width:100%;height:260px;resize:none;border-radius:10px;border:1px solid var(--sel-12);background:var(--g-inner);color:var(--txt);padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.user-row{display:flex;align-items:center;gap:12px}
+.user-row .ava{width:48px;height:48px;font-size:var(--fs-xl);cursor:default}
+
+/* тост (снизу-справа, solid) */
+.toast{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--foot-h) + 24px + env(safe-area-inset-bottom,0px));
+  padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.94);color:var(--on-accent);text-shadow:none;font-weight:700;font-size:var(--fs-base);
+  box-shadow:var(--sh-lg);opacity:0;transform:translateY(8px);transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out-expo);pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:none}
+
+/* ═══ v4: стекло только на каркасе (шапка/контент/подвал/окно), внутри — плоские плашки, без свечений ═══ */
+.glass{position:relative;isolation:isolate;box-shadow:0 10px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14)}
+.glass--strong{box-shadow:0 28px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.main{padding:8px;text-shadow:none}
+.main .view{inset:8px}
+.card{background:rgba(255,255,255,.035);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.btn{border:0;background:rgba(255,255,255,.08);border-radius:var(--r-md)}
+.btn:hover{background:rgba(255,255,255,.14);transform:none;box-shadow:none}
+.btn.danger{box-shadow:inset 0 0 0 1px rgba(255,84,112,.42)}
+.btn.danger:hover{background:rgba(255,84,112,.14);box-shadow:inset 0 0 0 1px rgba(255,84,112,.6)}
+.pill{border:0;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.pill .knob{background:rgba(255,255,255,.16)}
+
+/* тиры: тонированная ячейка + цветная буква, без свечения */
+.trow .tl[style],.tl-row .tl[style]{color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);text-shadow:none}
+.trow .tl{font-size:var(--fs-lg)}
+.tl-row .tl{font-size:var(--fs-2xl)}
+.trow[data-tier="—"] .tl,.tl-row[data-tier="—"] .tl{background:rgba(255,255,255,.04);line-height:1.15;text-align:center;text-shadow:none}
+.tl-row{border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:rgba(255,255,255,.02)}
+
+.team{overflow:hidden}
+.team-h .sc{font-size:var(--fs-xl)}
+/* ник: БЕЗ transform-переходов — иначе копия под пальцем «летит» из угла */
+.chip{border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:background var(--dur-fast)}
+.chip .cap-mark{font-size:11px;opacity:.9}
+.ghost{position:fixed;left:0;top:0;margin:0;z-index:100;pointer-events:none;transition:none!important;background:#1c252b;color:var(--txt);text-shadow:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.45);will-change:transform}
+.ghost small{color:var(--txt-mute)!important}
+.chip.dragging,.tchip.dragging{visibility:hidden}
+html.is-dragging,html.is-dragging *{cursor:grabbing!important;user-select:none}
+
+.mt{border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);background:rgba(0,0,0,.14)}
+.slot{border:0}
+.slot.win{background:rgba(74,222,128,.12);box-shadow:inset 0 0 0 1px rgba(74,222,128,.45)}
+.slot.tbd{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border:0}
+
+.place{justify-content:center}
+.place.q{background:rgba(74,222,128,.06)}
+.place.empty{background:transparent;border-style:dashed}
+.qual-row .place{height:52px}
+.wait-box{flex-direction:column;gap:10px;justify-content:flex-start;padding-top:8px}
+.wait-q{width:100%;max-width:560px}
+
+.login-card{max-width:440px;gap:16px}
+.login-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lg-col{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:var(--r-md);background:rgba(0,0,0,.18);min-width:0}
+.lg-col .lbl-up{font-size:9px;margin-bottom:2px}
+.lg-team span{display:block;font-size:11px;font-weight:600;color:var(--txt-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.str-row .nm small{display:none}.login-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<div class="splash" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M16 6h3v1a3 3 0 0 1-3 3M8 6H5v1a3 3 0 0 0 3 3"/><path d="M12 13v4M8 20h8M9.5 17h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L15 9"/><path d="M14 4v3M12.5 5.5h3M19 9v3M17.5 10.5h3M18 3.5l1 1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-draw" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<!-- ===== ЭКРАН ЛОГИНА ===== -->
+<section id="login" hidden>
+  <div class="glass login-card">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ic"><use href="#i-crown"/></svg></div>
+      <div><h1>SOVEREIGN CUP III</h1><p>Wild Rift · прогноз турнира</p></div>
+    </div>
+    <p class="lead">Расставь игроков по тирам, предскажи сетки групп и плей-офф. Прогноз сохраняется за твоим аккаунтом, у каждого он свой.</p>
+    <div class="login-facts">
+      <div class="fact"><b>16</b><span>команд</span></div>
+      <div class="fact"><b>4</b><span>группы GSL</span></div>
+      <div class="fact"><b>Bo3</b><span>все матчи</span></div>
+    </div>
+    <div class="login-groups" id="loginGroups"></div>
+    <button class="btn pri" id="btnLogin"><svg class="ic"><use href="#i-login"/></svg><span>Войти через Google</span></button>
+    <div class="login-note"><span class="demo">заглушка</span><span>Реальный Google-вход подключается в модуле auth</span></div>
+  </div>
+</section>
+
+<!-- ===== ПРИЛОЖЕНИЕ ===== -->
+<div id="app" hidden>
+  <header class="glass top">
+    <div class="hdr">
+      <div class="brand-mark"><svg class="ic"><use href="#i-crown"/></svg></div>
+      <div class="hdr-t"><b>Sovereign Cup III</b><span>Мой прогноз · Wild Rift</span></div>
+      <div class="save" id="save" data-s="ok"><i></i><span>Сохранено</span></div>
+      <button class="ava" id="btnUser" aria-label="Аккаунт">?</button>
+    </div>
+    <div class="tabs-row">
+      <div class="pill" id="tabs" role="tablist">
+        <span class="knob"></span>
+        <button data-tab="players" role="tab"><span class="short">Игроки</span><span class="long">Тирлист игроков</span></button>
+        <button data-tab="groups" role="tab"><span class="short">Группы</span><span class="long">Сетки групп</span></button>
+        <button data-tab="teams" role="tab"><span class="short">Команды</span><span class="long">Тирлист команд</span></button>
+        <button data-tab="playoff" role="tab">Плей-офф</button>
+      </div>
+    </div>
+    <div class="tool">
+      <div data-tool="players">
+        <div class="pill sm" data-groupseg><span class="knob"></span></div>
+        <span class="hint grow">Тащи ник в тир · или тап по нику, потом по строке</span>
+      </div>
+      <div data-tool="groups" hidden>
+        <div class="pill sm" data-groupseg><span class="knob"></span></div>
+        <span class="grow"></span>
+        <button class="btn" id="btnAuto"><svg class="ic"><use href="#i-wand"/></svg><span>По тирам</span></button>
+      </div>
+      <div data-tool="teams" hidden>
+        <span class="hint grow">Тащи команду в тир · по умолчанию тир = среднее игроков</span>
+        <button class="btn" id="btnTeamAuto" disabled><svg class="ic"><use href="#i-reset"/></svg><span>Авто</span></button>
+      </div>
+      <div data-tool="playoff" hidden>
+        <span class="hint grow" id="poHint">Double elimination · 8 команд</span>
+        <button class="btn" id="btnDraw" hidden><svg class="ic"><use href="#i-draw"/></svg><span>Жеребьёвка</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="glass main">
+    <div class="view scroll-thin" data-view="players"></div>
+    <div class="view scroll-thin" data-view="groups" hidden></div>
+    <div class="view scroll-thin" data-view="teams" hidden></div>
+    <div class="view scroll-thin" data-view="playoff" hidden></div>
+  </main>
+
+  <footer class="glass foot">
+    <div class="prog"><span>Игроки <b id="pgP">0/80</b></span><span>Матчи <b id="pgM">0/20</b></span><span><span class="t-po">Плей-офф</span><span class="t-po-s">ПО</span> <b id="pgO">—</b></span></div>
+    <button class="btn" id="btnCopy"><svg class="ic"><use href="#i-copy"/></svg><span class="t">Скопировать текстом</span></button>
+    <button class="btn danger" id="btnReset" aria-label="Сбросить прогноз"><svg class="ic"><use href="#i-reset"/></svg><span class="t">Сбросить</span></button>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true"><div class="glass glass--strong sheet-box" id="sheetBox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   ДАННЫЕ — tournament/sovereign-cup-3/teams.json (erjankg/site, feat/damage-calc-boevoy)
+   Первый игрок = КАПИТАН. Порядок команд в группе = посев 1..4 для GSL.
+   ═══════════════════════════════════════════════════════════════════ */
+const DATA = {
+  tournament: "Sovereign Cup III",
+  scoring: { "S+":5, "S":4, "A+":3, "A":2, "B":1 },
+  groups: {
+    A:[{team:"Dragon Slayers",players:["KAM1K","QUEENIE","SENZEE","DED","ANDREW TERROR"]},
+       {team:"Silver Falcons",players:["HANKE","T1M1NG1","SXRGY","ARBZ07","CREED"]},
+       {team:"Sea Devils",players:["MOON","4ILD","1MBIR","ARMONTE","KIRLYAO"]},
+       {team:"Bronze Bulls",players:["DICIGNER","ПОНТИЙ ПИЛАТ","КБС","K1DORIYA","SORRYMAKER"]}],
+    B:[{team:"Phoenix Order",players:["ERJANKG","RAY","IMPERATØR","MASKA","MASQUENO"]},
+       {team:"Azure Ravens",players:["THELILOO","VAPO","4KUS","LEVITY","TEKKO"]},
+       {team:"Scarlet Blades",players:["YANEALEXEY","SAHARA","PROX","ILUHA PRIME","ESSENTIALS"]},
+       {team:"Pegasus Riders",players:["BRASL","TUGERGLOKDIK","HEHEIAA","BERMIX","ANIKET"]}],
+    C:[{team:"King Snakes",players:["SOMI","CROCODYLE","MuQ","VINSAY","EFA"]},
+       {team:"Rat Brotherhood",players:["ЛАВР","GAVRLAGA","RIDDLER","BLESSED","PENKA"]},
+       {team:"Steel Wolves",players:["STARKILLER","MORDRED","VORGGE","HIKTAZ","TRAKSTEER"]},
+       {team:"Emerald Keepers",players:["DVOYKA","VALHALLA","RAGNVALDR","2CAST","RUAZHENKA"]}],
+    D:[{team:"Iron Legion",players:["MADNESS","DIMYNUSIS","KLE1Z","NIKSON","BR0LINE"]},
+       {team:"Throne Guardians",players:["QQWIIZX","Zaxahas","VHN","FALKO","TURBOPUDGE"]},
+       {team:"Royal Lions",players:["DON","СИЛА","CASTANEDA","SEVENTHCEPHEUS","HEAVEN"]},
+       {team:"Golden Griffins",players:["MAYBE","ABSENT","TR1VENN1","RIDANT","AXEL"]}]
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════════════
+   МОДУЛЬ auth — Firebase Auth (GoogleAuthProvider). Остальной код зовёт ТОЛЬКО эти функции.
+   ═══════════════════════════════════════════════════════════════════ */
+const auth = (() => {
+  const ADMIN_UIDS = ["PaNQ2BWUUOYdvyblvMdcLwJfteB3"]; // владелец сайта — вводит жеребьёвку
+  const fa = firebase.auth();
+  let user = null, started = false; const subs = new Set();
+  const map = u => u ? { uid: u.uid, name: u.displayName || "Игрок", email: u.email || null, photo: u.photoURL || null } : null;
+  const emit = () => subs.forEach(cb => { try { cb(user); } catch (e) { console.error(e); } });
+  return {
+    init(){ return new Promise(res => {
+      fa.onAuthStateChanged(u => {
+        user = map(u);
+        if (!started) { started = true; res(user); } // первый раз — резолвим init
+        else emit();                                  // дальше — уведомляем onChange
+      });
+    }); },
+    current(){ return user; },
+    onChange(cb){ subs.add(cb); return () => subs.delete(cb); },
+    async signIn(){ const p = new firebase.auth.GoogleAuthProvider(); const r = await fa.signInWithPopup(p); return map(r.user); },
+    async signOut(){ await fa.signOut(); },
+    isAdmin(u = user){ return !!u && ADMIN_UIDS.includes(u.uid); }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════
+   МОДУЛЬ storage — прогноз юзера в Firestore: predictions/{uid}
+   ═══════════════════════════════════════════════════════════════════ */
+const storage = (() => {
+  const db = firebase.firestore();
+  return {
+    async loadPrediction(){
+      const u = auth.current(); if (!u) return null;
+      const snap = await db.collection("predictions").doc(u.uid).get();
+      return snap.exists ? snap.data() : null;
+    },
+    async savePrediction(data){
+      const u = auth.current(); if (!u) throw new Error("not signed in");
+      await db.collection("predictions").doc(u.uid).set(data);
+      return true;
+    }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════
+   МОДУЛЬ draw — пары плей-офф (ОДНИ на всех, пишет только админ).
+   Firestore: sovereignCup/playoff, поле playoffDraw. Правила: write только isAdmin().
+   ═══════════════════════════════════════════════════════════════════ */
+const draw = (() => {
+  const db = firebase.firestore();
+  const ref = () => db.collection("sovereignCup").doc("playoff");
+  return {
+    async loadDraw(){ const s = await ref().get(); return s.exists ? (s.data().playoffDraw || null) : null; },
+    async saveDraw(d){ await ref().set({ playoffDraw: d, updatedAt: Date.now() }, { merge: true }); return true; },
+    async clearDraw(){ await ref().set({ playoffDraw: firebase.firestore.FieldValue.delete() }, { merge: true }); return true; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════
+   ЛОГИКА
+   ═══════════════════════════════════════════════════════════════════ */
+const TIERS = ["S+","S","A+","A","B"];
+const PTS = DATA.scoring;
+const TIER_VAR = { "S+":"--t-splus", "S":"--t-s", "A+":"--t-aplus", "A":"--t-a", "B":"--t-b" };
+const GK = ["A","B","C","D"];
+const TEAMS = {};
+GK.forEach(g => DATA.groups[g].forEach((t, i) => TEAMS[t.team] = { name:t.team, group:g, seed:i+1, players:t.players, cap:t.players[0] }));
+const TOTAL_PLAYERS = Object.values(TEAMS).reduce((s, t) => s + t.players.length, 0);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const pid = (team, player) => team + "|" + player;
+const tierColor = t => TIER_VAR[t] ? `var(${TIER_VAR[t]})` : "var(--t-none)";
+const tagHTML = t => TIER_VAR[t] ? `<span class="tag" style="background:${tierColor(t)}">${t}</span>` : `<span class="tag none">—</span>`;
+const ini = name => name.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const monoHTML = () => "";
+const capText = name => TEAMS[name] ? `${TEAMS[name].cap} ★` : "";
+
+function emptyPred(){ return { v:1, tiers:{}, teamTiers:{}, gsl:{A:{},B:{},C:{},D:{}}, po:{} }; }
+/* тир команды: ручной (перетащил в тирлисте команд) или авто по среднему игроков */
+const teamTier = name => (pred.teamTiers && pred.teamTiers[name]) || teamStats(name).tier;
+let pred = emptyPred();
+let drawData = null;
+
+function teamStats(name){
+  const t = TEAMS[name]; let sum = 0, n = 0;
+  t.players.forEach(p => { const x = pred.tiers[pid(name, p)]; if (x) { sum += PTS[x]; n++; } });
+  const avg = n ? sum / n : 0;
+  const tier = !n ? "—" : avg >= 4.5 ? "S+" : avg >= 3.5 ? "S" : avg >= 2.5 ? "A+" : avg >= 1.5 ? "A" : "B";
+  return { sum, n, avg, tier };
+}
+const stronger = (a, b) => { const x = teamStats(a), y = teamStats(b); return (y.sum > x.sum || (y.sum === x.sum && y.avg > x.avg)) ? b : a; };
+
+/* Универсальный движок сетки: defs = [{k, a:src, b:src}], src = {s:i} посев | {w:k} победитель | {l:k} проигравший */
+function resolve(defs, picks, seeds){
+  const r = {};
+  const val = s => s.s != null ? (seeds[s.s] || null) : s.w ? (r[s.w]?.win || null) : (r[s.l]?.lose || null);
+  defs.forEach(d => {
+    const a = val(d.a), b = val(d.b);
+    let w = picks[d.k];
+    if (w && (!a || !b || (w !== a && w !== b))) { delete picks[d.k]; w = null; }
+    r[d.k] = { a, b, win: w || null, lose: w ? (w === a ? b : a) : null };
+  });
+  return r;
+}
+function clearDeps(defs, picks, k){
+  defs.forEach(d => { if (d.a.w === k || d.a.l === k || d.b.w === k || d.b.l === k) { if (picks[d.k]) delete picks[d.k]; clearDeps(defs, picks, d.k); } });
+}
+function togglePick(defs, picks, k, team){
+  if (picks[k] === team) delete picks[k]; else picks[k] = team;
+  clearDeps(defs, picks, k); // поменял пик → зависимые сбрасываются
+}
+const phText = (s, ids) => s.s != null ? "—" : s.w ? `Победитель ${ids[s.w]}` : `Проигравший ${ids[s.l]}`;
+
+/* GSL */
+const GSL = [
+  { k:"m1", a:{s:0}, b:{s:1}, note:"" },
+  { k:"m2", a:{s:2}, b:{s:3}, note:"" },
+  { k:"m3", a:{w:"m1"}, b:{w:"m2"}, note:"→ 1 место" },
+  { k:"m4", a:{l:"m1"}, b:{l:"m2"}, note:"проигравший вылетает" },
+  { k:"m5", a:{w:"m4"}, b:{l:"m3"}, note:"→ 2 место" }
+];
+const GSL_ID = { m1:"M1", m2:"M2", m3:"M3", m4:"M4", m5:"M5" };
+const gslSeeds = g => DATA.groups[g].map(t => t.team);
+const gslRes = g => resolve(GSL, pred.gsl[g], gslSeeds(g));
+function autoFillGSL(g){
+  const p = pred.gsl[g] = {};
+  GSL.forEach(d => { const r = resolve(GSL, p, gslSeeds(g))[d.k]; if (r.a && r.b) p[d.k] = stronger(r.a, r.b); });
+}
+
+/* Плей-офф: double elimination, 8 команд, без перезапуска гранд-финала */
+const PO = [
+  { k:"u1", a:{s:0}, b:{s:1} }, { k:"u2", a:{s:2}, b:{s:3} },
+  { k:"u3", a:{s:4}, b:{s:5} }, { k:"u4", a:{s:6}, b:{s:7} },
+  { k:"u5", a:{w:"u1"}, b:{w:"u2"} }, { k:"u6", a:{w:"u3"}, b:{w:"u4"} },
+  { k:"l1", a:{l:"u1"}, b:{l:"u2"}, note:"проигравший вылетает" }, { k:"l2", a:{l:"u3"}, b:{l:"u4"}, note:"проигравший вылетает" },
+  { k:"u7", a:{w:"u5"}, b:{w:"u6"} },
+  { k:"l3", a:{w:"l1"}, b:{l:"u6"} }, { k:"l4", a:{w:"l2"}, b:{l:"u5"} },
+  { k:"l5", a:{w:"l3"}, b:{w:"l4"} },
+  { k:"l6", a:{w:"l5"}, b:{l:"u7"} },
+  { k:"gf", a:{w:"u7"}, b:{w:"l6"}, note:"чемпион" }
+];
+const PO_ID = { u1:"В1",u2:"В2",u3:"В3",u4:"В4",u5:"В5",u6:"В6",u7:"В7",l1:"Н1",l2:"Н2",l3:"Н3",l4:"Н4",l5:"Н5",l6:"Н6",gf:"ГФ" };
+const poSeeds = () => drawData ? drawData.pairs.flat() : [];
+const poRes = () => resolve(PO, pred.po, poSeeds());
+
+/* ═══════════════════════════════════════════════════════════════════
+   СОХРАНЕНИЕ (дебаунс) + статус
+   ═══════════════════════════════════════════════════════════════════ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let saveT = null;
+function setSave(s, text){ const el = $("#save"); el.dataset.s = s; el.lastElementChild.textContent = text; }
+function changed(){
+  setSave("busy", "Сохраняю…");
+  updateProgress();
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    try { pred.updatedAt = Date.now(); await storage.savePrediction(pred); setSave("ok", "Сохранено"); }
+    catch (e) { console.error(e); setSave("err", "Ошибка"); }
+  }, 400);
+}
+function updateProgress(){
+  const rated = Object.keys(pred.tiers).length;
+  const gm = GK.reduce((s, g) => s + Object.keys(pred.gsl[g]).length, 0);
+  $("#pgP").textContent = `${rated}/${TOTAL_PLAYERS}`;
+  $("#pgM").textContent = `${gm}/20`;
+  $("#pgO").textContent = drawData ? `${Object.keys(pred.po).length}/14` : "—";
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   UI: вкладки / пилюли (фикс. габариты, только transform)
+   ═══════════════════════════════════════════════════════════════════ */
+const ui = { tab:"players", group:"A" };
+try { const s = JSON.parse(localStorage.getItem("sc3.ui") || "null"); if (s) Object.assign(ui, s); } catch {}
+const saveUi = () => { try { localStorage.setItem("sc3.ui", JSON.stringify(ui)); } catch {} };
+
+function placeKnob(pill){
+  const btns = $$("button", pill), on = btns.findIndex(b => b.classList.contains("on"));
+  const knob = $(".knob", pill); if (on < 0) { knob.style.opacity = 0; return; }
+  knob.style.opacity = 1;
+  knob.style.width = btns[on].offsetWidth + "px";
+  knob.style.transform = `translateX(${btns[on].offsetLeft - 3}px)`;
+}
+function setOn(pill, val, attr){ $$("button", pill).forEach(b => b.classList.toggle("on", b.dataset[attr] === val)); placeKnob(pill); }
+
+function showTab(tab){
+  ui.tab = tab; saveUi(); cancelSelect();
+  setOn($("#tabs"), tab, "tab");
+  $$("[data-tool]").forEach(el => el.hidden = el.dataset.tool !== tab);
+  $$("[data-view]").forEach(el => el.hidden = el.dataset.view !== tab);
+  ensureView(tab);
+  $$("[data-groupseg]").forEach(p => placeKnob(p));
+}
+function showGroup(g){
+  ui.group = g; saveUi(); cancelSelect();
+  $$("[data-groupseg]").forEach(p => setOn(p, g, "g"));
+  $$("[data-gsect]").forEach(el => el.hidden = el.dataset.gsect !== g);
+  ensureView(ui.tab);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ВКЛАДКА 1 — тирлист игроков (виды кэшируются в DOM, правки точечные)
+   ═══════════════════════════════════════════════════════════════════ */
+const built = { players:new Set(), groups:new Set(), teams:false, playoff:false };
+function ensureView(tab){
+  if (tab === "players" && !built.players.has(ui.group)) buildPlayers(ui.group);
+  if (tab === "groups" && !built.groups.has(ui.group)) buildGSL(ui.group);
+  if (tab === "teams") buildTeams();
+  if (tab === "playoff" && !built.playoff) buildPlayoff();
+  $$(`[data-view="${tab}"] [data-gsect]`).forEach(el => el.hidden = el.dataset.gsect !== ui.group);
+}
+
+function chipHTML(team, p, i){
+  const cap = i === 0;
+  return `<span class="chip" tabindex="0" data-id="${esc(pid(team, p))}" data-i="${i}">${esc(p)}${cap ? '<span class="cap-mark">★</span>' : ""}</span>`;
+}
+function buildPlayers(g){
+  const view = $('[data-view="players"]');
+  const sec = document.createElement("div");
+  sec.className = "sect"; sec.dataset.gsect = g;
+  let h = `<div class="card panel"><div class="panel-h"><span class="lbl-up">Сила по тирам · группа ${g}</span><span class="lbl-up">очки / 25</span></div><div class="str-list" data-str="${g}"></div></div><div class="teams">`;
+  DATA.groups[g].forEach(({ team, players }) => {
+    h += `<div class="card team" data-team="${esc(team)}">
+      <div class="team-h">${monoHTML(team, "lg")}<div class="tn"><b>${esc(team)}</b><span>${esc(players[0])} ★</span></div><span class="sc" data-sc><span></span><small></small></span><span class="tag" data-tg></span></div>`;
+    [...TIERS, "—"].forEach(t => {
+      h += `<div class="trow" data-tier="${t}"><div class="tl" ${TIER_VAR[t] ? `style="--tc:${tierColor(t)}"` : ""}>${t === "—" ? "без<br>тира" : t}</div><div class="drop"></div></div>`;
+    });
+    h += `</div>`;
+  });
+  h += `</div><p class="note">★ — капитан. Очки: S+ = 5, S = 4, A+ = 3, A = 2, B = 1, максимум 25 на команду. Тир команды по среднему оценённых: от 4.5 S+, от 3.5 S, от 2.5 A+, от 1.5 A, ниже B. Ник двигается только внутри своей команды.</p>`;
+  sec.innerHTML = h;
+  view.appendChild(sec);
+  $$(".team", sec).forEach(card => {
+    const team = card.dataset.team;
+    TEAMS[team].players.forEach((p, i) => {
+      const t = pred.tiers[pid(team, p)] || "—";
+      $(`.trow[data-tier="${t}"] .drop`, card).insertAdjacentHTML("beforeend", chipHTML(team, p, i));
+    });
+    updateTeamHead(card);
+  });
+  updateStrength(g);
+  bindDnD(sec);
+  built.players.add(g);
+}
+function updateTeamHead(card){
+  const st = teamStats(card.dataset.team);
+  const sc = $("[data-sc]", card); sc.firstChild.textContent = st.sum; sc.lastChild.textContent = ` / 25 · ${st.n}/5`;
+  const tg = $("[data-tg]", card); tg.textContent = st.tier; tg.className = "tag" + (TIER_VAR[st.tier] ? "" : " none"); tg.style.background = TIER_VAR[st.tier] ? tierColor(st.tier) : "";
+}
+function updateStrength(g){
+  const box = $(`[data-str="${g}"]`); if (!box) return;
+  const rows = DATA.groups[g].map(({ team }) => ({ team, ...teamStats(team) }))
+    .sort((a, b) => b.sum - a.sum || b.avg - a.avg || TEAMS[a.team].seed - TEAMS[b.team].seed);
+  if (!box.children.length) box.innerHTML = rows.map(() => `<div class="str-row"><span class="pos"></span><span class="nm"><span></span><small></small></span><span class="bar"><i></i></span><span class="pts"><span></span><small>/25</small></span><span class="tag"></span></div>`).join("");
+  rows.forEach((r, i) => { // патч на месте: элементы живут, меняется только текст
+    const row = box.children[i], [pos, nm, bar, pts, tg] = row.children;
+    pos.textContent = i + 1; nm.firstChild.textContent = r.team; nm.lastChild.textContent = `${TEAMS[r.team].cap} ★`;
+    bar.firstChild.style.width = (r.sum / 25 * 100) + "%"; pts.firstChild.textContent = r.sum;
+    tg.textContent = r.tier; tg.className = "tag" + (TIER_VAR[r.tier] ? "" : " none"); tg.style.background = TIER_VAR[r.tier] ? tierColor(r.tier) : "";
+  });
+}
+function setTier(id, tier){
+  const [team] = id.split("|");
+  if (tier === "—") delete pred.tiers[id]; else pred.tiers[id] = tier;
+  const card = $(`.team[data-team="${CSS.escape(team)}"]`);
+  const chip = $(`.chip[data-id="${CSS.escape(id)}"]`, card);
+  const drop = $(`.trow[data-tier="${tier}"] .drop`, card);
+  if (chip.parentElement !== drop) {
+    const idx = +chip.dataset.i;
+    const after = [...drop.children].find(c => +c.dataset.i > idx);
+    drop.insertBefore(chip, after || null);
+  }
+  updateTeamHead(card);
+  updateStrength(TEAMS[team].group);
+  built.teams = false;
+  changed();
+}
+
+/* тап-режим: selected = {el, scope, kind}. kind "p" — ник (только внутри своей команды), "t" — команда (по всей доске) */
+let selected = null;
+function cancelSelect(){
+  if (!selected) return;
+  selected.el.classList.remove("sel"); selected.scope.classList.remove("targeting");
+  selected = null;
+}
+function selectChip(chip, scope, kind){
+  if (selected && selected.el === chip) { cancelSelect(); return; }
+  cancelSelect();
+  selected = { el: chip, scope, kind };
+  chip.classList.add("sel"); scope.classList.add("targeting");
+}
+const playerCfg = chip => ({ kind:"p", scope: chip.closest(".team"), rowSel:".trow", onDrop: t => setTier(chip.dataset.id, t) });
+const teamCfg = chip => ({ kind:"t", scope: chip.closest(".tl-board"), rowSel:".tl-row", onDrop: t => setTeamTier(chip.dataset.team, t) });
+
+function bindDnD(sec){
+  sec.addEventListener("click", e => {
+    const row = e.target.closest(".trow"); if (!row || e.target.closest(".chip")) return;
+    if (!selected || selected.kind !== "p") return;
+    if (selected.scope !== row.closest(".team")) { toast("Ник двигается только внутри своей команды"); return; }
+    const id = selected.el.dataset.id; cancelSelect(); setTier(id, row.dataset.tier);
+  });
+  sec.addEventListener("keydown", e => {
+    const chip = e.target.closest(".chip"); if (!chip) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectChip(chip, chip.closest(".team"), "p"); }
+  });
+  sec.addEventListener("pointerdown", e => {
+    const chip = e.target.closest(".chip"); if (!chip || e.button > 0) return;
+    startDrag(e, chip, playerCfg(chip));
+  });
+}
+let drag = null;
+function startDrag(e, chip, cfg){
+  e.preventDefault();
+  const sx = e.clientX, sy = e.clientY, scope = cfg.scope;
+  const rect = chip.getBoundingClientRect(), ox = sx - rect.left, oy = sy - rect.top; // где именно схватил
+  const scroller = chip.closest(".view");
+  drag = { chip, ghost:null, moved:false, hot:null, raf:0, vy:0, armed:false };
+  const tick = () => { if (!drag) return; if (drag.vy) scroller.scrollTop += drag.vy; drag.raf = requestAnimationFrame(tick); };
+  const move = ev => {
+    if (!drag.moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true; cancelSelect();
+      drag.ghost = chip.cloneNode(true); drag.ghost.classList.remove("sel"); drag.ghost.classList.add("ghost");
+      drag.ghost.style.width = rect.width + "px"; drag.ghost.style.height = rect.height + "px";
+      document.body.appendChild(drag.ghost);
+      document.documentElement.classList.add("is-dragging");
+      chip.classList.add("dragging"); scope.classList.add("targeting");
+      drag.raf = requestAnimationFrame(tick);
+    }
+    drag.ghost.style.transform = `translate(${ev.clientX - ox}px,${ev.clientY - oy}px)`; // едет ровно с курсором, без скачка
+    const el = document.elementFromPoint(ev.clientX, ev.clientY);
+    const row = el && el.closest(cfg.rowSel);
+    const ok = row && scope.contains(row) ? row : null;
+    if (drag.hot && drag.hot !== ok) drag.hot.classList.remove("hot");
+    if (ok) ok.classList.add("hot"); drag.hot = ok;
+    const r = scroller.getBoundingClientRect();
+    if (Math.abs(ev.clientY - sy) > 40) drag.armed = true; // автоскролл только после явного движения, не сразу у края
+    drag.vy = !drag.armed ? 0 : ev.clientY < r.top + 40 ? -9 : ev.clientY > r.bottom - 40 ? 9 : 0;
+  };
+  const up = () => {
+    window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+    const d = drag; drag = null; cancelAnimationFrame(d.raf);
+    if (!d.moved) { selectChip(chip, scope, cfg.kind); return; }
+    d.ghost.remove(); chip.classList.remove("dragging"); scope.classList.remove("targeting");
+    document.documentElement.classList.remove("is-dragging");
+    if (d.hot) { d.hot.classList.remove("hot"); cfg.onDrop(d.hot.dataset.tier); }
+  };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+}
+document.addEventListener("pointerdown", e => { if (selected && !selected.scope.contains(e.target)) cancelSelect(); });
+
+/* ═══════════════════════════════════════════════════════════════════
+   Компонент матча (создаётся один раз, дальше только patch)
+   ═══════════════════════════════════════════════════════════════════ */
+const CHECK = `<svg class="ic"><use href="#i-check"/></svg>`;
+function matchEl(id, note, kind, k){
+  const el = document.createElement("div");
+  el.className = "mt"; el.dataset.k = k; el.dataset.kind = kind;
+  el.innerHTML = `<div class="mt-h"><span class="id">${id}</span><span>${note || ""}</span><span class="bo">Bo3</span></div>` +
+    [0, 1].map(i => `<button class="slot tbd" data-i="${i}" disabled><span class="sd"></span><span class="tx"><b></b><small></small></span>${CHECK}</button>`).join("");
+  return el;
+}
+function patchMatch(el, r, def, ids, seedLabel){
+  const both = r.a && r.b;
+  [r.a, r.b].forEach((team, i) => {
+    const s = el.children[i + 1];
+    const src = i ? def.b : def.a;
+    s.className = "slot" + (!team ? " tbd" : !both ? " wait" : r.win === team ? " win" : r.win ? " lose" : "");
+    s.disabled = !both;
+    s.dataset.t = team || "";
+    s.querySelector(".sd").textContent = team ? seedLabel(team) : "";
+    s.querySelector("b").textContent = team || phText(src, ids);
+    s.querySelector("small").textContent = team ? capText(team) : (both ? "" : "ждёт результата");
+  });
+}
+function placeHTML(label, team, q){
+  return team
+    ? `<div class="place${q ? " q" : ""}">${monoHTML(team)}<div class="pt"><span class="lbl-up">${label}</span><b>${esc(team)}</b><small>${esc(capText(team))}</small></div></div>`
+    : `<div class="place empty">${monoHTML(null)}<div class="pt"><span class="lbl-up">${label}</span><b>не выбрано</b></div></div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ВКЛАДКА 2 — GSL
+   ═══════════════════════════════════════════════════════════════════ */
+function buildGSL(g){
+  const view = $('[data-view="groups"]');
+  const sec = document.createElement("div");
+  sec.className = "sect"; sec.dataset.gsect = g;
+  sec.innerHTML = `<div class="card gsl">
+      <div class="panel-h"><span class="lbl-up">Группа ${g} · GSL · тапни победителя</span></div>
+      <div class="gsl-grid">
+        <div class="gsl-col" data-c="1"><span class="lbl-up">Стартовые матчи</span></div>
+        <div class="gsl-col" data-c="2"><span class="lbl-up">Победители · проигравшие</span></div>
+        <div class="gsl-col" data-c="3"><span class="lbl-up">Решающий матч</span></div>
+      </div>
+      <div class="places" data-places></div>
+    </div>
+    <p class="note">M1: команда 1 vs 2 · M2: 3 vs 4 · M3: победители M1 и M2, победитель занимает 1 место · M4: проигравшие M1 и M2, проигравший вылетает · M5: победитель M4 vs проигравший M3, победитель занимает 2 место. Сменил пик раньше — зависимые матчи сбрасываются.</p>`;
+  const col = { m1:1, m2:1, m3:2, m4:2, m5:3 };
+  GSL.forEach(d => $(`[data-c="${col[d.k]}"]`, sec).appendChild(matchEl(GSL_ID[d.k], d.note, "gsl", d.k)));
+  sec.addEventListener("click", e => {
+    const s = e.target.closest(".slot"); if (!s || s.disabled || !s.dataset.t) return;
+    togglePick(GSL, pred.gsl[g], s.closest(".mt").dataset.k, s.dataset.t);
+    refreshGSL(g); built.teams = false; if (!drawData) built.playoff = false; changed();
+  });
+  view.appendChild(sec);
+  built.groups.add(g);
+  refreshGSL(g);
+}
+function refreshGSL(g){
+  const sec = $(`[data-view="groups"] [data-gsect="${g}"]`); if (!sec) return;
+  const r = gslRes(g);
+  GSL.forEach(d => patchMatch($(`.mt[data-k="${d.k}"]`, sec), r[d.k], d, GSL_ID, t => TEAMS[t].seed));
+  $("[data-places]", sec).innerHTML = placeHTML("1 место · плей-офф", r.m3.win, true) + placeHTML("2 место · плей-офф", r.m5.win, true);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ВКЛАДКА 3 — тирлист команд (собирается при показе, если устарел)
+   ═══════════════════════════════════════════════════════════════════ */
+function teamChipHTML(name){
+  const st = teamStats(name), man = pred.teamTiers && pred.teamTiers[name];
+  return `<div class="tchip${man ? " man" : ""}" tabindex="0" data-team="${esc(name)}" data-sum="${st.sum}"><b>${esc(name)}</b><small>${esc(TEAMS[name].cap)} ★ · гр. ${TEAMS[name].group} · ${st.sum}/25${man ? ` · авто ${st.tier}` : ""}</small></div>`;
+}
+function buildTeams(){
+  if (built.teams) return;
+  const all = Object.keys(TEAMS).map(n => ({ ...teamStats(n), name: n })).sort((a, b) => b.sum - a.sum || b.avg - a.avg);
+  let h = `<div class="sect"><div class="card panel"><div class="panel-h"><span class="lbl-up">Кто в плей-офф · по твоим сеткам</span></div><div class="qual">`;
+  GK.forEach(g => { const r = gslRes(g); h += `<div class="qual-row"><span class="g">Гр. ${g}</span>${placeHTML("1 место", r.m3.win, true)}${placeHTML("2 место", r.m5.win, true)}</div>`; });
+  h += `</div></div><div class="card panel"><div class="panel-h"><span class="lbl-up">Все 16 команд по тирам</span><span class="lbl-up">очки / 25</span></div><div class="tl-board">`;
+  [...TIERS, "—"].forEach(t => {
+    h += `<div class="tl-row" data-tier="${t}"><div class="tl" ${TIER_VAR[t] ? `style="--tc:${tierColor(t)}"` : ""}>${t === "—" ? "без<br>тира" : t}</div><div class="items">` +
+      all.filter(x => teamTier(x.name) === t).map(x => teamChipHTML(x.name)).join("") + `</div></div>`;
+  });
+  h += `</div></div><p class="note">По умолчанию тир команды = среднее оценённых игроков. Перетащи команду (или тапни её, потом строку), чтобы поставить тир вручную — у таких команд в подписи виден авто-тир. «Авто» сверху возвращает расчёт.</p></div>`;
+  const view = $('[data-view="teams"]');
+  view.innerHTML = h;
+  const board = $(".tl-board", view);
+  board.addEventListener("pointerdown", e => { const c = e.target.closest(".tchip"); if (!c || e.button > 0) return; startDrag(e, c, teamCfg(c)); });
+  board.addEventListener("keydown", e => { const c = e.target.closest(".tchip"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectChip(c, board, "t"); } });
+  board.addEventListener("click", e => {
+    const row = e.target.closest(".tl-row"); if (!row || e.target.closest(".tchip")) return;
+    if (!selected || selected.kind !== "t") return;
+    const name = selected.el.dataset.team; cancelSelect(); setTeamTier(name, row.dataset.tier);
+  });
+  updateAutoBtn();
+  built.teams = true;
+}
+function setTeamTier(name, tier){
+  pred.teamTiers = pred.teamTiers || {};
+  if (tier === teamStats(name).tier) delete pred.teamTiers[name]; else pred.teamTiers[name] = tier;
+  const board = $('[data-view="teams"] .tl-board');
+  const old = $(`.tchip[data-team="${CSS.escape(name)}"]`, board);
+  const tmp = document.createElement("div"); tmp.innerHTML = teamChipHTML(name); const chip = tmp.firstChild;
+  const items = $(`.tl-row[data-tier="${tier}"] .items`, board);
+  old.remove();
+  const after = [...items.children].find(c => +c.dataset.sum < +chip.dataset.sum);
+  items.insertBefore(chip, after || null);
+  updateAutoBtn(); changed();
+}
+function updateAutoBtn(){ const b = $("#btnTeamAuto"); if (b) b.disabled = !Object.keys(pred.teamTiers || {}).length; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ВКЛАДКА 4 — плей-офф
+   ═══════════════════════════════════════════════════════════════════ */
+function buildPlayoff(){
+  const view = $('[data-view="playoff"]');
+  const admin = auth.isAdmin();
+  $("#btnDraw").hidden = !admin;
+  $("#poHint").textContent = drawData ? "Double elimination · тапни победителя" : "Пары появятся после жеребьёвки";
+  if (!drawData) {
+    view.innerHTML = `<div class="wait-box"><div class="card wait-card"><div class="cup"><svg class="ic"><use href="#i-draw"/></svg></div>
+      <h2>Ждём жеребьёвку</h2><p>Пары плей-офф вводит админ после жеребьёвки. Как только они появятся, здесь откроется сетка double elimination для твоего прогноза.</p>
+      ${admin ? `<button class="btn pri" data-open-draw><svg class="ic"><use href="#i-draw"/></svg><span>Ввести пары</span></button>` : ""}</div>
+      <div class="card panel wait-q"><div class="panel-h"><span class="lbl-up">Выходят по твоему прогнозу</span></div><div class="qual">${GK.map(g => { const r = gslRes(g); return `<div class="qual-row"><span class="g">Гр. ${g}</span>${placeHTML("1 место", r.m3.win, true)}${placeHTML("2 место", r.m5.win, true)}</div>`; }).join("")}</div></div></div>`;
+    $("[data-open-draw]", view)?.addEventListener("click", openDraw);
+    built.playoff = true; updateProgress(); return;
+  }
+  view.innerHTML = `<div class="sect">
+    <div class="card po-sec"><div class="panel-h"><span class="lbl-up">Верхняя сетка</span></div>
+      <div class="po-grid c3"><div class="gsl-col" data-r="u-qf"><span class="lbl-up">Четвертьфинал</span></div><div class="gsl-col" data-r="u-sf"><span class="lbl-up">Полуфинал</span></div><div class="gsl-col" data-r="u-f"><span class="lbl-up">Финал верхней</span></div></div></div>
+    <div class="card po-sec"><div class="panel-h"><span class="lbl-up">Нижняя сетка</span></div>
+      <div class="po-grid c4"><div class="gsl-col" data-r="l1"><span class="lbl-up">Раунд 1</span></div><div class="gsl-col" data-r="l2"><span class="lbl-up">Раунд 2</span></div><div class="gsl-col" data-r="l3"><span class="lbl-up">Полуфинал нижней</span></div><div class="gsl-col" data-r="l4"><span class="lbl-up">Финал нижней</span></div></div></div>
+    <div class="card po-sec"><div class="panel-h"><span class="lbl-up">Гранд-финал</span></div>
+      <div class="po-grid c3"><div class="gsl-col" data-r="gf"></div></div><div data-champ></div></div>
+    <p class="note">В — верхняя сетка, Н — нижняя. Проигравший в верхней падает в нижнюю, второй проигрыш = вылет. Победитель нижней играет гранд-финал с победителем верхней. Все матчи Bo3. Сменил пик раньше — зависимые матчи сбрасываются.</p></div>`;
+  const where = { u1:"u-qf",u2:"u-qf",u3:"u-qf",u4:"u-qf",u5:"u-sf",u6:"u-sf",u7:"u-f",l1:"l1",l2:"l1",l3:"l2",l4:"l2",l5:"l3",l6:"l4",gf:"gf" };
+  PO.forEach(d => $(`[data-r="${where[d.k]}"]`, view).appendChild(matchEl(PO_ID[d.k], d.note, "po", d.k)));
+  view.querySelector(".sect").addEventListener("click", e => {
+    const s = e.target.closest(".slot"); if (!s || s.disabled || !s.dataset.t) return;
+    togglePick(PO, pred.po, s.closest(".mt").dataset.k, s.dataset.t);
+    refreshPlayoff(); changed();
+  });
+  built.playoff = true;
+  refreshPlayoff();
+}
+function refreshPlayoff(){
+  const view = $('[data-view="playoff"]'); if (!drawData || !$(".mt", view)) return;
+  const r = poRes();
+  PO.forEach(d => patchMatch($(`.mt[data-k="${d.k}"]`, view), r[d.k], d, PO_ID, t => TEAMS[t].group));
+  const ch = r.gf.win;
+  $("[data-champ]", view).innerHTML = `<div class="champ${ch ? "" : " empty"}"><div class="cup"><svg class="ic"><use href="#i-cup"/></svg></div><div class="tx"><span class="lbl-up">Чемпион Sovereign Cup III</span><b>${ch ? esc(ch) : "не выбран"}</b>${ch ? `<small class="muted">${esc(capText(ch))}</small>` : ""}</div></div>`;
+  updateProgress();
+}
+
+/* админ: форма жеребьёвки */
+let drawEdit = null;
+function openDraw(){
+  if (!auth.isAdmin()) return;
+  drawEdit = { pairs: drawData ? drawData.pairs.map(p => [...p]) : [[null,null],[null,null],[null,null],[null,null]], picking:null };
+  renderDraw(); openSheet(true);
+}
+function renderDraw(){
+  const box = $("#sheetBox");
+  const e = drawEdit;
+  if (e.picking) {
+    const [pi, si] = e.picking; const cur = e.pairs[pi][si];
+    const usedBy = {}; e.pairs.forEach((p, i) => p.forEach((t, j) => { if (t && !(i === pi && j === si)) usedBy[t] = i + 1; }));
+    let h = `<div class="sheet-h"><button class="x" data-back aria-label="Назад"><svg class="ic"><use href="#i-back"/></svg></button><b>Пара ${pi + 1} · команда ${si + 1}</b></div><div class="sheet-b scroll-thin"><div class="plist">`;
+    GK.forEach(g => {
+      h += `<div class="plist-g"><span class="lbl-up">Группа ${g}</span>`;
+      DATA.groups[g].forEach(({ team }) => {
+        const taken = usedBy[team];
+        h += `<button class="popt${taken ? " taken" : ""}${cur === team ? " cur" : ""}" data-team="${esc(team)}" ${taken ? "disabled" : ""}><span><b>${esc(team)}</b><small>${esc(capText(team))}</small></span><span class="st">${taken ? "в паре " + taken : cur === team ? "выбрана" : ""}</span></button>`;
+      });
+      h += `</div>`;
+    });
+    h += `</div></div><div class="sheet-f">${cur ? `<button class="btn" data-clear>Убрать</button>` : ""}<button class="btn" data-back>Назад</button></div>`;
+    box.innerHTML = h;
+    $$("[data-back]", box).forEach(b => b.onclick = () => { e.picking = null; renderDraw(); });
+    $("[data-clear]", box)?.addEventListener("click", () => { e.pairs[pi][si] = null; e.picking = null; renderDraw(); });
+    $$(".popt:not(.taken)", box).forEach(b => b.onclick = () => { e.pairs[pi][si] = b.dataset.team; e.picking = null; renderDraw(); });
+    return;
+  }
+  const full = e.pairs.every(p => p[0] && p[1]);
+  const slot = (t, i, j) => `<button class="pick-slot${t ? " set" : ""}" data-p="${i}" data-s="${j}"><b>${t ? esc(t) : "Выбрать команду"}</b><small>${t ? `гр. ${TEAMS[t].group} · ${esc(capText(t))}` : "из вышедших в плей-офф"}</small></button>`;
+  let h = `<div class="sheet-h"><b>Жеребьёвка плей-офф</b><button class="x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-b scroll-thin"><p>Введи 4 пары четвертьфинала верхней сетки в порядке жеребьёвки. Пары 1–2 и 3–4 встречаются в полуфиналах.</p>`;
+  e.pairs.forEach((p, i) => { h += `<div class="pair"><span class="n">В${i + 1}</span>${slot(p[0], i, 0)}<span class="vs">VS</span>${slot(p[1], i, 1)}</div>`; });
+  h += `</div><div class="sheet-f">${drawData ? `<button class="btn danger" data-wipe>Снять</button>` : ""}<span style="flex:1"></span><button class="btn" data-close>Отмена</button><button class="btn pri" data-save ${full ? "" : "disabled"}>Сохранить</button></div>`;
+  box.innerHTML = h;
+  $$("[data-close]", box).forEach(b => b.onclick = closeSheet);
+  $$(".pick-slot", box).forEach(b => b.onclick = () => { e.picking = [+b.dataset.p, +b.dataset.s]; renderDraw(); });
+  $("[data-save]", box).onclick = async () => {
+    try { drawData = { pairs: e.pairs, at: Date.now() }; await draw.saveDraw(drawData); closeSheet(); rebuildPlayoff(); toast("Жеребьёвка сохранена"); }
+    catch (err) { console.error(err); toast("Не удалось сохранить жеребьёвку"); }
+  };
+  $("[data-wipe]", box)?.addEventListener("click", async () => { await draw.clearDraw(); drawData = null; closeSheet(); rebuildPlayoff(); toast("Жеребьёвка снята"); });
+}
+function rebuildPlayoff(){
+  poRes(); // вычистит пики, ставшие невалидными после смены пар
+  built.playoff = false; $('[data-view="playoff"]').innerHTML = "";
+  if (ui.tab === "playoff") buildPlayoff();
+  changed();
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Окно / тост / копирование / сброс
+   ═══════════════════════════════════════════════════════════════════ */
+function openSheet(tall){ $("#sheetBox").classList.toggle("tall", !!tall); const s = $("#sheet"); s.classList.add("on"); s.setAttribute("aria-hidden", "false"); }
+function closeSheet(){ const s = $("#sheet"); s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); drawEdit = null; }
+$("#sheet").addEventListener("pointerdown", e => { if (e.target.id === "sheet") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#sheet").classList.contains("on")) closeSheet(); else cancelSelect(); } });
+function confirmBox(title, text, okText, onOk){
+  $("#sheetBox").innerHTML = `<div class="sheet-h"><b>${title}</b><button class="x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-b"><p>${text}</p></div><div class="sheet-f"><button class="btn" data-close>Отмена</button><button class="btn danger" data-ok>${okText}</button></div>`;
+  $$("#sheetBox [data-close]").forEach(b => b.onclick = closeSheet);
+  $("#sheetBox [data-ok]").onclick = () => { closeSheet(); onOk(); };
+  openSheet(false);
+}
+let toastT;
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 1800); }
+
+function buildText(){
+  const T = t => t ? `${t} (${capText(t)})` : "—";
+  const u = auth.current();
+  let out = `SOVEREIGN CUP III — мой прогноз${u?.name ? " · " + u.name : ""}\n`;
+  GK.forEach(g => {
+    const r = gslRes(g);
+    out += `\nГРУППА ${g}\n1 место: ${T(r.m3.win)}\n2 место: ${T(r.m5.win)}\n`;
+    GSL.forEach(d => { const m = r[d.k]; if (m.a && m.b) out += `${GSL_ID[d.k]}: ${m.a} vs ${m.b} → ${m.win || "?"}\n`; });
+    out += `Тиры:\n`;
+    DATA.groups[g].map(({ team }) => ({ team, ...teamStats(team) })).sort((a, b) => b.sum - a.sum)
+      .forEach(x => {
+        out += `• ${x.team} — ${x.sum}/25, тир ${teamTier(x.team)}\n`;
+        TIERS.forEach(t => {
+          const ps = TEAMS[x.team].players.filter(p => pred.tiers[pid(x.team, p)] === t).map(p => p === TEAMS[x.team].cap ? `${p} ★` : p);
+          if (ps.length) out += `   ${t}: ${ps.join(", ")}\n`;
+        });
+      });
+  });
+  out += `\nТИРЛИСТ КОМАНД\n`;
+  TIERS.forEach(t => {
+    const list = Object.keys(TEAMS).map(n => ({ ...teamStats(n), name: n })).filter(x => teamTier(x.name) === t).sort((a, b) => b.sum - a.sum);
+    if (list.length) out += `${t}: ${list.map(x => `${x.name} (${x.sum})`).join(", ")}\n`;
+  });
+  out += `\nПЛЕЙ-ОФФ\n`;
+  if (!drawData) out += `ждём жеребьёвку\n`;
+  else {
+    const r = poRes();
+    PO.forEach(d => { const m = r[d.k]; if (m.a && m.b) out += `${PO_ID[d.k]}: ${m.a} vs ${m.b} → ${m.win || "?"}\n`; });
+    out += `Чемпион: ${T(r.gf.win)}\n`;
+  }
+  return out.trim();
+}
+function copyText(){
+  const text = buildText();
+  const fallback = () => {
+    $("#sheetBox").innerHTML = `<div class="sheet-h"><b>Скопируй текст</b><button class="x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="sheet-b"><p>Буфер обмена недоступен. Текст выделен — скопируй вручную.</p><textarea class="copy-area scroll-thin" id="copyArea" readonly></textarea></div>`;
+    $("#copyArea").value = text;
+    $$("#sheetBox [data-close]").forEach(b => b.onclick = closeSheet);
+    openSheet(false); setTimeout(() => { const a = $("#copyArea"); a.focus(); a.select(); }, 50);
+  };
+  try { navigator.clipboard.writeText(text).then(() => toast("Скопировано, можно вставлять в Телеграм")).catch(fallback); }
+  catch { fallback(); }
+}
+function resetAll(){
+  confirmBox("Сбросить прогноз?", "Удалятся все тиры игроков, пики в сетках групп и плей-офф. Отменить это нельзя.", "Сбросить всё", () => {
+    pred = emptyPred(); rebuildAll(); changed(); toast("Прогноз сброшен");
+  });
+}
+function rebuildAll(){
+  $$("[data-view]").forEach(v => v.innerHTML = "");
+  built.players.clear(); built.groups.clear(); built.teams = false; built.playoff = false;
+  cancelSelect(); ensureView(ui.tab); updateProgress();
+}
+function userBox(){
+  const u = auth.current(); if (!u) return;
+  $("#sheetBox").innerHTML = `<div class="sheet-h"><b>Аккаунт</b><button class="x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-b"><div class="user-row"><span class="ava">${esc((u.name || "?")[0].toUpperCase())}</span><div><b>${esc(u.name || "Игрок")}</b><div class="muted" style="font-size:12px">${esc(u.email || u.uid)}</div></div></div>
+    <p>Прогноз хранится за этим аккаунтом.${auth.isAdmin(u) ? " У тебя права админа: можешь вводить жеребьёвку плей-офф." : ""}</p></div>
+    <div class="sheet-f"><button class="btn" data-close>Закрыть</button><button class="btn danger" data-out>Выйти</button></div>`;
+  $$("#sheetBox [data-close]").forEach(b => b.onclick = closeSheet);
+  $("#sheetBox [data-out]").onclick = async () => { closeSheet(); await auth.signOut(); };
+  openSheet(false);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   СТАРТ
+   ═══════════════════════════════════════════════════════════════════ */
+function buildGroupSegs(){
+  $$("[data-groupseg]").forEach(p => {
+    p.insertAdjacentHTML("beforeend", GK.map(g => `<button data-g="${g}">${g}</button>`).join(""));
+    p.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showGroup(b.dataset.g); });
+  });
+}
+async function enterApp(user){
+  $("#login").hidden = true;
+  $("#app").hidden = false;
+  $("#btnUser").textContent = (user.name || "?")[0].toUpperCase();
+  setSave("busy", "Загрузка…");
+  const [saved, d] = await Promise.all([storage.loadPrediction().catch(() => null), draw.loadDraw().catch(() => null)]);
+  pred = Object.assign(emptyPred(), saved || {});
+  pred.teamTiers = pred.teamTiers || {};
+  GK.forEach(g => pred.gsl[g] = pred.gsl[g] || {});
+  drawData = d;
+  setSave("ok", "Сохранено");
+  rebuildAll();
+  showTab(ui.tab); showGroup(ui.group);
+}
+function leaveApp(){
+  $("#app").hidden = true; $("#login").hidden = false;
+  closeSheet(); pred = emptyPred(); drawData = null;
+  $$("[data-view]").forEach(v => v.innerHTML = "");
+  built.players.clear(); built.groups.clear(); built.teams = false; built.playoff = false;
+  const b = $("#btnLogin"); b.disabled = false; b.lastElementChild.textContent = "Войти через Google";
+}
+
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showTab(b.dataset.tab); });
+$("#btnAuto").onclick = () => { autoFillGSL(ui.group); refreshGSL(ui.group); built.teams = false; if (!drawData) built.playoff = false; changed(); toast(`Группа ${ui.group}: сетка заполнена по тирам`); };
+$("#btnCopy").onclick = copyText;
+$("#btnTeamAuto").onclick = () => { pred.teamTiers = {}; built.teams = false; buildTeams(); changed(); toast("Тиры команд снова по игрокам"); };
+$("#btnReset").onclick = resetAll;
+$("#btnUser").onclick = userBox;
+$("#btnDraw").onclick = openDraw;
+$("#btnLogin").onclick = async () => {
+  const b = $("#btnLogin"); b.disabled = true; b.lastElementChild.textContent = "Входим…";
+  try { await auth.signIn(); } catch (e) { console.error(e); b.disabled = false; b.lastElementChild.textContent = "Войти через Google"; toast("Не получилось войти"); }
+};
+window.addEventListener("resize", () => { placeKnob($("#tabs")); $$("[data-groupseg]").forEach(placeKnob); });
+
+auth.onChange(u => u ? enterApp(u) : leaveApp());
+buildGroupSegs();
+$("#loginGroups").innerHTML = GK.map(g => `<div class="lg-col"><span class="lbl-up">Группа ${g}</span>${DATA.groups[g].map(t => `<div class="lg-team"><span>${esc(t.team)}</span></div>`).join("")}</div>`).join("");
+auth.init().then(u => { if (u) enterApp(u); else $("#login").hidden = false; });
+</script>
+
+</body>
+</html>

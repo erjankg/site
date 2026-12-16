@@ -408,5 +408,23 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/tournaments/$(tId)).data.createdBy == request.auth.uid;
       }
     }
+
+    // ═══════════════════════════════════════════
+    // SOVEREIGN CUP III — прогнозы зрителей + жеребьёвка плей-офф
+    // (standalone-страница tournament/sovereign-cup-3/)
+    // ═══════════════════════════════════════════
+    // Прогноз каждого юзера: predictions/{uid}. Читает/пишет ТОЛЬКО сам юзер.
+    // Админ может читать все — для будущей таблицы «кто что напрогнозировал».
+    match /predictions/{userId} {
+      allow read:  if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Жеребьёвка плей-офф — ОДНА на всех: sovereignCup/{docId}.
+    // Читают все (страница login-first), пишет только владелец сайта.
+    match /sovereignCup/{docId} {
+      allow read:  if true;
+      allow write: if isAdmin();
+    }
   }
 }
