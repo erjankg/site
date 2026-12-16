@@ -48,14 +48,14 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
             {ITEM_CATEGORY_TABS.map((l) => (
               <Chip
                 key={l.key}
-                className="!h-9 !w-full !px-0 !text-[11.5px] whitespace-nowrap sm:!w-auto sm:!px-3 sm:!text-sm"
+                className="!h-9 !w-full !flex-row !items-center !justify-center !px-0 !text-[11.5px] whitespace-nowrap sm:!w-auto sm:!px-3 sm:!text-sm"
                 active={cat === l.key}
                 onClick={() => (cat === l.key ? setDesc((v) => !v) : setCat(l.key))}
               >
                 <span className="sm:hidden">{l.short}</span>
                 <span className="hidden sm:inline">{l.label}</span>
                 {cat !== l.key && <span className="tnum hidden pl-1 text-sm opacity-60 sm:inline">{counts[l.key] ?? 0}</span>}
-                {cat === l.key && (desc ? <ArrowDown className="ml-0.5 size-3.5" /> : <ArrowUp className="ml-0.5 size-3.5" />)}
+                {cat === l.key && (desc ? <ArrowDown className="ml-0.5 inline size-3.5 shrink-0" /> : <ArrowUp className="ml-0.5 inline size-3.5 shrink-0" />)}
               </Chip>
             ))}
           </div>
@@ -68,7 +68,8 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
             className="grid grid-cols-4 gap-x-2 gap-y-3 min-[420px]:grid-cols-5 sm:grid-cols-[repeat(auto-fill,minmax(72px,1fr))]"
             onPointerOver={(l) => {
               if (l.pointerType !== "mouse") return;
-              const d = (l.target as HTMLElement).closest<HTMLElement>("[data-item]");
+              const onBadge = !!(l.target as HTMLElement).closest("[role=button][aria-label]");
+              const d = onBadge ? null : (l.target as HTMLElement).closest<HTMLElement>("[data-item]");
               d ? tip.current?.show(itemsById[d.dataset.item!], d) : tip.current?.hide();
             }}
             onPointerLeave={() => tip.current?.hide()}

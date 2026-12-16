@@ -28,7 +28,7 @@ export function useLab() {
   const [nav, setNav] = useLS<NavVariant>("wr-lab-nav2", "rail");
   const [tabs, setTabs] = useLS<TabsVariant>("wr-lab-tabs2", "segments");
   const [width, setWidth] = useLS<WidthVariant>("wr-lab-width", "1440");
-  const [zoom, setZoom] = useLS<ZoomVariant>("wr-lab-zoom2", "c");
+  const [zoom, setZoom] = useLS<ZoomVariant>("wr-lab-zoom3", "c");
   const [railX, setRailX] = useLS<string>("wr-lab-railx", "0");
   const [railW, setRailW] = useLS<string>("wr-lab-railw", "240");
   const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
@@ -161,10 +161,10 @@ export function DesignStrip({ lab }: { lab: Lab }) {
                 onChange={(v) => { lab.decide("zoom"); lab.setZoom(v); }}
                 options={[
                   { value: "a", label: "Лёгкий ×1.1" },
-                  { value: "b", label: "Средний ×1.25" },
-                  { value: "c", label: "Сильный ×1.5" },
-                  { value: "d", label: "Очень сильный ×1.8" },
-                  { value: "e", label: "Огромный ×2.2" },
+                  { value: "b", label: "Средний ×1.2" },
+                  { value: "c", label: "Сильный ×1.35" },
+                  { value: "d", label: "Очень сильный ×1.55" },
+                  { value: "e", label: "Огромный ×1.8" },
                   { value: "f", label: "Без зума" },
                 ]}
               />,

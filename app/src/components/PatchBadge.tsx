@@ -1,6 +1,9 @@
 // Round badge showing a patch change type (N / up arrows / down arrows / cycle).
 // Source: index.html lines ~947–948 (y2, Ir).
+import { useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { getPatchChange } from "@/lib/patchLookup";
 import { CHANGE_TYPE_LABEL } from "@/lib/patchLookup";
 import { type ChangeType } from "@/data/patch73";
 import { openPatchInfo, type EntRef } from "@/lib/compareBus";
@@ -24,11 +27,14 @@ interface PatchBadgeProps {
 
 // min: Ir
 export function PatchBadge({ type, patch, size = 16, className, entity }: PatchBadgeProps) {
+  const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
+  const details = entity && entity.kind !== "system" ? getPatchChange(entity.kind, entity.key)?.details ?? [] : [];
   const label = `${CHANGE_TYPE_LABEL[type]}${patch ? ` в ${patch}` : ""}`;
   return (
     <span
-      title={label}
       aria-label={label}
+      onPointerEnter={entity && details.length ? (e) => { if (e.pointerType === "mouse") { const r = e.currentTarget.getBoundingClientRect(); setTip({ x: r.left + r.width / 2, y: r.top }); } } : undefined}
+      onPointerLeave={() => setTip(null)}
       {...(entity
         ? {
             role: "button",
@@ -55,6 +61,21 @@ export function PatchBadge({ type, patch, size = 16, className, entity }: PatchB
       )}
       style={{ width: size, height: size, fontSize: size * 0.62 }}
     >
+      {tip &&
+        createPortal(
+          <div
+            className="glass-inset pointer-events-none fixed z-[95] w-64 -translate-x-1/2 -translate-y-full rounded-lg border border-line-strong bg-[rgb(14_16_20/0.94)] p-2.5 text-left text-xs font-normal leading-snug text-txt shadow-pop backdrop-blur"
+            style={{ left: Math.min(Math.max(tip.x, 140), window.innerWidth - 140), top: tip.y - 8 }}
+          >
+            <b className="mb-1 block text-[11px] uppercase tracking-wide text-txt-3">{label}</b>
+            <ul className="flex flex-col gap-1">
+              {details.slice(0, 6).map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </div>,
+          document.body,
+        )}
       {type === "new" ? (
         "N"
       ) : type === "adjust" ? (

@@ -893,15 +893,15 @@
   backdrop-filter: none;
 }
 
-/* ПК: варианты силы зума при наведении (дизайн-полоса, html[data-wr-zoom]). После выбора лишнее удалим. */
+/* ПК: рамка стоит на месте, внутри зумится картинка (как у Riot/Valorant). Варианты силы: html[data-wr-zoom]. */
 @media (hover: hover) and (pointer: fine) {
-  [data-zoom] { transition: transform 140ms ease-out, box-shadow 140ms ease-out; }
-  a:hover > [data-zoom], button:hover > [data-zoom], a:hover [data-zoom], button:hover [data-zoom] { position: relative; z-index: 5; box-shadow: 0 8px 20px rgb(0 0 0 / 0.55); }
-  html[data-wr-zoom="a"] :is(a,button):hover [data-zoom] { transform: scale(1.1); }
-  html[data-wr-zoom="b"] :is(a,button):hover [data-zoom] { transform: scale(1.25); }
-  html[data-wr-zoom="c"] :is(a,button):hover [data-zoom] { transform: scale(1.5); }
-  html[data-wr-zoom="d"] :is(a,button):hover [data-zoom] { transform: scale(1.8); }
-  html[data-wr-zoom="e"] :is(a,button):hover [data-zoom] { transform: scale(2.2); }
-  html[data-wr-zoom="f"] :is(a,button):hover [data-zoom] { transform: none; box-shadow: none; }
-  @media (prefers-reduced-motion: reduce) { [data-zoom] { transition: none; } }
+  [data-zoom] { overflow: hidden; }
+  [data-zoom] img { transition: transform 220ms cubic-bezier(.2,.7,.2,1); will-change: transform; backface-visibility: hidden; transform: translateZ(0) scale(1); }
+  html[data-wr-zoom="a"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1.1); }
+  html[data-wr-zoom="b"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1.2); }
+  html[data-wr-zoom="c"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1.35); }
+  html[data-wr-zoom="d"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1.55); }
+  html[data-wr-zoom="e"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1.8); }
+  html[data-wr-zoom="f"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1); }
+  @media (prefers-reduced-motion: reduce) { [data-zoom] img { transition: none; } }
 }
