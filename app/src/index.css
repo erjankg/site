@@ -893,23 +893,17 @@
   backdrop-filter: none;
 }
 
-/* ПК: при наведении плитка получает тень, а картинка внутри чуть приближается (без масштаба самой плитки: он мылит растр) */
+/* ПК: варианты наведения на иконки (выбор в дизайн-полосе, html[data-wr-zoom]). После выбора лишнее удалим. */
 @media (hover: hover) and (pointer: fine) {
-  [data-zoom] {
-    transition: box-shadow 160ms ease;
-  }
-  /* без анимации масштаба: пока картинка едет, браузер показывает её размытой */
-  a:hover [data-zoom],
-  button:hover [data-zoom],
-  [data-zoom]:hover {
-    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.35), 0 6px 16px rgb(0 0 0 / 0.45);
-  }
-  a:hover [data-zoom] img,
-  button:hover [data-zoom] img,
-  [data-zoom]:hover img {
-    transform: scale(1.06);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-zoom], [data-zoom] img { transition: none; }
-  }
+  [data-zoom] { transition: box-shadow 160ms ease, filter 160ms ease, transform 160ms ease; }
+  /* a: только тень */
+  html[data-wr-zoom="a"] a:hover [data-zoom], html[data-wr-zoom="a"] button:hover [data-zoom], html[data-wr-zoom="a"] [data-zoom]:hover { box-shadow: 0 6px 16px rgb(0 0 0 / 0.5); }
+  /* b: картинка внутри чуть приближается (без анимации, чтобы не мылилась) */
+  html[data-wr-zoom="b"] a:hover [data-zoom] img, html[data-wr-zoom="b"] button:hover [data-zoom] img, html[data-wr-zoom="b"] [data-zoom]:hover img { transform: scale(1.06); }
+  /* c: подсветка */
+  html[data-wr-zoom="c"] a:hover [data-zoom], html[data-wr-zoom="c"] button:hover [data-zoom], html[data-wr-zoom="c"] [data-zoom]:hover { filter: brightness(1.18) saturate(1.1); }
+  /* d: приподнимается вверх с тенью (вместе с b) */
+  html[data-wr-zoom="d"] a:hover [data-zoom], html[data-wr-zoom="d"] button:hover [data-zoom], html[data-wr-zoom="d"] [data-zoom]:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgb(0 0 0 / 0.5); }
+  /* e: ничего */
+  @media (prefers-reduced-motion: reduce) { [data-zoom] { transition: none; } }
 }

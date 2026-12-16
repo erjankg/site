@@ -47,9 +47,9 @@ html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-s
 
 /* рельс прижат к левому краю окна, а не к центрированной колонке контента */
 @media (min-width: 600px) {
-  [data-shell] > aside { margin-left: min(0px, calc((min(1840px, 100vw) - 100vw) / 2 + 8px)); }
+  [data-shell] > aside { margin-left: calc(min(0px, calc((min(1840px, 100vw) - 100vw) / 2 + 8px)) + var(--wr-rail-x, 0px)); }
   html[data-wr-nav="rail"] [data-shell] > aside {
-    margin-left: min(0px, calc((min(var(--wr-cw, 1440px) + var(--wr-extra, 0px), 100vw) - 100vw) / 2 + 8px));
+    margin-left: calc(min(0px, calc((min(var(--wr-cw, 1440px) + var(--wr-extra, 0px), 100vw) - 100vw) / 2 + 8px)) + var(--wr-rail-x, 0px));
   }
 }
 
@@ -185,7 +185,7 @@ html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-s
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    border-radius: 6px 6px 0 0;
+    border-radius: 10px;
     color: rgb(var(--txt-2));
     height: 42px;
     margin-bottom: -1px;

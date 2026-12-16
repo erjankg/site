@@ -5,8 +5,6 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"; // min: ll, d
 import { cn } from "@/lib/utils"; // min: E
 import { type RankKey } from "@/data/tierStats";
 import { getWinrateRows, RANKS, SNAPSHOT_DATE_LABEL } from "@/data/winrates"; // min: po, Cr, Dr
-import { SegmentedControl } from "@/components/SegmentedControl"; // min: Xe
-import { rankOption } from "@/components/rankOption"; // min: gc
 import { FilterBar } from "./FilterBar"; // min: p5
 import { RoleFilter, type RoleFilterValue } from "./RoleFilter"; // min: Ac
 import { usePinnedRow } from "./usePinnedRow"; // min: d5
@@ -47,9 +45,21 @@ export function WinrateTable({ stickyTop, headExtra, only }: WinrateTableProps) 
   return (
     <div className="flex flex-col gap-4">
       <FilterBar
+        inline
         roles={<RoleFilter role={role} setRole={setRole} counts={counts} />}
         control={
-          <SegmentedControl fullWidth label="Ранг" value={rank} onChange={setRank} options={RANKS.map(rankOption)} />
+          <select
+            aria-label="Ранг"
+            value={rank}
+            onChange={(e) => setRank(e.target.value as typeof rank)}
+            className="glass-ctl h-11 max-w-[9.5rem] rounded-md border border-line-strong bg-transparent px-2 text-sm text-txt"
+          >
+            {RANKS.map((r) => (
+              <option key={r.key} value={r.key} className="bg-[#14171c] text-white">
+                {r.label}
+              </option>
+            ))}
+          </select>
         }
       />
       <div>

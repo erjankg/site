@@ -14,7 +14,7 @@ export function SectionHeader({ title, subtitle, actions, meta }: SectionHeaderP
     <div data-sh="" className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
       <div data-sh-text="" className="min-w-0">
         <h1 className="font-display text-2xl font-extrabold tracking-tight">{title}</h1>
-        {subtitle && (
+        {false && subtitle && (
           <p data-sh-sub="" className="mt-1 text-base text-txt-2">
             {subtitle}
           </p>
@@ -23,7 +23,7 @@ export function SectionHeader({ title, subtitle, actions, meta }: SectionHeaderP
       {(actions || meta) && (
         <div data-sh-act="" className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
           {actions}
-          {meta && <span className="tnum ml-auto shrink-0 text-xs text-txt-3">{meta}</span>}
+          {false && meta && <span className="tnum ml-auto shrink-0 text-xs text-txt-3">{meta}</span>}
         </div>
       )}
     </div>

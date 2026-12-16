@@ -1,9 +1,7 @@
 // min: sx — "Тир-листы" page (hash route #tiers). Modes: meta / mine / items / runes.
 import { useState } from "react";
-import { LayoutGrid, List } from "lucide-react"; // min: Q2, O2
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
-import { useLocalStorageString as useLocalStorageState } from "@/hooks/useLocalStorageString"; // min: Rd
 import { BUILDS_TOTAL } from "@/data/catalog"; // min: vm
 import { MetaTierList } from "@/components/tiers/MetaTierList"; // min: ix
 import { MyTierList } from "@/components/tiers/MyTierList"; // min: ux
@@ -13,7 +11,6 @@ type Mode = "meta" | "mine" | "items" | "runes";
 
 export function TierListsPage({ go }: { go: (route: string) => void }) {
   const [mode, setMode] = useState<Mode>("meta");
-  const [view, setView] = useLocalStorageState("wr-tier-view", "grid");
 
   const subtitles: Record<Mode, string> = {
     meta: `Тиры из данных источника. Клик по чемпу — его страница.`,
@@ -42,22 +39,10 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
                 { value: "runes", label: "Руны" },
               ]}
             />
-            {mode === "meta" && (
-              <Segmented
-                label="Вид"
-                size="sm"
-                value={view}
-                onChange={setView}
-                options={[
-                  { value: "grid", label: <LayoutGrid className="size-4" />, ariaLabel: "Сетка" },
-                  { value: "list", label: <List className="size-4" />, ariaLabel: "Со сборкой" },
-                ]}
-              />
-            )}
           </>
         }
       />
-      {mode === "meta" && <MetaTierList view={view} />}
+      {mode === "meta" && <MetaTierList view="grid" />}
       {mode === "mine" && <MyTierList />}
       {mode === "items" && <CatalogTierList kind="items" go={go} />}
       {mode === "runes" && <CatalogTierList kind="runes" go={go} />}

@@ -7,7 +7,6 @@ import { toast } from "sonner"; // min: ya (ya.success)
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { Button } from "@/components/ui/button"; // min: Z
 import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
-import { SearchField as SearchInput } from "@/components/SearchField"; // min: Jt
 import { RoleIcon } from "@/components/RoleIcon"; // min: qa
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
@@ -33,7 +32,6 @@ export function MyTierList() {
   const board: MyTierBoard = boards[role] ?? {};
   const setBoard = (g: MyTierBoard | ((b: MyTierBoard) => MyTierBoard)) =>
     setBoards((k) => ({ ...k, [role]: typeof g == "function" ? g(k[role] ?? {}) : g }));
-  const [query, setQuery] = useState("");
   const [picking, setPicking] = useState<string | null>(null);
 
   useEffect(() => {
@@ -60,9 +58,9 @@ export function MyTierList() {
   const { drag, over, start } = useDragToTier(place, onTap);
 
   const pool = useMemo(() => {
-    const g = normalizeSearch(query);
+    const g = normalizeSearch("");
     return champions.filter((k) => k.roles.includes(role) && !board[k.id] && (!g || k.search.includes(g)));
-  }, [board, query, role]);
+  }, [board, role]);
 
   const share = async () => {
     const g = btoa(encodeURIComponent(JSON.stringify({ r: role, b: board }))),
@@ -87,17 +85,15 @@ export function MyTierList() {
           />
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="primary" onClick={share}>
+      <div className="flex items-center gap-1.5">
+        <Button variant="secondary" size="icon-sm" aria-label="Поделиться" title="Поделиться" onClick={share}>
           <Share2 />
-          Поделиться
         </Button>
-        <Button variant="secondary" onClick={() => setBoard({})}>
+        <Button variant="secondary" size="icon-sm" aria-label="Очистить" title="Очистить" onClick={() => setBoard({})}>
           <Trash2 />
-          Очистить
         </Button>
-        <span className="text-sm text-txt-3">
-          Расставлено: {Object.keys(board).length} из {champions.filter((g) => g.roles.includes(role)).length}
+        <span className="tnum text-xs text-txt-3">
+          {Object.keys(board).length}/{champions.filter((g) => g.roles.includes(role)).length}
         </span>
       </div>
       <Card>
@@ -118,11 +114,7 @@ export function MyTierList() {
           })}
         </TierRows>
       </Card>
-      <Card
-        title="Чемпионы"
-        subtitle="Тащи чемпа вбок или подержи — справа появятся все тиры, брось в нужный. Тап — выбрать тир из списка."
-        actions={<SearchInput label="Поиск" placeholder="Имя…" value={query} onValueChange={setQuery} className="w-56" />}
-      >
+      <Card>
         <div
           data-drop="pool"
           className={cn(

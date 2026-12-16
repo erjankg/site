@@ -11,6 +11,7 @@ import { useMediaQuery } from "./useRailMode";
 export type NavVariant = "top" | "rail" | "two";
 export type TabsVariant = "underline" | "segments";
 export type WidthVariant = "1200" | "1440" | "full";
+export type ZoomVariant = "a" | "b" | "c" | "d" | "e";
 
 // ≥600px и не «короткий» ландшафт телефона (там остаётся старая раскладка)
 export function useDesktop() {
@@ -27,6 +28,9 @@ export function useLab() {
   const [nav, setNav] = useLS<NavVariant>("wr-lab-nav2", "rail");
   const [tabs, setTabs] = useLS<TabsVariant>("wr-lab-tabs", "underline");
   const [width, setWidth] = useLS<WidthVariant>("wr-lab-width", "1440");
+  const [zoom, setZoom] = useLS<ZoomVariant>("wr-lab-zoom", "b");
+  const [railX, setRailX] = useLS<string>("wr-lab-railx", "0");
+  const [railW, setRailW] = useLS<string>("wr-lab-railw", "240");
   const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
   const [railOpen, setRailOpen] = useLS<"open" | "closed">("wr-lab-rail", "open");
   const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
@@ -51,9 +55,12 @@ export function useLab() {
     r.setAttribute("data-wr-tabs", tabs);
     r.setAttribute("data-wr-width", width);
     r.setAttribute("data-wr-mine", mine);
+    r.setAttribute("data-wr-zoom", zoom);
+    r.style.setProperty("--wr-rail-x", `${Number(railX) || 0}px`);
+    r.style.setProperty("--wr-rail-w", `${Number(railW) || 240}px`);
     r.setAttribute("data-wr-rail", railOpen);
-  }, [desktop, nav, tabs, width, mine, railOpen]);
-  return { nav, setNav, tabs, setTabs, width, setWidth, mine, setMine, railOpen, setRailOpen, min, setMin, visible, desktop, decided, decide };
+  }, [desktop, nav, tabs, width, mine, railOpen, zoom, railX, railW]);
+  return { zoom, setZoom, railX, setRailX, railW, setRailW, nav, setNav, tabs, setTabs, width, setWidth, mine, setMine, railOpen, setRailOpen, min, setMin, visible, desktop, decided, decide };
 }
 export type Lab = ReturnType<typeof useLab>;
 
@@ -90,7 +97,7 @@ export function DesignStrip({ lab }: { lab: Lab }) {
       </div>
     );
   };
-  const left = ["nav", "tabs", "width"].filter((k) => !lab.decided.includes(k)).length;
+  const left = ["nav", "tabs", "width", "zoom"].filter((k) => !lab.decided.includes(k)).length;
   const goStrip = () => {
     lab.setMin("0");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -158,6 +165,34 @@ export function DesignStrip({ lab }: { lab: Lab }) {
                 ]}
               />,
               "width",
+            )}
+            {row(
+              "Наведение на иконки",
+              null,
+              <Segmented<ZoomVariant>
+                size="sm"
+                label="Наведение на иконки"
+                value={lab.zoom}
+                onChange={(v) => { lab.decide("zoom"); lab.setZoom(v); }}
+                options={[
+                  { value: "a", label: "Тень" },
+                  { value: "b", label: "Зум внутри" },
+                  { value: "c", label: "Подсветка" },
+                  { value: "d", label: "Приподнять" },
+                  { value: "e", label: "Ничего" },
+                ]}
+              />,
+              "zoom",
+            )}
+            {row(
+              "Рельс: сдвиг и ширина",
+              null,
+              <span className="flex items-center gap-2 text-xs text-txt-3">
+                сдвиг
+                <input type="range" min={0} max={200} value={Number(lab.railX) || 0} onChange={(e) => lab.setRailX(e.target.value)} aria-label="Сдвиг рельса" className="w-28" />
+                ширина
+                <input type="range" min={180} max={280} value={Number(lab.railW) || 240} onChange={(e) => lab.setRailW(e.target.value)} aria-label="Ширина рельса" className="w-28" />
+              </span>,
             )}
             {row(
               "Значки Claude",

@@ -13,7 +13,7 @@ interface ChampLinkProps {
 export function ChampLink({ id, name, sub, href }: ChampLinkProps) {
   const content = (
     <>
-      <ChampAvatar id={id} size={32} />
+      <ChampAvatar id={id} size={40} />
       <span className="min-w-0">
         <span className="block truncate text-sm font-medium sm:text-base">{name}</span>
         {sub && <span className="block truncate text-sm text-txt-3">{sub}</span>}

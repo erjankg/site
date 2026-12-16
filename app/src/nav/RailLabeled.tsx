@@ -59,7 +59,7 @@ export function RailLabeled({
       aria-label="Разделы"
       data-wr-rail=""
       className="surface flex h-full flex-col gap-1 overflow-hidden rounded-xl p-2.5 shadow-raised"
-      style={{ width: collapsed ? "76px" : "240px" }}
+      style={{ width: collapsed ? "76px" : "var(--wr-rail-w, 240px)" }}
     >
       <div
         className={cn(

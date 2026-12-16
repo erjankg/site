@@ -7,8 +7,6 @@ export const ITEM_CATEGORY_TABS: { key: ItemCategory; label: string; short: stri
   { key: "Защита", label: "Защитные", short: "Защ." },
   { key: "Поддержка", label: "Поддержка", short: "Сапп." },
   { key: "Ботинки", label: "Ботинки", short: "Бот." },
-  { key: "Чары", label: "Чары", short: "Чары" },
-  { key: "Прочее", label: "Без категории", short: "Др." },
 ];
 
 // min: xm — category label on the Item page
