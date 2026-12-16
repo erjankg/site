@@ -58,7 +58,7 @@ export function RailLabeled({
     <nav
       aria-label="Разделы"
       data-wr-rail=""
-      className="surface flex h-full flex-col gap-1 overflow-hidden rounded-xl p-2.5 shadow-raised"
+      className="surface flex h-full flex-col gap-1 overflow-hidden rounded-xl p-2.5 shadow-raised transition-[width] duration-300 ease-out"
       style={{ width: collapsed ? "76px" : "var(--wr-rail-w, 240px)" }}
     >
       <div

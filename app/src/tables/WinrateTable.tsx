@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"; // min: E
 import { type RankKey } from "@/data/tierStats";
 import { getWinrateRows, RANKS, SNAPSHOT_DATE_LABEL } from "@/data/winrates"; // min: po, Cr, Dr
 import { FilterBar } from "./FilterBar"; // min: p5
+import { RankSelect } from "@/components/RankSelect";
 import { RoleFilter, type RoleFilterValue } from "./RoleFilter"; // min: Ac
 import { usePinnedRow } from "./usePinnedRow"; // min: d5
 import { WinrateRow } from "./WinrateRow"; // min: py
@@ -47,20 +48,7 @@ export function WinrateTable({ stickyTop, headExtra, only }: WinrateTableProps) 
       <FilterBar
         inline
         roles={<RoleFilter role={role} setRole={setRole} counts={counts} />}
-        control={
-          <select
-            aria-label="Ранг"
-            value={rank}
-            onChange={(e) => setRank(e.target.value as typeof rank)}
-            className="glass-ctl h-11 max-w-[9.5rem] rounded-md border border-line-strong bg-transparent px-2 text-sm text-txt"
-          >
-            {RANKS.map((r) => (
-              <option key={r.key} value={r.key} className="bg-[#14171c] text-white">
-                {r.label}
-              </option>
-            ))}
-          </select>
-        }
+        control={<RankSelect value={rank} onChange={setRank} />}
       />
       <div>
         <div role="table" data-sort={sort.key} aria-label={`Винрейты, ${RANKS.find((r) => r.key === rank)?.label}`}>

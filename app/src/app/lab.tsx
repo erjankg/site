@@ -34,7 +34,7 @@ export function useLab() {
   const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
   const [railOpen, setRailOpen] = useLS<"open" | "closed">("wr-lab-rail", "open");
   const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
-  const [flag] = useLS<string>("wr-lab2", "0");
+  const [flag] = useLS<string>("wr-lab3", "1");
   // какие из настроек Эржан уже выбрал сам (жёлтое «ВЫБЕРИ» → зелёное «выбрано»)
   const [decidedRaw, setDecidedRaw] = useLS<string>("wr-lab-decided2", "nav,tabs,width");
   const decided = decidedRaw ? decidedRaw.split(",") : [];

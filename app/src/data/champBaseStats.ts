@@ -50,6 +50,8 @@ export const CHAMP_BASE_STATS: ChampBaseStats[] = baseStatsData.champions.map((e
       as: e.AS_Base,
       range: e.Range_Base,
       ms: e.MS_Base,
+      hpregen: e.HPRegen_Base,
+      mpregen: e.Resource === "Mana" ? e.MPRegen_Base : NaN,
     },
     grow: {
       hp: e.HP_Growth,
@@ -60,6 +62,8 @@ export const CHAMP_BASE_STATS: ChampBaseStats[] = baseStatsData.champions.map((e
       as: e.AS_Growth,
       range: 0,
       ms: 0,
+      hpregen: e.HPRegen_Growth,
+      mpregen: e.Resource === "Mana" ? e.MPRegen_Growth : 0,
     },
   };
 });
@@ -81,4 +85,4 @@ export function statAtLevel(c: ChampBaseStats, key: BaseStatKey, lvl: number): n
 
 // min: hy
 export const formatStat = (key: BaseStatKey, v: number) =>
-  Number.isNaN(v) ? "—" : key === "as" ? v.toFixed(3) : Math.round(v).toString();
+  Number.isNaN(v) ? "—" : key === "as" ? v.toFixed(3) : key === "hpregen" || key === "mpregen" ? v.toFixed(1) : Math.round(v).toString();
