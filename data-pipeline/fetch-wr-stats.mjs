@@ -61,6 +61,7 @@ const RU = {
   Taliyah:'Талия', Ksante:"К'Санте", MonkeyKing:'Вуконг', Zilean:'Зилеан', Rell:'Релл',
   Smolder:'Смолдер', Kogmaw:"Ког'Мао", Velkoz:"Вел'Коз", Norra:'Норра', Kassadin:'Кассадин',
   Mel:'Мел', Lissandra:'Лиссандра', Urgot:'Ургот', Bard:'Бард',
+  Chogath:"Чо'Гат", Hwei:'Хвей', Reksai:"Рек'Сай", Skarner:'Скарнер', Sylas:'Сайлас', Yunara:'Юнара',
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -6,7 +6,9 @@
 //   Запуск:  node data-pipeline/publish-hero-tech.mjs <папка-выхода>
 //   Выход:   <папка>/index.json            — оглавление: чемпионы, линии, даты источников
 //            <папка>/hero-tech/hero_<id>_stats.json
+//            <папка>/ratings.json          — СВОДКА для таблиц/тир-листов: все чемпы × линии × ранги (только цифры)
 //            <папка>/tencent-map.json      — имена по id (предметы/руны/заклинания/чемпионы)
+//            <папка>/DATA-BRIEF.md         — описание данных для фронтенда (копия из корня репо)
 //            <папка>/README.md
 //   Сайт читает: https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/<файл>
 //   Сам пуш (force, один коммит) — шаг в .github/workflows/update-data.yml.
@@ -31,11 +33,17 @@ const map = existsSync(`${__dirname}/tencent-map.json`) ? JSON.parse(readFileSyn
 mkdirSync(`${out}/hero-tech`, { recursive: true });
 
 const champions = [];
+const ratings = [];
 const dates = {};
 for (const f of files) {
   copyFileSync(`${SRC}/${f}`, `${out}/hero-tech/${f}`);
   const h = JSON.parse(readFileSync(`${SRC}/${f}`, 'utf8'));
   for (const [k, v] of Object.entries(h.sources || {})) if (v && (!dates[k] || v > dates[k])) dates[k] = v;
+  for (const r of h.roles || []) for (const [rank, st] of Object.entries(r.ranks || {})) {
+    if (st.wr == null && st.pr == null) continue;
+    ratings.push({ heroId: h.heroId, role: r.role, rank, wr: st.wr ?? null, pr: st.pr ?? null, br: st.br ?? null,
+      tier: st.tier ?? null, wrRank: st.wrRank ?? null, prRank: st.prRank ?? null, wrTrend: st.wrTrend ?? null });
+  }
   champions.push({
     heroId: h.heroId,
     nameEN: h.nameEN,
@@ -55,6 +63,10 @@ writeFileSync(`${out}/index.json`, JSON.stringify({
   champions,
 }, null, 2), 'utf8');
 
+writeFileSync(`${out}/ratings.json`, JSON.stringify({ updated: new Date().toISOString(), date: dates.rankList ?? null, count: ratings.length, rows: ratings }), 'utf8');
+const brief = `${__dirname}/../DATA-BRIEF.md`;
+if (existsSync(brief)) copyFileSync(brief, `${out}/DATA-BRIEF.md`);
+
 writeFileSync(`${out}/README.md`, [
   '# data-hero-tech',
   '',
@@ -62,7 +74,9 @@ writeFileSync(`${out}/README.md`, [
   'Её **затирает бот каждый день** (один коммит, история не копится). Руками не править —',
   'источник: `data-pipeline/fetch-hero-tech.mjs` и `build-tencent-map.mjs` в ветке кода.',
   '',
+  '- **`DATA-BRIEF.md` — описание данных для фронтенда (читать первым)**',
   '- `index.json` — оглавление (чемпионы, линии, даты источников)',
+  '- `ratings.json` — сводка WR/PR/BR/тир всех чемпионов по линиям и рангам',
   '- `hero-tech/hero_<id>_stats.json` — стата чемпиона',
   '- `tencent-map.json` — названия по id',
   '',

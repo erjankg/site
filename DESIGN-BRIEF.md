@@ -82,6 +82,8 @@
 - Данные визуализировать элегантно: %, тренды, спарклайны, сравнения.
 
 ## Данные — читать из репо, НЕ выдумывать
+- **★ Полная стата по чемпионам (линии × ранги, матчапы, сборки, руны, заклинания, напарники) —
+  читать `DATA-BRIEF.md`.** Данные по CDN: `https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/`.
 - Ростер: `data-pipeline/drafter-champions.json` (142 чемпа: key/name/ru/roles/icon).
 - Винрейты: `data-pipeline/wr-stats.json` · статы: `base-stats.json` · абилки: `abilities.json`.
 - Иконки: ddragon `14.24.1` (`https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/<key>.png`),
