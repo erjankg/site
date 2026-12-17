@@ -168,7 +168,7 @@
     "2413": "Chainlaced Crushers",
     "2414": "Armored Advance",
     "2415": "Crimson Lucidity",
-    "2416": "?Immortal Boots",
+    "2416": "=Immortal Treads",
     "2417": "Spellslingers Shoes",
     "2418": "Armorcrusher Boots",
     "2601": "Boots Of Speed",
@@ -190,14 +190,15 @@
   },
   "runes": {
     "572116001": "Fleet Footwork",
+    "572123001": "=Empowerment",
     "572126001": "Dark Harvest",
     "572127001": "Ice Overlord",
     "572215001": "Gathering Storm",
     "572224001": "Coup De Grace",
     "572225001": "Battle Zeal",
-    "572316001": "=Unshakeable",
+    "572316001": "=Perseverance",
     "572318001": "Second Wind",
-    "572326001": "?Perseverance",
+    "572326001": "=Unshakeable",
     "572416001": "Botanist",
     "572418001": "Transcendence",
     "572424001": "Axiom Arcanist",
@@ -205,8 +206,8 @@
     "572515001": "Cheap Shot",
     "572516001": "Eyeball Collector",
     "572520001": "Ixtali Seedjar",
-    "572523001": "?Chain Assault",
-    "572524001": "?Tyrant",
+    "572523001": "=Chain Assault",
+    "572524001": "=Tyrant",
     "572526001": "Relentless Hunter",
     "572527001": "Hubris"
   },
@@ -220,5 +221,6 @@
     "Teleport": "Телепорт",
     "Smite": "Кара",
     "Ignite": "Воспламенение"
-  }
+  },
+  "_sources": "Сверено 2026-12-17 с патчноутами Riot EN 7.1 (дословно: Empowerment, руны-реворк) и 7.2 (дословно: Immortal Treads; пересказ: Chain Assault 12-38+3%AD+1.5%AP, Tyrant 20-70+6%AD+3%AP, Unshakeable 3%+2%/враг, Perseverance 10-15) — числа совпали с описаниями Tencent. Backbone/Conditioning/Ultimate Shield в EN-патчноутах не найдены (вероятно, только CN)."
 }

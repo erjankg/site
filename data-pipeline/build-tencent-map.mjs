@@ -77,6 +77,11 @@ function resolve(kind, entry, hint, catalogByNorm) {
   const byIcon = iconEN ? catalogByNorm.get(norm(iconEN)) : null;
   const ours = byHint || byIcon;
 
+  if (!ours && byDescription && hintName) {
+    // сверено по описанию, но в каталоге сайта такой записи нет — имя верное, каталогу нужно дополнение
+    return { en: hintName, ru: null, slug: null, ourIcon: null, conf: 'high', inCatalog: false,
+      notes: ['сверено по описанию Tencent', `в каталоге сайта нет «${hintName}» — добавить (RU-имя, иконка)`] };
+  }
   if (!ours) {
     if (hintName) notes.push(`подсказки «${hintName}» нет в каталоге`);
     if (iconEN) notes.push(`EN из иконки «${iconEN}» нет в каталоге`);

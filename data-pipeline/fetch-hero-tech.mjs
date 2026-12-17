@@ -214,14 +214,17 @@ export function buildHero(heroId, raw, rankRows = [], meta = {}) {
   const blocks = [
     ['matchups', 'hero_counter_point', raw.counter, 'counter_point', (m) => ({ heroId: String(m.hero_id ?? ''), ...statRow(m) })],
     ['core', 'hero_equip_core', raw.core?.classic, 'core_equip', (m) => ({ items: ids(m.equip_id), ...statRow(m) })],
-    ['boots', 'hero_equip_shoe', raw.shoe?.classic, 'shoe', (m) => ({ item: String(m.shoe_id ?? ''), ...statRow(m) })],
     ['runes', 'hero_equip_rune', raw.rune?.classic, 'rune', (m) => ({ runes: ids(m.rune_ids), ...statRow(m) })],
     ['spells', 'hero_equip_skill', raw.skill?.classic, 'skill', (m) => ({ spells: ids(m.skill_ids), ...statRow(m) })],
+    // ботинки ПОСЛЕДНИМИ и только к уже существующей линии×рангу: у Tencent они заморожены с 07.2026
+    // и сами по себе рождали линии-призраки (Диана «Мид» из одних июльских ботинок).
+    ['boots', 'hero_equip_shoe', raw.shoe?.classic, 'shoe', (m) => ({ item: String(m.shoe_id ?? ''), ...statRow(m) })],
   ];
   for (const [key, name, rows, field, mapItem] of blocks) {
     const { out, raw: posSet } = byRoleRank(ctx, name, rows, field, mapItem);
     for (const [k, v] of out) {
       const [roleName, rank] = k.split('|');
+      if (key === 'boots' && !roles.get(roleName)?.ranks[rank]) continue;
       const r = role(roleName);
       r.posRaw.detail = r.posRaw.detail ?? [...posSet].find((p) => POS_DETAIL[p] === roleName) ?? null;
       slot(r, rank)[key] = v.list;
@@ -229,8 +232,12 @@ export function buildHero(heroId, raw, rankRows = [], meta = {}) {
     }
   }
 
-  // 4) у линии с WR, но без подробностей (редкая роль) — флаг, чтобы UI показал «мало данных»
+  // 4) флаги для UI «мало данных»:
+  //    missing      — линия в рейтинге есть, а подробностей (матчапы/сборки/руны/заклинания) Tencent не дал;
+  //    notInRating  — подробности есть, а WR/PR нет: рейтинг Tencent публикует только ~36 чемпионов на линию
+  //                   (≈180 строк на ранг), кто ниже порога — без WR/PR (сверено: Диана/лес, 16.12.2026).
   for (const r of roles.values()) for (const [rank, s] of Object.entries(r.ranks)) {
+    if (s.wr == null && s.pr == null) s.notInRating = true;
     if (rank === 'all') continue;
     const missing = ['matchups', 'core', 'runes', 'spells'].filter((k) => !s[k]?.length);
     if (missing.length) { s.missing = missing; console.log(`  [!] ${ctx}/${r.role}/${rank}: нет ${missing.join(', ')}`); }
