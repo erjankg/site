@@ -18,7 +18,6 @@ import { openCompare } from "@/lib/compareBus";
 import { CompareButton } from "@/components/compare/CompareHost";
 import { BackLink } from "@/components/BackLink"; // min: kc
 import { rankOption } from "@/components/rankOption"; // min: gc
-import { useLocalStorageString } from "@/hooks/useLocalStorageString"; // min: Rd
 import { CHAMPION_BY_ID } from "@/data/champions"; // min: Se
 import { ROLE_LABEL } from "@/data/roles"; // min: Ha
 import { RANKS, getWinrateRows as tierRows, PREV_SNAPSHOT_LABEL as PREV_SNAPSHOT_DATE } from "@/data/winrates"; // min: Cr, po, _s
@@ -61,9 +60,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
     [v, A] = useState<string | null>(null),
     g = v && f.includes(v) ? v : f[0],
     k = w.find((B) => B.role === g),
-    y = (["build", "abilities", "overview", "counters", "guides", "patches"].includes(a ?? "") ? a : "build") as Tab,
-    [S, x] = useLocalStorageString("wr-ctab-pos", "top"),
-    [P, M] = useLocalStorageString("wr-ctab-style", "icons");
+    y = (["build", "abilities", "overview", "counters", "guides", "patches"].includes(a ?? "") ? a : "build") as Tab;
 
   if (!l) return <EmptyState title="Чемпион не найден" action={<Button onClick={t}>Назад</Button>} />;
 
@@ -99,13 +96,11 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
                 onClick={() => n(B.value)}
                 className={cn(
                   "press flex min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] [--press-r:calc(var(--r-md)-4px)]",
-                  P === "icons"
-                    ? "h-9 flex-col gap-0 text-[10px] leading-none sm:h-10 sm:flex-row sm:gap-1.5 sm:text-sm"
-                    : "h-9 px-0.5 text-[11.5px] font-medium sm:text-sm",
+                  "h-9 flex-col gap-0 text-[10px] leading-none sm:h-10 sm:flex-row sm:gap-1.5 sm:text-sm",
                   H ? "bg-txt text-txt-inv" : "text-txt-2 hover:text-txt",
                 )}
               >
-                {P === "icons" && <J className="size-4 shrink-0" strokeWidth={H ? 2.2 : 1.75} />}
+                <J className="size-4 shrink-0" strokeWidth={H ? 2.2 : 1.75} />
                 <span className="max-w-full truncate">{B.label}</span>
               </button>
             );
@@ -120,13 +115,23 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
       <Panel>
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-3 sm:gap-4">
-            <ChampAvatar id={e} size={64} className="sm:hidden" />
+            <ChampAvatar id={e} size={72} className="sm:hidden" />
             <span className="hidden sm:block">
-              <ChampAvatar id={e} size={64} className="!size-20" />
+              <ChampAvatar id={e} size={72} className="!size-28" />
             </span>
             <div className="min-w-0 flex-1">
               <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{l.ru}</h1>
-              {d.qual && <p className="text-base text-txt-3">{difficultyLabel(d.qual.difficult)}</p>}
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-txt-2">
+                {g && (
+                  <span className="flex items-center gap-1.5">
+                    <RoleIcon role={g} className="size-4" />
+                    {ROLE_LABEL[g]}
+                  </span>
+                )}
+                {k && <TierBadge tier={k.tier} size="sm" />}
+                {k && <WinRateValue value={k.wr} className="font-semibold" />}
+                {d.qual && <span className="text-txt-3">· {difficultyLabel(d.qual.difficult)}</span>}
+              </div>
               {p && (
                 <a
                   href={`#champion-${e}:patches`}
@@ -163,7 +168,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
         </div>
       </Panel>
 
-      {S === "top" && C}
+      {C}
 
       <Panel>
         <div className="flex flex-col gap-3">
@@ -236,32 +241,6 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
         </div>
       </Panel>
 
-      {S === "below" && C}
-
-      <div className="-mt-3 flex items-center gap-1.5 text-xs text-txt-3 [&_[role=radiogroup]]:h-8 [&_button]:!h-7 [&_button]:!px-2 [&_button]:!text-xs">
-        <span className="shrink-0">Вкладки:</span>
-        <SegmentedControl
-          size="sm"
-          label="Где вкладки"
-          value={S}
-          onChange={x}
-          options={[
-            { value: "top", label: "Под именем" },
-            { value: "below", label: "Под цифрами" },
-          ]}
-        />
-        <SegmentedControl
-          size="sm"
-          label="Вид вкладок"
-          value={P}
-          onChange={M}
-          options={[
-            { value: "icons", label: "Иконки" },
-            { value: "text", label: "Текст" },
-          ]}
-        />
-      </div>
-
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-6">
           {y === "build" && <BuildTab g={d.guide} role={g} go={s} />}
@@ -325,7 +304,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
               />
             ))}
         </div>
-        <aside className="flex flex-col gap-6">
+        <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-[calc(var(--sticky-top)+0.5rem)] lg:self-start">
           <RanksPanel id={e} role={g} go={s} />
         </aside>
       </div>

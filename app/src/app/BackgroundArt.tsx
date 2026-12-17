@@ -24,9 +24,11 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
   const v = useVariants();
   const height = useStableViewportHeight();
   if (v.bg === "plain") return null;
-  const src = (champ && v.champArt === "on" ? SPLASH_ART[champ] : undefined) ?? SPLASH_ART[v.splash] ?? SPLASH_ART.Thresh;
+  const champSrc = champ && v.champArt === "on" ? SPLASH_ART[champ] : undefined;
+  const src = champSrc ?? SPLASH_ART[v.splash] ?? SPLASH_ART.Thresh;
   if (!src) return null;
-  const dim = Number(v.dim) / 100;
+  // Арты чемпионов ярче общего фона — притемняем их сильнее, чтобы текст и блоки читались.
+  const dim = Math.min(Number(v.dim) / 100 + (champSrc ? 0.14 : 0), 0.96);
   return (
     <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 w-full" style={{ height }}>
       <img src={resolveImg(src)} alt="" className="size-full object-cover" onError={(e) => { const i = e.currentTarget; if (i.src !== new URL(SPLASH_FALLBACK, location.href).href) i.src = SPLASH_FALLBACK; }} />
