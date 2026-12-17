@@ -111,15 +111,15 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         </div>
 
         {/* Список */}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 sm:max-w-[620px]">
           {ratings.loading || index.loading ? (
             <p className="py-10 text-center text-sm text-txt-3">Загружаю данные…</p>
           ) : ratings.error ? (
             <p className="py-10 text-center text-sm text-bad">Не удалось загрузить данные: {ratings.error}</p>
           ) : (
-            <>
+            <div className="surface overflow-hidden rounded-xl">
               {/* Шапка колонок */}
-              <div className="grid grid-cols-[2rem_minmax(0,1fr)_3.1rem_3.1rem_3.1rem] items-center gap-1 border-b border-line px-1 pb-1.5 text-[11px] font-semibold text-txt-3 sm:grid-cols-[2.4rem_minmax(0,1fr)_4rem_4rem_4rem] sm:text-xs">
+              <div className="grid grid-cols-[1.9rem_minmax(0,1fr)_2.9rem_2.9rem_2.9rem] items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:grid-cols-[2.2rem_minmax(0,1fr)_3.4rem_3.4rem_3.4rem] sm:text-xs">
                 <span className="text-center">#</span>
                 <span>Чемпион</span>
                 {(["wr", "pr", "br"] as SortKey[]).map((k) => (
@@ -139,7 +139,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                   ))}
                 </ol>
               )}
-            </>
+            </div>
           )}
 
           {ratings.data && (
@@ -173,7 +173,7 @@ function Row({ x, place, c, detail, go }: { x: RatingRow; place: number; c?: Ind
         type="button"
         onClick={() => go(`hero-${x.heroId}`)}
         disabled={!detail}
-        className="press grid w-full grid-cols-[2rem_minmax(0,1fr)_3.1rem_3.1rem_3.1rem] items-center gap-1 border-b border-line/60 py-1.5 text-left disabled:opacity-100 sm:grid-cols-[2.4rem_minmax(0,1fr)_4rem_4rem_4rem]"
+        className="grid w-full grid-cols-[1.9rem_minmax(0,1fr)_2.9rem_2.9rem_2.9rem] items-center gap-1 border-b border-line/40 px-2.5 py-1.5 text-left transition-colors hover:bg-txt/[0.06] disabled:opacity-100 sm:grid-cols-[2.2rem_minmax(0,1fr)_3.4rem_3.4rem_3.4rem]"
       >
         <span className="flex flex-col items-center leading-none">
           <span className={cn("tnum text-sm font-bold", place <= 3 ? "text-gold" : "text-txt-2")}>{place}</span>
