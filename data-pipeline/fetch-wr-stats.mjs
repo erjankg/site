@@ -82,9 +82,11 @@ async function getJSON(url, tries = 3) {
   }
 }
 
-// ранговые бракеты Tencent (срезы 0-4). Подтверждено из index.js страницы статы Tencent
-// (`// 段位，默认为 0：钻石以上` = ранг, дефолт 0 = алмаз+). Нейминг как у wildriftallstats.
-const RANK = { 0: 'diamond_plus', 1: 'master_plus', 2: 'challenger', 3: 'apex', 4: 'all' };
+// ранговые бракеты Tencent (срезы 0-4). Сверено 2026-12-17 числами: срез N ≡ уровень N в hero_tech
+// (1 钻石以上 / 2 大师以上 / 3 王者以上 / 4 峡谷之巅) — WR и PR совпадают до сотых у Гарена, Гвен, Амуму.
+// Срез 0 в hero_tech не подписан и шире всех (PR Гарена 11.6% против 15.5% у Алмаз+) → «все ранги».
+// Раньше было {0:diamond_plus … 4:all} — сдвиг на один ранг (индекс 0 в js Tencent — это filter_list[0], не срез).
+const RANK = { 0: 'all', 1: 'diamond_plus', 2: 'master_plus', 3: 'challenger', 4: 'apex' };
 
 // английское имя зашито в ссылке на постер: .../Posters/Garen_0.jpg → "Garen"
 function nameFromPoster(poster) {
@@ -166,7 +168,7 @@ async function main() {
 
   const noRU = [...new Set(out.filter(c => c.nameEN && !RU[c.nameEN]).map(c => c.nameEN))];
   console.log(`Топ-10 по WR (бракет Diamond+):`);
-  for (const c of out.filter(c => c.rankSlice === '0').slice(0, 10)) console.log(`   ${c.wr}%  ${c.name}  · ${c.role} · тир ${c.tier} · PR ${c.pr}% BR ${c.br}%`);
+  for (const c of out.filter(c => c.rankSlice === '1').slice(0, 10)) console.log(`   ${c.wr}%  ${c.name}  · ${c.role} · тир ${c.tier} · PR ${c.pr}% BR ${c.br}%`);
   if (noRU.length) console.log(`\n⚠ Нет в русском словаре (показываю по-английски): ${noRU.join(', ')}`);
 
   // ── ДЛЯ FIREBASE (раскомментировать при переносе в Cloud Function): ──

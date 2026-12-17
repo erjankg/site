@@ -41,3 +41,7 @@ build/
 .agents/
 .claude/skills/
 skills-lock.json
+
+# Стата Tencent по чемпионам (~13 МБ) живёт в ветке-«ящике» data-hero-tech (бот затирает её каждый день)
+data-pipeline/hero-tech/
+data-pipeline/tencent-map.json

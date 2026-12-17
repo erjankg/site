@@ -1,12 +1,12 @@
 {
- "built": "2026-10-20",
+ "built": "2026-12-17",
  "ddragonVersion": "16.20.1",
  "sources": [
   "abilities.json (Tencent CN)",
   "base-stats.json",
   "abilities-en.json",
   "ability-names-ru.json (ddragon ru_RU)",
-  "wr-stats.json (20261019)"
+  "wr-stats.json (20261216)"
  ],
  "legend": {
   "ratios": "доли: 0.75 = 75% · base — плоская часть, массив по РАНГАМ",

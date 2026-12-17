@@ -40,11 +40,11 @@ function splitNums(s) {
 const enBySlug = new Map(abilEn.map(c => [c.slug, c]));
 const abilById = new Map(abil.map(c => [c.heroId, c]));
 
-/* RU-имена и мета берём из среза «все ранги» (rankSlice 4), фолбэк — любой */
+/* RU-имена и мета берём из среза «все ранги» (rankSlice 0), фолбэк — любой */
 const metaById = new Map();
 for (const r of wr.champions) {
   const prev = metaById.get(r.heroId);
-  if (!prev || (prev.rankSlice !== '4' && r.rankSlice === '4')) metaById.set(r.heroId, r);
+  if (!prev || (prev.rankSlice !== '0' && r.rankSlice === '0')) metaById.set(r.heroId, r);
 }
 
 const SLOTS = ['passive', 'q', 'w', 'e', 'r'];

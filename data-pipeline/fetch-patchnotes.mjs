@@ -38,12 +38,12 @@ const OFFICIAL_URL = 'https://wildrift.leagueoflegends.com/ru-ru/news/game-updat
 // ── помощники ────────────────────────────────────────────────────────────────
 function readJson(p) { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } }
 
-// wr-stats → карта nameEN → { name(ru), role, wr, tier } по срезу «все ранги» (rankSlice "4")
+// wr-stats → карта nameEN → { name(ru), role, wr, tier } по срезу «все ранги» (rankSlice "0")
 function wrMap(stats) {
   const m = {};
   if (!stats || !Array.isArray(stats.champions)) return m;
   for (const c of stats.champions) {
-    if (String(c.rankSlice) !== '4') continue; // «все ранги» — самый стабильный сигнал
+    if (String(c.rankSlice) !== '0') continue; // «все ранги» — самый стабильный сигнал
     m[c.nameEN] = { name: c.name, nameEN: c.nameEN, role: c.role, wr: c.wr, tier: c.tier };
   }
   return m;

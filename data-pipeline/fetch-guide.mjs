@@ -113,10 +113,9 @@ export async function fetchGuide(slug, tries = 3) {
 // Проверка «пусто ВСЁ» выше не ловит частичную поломку: если источник отдал сборки и руны,
 // но матчапы потерял, файл молча перезапишется и winrate пропадёт. Поэтому здесь отдельно:
 // были матчапы → пустыми их не затираем, оставляем прежний файл и говорим об этом вслух.
-export function writeGuide(out) {
-  const __dirname = dirname(fileURLToPath(import.meta.url));
-  mkdirSync(`${__dirname}/guides`, { recursive: true });
-  const outPath = `${__dirname}/guides/${out.slug}.json`;
+export function writeGuide(out, dir = `${dirname(fileURLToPath(import.meta.url))}/guides`) {
+  mkdirSync(dir, { recursive: true });
+  const outPath = `${dir}/${out.slug}.json`;
 
   if (!out.matchups?.length && existsSync(outPath)) {
     try {

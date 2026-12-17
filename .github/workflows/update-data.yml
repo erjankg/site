@@ -40,6 +40,37 @@ jobs:
       - name: Fetch all champion guides (matchups/items/runes)
         run: node data-pipeline/fetch-all.mjs
 
+      # СЛОВАРЬ id Tencent → наши предметы/руны/заклинания (hero-tech хранит только id).
+      # Каталог сайта живёт в ветке new-site — тянем её мелко. Сбой не валит задачу: старый словарь остаётся.
+      - name: Build Tencent id map
+        continue-on-error: true
+        run: |
+          git fetch --depth=1 origin new-site:refs/remotes/origin/new-site || true
+          node data-pipeline/build-tencent-map.mjs
+
+      # ЯЩИК ДАННЫХ. hero-tech (~13 МБ) в main не коммитим — история репо пухла бы на ~13 МБ в день.
+      # Кладём в отдельную ветку data-hero-tech ОДНИМ коммитом через force-push: новое затирает
+      # старое, старые снимки GitHub выбрасывает сам. Сайт читает через jsDelivr:
+      #   https://cdn.jsdelivr.net/gh/<repo>@data-hero-tech/index.json
+      - name: Publish hero-tech → ветка data-hero-tech (всегда один снимок)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PUB="$RUNNER_TEMP/data-hero-tech"
+          rm -rf "$PUB"
+          node data-pipeline/publish-hero-tech.mjs "$PUB"
+          cd "$PUB"
+          git init -q -b data-hero-tech
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data: hero-tech snapshot $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-hero-tech
+          # сбросить кэш CDN для оглавления и словаря (файлы чемпионов обновятся сами, до ~12 ч)
+          for f in index.json tencent-map.json; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-hero-tech/$f" > /dev/null || true; done
+
       # УМЕНИЯ. Без этого шага новый чемпион приезжает в статистику, но остаётся
       # без механик — значит его нет ни в тегах, ни в матчапах, ни у ИИ-коуча.
       # Так молча отстали Юнара и Чо'Гат: умения не качались с 19 июня.
@@ -50,7 +81,12 @@ jobs:
         run: node data-pipeline/fetch-champion-qualities.mjs
 
       # Пересборка производных: формулы умений → теги механик (нужны ИИ-коучу драфта).
+      # continue-on-error: пересборка производных НЕ должна блокировать коммит свежей статы.
+      # Так было 23.08–17.12.2026: build-calc-data падал на main (нет calc-app/ и abilities-en.json),
+      # задача валилась до «Commit» — и wr-stats/гайды молча не обновлялись ~4 месяца.
       - name: Rebuild calc data + mechanic tags
+        id: rebuild
+        continue-on-error: true
         run: |
           node data-pipeline/build-calc-data.mjs
           node data-pipeline/build-champion-tags.mjs
@@ -65,6 +101,10 @@ jobs:
       - name: Предупредить о новом патче
         if: steps.patch.outcome != 'success'
         run: echo "::warning::Вышел новый патч — тайминги карты помечены «требуют сверки». Смотри лог шага «Patch sentinel»."
+
+      - name: Предупредить о сбое пересборки
+        if: steps.rebuild.outcome != 'success'
+        run: echo "::warning::Пересборка производных (build-calc-data / build-champion-tags) упала — свежая стата всё равно закоммичена, смотри лог шага."
 
       - name: Commit if changed
         run: |
