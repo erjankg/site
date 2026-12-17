@@ -50,10 +50,16 @@ jobs:
         run: node data-pipeline/fetch-champion-qualities.mjs
 
       # Пересборка производных: формулы умений → теги механик (нужны ИИ-коучу драфта).
+      # continue-on-error: пересборка производных НЕ должна блокировать коммит свежей статы.
+      # 23.08–17.12.2026 build-calc-data падал на main (нет calc-app/ и abilities-en.json — это файлы
+      # калькулятора с ветки feat/damage-calc-boevoy), задача валилась до «Commit» — и wr-stats/гайды
+      # молча не обновлялись ~4 месяца.
       - name: Rebuild calc data + mechanic tags
+        id: rebuild
+        continue-on-error: true
         run: |
-          node data-pipeline/build-calc-data.mjs
           node data-pipeline/build-champion-tags.mjs
+          node data-pipeline/build-calc-data.mjs
 
       # СТОРОЖ ПАТЧА. Вышел новый патч → код 1 и чек-лист таймингов, которые робот
       # скачать не может (их Riot нигде не публикует). Задачу не валим: это сигнал.
@@ -65,6 +71,10 @@ jobs:
       - name: Предупредить о новом патче
         if: steps.patch.outcome != 'success'
         run: echo "::warning::Вышел новый патч — тайминги карты помечены «требуют сверки». Смотри лог шага «Patch sentinel»."
+
+      - name: Предупредить о сбое пересборки
+        if: steps.rebuild.outcome != 'success'
+        run: echo "::warning::Пересборка производных (build-calc-data / build-champion-tags) упала — свежая стата всё равно закоммичена, смотри лог шага."
 
       - name: Commit if changed
         run: |
