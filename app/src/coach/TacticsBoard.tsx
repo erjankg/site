@@ -862,8 +862,13 @@ export function TacticsBoard() {
 
   // ---- Normal page layout ----
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] short:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px] short:grid-cols-[minmax(0,1fr)_300px]">
       <div className="flex min-w-0 flex-col gap-3">
+        <div className="hidden items-center justify-end lg:flex short:flex">
+          <Button variant="secondary" size="sm" onClick={enterFullscreen} title="Доска на весь экран — максимум места под карту">
+            <Maximize2 /> Во весь экран
+          </Button>
+        </div>
         {lite ? (
           <>
             {boardEl}

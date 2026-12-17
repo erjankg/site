@@ -75,8 +75,8 @@ export function EconomyMap() {
         setSpeed={setSpeed}
         death={death.sec}
       />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] short:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="mx-auto w-full max-w-[min(100%,calc(100dvh-var(--sticky-top)-150px))] short:max-w-[calc(100dvh-24px)]">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_300px] short:grid-cols-[minmax(0,1fr)_270px]">
+        <div className="mx-auto w-full max-w-[min(100%,calc(100dvh-var(--sticky-top)-96px))] short:max-w-[calc(100dvh-24px)]">
           <MapCanvas
             lite={lite}
             ariaLabel="Карта Wild Rift: строения, кэмпы, волны на выбранной минуте"
