@@ -8,7 +8,7 @@ import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { TierBadge } from "@/components/TierBadge";
 import { useHero, useMap, useIndex } from "./hooks";
-import { LANE_LABEL, LANE_ROLE, RANKS, dataDate, nameOf } from "./resolve";
+import { LANE_LABEL, LANE_ROLE, RANKS, dataDate, nameOf, iconOf } from "./resolve";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 
 const pct = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2).replace(/\.?0+$/, "") + "%");
@@ -83,25 +83,31 @@ export function HeroPage({
         {rk?.tier && <TierBadge tier={rk.tier} />}
       </div>
 
-      {/* Линия + ранг */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      {/* Линия + ранг — один ряд с прокруткой (без переноса на 2-ю строку) */}
+      <div className="scroll-thin -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
         {roles.map((r) => (
           <button
             key={r.role}
             type="button"
             onClick={() => setLaneSel(r.role)}
-            className={cn("press h-8 rounded-md px-3 text-sm font-semibold", lane === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+            className={cn(
+              "press h-8 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+              lane === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+            )}
           >
             {LANE_LABEL[r.role]}
           </button>
         ))}
-        <span className="mx-1 h-5 w-px bg-line" />
+        <span className="mx-1 h-5 w-px shrink-0 bg-line" />
         {RANKS.filter((r) => rankKeys.includes(r.key)).map((r) => (
           <button
             key={r.key}
             type="button"
             onClick={() => setRank(r.key)}
-            className={cn("press h-8 rounded-md px-2.5 text-xs font-semibold", rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+            className={cn(
+              "press h-8 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold",
+              rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+            )}
           >
             {r.label}
           </button>
@@ -110,7 +116,7 @@ export function HeroPage({
 
       {/* Сводка (компактно) */}
       {rk && !rk.notInRating && (
-        <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2">
+        <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 sm:w-auto sm:justify-start sm:gap-8 sm:self-start sm:px-5">
           <Stat label="WR" value={pct(rk.wr)} accent />
           <Stat label="Пик" value={pct(rk.pr)} />
           <Stat label="Бан" value={pct(rk.br)} />
@@ -183,7 +189,7 @@ function IdIcon({ kind, id, map, size = 32, go }: { kind: "items" | "runes" | "s
   const en = e?.en ?? "";
   const slug = e?.slug;
   const clickable = go && slug && (kind === "items" || kind === "runes") && e?.inCatalog !== false;
-  const el = <GameIcon kind={kind} name={en} size={size} round={kind !== "items"} />;
+  const el = <GameIcon kind={kind} name={en} size={size} round={kind !== "items"} fallbackSrc={iconOf(e)} />;
   if (clickable)
     return (
       <button type="button" title={nameOf(e)} onClick={() => go!(`${kind === "items" ? "item" : "rune"}-${slug}`)} className="press shrink-0">
@@ -249,6 +255,28 @@ function Recommended({ rec, map, go, date }: { rec: NonNullable<HeroRankData["re
   );
 }
 
+// Список с ограничением: первые N строк + «Показать все».
+function CappedRows({ rows, map, go, limit = 15 }: { rows: MatchupRow[]; map: TencentMap; go: (r: string) => void; limit?: number }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? rows : rows.slice(0, limit);
+  return (
+    <>
+      {shown.map((r) => (
+        <ChampRow key={r.heroId} row={r} map={map} go={go} />
+      ))}
+      {rows.length > limit && (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          className="press mt-1 w-full rounded-md py-2 text-center text-xs font-semibold text-txt-2 hover:bg-txt/[0.06]"
+        >
+          {all ? "Свернуть" : `Показать все (${rows.length})`}
+        </button>
+      )}
+    </>
+  );
+}
+
 function TabBody({
   tab,
   rk,
@@ -294,9 +322,7 @@ function TabBody({
     return (
       <div className="surface rounded-xl p-2">
         <Header label="Дуэты · с кем чаще побеждает (все линии и ранги)" date={dataDate(src.partners)} />
-        {rows.map((p) => (
-          <ChampRow key={p.heroId} row={p} map={map} go={go} />
-        ))}
+        <CappedRows rows={rows} map={map} go={go} />
       </div>
     );
   }
@@ -309,9 +335,7 @@ function TabBody({
     return (
       <div className="surface rounded-xl p-2">
         <Header label="Матчапы · WR против соперника" date={dataDate(src.matchups)} />
-        {rows.map((m) => (
-          <ChampRow key={m.heroId} row={m} map={map} go={go} />
-        ))}
+        <CappedRows rows={rows} map={map} go={go} />
       </div>
     );
   }

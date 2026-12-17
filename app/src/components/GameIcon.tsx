@@ -14,10 +14,11 @@ interface GameIconProps {
   round?: boolean;
   className?: string;
   patch?: boolean; // show patch badge (items/runes only)
+  fallbackSrc?: string; // запасной URL (напр. iconOf(entry) из Tencent-словаря), если по имени иконки нет
 }
 
 // min: be
-export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, className, patch }: GameIconProps) {
+export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, className, patch, fallbackSrc }: GameIconProps) {
   const change = patch && (kind === "items" || kind === "runes") ? getPatchChange(kind, name) : null;
   if (change)
     return (
@@ -34,11 +35,15 @@ export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, c
     );
 
   // NOTE: hooks are called after an early return in the original build (kept as-is).
-  const src = resolveIcon(kind, name);
+  const EMPTY = "data:,";
+  const byName = resolveImg(resolveIcon(kind, name));
+  const fb = fallbackSrc ? resolveImg(fallbackSrc) : "";
+  // по имени (инлайн/пак) → иначе запасной URL из словаря (в артефакте маппится в локальный пак, на боевом — прямой URL)
+  const finalSrc = byName && byName !== EMPTY ? byName : fb && fb !== EMPTY ? fb : "";
   const [failed, setFailed] = useState(false);
   const radius = round ? "rounded-full" : "rounded-md";
 
-  if (!src || failed) {
+  if (!finalSrc || failed) {
     const initials = name
       .replace(/[^A-Za-z ]/g, " ")
       .trim()
@@ -64,7 +69,7 @@ export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, c
 
   return (
     <img
-      src={resolveImg(src)}
+      src={finalSrc}
       alt=""
       width={size}
       height={size}
