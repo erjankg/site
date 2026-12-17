@@ -1,0 +1,228 @@
+{
+  "patch": "7.3f",
+  "patchNote": "Current live patch per seemeta.com (7.3f, 11 Nov 2026). Each value carries 'patch' = the patch where it was last set; later patches not listing a change are assumed unchanged.",
+  "turrets": {
+    "outer": {
+      "hp": { "value": 7000, "patch": "7.3", "verified": true, "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3" },
+      "armor": { "value": 60, "patch": "6.2h", "note": "Without plating; with plating varies by plates left (6.2 official: 15/55/85/145/265 for 5..1 plates; riftpatchnotes 6.2h conflicting values)", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "mr": { "value": 60, "patch": "6.2h", "note": "Same as armor", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "ad": { "base": 200, "at_s": 0, "max": 325, "maxAt_s": 1050, "ramp": "linear 200 -> 325 from 0:00 to 17:30 (assumed linear)", "patch": "3.3b", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "goldLocal": { "value": 200, "patch": "3.3", "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-3", "verified": true },
+      "goldGlobal": { "value": 75, "patch": "3.3", "note": "per teammate", "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-3", "verified": true },
+      "plates": {
+        "count": 5,
+        "goldEach": 150,
+        "goldType": "local",
+        "fallOff_s": null,
+        "patch": "7.3",
+        "afterPlateBonusResist": { "value": 20, "duration_s": 10, "patch": "7.3a", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a", "verified": true },
+        "source": [
+          "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-3",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2"
+        ],
+        "verified": true,
+        "note": "С 7.3 пластины остаются навсегда (патчноут 7.3)"
+      }
+    },
+    "inner": {
+      "hp": { "value": 4500, "patch": "7.3", "verified": true, "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3" },
+      "armor": { "value": 15, "patch": "6.2h", "note": "Official 6.2 set 7; riftpatchnotes says 6.2h reverted to 15", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "mr": { "value": 15, "patch": "6.2h", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "ad": {
+        "base": 200, "growthPer30s": 8, "growthStart_s": 450, "growthMaxSteps": 25, "patch": "base 7.0; growth 4.2",
+        "source": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2"
+        ],
+        "verified": true
+      },
+      "goldLocal": { "value": 350, "patch": "7.0", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70", "verified": true },
+      "goldGlobal": { "value": 75, "patch": "7.0", "note": "per teammate", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70", "verified": true },
+      "plates": null
+    },
+    "base": {
+      "label": "Inhibitor turret (WR merges inhibitor into this turret)",
+      "hp": { "value": 4250, "patch": "7.3", "verified": true, "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3" },
+      "armor": { "value": 30, "patch": "6.2h", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "mr": { "value": 30, "patch": "6.2h", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "ad": {
+        "base": 200, "growthPer30s": 8, "growthStart_s": 450, "growthMaxSteps": 25, "patch": "base 7.0; growth 4.2",
+        "source": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2"
+        ],
+        "verified": true
+      },
+      "goldLocal": { "value": 200, "patch": "3.3", "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-3", "verified": true },
+      "goldGlobal": { "value": 75, "patch": "3.3", "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-3", "verified": true },
+      "plates": null
+    },
+    "consecutiveHitMultipliers": { "value": [1, 1.5, 2.1, 2.7], "patch": "7.3d", "source": "https://seemeta.com/en/wild-rift/patch-notes", "verified": false },
+    "attackInterval_vsChampions_s": { "value": 1, "patch": "7.0", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70", "verified": true },
+    "fortification": {
+      "earlyResist": { "value": 50, "lanes": ["mid", "baron"], "until_s": 120, "patch": "3.3b", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false },
+      "diveProtection": { "trigger": "4+ enemy champions in range", "dmgBonusPerExtraChampion": 0.25, "resists": null, "endsWhen": "plating falls (6:00)", "patch": "7.0", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70", "verified": true },
+      "counterPushShield": {
+        "inner": { "shieldHp": 1500, "duration_s": 30, "condition": "first outer turret of lane falls before 9:00" },
+        "base": { "shieldHp": 1600, "duration_s": 30, "condition": "first inner turret of lane falls before 11:30" },
+        "patch": "6.2",
+        "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2",
+        "verified": true
+      },
+      "antiBackdoorDR": { "value": 0.75, "nexus": 0.8, "patch": "5.2", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false }
+    },
+    "regeneration": { "value": null, "verified": false, "note": "No source found" },
+    "baseBurning": { "start_s": 1500, "effect": "outermost turrets -25 armor/MR and lose 3% max HP every 3s; inhibitor turrets stop at 25% HP; Nexus unaffected", "patch": "4.0a", "source": "https://www.riftpatchnotes.com/system/turrets", "verified": false }
+  },
+  "nexusTurrets": {
+    "value": false,
+    "note": "Per lane: 2 turrets + inhibitor turret; the Nexus itself attacks like a turret. (6.2 notes mention a 'Nexus Turret' shield that was removed — wording ambiguous.)",
+    "source": "https://leagueoflegends.fandom.com/wiki/Map_(Wild_Rift)",
+    "verified": false
+  },
+  "inhibitor": {
+    "separateStructure": false,
+    "hp": null,
+    "gold": null,
+    "respawn": {
+      "table": [
+        { "before_s": 780, "respawn_s": 240 },
+        { "before_s": 1080, "respawn_s": 300 },
+        { "before_s": null, "respawn_s": 360 }
+      ],
+      "stopsRespawningAfter_s": 1140,
+      "respawnedCannotAttack": true,
+      "patch": "4.0a / 4.1",
+      "source": "https://www.riftpatchnotes.com/system/turrets",
+      "verified": false
+    }
+  },
+  "nexus": {
+    "hp": { "value": 4000, "patch": "7.3a", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a", "verified": true },
+    "ad": { "base": 280, "growthPer30s": 8, "patch": "4.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2", "verified": true },
+    "shield": { "value": "100% max HP from start, decays 12:00 -> 0 at 16:00", "decayStart_s": 720, "decayEnd_s": 960, "patch": "6.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2", "verified": true }
+  },
+  "deathTimer": {
+    "maxLevel": 15,
+    "model": "game-time based (not level formula); linear within each bracket assumed",
+    "table": [
+      { "from_s": 0, "to_s": 180, "min_s": 4, "max_s": 15 },
+      { "from_s": 180, "to_s": 300, "min_s": 15, "max_s": 20 },
+      { "from_s": 300, "to_s": 420, "min_s": 20, "max_s": 24 },
+      { "from_s": 420, "to_s": 540, "min_s": 24, "max_s": 28 },
+      { "from_s": 540, "to_s": 660, "min_s": 28, "max_s": 33 },
+      { "from_s": 660, "to_s": 780, "min_s": 33, "max_s": 40 },
+      { "from_s": 780, "to_s": 900, "min_s": 40, "max_s": 46 },
+      { "from_s": 900, "to_s": 1020, "min_s": 46, "max_s": 52 },
+      { "from_s": 1020, "to_s": null, "min_s": 52, "max_s": 52 }
+    ],
+    "patch": "4.2",
+    "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2",
+    "verified": true,
+    "note": "Official notes call it 'Respawn Time Adjustment'; no later change found through 7.3f"
+  },
+  "minions": {
+    "firstWave_s": { "value": null, "verified": false },
+    "waveInterval_s": { "value": 25, "window": "4:00-10:00", "outsideWindow": null, "patch": "4.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2", "verified": true },
+    "gold": {
+      "melee": { "value": 60, "patch": "4.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2", "verified": true },
+      "caster": { "value": null, "verified": false },
+      "cannon": { "value": 80, "patch": "4.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2", "verified": true },
+      "siege": { "value": null, "verified": false },
+      "super": { "value": null, "verified": false }
+    },
+    "siegeCadence": {
+      "value": null,
+      "note": "Cannon minions replace siege minions 0:50-12:05 (5.0); in-game Rift Guide lists 'Siege minions' at 11:15",
+      "source": ["https://www.riftpatchnotes.com/system/minions", "https://wr-meta.com/timing-map/"],
+      "verified": false
+    },
+    "passiveGoldPerSec": { "value": 3, "start_s": null, "patch": "4.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2", "verified": true },
+    "startingGold": { "value": null, "verified": false }
+  },
+  "camps": {
+    "list": ["Blue Sentinel", "Red Brambleback", "Gromp", "Murk Wolves", "Raptors", "Krugs", "Rift Scuttler"],
+    "krugsPresent": { "value": true, "note": "Krug stats changed in 3.5; no removal found in later notes", "source": "https://www.riftpatchnotes.com/system/jungle", "verified": false },
+    "firstSpawn_s": { "value": null, "note": "Launch-era guide said 0:20; not confirmed for 7.x", "source": "https://www.breakflip.com/guide/wild-rift/wild-rift-les-monstres-de-la-jungle-infos-et-differences-avec-lol-24514", "verified": false },
+    "respawn_s": {
+      "small_and_large": 105, "patch": "2.5", "buffs": null, "scuttle": 150, "scuttlePatch": "1.1",
+      "source": ["https://www.riftpatchnotes.com/system/gameplay", "https://www.riftpatchnotes.com/system/jungle"],
+      "verified": false
+    },
+    "buffUpgrades": { "empowered_s": 360, "evolved_s": 660, "patch": "6.2", "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2", "verified": true },
+    "goldXp": {
+      "patch": "3.5",
+      "source": "https://www.riftpatchnotes.com/system/jungle",
+      "verified": false,
+      "blue": { "gold": 100, "goldPerLvl": 3, "xp": 1800, "xpPerLvl": 72 },
+      "red": { "gold": 100, "goldPerLvl": 3, "xp": 1800, "xpPerLvl": 72 },
+      "gromp": { "gold": 100, "goldPerLvl": 4, "xp": 1800, "xpPerLvl": 72 },
+      "greaterMurkWolf": { "gold": 65, "goldPerLvl": 1, "xp": 800, "xpPerLvl": 32 },
+      "murkWolf": { "gold": null, "xp": 450, "xpPerLvl": 18 },
+      "crimsonRaptor": { "gold": 45, "goldPerLvl": 1, "xp": 800, "xpPerLvl": 32 },
+      "raptor": { "gold": 20, "goldPerLvl": 1, "xp": 300, "xpPerLvl": 12 },
+      "ancientKrug": { "gold": 45, "goldPerLvl": 1, "xp": 700, "xpPerLvl": 28 },
+      "krug": { "gold": 22, "goldPerLvl": 1, "xp": 340, "xpPerLvl": 14 },
+      "scuttler": { "gold": 85, "goldPerLvl": 3, "xp": 1000, "xpPerLvl": 40 }
+    }
+  },
+  "epic": {
+    "dragon": {
+      "firstSpawn_s": 360, "firstSpawnPatch": "6.2", "respawn_s": 270, "respawnPatch": "4.2", "despawn_s": 1050, "despawnPatch": "4.2",
+      "gold": { "team": 40, "kill": 40, "patch": "4.2" },
+      "source": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2"
+      ],
+      "verified": true,
+      "note": "Ice Dragon removed in 7.0"
+    },
+    "elder": {
+      "spawn_s": 1140, "spawnPatch": "6.2", "condition": "after a team claims Dragon Soul", "respawn_s": 300, "respawnPatch": "3.2a (riftpatchnotes)",
+      "source": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2",
+        "https://www.riftpatchnotes.com/system/dragons"
+      ],
+      "verified": false,
+      "note": "spawn verified official; respawn not"
+    },
+    "herald": {
+      "spawn_s": 360, "location": "Baron pit", "despawn_s": null, "respawn_s": null, "gold": null, "patch": "7.0",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70",
+      "verified": true,
+      "note": "Returned in 7.0 replacing Enchanted Ensemble; despawn/gold not stated"
+    },
+    "baron": {
+      "spawn_s": 660, "spawnPatch": "6.2", "respawn_s": 210,
+      "respawnSource": "https://www.riftpatchnotes.com/unit/baron-nashor",
+      "respawnVerified": false,
+      "hp": { "base": 12500, "perLvl": 650, "patch": "7.0" },
+      "gold": null,
+      "source": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70"
+      ],
+      "verified": true,
+      "note": "11:00 spawn official (also in-game Rift Guide via wr-meta); 3:30 respawn only from riftpatchnotes unit page; user's 12:00 is outdated (4.2-6.1)"
+    },
+    "enchantedPiggy": { "spawn_s": 210, "patch": "6.2", "statusIn7x": null, "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2", "verified": false }
+  },
+  "sources": [
+    "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-3",
+    "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2",
+    "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2",
+    "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70",
+    "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a",
+    "https://www.riftpatchnotes.com/system/turrets",
+    "https://www.riftpatchnotes.com/system/gold-xp",
+    "https://www.riftpatchnotes.com/system/minions",
+    "https://www.riftpatchnotes.com/system/jungle",
+    "https://www.riftpatchnotes.com/system/dragons",
+    "https://www.riftpatchnotes.com/system/gameplay",
+    "https://www.riftpatchnotes.com/unit/baron-nashor",
+    "https://wr-meta.com/timing-map/",
+    "https://seemeta.com/en/wild-rift/patch-notes",
+    "https://leagueoflegends.fandom.com/wiki/Map_(Wild_Rift)"
+  ],
+  "notes": ["2026-11-15: HP башен и пластины обновлены по патчноуту 7.3 (agent patch-changes)"]
+}

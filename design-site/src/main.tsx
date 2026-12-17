@@ -1,0 +1,33 @@
+// min: QS — корень приложения + точка входа (последние строки бандла перед </script>).
+import "./index.css";
+import "./lab.css";
+import { StrictMode } from "react"; // min: b.StrictMode
+import { createRoot } from "react-dom/client"; // min: Pg
+import { TooltipProvider } from "@/components/ui/tooltip"; // min: F6
+import { AppToaster as Toaster } from "@/components/AppToaster"; // min: ay
+import { installPressFx as bootstrap } from "@/lib/press-fx"; // min: S4
+import { Shell } from "@/app/Shell"; // min: jS
+import { loadImgPack } from "@/lib/resolveImg";
+
+export function App() {
+  return (
+    <TooltipProvider delayDuration={250}>
+      <Shell />
+      <Toaster />
+    </TooltipProvider>
+  );
+}
+
+bootstrap();
+// Рисуем сразу (страница не должна быть пустой, пока грузится пачка картинок), после загрузки — перерисовка.
+const root = createRoot(document.getElementById("root")!);
+const paint = (k: number) =>
+  root.render(
+    <StrictMode>
+      <div key={k} style={{ display: "contents" }}>
+        <App />
+      </div>
+    </StrictMode>,
+  );
+paint(0);
+loadImgPack().then(() => paint(1));
