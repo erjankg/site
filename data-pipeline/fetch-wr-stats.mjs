@@ -138,7 +138,8 @@ async function main() {
           wr: +Number(c.win_rate_percent ?? Number(c.win_rate) * 100).toFixed(1),
           pr: +Number(c.appear_rate_percent ?? Number(c.appear_rate) * 100).toFixed(1),
           br: +Number(c.forbid_rate_percent ?? Number(c.forbid_rate) * 100).toFixed(1),
-          // тренд за день: Tencent отдаёт *_float поля (дельта)
+          // win_rate_float = сдвиг МЕСТА в рейтинге WR за сутки (+3 = поднялся на 3), не % WR.
+          // Сверено 2026-12-17 со стрелками ↑/↓ приложения Tencent (12/12 строк).
           wrTrend: c.win_rate_float != null ? +Number(c.win_rate_float).toFixed(2) : null,
           date: c.dtstatdate,
         });
