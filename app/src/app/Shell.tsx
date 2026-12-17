@@ -38,6 +38,8 @@ import { useFavs, toggleFav } from "./favorites";
 import { useVariants } from "./variants";
 import { ChampionsPage } from "./ChampionsPage";
 import { StatsPage } from "./StatsPage";
+import { WinRatePage } from "@/live/WinRatePage";
+import { HeroPage } from "@/live/HeroPage";
 import { CoachLobby } from "./CoachLobby";
 import { UsersPage } from "./UsersPage";
 import { DraftPage } from "./DraftPage";
@@ -49,6 +51,7 @@ export function Shell() {
   const favs = useFavs();
   const itemId = route.startsWith("item-") ? route.slice(5) : null;
   const runeId = route.startsWith("rune-") ? route.slice(5) : null;
+  const heroId = route.startsWith("hero-") ? route.slice(5) : null;
 
   useEffect(() => {
     route === "map:strata" &&
@@ -64,7 +67,9 @@ export function Shell() {
   const active =
     route === "meta"
       ? "winrate"
-      : champ
+      : heroId
+        ? "winrate"
+        : champ
         ? "champions"
         : itemId
           ? "items"
@@ -138,6 +143,8 @@ export function Shell() {
                   <ItemPage key={itemId} id={itemId} go={go} />
                 ) : runeId ? (
                   <RunePage key={runeId} id={runeId} go={go} />
+                ) : heroId ? (
+                  <HeroPage key={heroId} id={heroId} go={go} />
                 ) : champ ? (
                   <ChampionPage
                     key={champ}
@@ -155,7 +162,7 @@ export function Shell() {
                 ) : active === "champions" ? (
                   <ChampionsPage />
                 ) : active === "winrate" ? (
-                  <StatsPage kind="winrate" favs={favs} />
+                  <WinRatePage go={go} />
                 ) : active === "stats" ? (
                   <StatsPage kind="stats" favs={favs} />
                 ) : active === "coach" ? (
