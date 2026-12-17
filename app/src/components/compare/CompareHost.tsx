@@ -6,11 +6,19 @@ import { cn } from "@/lib/utils";
 import { getPatchChange } from "@/lib/patchLookup";
 import { CHANGE_TYPE_LABEL } from "@/lib/patchLookup";
 import { historyOf } from "@/lib/patchHistory";
-import { openCompare, type CompareMode, type EntRef } from "@/lib/compareBus";
+import { openCompare, type CompareMode, type EntRef, type QuickRef } from "@/lib/compareBus";
 import { PatchBadge } from "@/components/PatchBadge";
 import { PatchLine } from "@/components/PatchLine";
 import { CompareWorkspace } from "./CompareWorkspace";
 import { EntIcon, findEnt } from "./shared";
+import { GameIcon } from "@/components/GameIcon";
+import { StatText } from "@/components/StatText";
+import { StatIcon } from "@/components/StatIcon";
+import { ItemStat } from "@/components/items/ItemStat";
+import { itemsById, runesById } from "@/data/catalog";
+import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories";
+import { STAT_FORMATTERS } from "@/data/statFormatters";
+import { RUNE_TREES } from "@/data/runeTrees";
 
 function useEsc(on: boolean, close: () => void) {
   useEffect(() => {
@@ -48,21 +56,31 @@ function Shell({ title, onClose, children, wide }: { title: React.ReactNode; onC
 export function CompareHost() {
   const [info, setInfo] = useState<EntRef | null>(null);
   const [cmp, setCmp] = useState<(EntRef & { mode: CompareMode }) | null>(null);
+  const [quick, setQuick] = useState<QuickRef | null>(null);
 
   useEffect(() => {
     const a = (e: Event) => {
       setCmp(null);
+      setQuick(null);
       setInfo((e as CustomEvent<EntRef>).detail);
     };
     const b = (e: Event) => {
       setInfo(null);
+      setQuick(null);
       setCmp((e as CustomEvent<EntRef & { mode: CompareMode }>).detail);
+    };
+    const c = (e: Event) => {
+      setInfo(null);
+      setCmp(null);
+      setQuick((e as CustomEvent<QuickRef>).detail);
     };
     window.addEventListener("wr-patch-info", a);
     window.addEventListener("wr-compare", b);
+    window.addEventListener("wr-quick", c);
     return () => {
       window.removeEventListener("wr-patch-info", a);
       window.removeEventListener("wr-compare", b);
+      window.removeEventListener("wr-quick", c);
     };
   }, []);
   // закрываем окна при смене страницы
@@ -70,14 +88,120 @@ export function CompareHost() {
     const h = () => {
       setInfo(null);
       setCmp(null);
+      setQuick(null);
     };
     window.addEventListener("hashchange", h);
     return () => window.removeEventListener("hashchange", h);
   }, []);
-  useEsc(!!info || !!cmp, () => {
+  useEsc(!!info || !!cmp || !!quick, () => {
     setInfo(null);
     setCmp(null);
+    setQuick(null);
   });
+
+  if (quick) {
+    const go = (route: string) => {
+      setQuick(null);
+      window.location.hash = route;
+    };
+    if (quick.kind === "items") {
+      const it = itemsById[quick.id];
+      if (it)
+        return (
+          <Shell
+            onClose={() => setQuick(null)}
+            title={
+              <span className="flex items-center gap-2.5">
+                <GameIcon kind="items" name={it.en} size={36} />
+                <span className="min-w-0 truncate">{it.ru}</span>
+              </span>
+            }
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              {it.price ? (
+                <span className="tnum inline-flex h-8 items-center gap-1.5 rounded-sm bg-gold/15 px-2.5 font-semibold text-gold">
+                  <StatIcon stat="gold" size={16} />
+                  {it.price}
+                </span>
+              ) : null}
+              <span className="inline-flex h-8 items-center rounded-sm border border-line px-2.5 text-sm text-txt-2">
+                {ITEM_CATEGORY_LABEL[it.cat]}
+              </span>
+            </div>
+            {it.stats && Object.keys(it.stats).length ? (
+              <div className="flex flex-col gap-2">
+                {Object.entries(it.stats).map(([s, o]) => STAT_FORMATTERS[s] && <ItemStat key={s} k={s} v={o!} />)}
+              </div>
+            ) : (
+              <p className="text-sm text-txt-2">Цифры этого предмета подключатся из админки.</p>
+            )}
+            {it.act && (
+              <div className="rounded-lg border border-line p-3">
+                <p className="text-sm text-txt-3">
+                  Активный эффект · {it.act.n}
+                  {it.act.cd ? ` · перезарядка ${it.act.cd} с` : ""}
+                </p>
+                <p className="mt-1 text-base">
+                  <StatText text={it.act.d} />
+                </p>
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => openCompare({ kind: "items", key: it.en }, "other")}
+                className="press h-10 flex-1 basis-40 rounded-md bg-txt px-3 text-sm font-semibold text-txt-inv"
+              >
+                Сравнить
+              </button>
+              <button
+                type="button"
+                onClick={() => go(`item-${it.id}`)}
+                className="press glass-ctl h-10 flex-1 basis-40 rounded-md px-3 text-sm font-semibold"
+              >
+                Открыть страницу
+              </button>
+            </div>
+          </Shell>
+        );
+    } else {
+      const r = runesById[quick.id];
+      const tree = r ? RUNE_TREES.find((t) => t.key === r.tree) : undefined;
+      if (r)
+        return (
+          <Shell
+            onClose={() => setQuick(null)}
+            title={
+              <span className="flex items-center gap-2.5">
+                <GameIcon kind="runes" name={r.en} size={36} round />
+                <span className="min-w-0 truncate">{r.ru}</span>
+              </span>
+            }
+          >
+            <p className={cn("text-sm", tree?.color ?? "text-txt-3")}>
+              {tree ? tree.ru : "ветка не подтверждена"} · {r.key ? "ключевая руна" : "обычная руна"}
+            </p>
+            <p className="text-sm text-txt-2">Описание и цифры руны подключатся из админки.</p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => openCompare({ kind: "runes", key: r.en }, "other")}
+                className="press h-10 flex-1 basis-40 rounded-md bg-txt px-3 text-sm font-semibold text-txt-inv"
+              >
+                Сравнить
+              </button>
+              <button
+                type="button"
+                onClick={() => go(`rune-${r.id}`)}
+                className="press glass-ctl h-10 flex-1 basis-40 rounded-md px-3 text-sm font-semibold"
+              >
+                Открыть страницу
+              </button>
+            </div>
+          </Shell>
+        );
+    }
+  }
 
   if (info) {
     const ent = findEnt(info.kind, info.key);

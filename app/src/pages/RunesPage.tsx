@@ -7,6 +7,7 @@ import { Panel as Card } from "@/components/Panel"; // min: q
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { runes, type CatalogRune } from "@/data/catalog"; // min: on
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
+import { openQuick, isDesktop } from "@/lib/compareBus";
 
 // Build signature is `function yx(e)` — props received but unused.
 export function RunesPage({ go }: { go?: (route: string) => void }) {
@@ -25,7 +26,7 @@ export function RunesPage({ go }: { go?: (route: string) => void }) {
       type="button"
       title={p.ru}
       aria-pressed={sel?.id === p.id}
-      onClick={() => setSel(p)}
+      onClick={() => (isDesktop() ? openQuick({ kind: "runes", id: p.id }) : setSel(p))}
       className={cn(
         "press grid place-items-center rounded-pill p-0.5 transition-transform duration-200",
         sel?.id === p.id ? "z-[1] scale-[1.15] ring-2 ring-txt" : "",
@@ -50,7 +51,11 @@ export function RunesPage({ go }: { go?: (route: string) => void }) {
                 </span>
                 <span className="block truncate text-xs text-txt-3">Описание появится, когда добавим тексты рун</span>
               </span>
-              <button type="button" onClick={() => go?.(`rune-${sel.id}`)} className="press glass-ctl h-10 shrink-0 rounded-md px-3 text-sm font-semibold text-txt">
+              <button
+                type="button"
+                onClick={() => (isDesktop() ? openQuick({ kind: "runes", id: sel.id }) : go?.(`rune-${sel.id}`))}
+                className="press glass-ctl h-10 shrink-0 rounded-md px-3 text-sm font-semibold text-txt"
+              >
                 Открыть
               </button>
             </>
