@@ -1,13 +1,14 @@
 // Две разные сущности бок о бок. В числах (не в процентах): у каждой строки разница и стрелка в сторону того, у кого больше.
 // Для одного и того же предмета (разные патчи) — ItemOnChampion: что меняется на выбранном чемпионе.
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PATCHES, historyOf, stateLabel, valueAt } from "@/lib/patchHistory";
 import type { DiffKind } from "@/lib/patchHistory";
 import { itemsById, runesById } from "@/data/catalog";
 import { CHAMPIONS } from "@/data/champions";
+import { ROLES } from "@/data/roles";
 import { RUNE_TREES } from "@/data/runeTrees";
+import { EntIcon } from "./shared";
 import { CHAMP_BASE_BY_ID, formatStat, statAtLevel, type BaseStatKey } from "@/data/champBaseStats";
 import { STAT_FORMATTERS } from "@/data/statFormatters";
 import { STAT_BY_KEY } from "@/data/statCatalog";
@@ -91,47 +92,91 @@ function runeRows(a: Ent, b: Ent): Row[] {
   ];
 }
 
+// Шапка одного чемпа в своей колонке: крупный аватар, имя, роли.
+function ChampHead({ kind, e, align }: { kind: DiffKind; e: Ent; align: "left" | "right" }) {
+  const roles = kind === "champions" ? (CHAMPIONS.find((c) => c.id === e.id)?.roles ?? []) : [];
+  const roleLabels = roles.map((r) => ROLES.find((x) => x.key === r)?.label ?? r);
+  return (
+    <div className={cn("flex min-w-0 items-center gap-2.5", align === "right" && "flex-row-reverse text-right")}>
+      <EntIcon kind={kind} e={e} px={52} />
+      <div className="min-w-0">
+        <div className="truncate font-display text-lg font-extrabold leading-tight">{e.label}</div>
+        {roleLabels.length > 0 && <div className="truncate text-xs text-txt-3">{roleLabels.join(" · ")}</div>}
+      </div>
+    </div>
+  );
+}
+
 export function PairCompare({ kind, a, b }: { kind: DiffKind; a: Ent; b: Ent }) {
   const [lvl, setLvl] = useState(1);
   const rows = kind === "champions" ? championRows(a, b, lvl) : kind === "items" ? itemRows(a, b) : runeRows(a, b);
   const itemA = kind === "items" ? itemsById[a.id] : null;
   const itemB = kind === "items" ? itemsById[b.id] : null;
+  // Сводка: кто в скольки статах сильнее.
+  const scored = rows.filter((r) => !r.neutral && r.va != null && r.vb != null);
+  const winsA = scored.filter((r) => (r.va as number) > (r.vb as number)).length;
+  const winsB = scored.filter((r) => (r.vb as number) > (r.va as number)).length;
+
   return (
     <div className="flex flex-col gap-3">
+      {/* Шапка: каждый в своей колонке во всю ширину */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-lg border border-line p-2.5">
+        <ChampHead kind={kind} e={a} align="left" />
+        <span className="caps text-xs text-txt-3">vs</span>
+        <ChampHead kind={kind} e={b} align="right" />
+        {scored.length > 0 && (
+          <div className="col-span-3 mt-1 flex items-center justify-between border-t border-line pt-2 text-xs">
+            <span className={cn("font-semibold", winsA > winsB ? "text-good" : "text-txt-3")}>сильнее в {winsA}</span>
+            <span className="text-txt-3">из {scored.length} статов</span>
+            <span className={cn("font-semibold", winsB > winsA ? "text-good" : "text-txt-3")}>сильнее в {winsB}</span>
+          </div>
+        )}
+      </div>
+
       {kind === "champions" && (
         <label className="flex items-center gap-3 text-sm">
           <span className="caps w-24 shrink-0 text-txt-3">Уровень {lvl}</span>
           <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Уровень" />
         </label>
       )}
+
       {rows.length === 0 ? (
         <p className="text-sm text-txt-3">Для этой пары цифр пока нет.</p>
       ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(88px,auto)_minmax(0,1fr)] items-center gap-x-3 text-base">
+        <div className="flex flex-col">
           {rows.map((r) => {
             const d = r.va != null && r.vb != null ? r.va - r.vb : 0;
             const winA = !r.neutral && d > 0;
             const winB = !r.neutral && d < 0;
             const diff = d !== 0 && r.fmt ? r.fmt(Math.abs(d)).replace(/^\+/, "") : null;
+            const max = Math.max(r.va ?? 0, r.vb ?? 0) || 1;
+            const aPct = r.va != null ? Math.max(2, (r.va / max) * 100) : 0;
+            const bPct = r.vb != null ? Math.max(2, (r.vb / max) * 100) : 0;
+            const showBars = !r.neutral && r.va != null && r.vb != null;
             return (
-              <div key={r.label} className="contents">
-                <span className={cn("tnum border-t border-line py-2 text-right", winA ? "font-bold text-good" : "text-txt-2")}>{r.a}</span>
-                <span className="flex flex-col items-center border-t border-line py-1.5 text-center leading-tight">
-                  <span className="text-xs text-txt-3">{r.label}</span>
-                  {diff && (
-                    <span className={cn("tnum inline-flex items-center gap-0.5 text-sm font-semibold", r.neutral ? "text-txt-3" : "text-good")}>
-                      {d > 0 && !r.neutral && <ArrowLeft className="size-3.5" strokeWidth={3} aria-label="у левого больше" />}
-                      {diff}
-                      {d < 0 && !r.neutral && <ArrowRight className="size-3.5" strokeWidth={3} aria-label="у правого больше" />}
-                    </span>
-                  )}
-                </span>
-                <span className={cn("tnum border-t border-line py-2", winB ? "font-bold text-good" : "text-txt-2")}>{r.b}</span>
+              <div key={r.label} className="border-t border-line py-2">
+                <div className="flex items-baseline justify-between gap-2 text-sm">
+                  <span className={cn("tnum", winA ? "font-bold text-good" : "text-txt-2")}>{r.a}</span>
+                  <span className="shrink-0 text-xs text-txt-3">{r.label}</span>
+                  <span className={cn("tnum", winB ? "font-bold text-good" : "text-txt-2")}>{r.b}</span>
+                </div>
+                {showBars && (
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <div className="flex h-2 flex-1 justify-end overflow-hidden rounded-full bg-surface-2">
+                      <span className={cn("h-full rounded-full", winA ? "bg-good" : "bg-txt/25")} style={{ width: `${aPct}%` }} />
+                    </div>
+                    <span className="tnum w-12 shrink-0 text-center text-xs font-semibold text-good">{diff ? `+${diff}` : ""}</span>
+                    <div className="flex h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
+                      <span className={cn("h-full rounded-full", winB ? "bg-good" : "bg-txt/25")} style={{ width: `${bPct}%` }} />
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
       )}
+
       {kind === "items" && (itemA?.act || itemB?.act) && (
         <div className="grid grid-cols-2 gap-2 text-sm">
           {[itemA, itemB].map((it, i) => (
@@ -148,9 +193,10 @@ export function PairCompare({ kind, a, b }: { kind: DiffKind; a: Ent; b: Ent }) 
           ))}
         </div>
       )}
-      <p className="text-xs text-txt-3">
-        Зелёным — где больше; стрелка в сторону большего, число — на сколько. {kind === "champions" ? "Цифры на выбранном уровне." : kind === "runes" ? "Описание и числа рун подключатся позже." : "Цена не оценивается: дороже не значит хуже."}
-      </p>
+
+      {kind !== "champions" && (
+        <p className="text-xs text-txt-3">{kind === "runes" ? "Описание и числа рун подключатся позже." : "Цена не оценивается: дороже не значит хуже."}</p>
+      )}
     </div>
   );
 }
