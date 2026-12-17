@@ -11,14 +11,7 @@ import { items, itemsById } from "@/data/catalog"; // min: va, Mn
 import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories"; // min: xm
 import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
 import { CompareButton } from "@/components/compare/CompareHost";
-import { GoldEfficiency } from "@/components/items/GoldEfficiency";
 import { UsedBy } from "@/components/items/UsedBy";
-import { PatchCompare } from "@/components/compare/PatchCompare";
-import { findEnt } from "@/components/compare/shared";
-
-// min: Ax — feature flag; rendered as `{Ax}` (false => nothing) after the "Статы" card.
-// Probably a disabled "used by champions" block stripped at build time.
-const ITEM_USED_BY_ENABLED = false;
 
 export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => void }) {
   const n = itemsById[e];
@@ -77,14 +70,7 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
               </div>
             )}
           </Card>
-          {n.stats && n.price ? <GoldEfficiency en={n.en} stats={n.stats as any} price={n.price} /> : null}
-          {ITEM_USED_BY_ENABLED}
           <UsedBy title="Кто собирает" ids={n.used} total={n.usedN} />
-          {findEnt("items", n.en) && (
-            <Card title="Изменения по патчам" subtitle="Выбери два патча: слева до, справа после">
-              <PatchCompare kind="items" ent={findEnt("items", n.en)!} />
-            </Card>
-          )}
         </div>
         <aside className="flex flex-col gap-6">
           <Card inset title="Похожие" subtitle={ITEM_CATEGORY_LABEL[n.cat]}>
