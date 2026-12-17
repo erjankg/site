@@ -44,6 +44,9 @@ const POS_DETAIL = { 1: 'Mid', 2: 'Baron', 3: 'Dragon', 4: 'Jungle', 5: 'Support
 const ROLE_ORDER = ['Baron', 'Jungle', 'Mid', 'Dragon', 'Support'];
 export const RANKS = { 0: 'all', 1: 'diamond_plus', 2: 'master_plus', 3: 'challenger', 4: 'apex' };
 const TIER = { 5: 'S+', 4: 'S', 3: 'A', 2: 'B', 1: 'C', 0: 'D' };
+// порог популярности для «рекомендуемой сборки», % игр чемпиона на этой линии×ранге.
+// Связки предметов дробятся сильнее (у топ-вариантов PR обычно 1.5–3%), поэтому порог ниже.
+export const REC_MIN_PR = { core: 1.5, boots: 2, runes: 2, spells: 2 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -242,6 +245,26 @@ export function buildHero(heroId, raw, rankRows = [], meta = {}) {
     const missing = ['matchups', 'core', 'runes', 'spells'].filter((k) => !s[k]?.length);
     if (missing.length) { s.missing = missing; console.log(`  [!] ${ctx}/${r.role}/${rank}: нет ${missing.join(', ')}`); }
     delete s.noDetailInTech;
+  }
+
+  // 4б) РЕКОМЕНДУЕМАЯ СБОРКА (решение Эржана 2026-12-17, вариант «А»): в каждом блоке — самый
+  //     выигрышный вариант среди ПОПУЛЯРНЫХ (PR ≥ порога), чтобы не советовать шум из 20 игр.
+  //     Никто не прошёл порог → самый популярный вариант, флаг lowSample. Цифры — прямые Tencent.
+  const pick = (list, minPr) => {
+    const arr = asList(list).filter((x) => x.wr != null && x.pr != null);
+    if (!arr.length) return null;
+    const pool = arr.filter((x) => x.pr >= minPr);
+    const best = (pool.length ? pool : arr).reduce((a, b) =>
+      pool.length ? (b.wr > a.wr || (b.wr === a.wr && b.pr > a.pr) ? b : a) : (b.pr > a.pr ? b : a));
+    return pool.length ? best : { ...best, lowSample: true };
+  };
+  for (const r of roles.values()) for (const [rank, s] of Object.entries(r.ranks)) {
+    if (rank === 'all') continue;
+    const rec = {
+      core: pick(s.core, REC_MIN_PR.core), boots: pick(s.boots, REC_MIN_PR.boots),
+      runes: pick(s.runes, REC_MIN_PR.runes), spells: pick(s.spells, REC_MIN_PR.spells),
+    };
+    if (Object.values(rec).some(Boolean)) s.recommended = rec;
   }
 
   // 5) сравнение рангов: готовый ряд для графика + дельта Пик − Алмаз+
