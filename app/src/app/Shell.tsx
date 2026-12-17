@@ -16,7 +16,7 @@ import { SiteMapPage as Sitemap } from "@/sitemap/SiteMapPage"; // min: ky
 import { ScreenDraftsPage as DraftsPage } from "@/pages/ScreenDraftsPage"; // min: u9
 import { ItemPage } from "@/pages/ItemPage"; // min: kx
 import { RunePage } from "@/pages/RunePage"; // min: vx
-import { ChampionPage } from "@/champion/ChampionPage"; // min: jx
+import { HeroByKey } from "@/live/HeroByKey";
 import { TierListsPage as TiersPage } from "@/pages/TierListsPage"; // min: sx
 import { ItemsPage } from "@/pages/ItemsPage"; // min: fx
 import { RunesPage } from "@/pages/RunesPage"; // min: yx
@@ -34,7 +34,7 @@ import { TopBar } from "./TopBar";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
 import { useRailMode } from "./useRailMode";
-import { useFavs, toggleFav } from "./favorites";
+import { useFavs } from "./favorites";
 import { useVariants } from "./variants";
 import { ChampionsPage } from "./ChampionsPage";
 import { StatsPage } from "./StatsPage";
@@ -47,7 +47,7 @@ import { Placeholder } from "./Placeholder";
 
 export function Shell() {
   const [route, go] = useHashRoute();
-  const [champ, champTab] = route.startsWith("champion-") ? route.slice(9).split(":") : [null, undefined];
+  const champ = route.startsWith("champion-") ? route.slice(9).split(":")[0] : null;
   const favs = useFavs();
   const itemId = route.startsWith("item-") ? route.slice(5) : null;
   const runeId = route.startsWith("rune-") ? route.slice(5) : null;
@@ -146,19 +146,7 @@ export function Shell() {
                 ) : heroId ? (
                   <HeroPage key={heroId} id={heroId} go={go} />
                 ) : champ ? (
-                  <ChampionPage
-                    key={champ}
-                    id={champ}
-                    tab={champTab}
-                    onTab={(t: string) => {
-                      history.replaceState(history.state, "", `#champion-${champ}${t === "build" ? "" : ":" + t}`);
-                      window.dispatchEvent(new HashChangeEvent("hashchange"));
-                    }}
-                    onBack={() => go("champions")}
-                    go={go}
-                    fav={favs.includes(champ)}
-                    onFav={() => toggleFav(champ)}
-                  />
+                  <HeroByKey key={champ} keyName={champ} go={go} />
                 ) : active === "champions" ? (
                   <ChampionsPage />
                 ) : active === "winrate" ? (

@@ -23,7 +23,15 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "spells", label: "Заклинания" },
 ];
 
-export function HeroPage({ id, go }: { id: string; go: (r: string) => void }) {
+export function HeroPage({
+  id,
+  go,
+  back = { label: "Винрейт", route: "winrate" },
+}: {
+  id: string;
+  go: (r: string) => void;
+  back?: { label: string; route: string };
+}) {
   const hero = useHero(id);
   const map = useMap();
   const index = useIndex();
@@ -45,7 +53,7 @@ export function HeroPage({ id, go }: { id: string; go: (r: string) => void }) {
   if (hero.error || !hero.data)
     return (
       <>
-        <BackLink fallback="Винрейт" onFallback={() => go("winrate")} />
+        <BackLink fallback={back.label} onFallback={() => go(back.route)} />
         <p className="py-16 text-center text-sm text-bad">Не удалось загрузить чемпиона.</p>
       </>
     );
@@ -56,7 +64,7 @@ export function HeroPage({ id, go }: { id: string; go: (r: string) => void }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <BackLink fallback="Винрейт" onFallback={() => go("winrate")} />
+      <BackLink fallback={back.label} onFallback={() => go(back.route)} />
 
       {/* Шапка */}
       <div className="surface flex items-center gap-3 rounded-xl p-3">
