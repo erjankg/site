@@ -392,24 +392,27 @@ function EconomyLayer({
               p < c &&
               ["blue", "red"].map((h) => {
                 const w = (0.5 * p) / c;
-                const v = 6 + (hasSiege(waves.length, d!) ? 1 : 0);
+                const siege = hasSiege(waves.length, d!);
+                const v = 6 + (siege ? 1 : 0);
                 const A = Array.from({ length: v }, (_k, y) =>
                   pointAlong(MAP.lanes[l], h === "blue" ? Math.max(0, w - y * 0.007) : Math.min(1, 1 - w + y * 0.007)),
                 );
                 const g = n?.kind === "wave" && n.lane === l && n.team === h;
                 return (
                   <g key={h}>
-                    {A.map((k, y) => (
-                      <circle
-                        key={y}
-                        cx={k[0]}
-                        cy={k[1]}
-                        r={y < 3 ? 0.55 : y < 6 ? 0.45 : 0.75}
-                        fill={jt[h]}
-                        stroke="rgb(0 0 0 / 0.6)"
-                        strokeWidth="0.12"
-                      />
-                    ))}
+                    {A.map((k, y) => {
+                      const isSiege = siege && y === v - 1;
+                      return (
+                        <circle
+                          key={y}
+                          cx={k[0]}
+                          cy={k[1]}
+                          r={y === 0 ? 0.85 : isSiege ? 0.8 : 0.5}
+                          fill={jt[h]}
+                          opacity={isSiege ? 1 : Math.max(0.3, 1 - y * 0.12)}
+                        />
+                      );
+                    })}
                     <HitTarget
                       c={A[3]}
                       r={2.6}

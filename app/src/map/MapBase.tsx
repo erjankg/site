@@ -147,7 +147,17 @@ export function MapBase({ labels, showStructures, showCamps }: { labels?: boolea
       {showStructures && t.structures.map((s: any) => <Structure key={s.id} s={s} />)}
       {showCamps && t.camps.map((s: any) => <Camp key={s.id} type={s.type} c={s.c} />)}
       {labels && (
-        <g fontSize="2.2" fill="rgb(255 255 255 / 0.35)" fontWeight="600" textAnchor="middle" style={{ pointerEvents: "none" }}>
+        <g
+          fontSize="2.9"
+          fill="rgb(255 255 255 / 0.55)"
+          fontWeight="700"
+          textAnchor="middle"
+          paintOrder="stroke"
+          stroke="rgb(0 0 0 / 0.5)"
+          strokeWidth="0.55"
+          strokeLinejoin="round"
+          style={{ pointerEvents: "none", letterSpacing: "0.1px" }}
+        >
           <text x="7" y="44" transform="rotate(-90 7 44)">
             Линия Барона
           </text>
