@@ -13,7 +13,6 @@ import { tmpdir } from 'node:os';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchGuide, writeGuide } from './fetch-guide.mjs';
-import { getAllHeroes, runHeroTech } from './fetch-hero-tech.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONCURRENCY = 4;
@@ -21,7 +20,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const LIMIT = +process.argv[2] || Infinity;
 const TEST_DIR = LIMIT !== Infinity ? mkdtempSync(`${tmpdir()}/fetch-all-test-`) : null;
 const GUIDES_DIR = TEST_DIR ? `${TEST_DIR}/guides` : `${__dirname}/guides`;
-const HERO_TECH_DIR = TEST_DIR ? `${TEST_DIR}/hero-tech` : undefined;
 
 async function getSlugs() {
   const res = await fetch('https://wildriftallstats.ru/sitemap.xml', { headers: { 'User-Agent': 'Mozilla/5.0' } });
@@ -73,20 +71,9 @@ async function fetchGuides() {
   if (failed.length) console.log(`⚠ Не удалось (${failed.length}): ${failed.join(', ')}`);
 }
 
-async function fetchHeroTechAll() {
-  let ids = (await getAllHeroes()).map((h) => h.heroId);
-  if (LIMIT !== Infinity) ids = ids.slice(0, LIMIT);
-  console.log(`\n→ hero-tech (Tencent): чемпионов ${ids.length}`);
-  const { ok, failed } = await runHeroTech(ids, { quiet: true, outDir: HERO_TECH_DIR });
-  if (failed.length > ids.length * 0.3) throw new Error(`hero-tech: слишком много сбоев (${failed.length}/${ids.length})`);
-  console.log(`\n✓ hero-tech: ${ok.length}/${ids.length} записано в ${HERO_TECH_DIR ?? 'data-pipeline/hero-tech/'}`);
-}
-
+// hero-tech (данные нового сайта) — отдельный шаг робота: node data-pipeline/fetch-hero-tech.mjs
 async function main() {
-  let fail = false;
-  try { await fetchGuides(); } catch (e) { console.error('✗ Гайды:', e.message); fail = true; }
-  try { await fetchHeroTechAll(); } catch (e) { console.error('✗ hero-tech:', e.message); fail = true; }
-  if (fail) process.exit(1);
+  try { await fetchGuides(); } catch (e) { console.error('✗ Гайды:', e.message); process.exit(1); }
 }
 
 main();

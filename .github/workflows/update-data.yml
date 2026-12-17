@@ -3,13 +3,12 @@ name: Update Wild Rift data
 # Каждый день тянет свежую стату:
 #  • fetch-wr-stats.mjs  — WR/PR/BR/тир всех чемпионов (источник Tencent CN: mlol.qt.qq.com)
 #  • fetch-all.mjs       — гайды по всем чемпионам: матчапы/предметы/руны/заклинания/прокачка
+#  • fetch-hero-tech.mjs — полная стата Tencent для НОВОГО сайта → ветка-ящик data-hero-tech (не в main)
 # и коммитит обновлённые JSON в data-pipeline/. Данные публичные, секреты не нужны.
 # Запускается по расписанию и вручную (кнопкой Run workflow).
 #
-# ⚠️ МАТЧАПЫ здесь НЕ пересобираются. Гайды тут обновляются ради сборок/рун, а сшивка
-# матчапов (counters.json → matchups/) живёт в отдельном .github/workflows/update-matchups.yml
-# и ходит РАЗ В НЕДЕЛЮ: скрейп чужих сайтов долгий, а сами матчапы меняются примерно раз в патч.
-# Из-за этого matchups/ может на несколько дней отставать от guides/ — это нормально и ожидаемо.
+# 2026-12-18: недельные роботы старого сайта (update-matchups — скрейп чужих трекеров, seo — статичные
+# страницы старого сайта) удалены: новый сайт берёт матчапы/дуэты из hero-tech Tencent, каждый день.
 
 on:
   schedule:
@@ -40,9 +39,15 @@ jobs:
       - name: Fetch all champion guides (matchups/items/runes)
         run: node data-pipeline/fetch-all.mjs
 
-      # СЛОВАРЬ id Tencent → наши предметы/руны/заклинания (hero-tech хранит только id).
-      # Каталог сайта живёт в ветке new-site — тянем её мелко. Сбой не валит задачу: старый словарь остаётся.
+      # НОВЫЙ САЙТ. Полная стата Tencent по каждому чемпиону (WR/PR/BR по линиям×рангам, матчапы,
+      # дуэты, связки предметов, ботинки, руны, заклинания, рекомендуемая сборка). ~3 минуты.
+      - name: Fetch hero-tech (Tencent, все чемпионы)
+        id: herotech
+        continue-on-error: true
+        run: node data-pipeline/fetch-hero-tech.mjs
+
       - name: Build Tencent id map
+        if: steps.herotech.outcome == 'success'
         continue-on-error: true
         run: |
           git fetch --depth=1 origin new-site:refs/remotes/origin/new-site || true
@@ -50,9 +55,10 @@ jobs:
 
       # ЯЩИК ДАННЫХ. hero-tech (~13 МБ) в main не коммитим — история репо пухла бы на ~13 МБ в день.
       # Кладём в отдельную ветку data-hero-tech ОДНИМ коммитом через force-push: новое затирает
-      # старое, старые снимки GitHub выбрасывает сам. Сайт читает через jsDelivr:
-      #   https://cdn.jsdelivr.net/gh/<repo>@data-hero-tech/index.json
+      # старое. Сайт читает через jsDelivr: https://cdn.jsdelivr.net/gh/<repo>@data-hero-tech/index.json
+      # publish-hero-tech.mjs сам отказывается публиковать, если чемпионов < 100 (плохие данные не затрут хорошие).
       - name: Publish hero-tech → ветка data-hero-tech (всегда один снимок)
+        if: steps.herotech.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -68,8 +74,11 @@ jobs:
           git add -A
           git commit -q -m "data: hero-tech snapshot $(date -u +%Y-%m-%d)"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-hero-tech
-          # сбросить кэш CDN для оглавления и словаря (файлы чемпионов обновятся сами, до ~12 ч)
-          for f in index.json tencent-map.json; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-hero-tech/$f" > /dev/null || true; done
+          for f in index.json ratings.json tencent-map.json DATA-BRIEF.md; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-hero-tech/$f" > /dev/null || true; done
+
+      - name: Предупредить о сбое hero-tech
+        if: steps.herotech.outcome != 'success'
+        run: echo "::warning::hero-tech (данные нового сайта) не собрался — ящик data-hero-tech остался вчерашним. Смотри лог шага."
 
       # УМЕНИЯ. Без этого шага новый чемпион приезжает в статистику, но остаётся
       # без механик — значит его нет ни в тегах, ни в матчапах, ни у ИИ-коуча.
@@ -80,16 +89,13 @@ jobs:
       - name: Fetch champion qualities (damage/survive/utility)
         run: node data-pipeline/fetch-champion-qualities.mjs
 
-      # Пересборка производных: формулы умений → теги механик (нужны ИИ-коучу драфта).
-      # continue-on-error: пересборка производных НЕ должна блокировать коммит свежей статы.
-      # Так было 23.08–17.12.2026: build-calc-data падал на main (нет calc-app/ и abilities-en.json),
-      # задача валилась до «Commit» — и wr-stats/гайды молча не обновлялись ~4 месяца.
-      - name: Rebuild calc data + mechanic tags
+      # Формулы умений → теги механик (их читает сборка нового сайта, app/scripts/build-data.mjs).
+      # continue-on-error: пересборка НЕ должна блокировать коммит свежей статы — 23.08–17.12.2026
+      # падение тут (тогда ещё build-calc-data старого калькулятора) 4 месяца молча стопорило весь робот.
+      - name: Rebuild mechanic tags
         id: rebuild
         continue-on-error: true
-        run: |
-          node data-pipeline/build-calc-data.mjs
-          node data-pipeline/build-champion-tags.mjs
+        run: node data-pipeline/build-champion-tags.mjs
 
       # СТОРОЖ ПАТЧА. Вышел новый патч → код 1 и чек-лист таймингов, которые робот
       # скачать не может (их Riot нигде не публикует). Задачу не валим: это сигнал.
@@ -104,7 +110,7 @@ jobs:
 
       - name: Предупредить о сбое пересборки
         if: steps.rebuild.outcome != 'success'
-        run: echo "::warning::Пересборка производных (build-calc-data / build-champion-tags) упала — свежая стата всё равно закоммичена, смотри лог шага."
+        run: echo "::warning::Пересборка тегов (build-champion-tags) упала — свежая стата всё равно закоммичена, смотри лог шага."
 
       - name: Commit if changed
         run: |
