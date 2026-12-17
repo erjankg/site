@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { createPortal } from "react-dom"; // min: ra
 import { toast } from "sonner"; // min: ya
 // Lucide names guessed from usage (min names in comments)
-import { Pause as Square, Play, Undo2, Redo2, Trash2, Users, Plus, Copy, X, RotateCw, Minimize2, Maximize2, Share2, ImageDown } from "lucide-react"; // min: Ci, Di, Fu, Qu, ud, yt, qs, zg, In, Vu, Y2, Ju, ew, J2
+import { Pause as Square, Play, Undo2, Redo2, Trash2, Users, Plus, Copy, X, RotateCw, Minimize2, Maximize2, Share2, ImageDown, ChevronDown } from "lucide-react"; // min: Ci, Di, Fu, Qu, ud, yt, qs, zg, In, Vu, Y2, Ju, ew, J2
 import { Button } from "@/components/ui/button"; // min: Z
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { SegmentedControl } from "@/components/SegmentedControl"; // min: Xe
@@ -608,6 +608,7 @@ export function TacticsBoard() {
       <p className="tnum min-h-[1.5em] text-sm text-txt-2">
         {selected.size ? `Выбрано: ${selected.size} — тяни любую, поедут все` : "Ничего не выбрано"}
       </p>
+      <BoardLegend />
     </div>
   );
 
@@ -970,5 +971,53 @@ export function TacticsBoard() {
       </div>
       {picker}
     </div>
+  );
+}
+
+// Мини-легенда доски: что значат маркеры на карте.
+function BoardLegend() {
+  const chip = "grid size-5 shrink-0 place-items-center rounded-[4px] text-[9px] font-extrabold";
+  return (
+    <details className="rounded-md border border-line text-xs text-txt-2 [&[open]_svg]:rotate-180">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-2.5 py-2 font-semibold text-txt">
+        Легенда
+        <ChevronDown className="size-4 text-txt-3 transition-transform" />
+      </summary>
+      <ul className="flex flex-col gap-2 border-t border-line px-2.5 py-2.5">
+        <li className="flex items-center gap-2.5">
+          <span className="flex gap-0.5">
+            <span className={chip} style={{ border: `1px solid ${DRAW_COLORS.blue}`, color: DRAW_COLORS.blue, background: "rgb(10 12 15)" }}>
+              Т
+            </span>
+            <span className={chip} style={{ border: `1px solid ${DRAW_COLORS.red}`, color: DRAW_COLORS.red, background: "rgb(10 12 15)" }}>
+              А
+            </span>
+          </span>
+          <span>
+            Фишки игроков: <b>Т</b> топ · <b>Л</b> лес · <b>М</b> мид · <b>А</b> адк · <b>С</b> саппорт (цвет = команда)
+          </span>
+        </li>
+        <li className="flex items-center gap-2.5">
+          <span className={chip} style={{ border: `1px solid ${DRAW_COLORS.yellow}` }} />
+          <span>Вард — радиус обзора</span>
+        </li>
+        <li className="flex items-center gap-2.5">
+          <span className="size-5 shrink-0 rounded-[4px]" style={{ background: "rgb(239 80 70 / 0.3)", border: `1px solid ${DRAW_COLORS.red}` }} />
+          <span>Опасно — зона под контролем врага</span>
+        </li>
+        <li className="flex items-center gap-2.5">
+          <span className="grid size-5 shrink-0 place-items-center text-base" style={{ color: DRAW_COLORS.white }}>
+            →
+          </span>
+          <span>Стрелка / Маршрут — куда идти (пунктир = план, сплошная = делаем)</span>
+        </li>
+        <li className="flex items-center gap-2.5">
+          <span className="grid size-5 shrink-0 place-items-center">
+            <span className="size-3 rounded-full border-2" style={{ borderColor: DRAW_COLORS.blue }} />
+          </span>
+          <span>Башни — кружки на линиях</span>
+        </li>
+      </ul>
+    </details>
   );
 }
