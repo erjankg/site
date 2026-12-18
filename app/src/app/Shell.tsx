@@ -214,7 +214,7 @@ function LayoutToggle() {
       onClick={toggleEditMode}
       title="Режим раскладки: двигать и менять размер блоков"
       className={cn(
-        "press fixed bottom-4 right-4 z-[95] hidden h-11 items-center gap-1.5 rounded-full px-4 text-xs font-bold shadow-pop lg:flex",
+        "press fixed bottom-20 right-4 z-[95] flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-bold shadow-pop sm:bottom-4",
         on ? "bg-txt text-txt-inv" : "bg-surface-2 text-txt",
       )}
     >

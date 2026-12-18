@@ -71,7 +71,7 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
   const drag = useRef<null | { id: string; mode: "move" | "resize"; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number }>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 680px)");
     const on = () => setWide(mq.matches);
     on();
     mq.addEventListener("change", on);
