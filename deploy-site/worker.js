@@ -42,8 +42,11 @@ export default {
       // Свежее jsDelivr (тот держит файлы чемпионов до 12 ч) и без чужого адреса в сайте.
       if (p.startsWith('/data/')) {
         const file = p.slice(6);
-        if (!/^[a-z0-9_\-/]+\.json$/i.test(file) || file.includes('..')) return new Response('Not found', { status: 404 });
-        const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/data-hero-tech/${file}`, { cf: { cacheTtl: 3600, cacheEverything: true } });
+        // Слепки патчей (история, сравнение «до/после») — ветка data-patches: /data/patches.json, /data/patches/7.3/items.json
+        const isPatch = file === 'patches.json' || /^patches\/\d+\.\d+[a-z]?\/[a-z]+\.json$/.test(file);
+        if (!isPatch && (!/^[a-z0-9_\-/]+\.json$/i.test(file) || file.includes('..'))) return new Response('Not found', { status: 404 });
+        const branch = isPatch ? 'data-patches' : 'data-hero-tech';
+        const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/${branch}/${file}`, { cf: { cacheTtl: 3600, cacheEverything: true } });
         return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=900' } });
       }
       if (p === '/robots.txt') return new Response(ROBOTS, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
