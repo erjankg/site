@@ -6,7 +6,9 @@ import { BackLink } from "@/components/BackLink";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
+import { RankIcon } from "@/components/RankIcon";
 import { TierBadge } from "@/components/TierBadge";
+import type { RankKey } from "@/data/tierStats";
 import { useHero, useMap, useIndex } from "./hooks";
 import { LANE_ROLE, RANKS, nameOf, iconOf } from "./resolve";
 import { t, pct as fmtPct, fmtDateISO, useLang, getLang } from "@/i18n";
@@ -140,7 +142,10 @@ export function HeroPage({
               rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
-            {t("rank." + RANK_TKEY[r.key])}
+            <span className="flex items-center gap-1">
+              <RankIcon rank={r.key as RankKey} size={14} />
+              {t("rank." + RANK_TKEY[r.key])}
+            </span>
           </button>
         ))}
       </div>
@@ -150,15 +155,13 @@ export function HeroPage({
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
-      {/* Матчапы и Дуэты — два отдельных блока рядом на ПК, друг под другом на телефоне. */}
+      {/* ПК: три колонки рядом — Матчапы | Дуэты | предметы/ботинки/руны. Планшет — 2 колонки, телефон — друг под другом. */}
       {map.data && (
-        <>
-          <div className="grid gap-3 md:grid-cols-2 md:items-start">
-            <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} />
-            <TabBody tab="partners" rk={rk} hero={d} map={map.data} go={go} src={src} />
-          </div>
+        <div className="grid gap-3 md:grid-cols-2 md:items-start lg:grid-cols-3">
+          <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} />
+          <TabBody tab="partners" rk={rk} hero={d} map={map.data} go={go} src={src} />
 
-          {/* Остальное — предметы/ботинки/руны, вкладки на всю ширину */}
+          {/* Предметы/ботинки/руны — вкладками, справа */}
           <div className="flex min-w-0 flex-col gap-3">
             <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
               {TABS.map((tb) => (
@@ -178,7 +181,7 @@ export function HeroPage({
 
             <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
           </div>
-        </>
+        </div>
       )}
     </div>
   );

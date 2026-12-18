@@ -42,9 +42,9 @@
     min-width: 0;
   }
 
-  /* Sticky offset under the top bar; 0 on short landscape screens */
+  /* Верхней панели больше нет — липкие элементы прижимаются к верху без пустого отступа. */
   :root {
-    --sticky-top: 76px;
+    --sticky-top: 0px;
   }
 
   @media (max-height: 480px) and (orientation: landscape) {
@@ -554,13 +554,13 @@
     background: var(--c-pop);
   }
 
-  /* стекло как у всех окон сайта: полупрозрачное + blur */
+  /* стекло как у всех окон сайта: полупрозрачное + blur, БЕЗ белого контура (тёмное стекло без рамки) */
   .growth-tip,
   :root[data-material^=glass] .growth-tip {
-    background: rgb(18 20 24 / .6);
+    background: rgb(18 20 24 / .72);
     -webkit-backdrop-filter: blur(22px) saturate(120%);
     backdrop-filter: blur(22px) saturate(120%);
-    border-color: rgb(255 255 255 / .16);
+    border-color: transparent;
   }
 
   /* число, к которому привязан тултип */

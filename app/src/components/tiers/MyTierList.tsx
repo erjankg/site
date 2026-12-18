@@ -132,8 +132,8 @@ export function MyTierList() {
             className="pointer-events-none fixed z-[90] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl"
             style={{ left: drag.x, top: drag.y }}
           >
-            <span className="block scale-110 rounded-md ring-2 ring-txt">
-              <ChampIcon id={drag.id} size={48} />
+            <span className="block rounded-md ring-2 ring-txt">
+              <ChampIcon id={drag.id} size={56} />
             </span>
           </div>,
           document.body,
@@ -154,7 +154,7 @@ function RadialTiers({ cx, cy, over, board, placed }: { cx: number; cy: number; 
     <div className="pointer-events-none fixed inset-0 z-[85]" aria-label="Тиры: отпусти на нужном">
       <span
         aria-hidden="true"
-        className="absolute rounded-full border border-line-strong bg-[rgb(10_12_16/0.55)] backdrop-blur-sm"
+        className="absolute rounded-full border border-line-strong bg-[rgb(10_12_16/0.82)]"
         style={{ left: x - R - 6, top: y - R - 6, width: (R + 6) * 2, height: (R + 6) * 2 }}
       />
       {items.map((g, i) => {

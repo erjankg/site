@@ -5,7 +5,9 @@ import { Search, ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
+import { RankIcon } from "@/components/RankIcon";
 import { TierBadge } from "@/components/TierBadge";
+import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
 import { LANES, RANKS, LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang } from "@/i18n";
@@ -109,7 +111,10 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
               )}
             >
-              {t("rank." + RANK_TKEY[r.key])}
+              <span className="flex items-center gap-1">
+                <RankIcon rank={r.key as RankKey} size={14} />
+                {t("rank." + RANK_TKEY[r.key])}
+              </span>
             </button>
           ))}
         </div>

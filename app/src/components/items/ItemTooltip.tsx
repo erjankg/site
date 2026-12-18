@@ -28,7 +28,7 @@ export const ItemTooltip = forwardRef<ItemTooltipHandle>(function ItemTooltip(_a
   return createPortal(
     <div
       role="tooltip"
-      className="growth-tip pointer-events-none fixed z-50 rounded-md border border-line-strong p-3 text-sm shadow-pop"
+      className="growth-tip pointer-events-none fixed z-50 rounded-md p-3 text-sm shadow-pop"
       style={{
         width: i,
         left: Math.min(Math.max(8, t.x - i / 2), window.innerWidth - i - 8),

@@ -1,10 +1,6 @@
 // Рельс с подписями для ПК: 240px, группы «Главное / Инструменты / Сообщество»,
 // сворачивается до 76px (подписи скрыты, остаются иконки + title). Улучшение Claude №1.
-import {
-  PanelLeftClose,
-  PanelLeftOpen,
-  Settings,
-} from "lucide-react";
+import { Settings } from "lucide-react";
 import { cn } from "@/lib/utils"; // min: E
 import { MineBadge } from "@/app/lab";
 import { SECTIONS, type SectionGroup } from "./sections";
@@ -21,12 +17,11 @@ export function RailLabeled({
   active,
   onSelect,
   collapsed,
-  onToggle,
 }: {
   active?: string;
   onSelect: (k: string) => void;
   collapsed: boolean;
-  onToggle: () => void;
+  onToggle?: () => void;
 }) {
   useLang(); // перерисовать при смене языка
   const item = (k: string, label: string, Icon: typeof Settings) => {
@@ -103,24 +98,6 @@ export function RailLabeled({
       <div className="flex shrink-0 flex-col gap-0.5 border-t border-line pt-2">
         {!collapsed && <LangSwitch className="mx-1 mb-1" />}
         {item("settings", t("nav.settings"), Settings)}
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? "Развернуть меню" : "Свернуть меню"}
-          title={collapsed ? "Развернуть меню" : "Свернуть меню"}
-          className={cn(
-            "press flex h-10 [@media(max-height:960px)]:h-8 [@media(max-height:780px)]:h-7 shrink-0 items-center rounded-md text-txt-3 hover:bg-surface-2 hover:text-txt",
-            "gap-3 px-3",
-          )}
-        >
-          {collapsed ? (
-            <PanelLeftOpen aria-hidden="true" className="size-5" />
-          ) : (
-            <PanelLeftClose aria-hidden="true" className="size-5" />
-          )}
-          <span className={cn("whitespace-nowrap text-base transition-opacity duration-200", collapsed && "opacity-0")}>Свернуть</span>
-        </button>
       </div>
     </nav>
   );
