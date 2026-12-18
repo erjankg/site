@@ -1,7 +1,7 @@
 // min: ux — "Свой" mode: build your own tier list per role, drag&drop, share link.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom"; // min: ra
-import { Copy as Share2, RotateCcw as Trash2 } from "lucide-react"; // min: zg, Fp
+import { Copy as Share2, RotateCcw as Trash2, Trash } from "lucide-react"; // min: zg, Fp
 import { cn } from "@/lib/utils"; // min: E
 import { toast } from "sonner"; // min: ya (ya.success)
 import { Panel as Card } from "@/components/Panel"; // min: q
@@ -18,7 +18,6 @@ import { loadMyTiers, MY_TIER_KEY, type MyTierBoard, type MyTierBoards } from "@
 import { useDragToTier } from "@/hooks/useDragToTier"; // min: cx
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { DraggableChamp } from "./DraggableChamp"; // min: Sm
-import { TierPickerSheet } from "./TierPickerSheet"; // min: mx
 
 export function MyTierList() {
   const [boards, setBoards] = useState<MyTierBoards>(loadMyTiers);
@@ -32,8 +31,6 @@ export function MyTierList() {
   const board: MyTierBoard = boards[role] ?? {};
   const setBoard = (g: MyTierBoard | ((b: MyTierBoard) => MyTierBoard)) =>
     setBoards((k) => ({ ...k, [role]: typeof g == "function" ? g(k[role] ?? {}) : g }));
-  const [picking, setPicking] = useState<string | null>(null);
-
   useEffect(() => {
     try {
       localStorage.setItem(MY_TIER_KEY + "-roles", JSON.stringify(boards));
@@ -54,7 +51,8 @@ export function MyTierList() {
       }),
     [],
   );
-  const onTap = useMemo(() => (g: string) => setPicking(g), []);
+  // Тап ничего не открывает — работаем только перетаскиванием (так проще).
+  const onTap = useMemo(() => () => {}, []);
   const { drag, over, start } = useDragToTier(place, onTap);
 
   const pool = useMemo(() => {
@@ -74,16 +72,14 @@ export function MyTierList() {
 
   return (
     <>
-      <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div className="surface rounded-lg p-1 shadow-raised">
-          <Segmented
-            fullWidth
-            label="Роль"
-            value={role}
-            onChange={(g) => setRole(g)}
-            options={ROLES.map((g) => ({ value: g.key, label: <RoleIcon role={g.key} />, ariaLabel: g.label }))}
-          />
-        </div>
+      <div className="surface rounded-lg p-1 shadow-raised">
+        <Segmented
+          fullWidth
+          label="Роль"
+          value={role}
+          onChange={(g) => setRole(g)}
+          options={ROLES.map((g) => ({ value: g.key, label: <RoleIcon role={g.key} />, ariaLabel: g.label }))}
+        />
       </div>
       <div className="flex items-center gap-1.5">
         <Button variant="secondary" size="icon-sm" aria-label="Поделиться" title="Поделиться" onClick={share}>
@@ -128,7 +124,7 @@ export function MyTierList() {
         </div>
       </Card>
       {drag &&
-        createPortal(<RadialTiers cx={drag.ox} cy={drag.oy} over={over} board={board} />, document.body)}
+        createPortal(<RadialTiers cx={drag.ox} cy={drag.oy} over={over} board={board} placed={board[drag.id] != null} />, document.body)}
       {drag &&
         createPortal(
           <div
@@ -142,26 +138,16 @@ export function MyTierList() {
           </div>,
           document.body,
         )}
-      {picking && (
-        <TierPickerSheet
-          id={picking}
-          current={board[picking]}
-          onPick={(g) => {
-            place(picking, g);
-            setPicking(null);
-          }}
-          onClose={() => setPicking(null)}
-        />
-      )}
     </>
   );
 }
 
 // Круговое меню тиров вокруг зажатого чемпиона (как колесо в игре): тяни на сектор и отпусти.
-function RadialTiers({ cx, cy, over, board }: { cx: number; cy: number; over: string | null; board: MyTierBoard }) {
-  const items = [...TIERS, "pool"];
-  const R = 92,
-    half = 34;
+// placed=true — чемп уже в тир-листе: добавляем красную корзину (убрать). Если берём из пула — корзины нет.
+function RadialTiers({ cx, cy, over, board, placed }: { cx: number; cy: number; over: string | null; board: MyTierBoard; placed: boolean }) {
+  const items = placed ? [...TIERS, "pool"] : [...TIERS];
+  const R = 116,
+    half = 40;
   const x = Math.min(Math.max(cx, R + half), window.innerWidth - R - half);
   const y = Math.min(Math.max(cy, R + half), window.innerHeight - R - half);
   return (
@@ -176,22 +162,29 @@ function RadialTiers({ cx, cy, over, board }: { cx: number; cy: number; over: st
         const px = x + R * Math.cos(ang),
           py = y + R * Math.sin(ang);
         const n = g === "pool" ? null : Object.values(board).filter((v) => v === g).length;
+        const trash = g === "pool";
         return (
           <div
             key={g}
             data-drop={g}
             className={cn(
-              "pointer-events-auto absolute grid size-[60px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 shadow-pop transition-transform duration-100",
-              over === g ? "scale-125 border-txt bg-[rgb(40_44_52/0.97)]" : "border-line-strong bg-[rgb(18_20_24/0.94)]",
+              "pointer-events-auto absolute grid size-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 shadow-pop transition-transform duration-100",
+              trash
+                ? over === g
+                  ? "scale-125 border-bad bg-[rgb(70_20_20/0.97)]"
+                  : "border-bad/70 bg-[rgb(40_16_16/0.94)]"
+                : over === g
+                  ? "scale-125 border-txt bg-[rgb(40_44_52/0.97)]"
+                  : "border-line-strong bg-[rgb(18_20_24/0.94)]",
             )}
             style={{ left: px, top: py }}
           >
-            {g === "pool" ? (
-              <span className="text-[11px] text-txt-2">убрать</span>
+            {trash ? (
+              <Trash className="size-6 text-bad" />
             ) : (
               <span className="flex flex-col items-center gap-0.5">
                 <TierBadge tier={g} size="sm" />
-                <span className="tnum text-[10px] text-txt-3">{n}</span>
+                <span className="tnum text-[11px] text-txt-3">{n}</span>
               </span>
             )}
           </div>

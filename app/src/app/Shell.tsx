@@ -29,7 +29,7 @@ import { CompareHost } from "@/components/compare/CompareHost";
 import { RailLabeled } from "@/nav/RailLabeled";
 import { TopNav } from "@/nav/TopNav";
 import { BackgroundArt } from "./BackgroundArt";
-import { DesignStrip, useLab } from "./lab";
+import { useLab } from "./lab";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
 import { useRailMode } from "./useRailMode";
@@ -100,7 +100,6 @@ export function Shell() {
   return (
     <>
       <BackgroundArt champ={champ} />
-      {lab.desktop && lab.visible && <DesignStrip lab={lab} />}
       {topNav && <TopNav active={active} go={go} two={lab.nav === "two"} />}
       <div data-shell="" className="relative z-[1] mx-auto min-h-dvh w-full max-w-[1840px] sm:flex short:flex">
         <div

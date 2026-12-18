@@ -30,7 +30,7 @@ export function useLab() {
   const [width, setWidth] = useLS<WidthVariant>("wr-lab-width", "1440");
   const [zoom, setZoom] = useLS<ZoomVariant>("wr-lab-zoom3", "c");
   const [railX, setRailX] = useLS<string>("wr-lab-railx", "0");
-  const [railW, setRailW] = useLS<string>("wr-lab-railw", "240");
+  const [railW, setRailW] = useLS<string>("wr-lab-railw", "180");
   const [mine, setMine] = useLS<"show" | "hide">("wr-lab-mine", "show");
   const [railOpen, setRailOpen] = useLS<"open" | "closed">("wr-lab-rail", "open");
   const [min, setMin] = useLS<"0" | "1">("wr-lab-min", "0");
