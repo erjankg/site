@@ -7,7 +7,7 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
-import { LayoutEditor } from "@/components/LayoutEditor";
+import { FreeLayout } from "@/components/FreeLayout";
 import { TierBadge } from "@/components/TierBadge";
 import type { RankKey } from "@/data/tierStats";
 import { useHero, useMap, useIndex } from "./hooks";
@@ -156,9 +156,9 @@ export function HeroPage({
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
-      {/* Блоки можно двигать/менять ширину/скрывать через «✎ Раскладка» (редактор внизу справа). */}
+      {/* Свободная раскладка: «✎ Раскладка» внизу справа — таскай блоки и тяни за угол (ПК). */}
       {map.data && (
-        <LayoutEditor
+        <FreeLayout
           pageKey="hero"
           blocks={[
             { id: "matchups", title: t("tab.matchups"), node: <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} /> },
