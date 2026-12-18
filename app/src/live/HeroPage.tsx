@@ -7,6 +7,7 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
+import { LayoutEditor } from "@/components/LayoutEditor";
 import { TierBadge } from "@/components/TierBadge";
 import type { RankKey } from "@/data/tierStats";
 import { useHero, useMap, useIndex } from "./hooks";
@@ -155,33 +156,39 @@ export function HeroPage({
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
-      {/* ПК: три колонки рядом — Матчапы | Дуэты | предметы/ботинки/руны. Планшет — 2 колонки, телефон — друг под другом. */}
+      {/* Блоки можно двигать/менять ширину/скрывать через «✎ Раскладка» (редактор внизу справа). */}
       {map.data && (
-        <div className="grid gap-3 md:grid-cols-2 md:items-start lg:grid-cols-3">
-          <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} />
-          <TabBody tab="partners" rk={rk} hero={d} map={map.data} go={go} src={src} />
-
-          {/* Предметы/ботинки/руны — вкладками, справа */}
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
-              {TABS.map((tb) => (
-                <button
-                  key={tb.key}
-                  type="button"
-                  onClick={() => setTab(tb.key)}
-                  className={cn(
-                    "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-                    tab === tb.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
-                  )}
-                >
-                  {t("tab." + tb.key)}
-                </button>
-              ))}
-            </div>
-
-            <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
-          </div>
-        </div>
+        <LayoutEditor
+          pageKey="hero"
+          blocks={[
+            { id: "matchups", title: t("tab.matchups"), node: <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} /> },
+            { id: "partners", title: t("tab.partners"), node: <TabBody tab="partners" rk={rk} hero={d} map={map.data} go={go} src={src} /> },
+            {
+              id: "items",
+              title: t("tab.items"),
+              node: (
+                <div className="flex min-w-0 flex-col gap-3">
+                  <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
+                    {TABS.map((tb) => (
+                      <button
+                        key={tb.key}
+                        type="button"
+                        onClick={() => setTab(tb.key)}
+                        className={cn(
+                          "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                          tab === tb.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
+                        )}
+                      >
+                        {t("tab." + tb.key)}
+                      </button>
+                    ))}
+                  </div>
+                  <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
+                </div>
+              ),
+            },
+          ]}
+        />
       )}
     </div>
   );
