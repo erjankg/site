@@ -32,7 +32,9 @@ const HERO_URL = 'https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero
 // pos1=Мид, pos2=Топ(Baron), pos3=АДК(Dragon), pos4=Сап, pos5=Лес(Jungle).
 const POS = { 1: 'Mid', 2: 'Baron', 3: 'Dragon', 4: 'Support', 5: 'Jungle' };
 // тир из strength_level (0..5) Tencent → буква
-const TIER = { 5: 'S+', 4: 'S', 3: 'A', 2: 'B', 1: 'C', 0: 'D' };
+// strength_level Tencent: 0 = T0 (сильнейшие, их единицы), 5 = T5 (слабые, их больше всего). До 2026-12-18 было
+// перевёрнуто: Мордекайзер с баном 37% стоял в D, Ясуо с WR 47% — в S+.
+const TIER = { 0: 'S+', 1: 'S', 2: 'A', 3: 'B', 4: 'C', 5: 'D' };
 
 // английское имя → русское (кого нет — останется английское). Дополняй по мере надобности.
 const RU = {

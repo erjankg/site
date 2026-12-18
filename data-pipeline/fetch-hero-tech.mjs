@@ -43,7 +43,9 @@ const POS_TECH = { 1: 'Mid', 2: 'Baron', 3: 'Dragon', 4: 'Support', 5: 'Jungle' 
 const POS_DETAIL = { 1: 'Mid', 2: 'Baron', 3: 'Dragon', 4: 'Jungle', 5: 'Support' }; // counter_point, equip_*
 const ROLE_ORDER = ['Baron', 'Jungle', 'Mid', 'Dragon', 'Support'];
 export const RANKS = { 0: 'all', 1: 'diamond_plus', 2: 'master_plus', 3: 'challenger', 4: 'apex' };
-const TIER = { 5: 'S+', 4: 'S', 3: 'A', 2: 'B', 1: 'C', 0: 'D' };
+// strength_level Tencent: 0 = T0 (сильнейшие, их единицы), 5 = T5 (слабые, их больше всего). До 2026-12-18 было
+// перевёрнуто: Мордекайзер с баном 37% стоял в D, Ясуо с WR 47% — в S+.
+const TIER = { 0: 'S+', 1: 'S', 2: 'A', 3: 'B', 4: 'C', 5: 'D' };
 // порог популярности для «рекомендуемой сборки», % игр чемпиона на этой линии×ранге.
 // Связки предметов дробятся сильнее (у топ-вариантов PR обычно 1.5–3%), поэтому порог ниже.
 export const REC_MIN_PR = { core: 1.5, boots: 2, runes: 2, spells: 2 };
