@@ -128,27 +128,32 @@ export function HeroPage({
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">Вне рейтинга Tencent на этой линии: WR/PR не публикуются, матчапы и сборки ниже.</p>
       )}
 
-      {/* Рекомендуемая сборка */}
-      {rk?.recommended && map.data && <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />}
+      {/* ПК: сборка слева, вкладки (матчапы и пр.) справа — в две колонки. Телефон: друг под другом. */}
+      <div className={cn(rk?.recommended && map.data ? "grid gap-3 lg:grid-cols-2 lg:items-start" : "flex flex-col gap-3")}>
+        {/* Рекомендуемая сборка */}
+        {rk?.recommended && map.data && <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />}
 
-      {/* Вкладки */}
-      <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setTab(t.key)}
-            className={cn(
-              "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-              tab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
+        {/* Вкладки + содержимое */}
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
+            {TABS.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setTab(t.key)}
+                className={cn(
+                  "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                  tab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
+                )}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
+        </div>
       </div>
-
-      <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
     </div>
   );
 }
