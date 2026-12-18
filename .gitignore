@@ -50,3 +50,4 @@ data-pipeline/tencent-map.json
 deploy-site/dist/
 deploy-site/.wrangler/
 data-pipeline/i18n-names.json
+data-pipeline/patch-snapshot/

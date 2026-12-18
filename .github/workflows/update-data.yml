@@ -90,6 +90,34 @@ jobs:
       - name: Fetch champion qualities (damage/survive/utility)
         run: node data-pipeline/fetch-champion-qualities.mjs
 
+      # СЛЕПОК ПАТЧА → ветка data-patches. В отличие от ящика data-hero-tech, история здесь НЕ
+      # стирается (обычный коммит, без force): каждый патч — своя папка, каждый день — в git.
+      # Из слепков: вкладка «Патч» с перемоткой, сравнение «до/после», счётчик, история для ИИ.
+      # Коммит только если что-то изменилось (обычно — раз в патч или при хотфиксе).
+      - name: Слепок патча → ветка data-patches (история не стирается)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          node data-pipeline/build-patch-snapshot.mjs
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          DIR="$RUNNER_TEMP/data-patches"
+          rm -rf "$DIR"
+          if git ls-remote --exit-code --heads "$REPO_URL" data-patches > /dev/null; then
+            git clone -q --single-branch --branch data-patches "$REPO_URL" "$DIR"
+          else
+            mkdir -p "$DIR" && git -C "$DIR" init -q -b data-patches
+          fi
+          node data-pipeline/publish-patches.mjs "$DIR" --ratings "$RUNNER_TEMP/data-hero-tech/ratings.json"
+          cd "$DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "слепок не изменился"; exit 0; fi
+          git commit -q -m "patches: $(node -p "require('./patches.json').current") $(date -u +%Y-%m-%d)"
+          git push -q "$REPO_URL" HEAD:data-patches
+
       # Формулы умений → теги механик (их читает сборка нового сайта, app/scripts/build-data.mjs).
       # continue-on-error: пересборка НЕ должна блокировать коммит свежей статы — 23.08–17.12.2026
       # падение тут (тогда ещё build-calc-data старого калькулятора) 4 месяца молча стопорило весь робот.
