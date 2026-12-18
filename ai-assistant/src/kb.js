@@ -83,9 +83,9 @@ function entityView(doc, it) {
     if (doc.section !== 'champion') out.now = doc.now;
     else out.now = deep ? { ...head, baseStats: stats, abilities } : { ...head, note: 'числа умений есть в базе' };
   } else if (doc.section === 'item' || doc.section === 'rune') out.now = 'В ТЕКУЩЕМ СЛЕПКЕ НЕТ: удалено из игры или переименовано; ниже только история';
-  if (doc.hotfixes) out.hotfixesNewerThanSnapshot = doc.hotfixes;
+  if (doc.hotfixes) out.hotfixesNewerThanSnapshot = doc.hotfixes; // официальные правки, которых нет в числах now
   if (doc.snapChanges) out.changesBetweenSnapshots = doc.snapChanges;
-  if (doc.prev && it.history && doc.section === 'item') { const { calc, ...p } = doc.prev; out.previousSnapshot = p; }
+  if (doc.prev && !doc.prev.same && it.history && doc.section === 'item') { const { calc, ...p } = doc.prev; out.previousSnapshot = p; }
   const pats = doc.patches || [];
   const asked = it.patch ? pats.filter((p) => p.patch === it.patch) : [];
   out.recentChanges = [...asked, ...recentPatches(doc, it.history ? 6 : 2).filter((p) => !asked.includes(p))]

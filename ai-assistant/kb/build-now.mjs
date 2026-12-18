@@ -25,11 +25,16 @@ const SP = read(join(SNAP, 'patches.json'));
 const V = SP.current;
 const META = snap(V, 'meta');
 const NOW_PATCH = V;
+// дата «на когда верно»: файл Tencent или хотфикс Riot, наложенный поверх, — что новее
+const asOf = (g) => [META.tencentFileTime[g].slice(0, 10), ...Object.values(META.riot || {}).map((r) => r.date || '')].sort().pop();
+const SOURCE = `слепок патча ${V} (Tencent${META.riot ? ' + хотфиксы Riot' : ''})`;
 const byKey = new Map(index.entities.map((e) => [e.key, e]));
 const CH = read(join(HERE, 'out', 'changes.json')).changes;
 
-current.snapshot = { patch: V, tencentFileTime: META?.tencentFileTime || null, source: 'слепок pro-wildrift.com/data/patches (Tencent)' };
-current.agree = current.official.patch.startsWith(V);
+current.snapshot = { patch: V, tencentFileTime: META?.tencentFileTime || null, source: 'слепок pro-wildrift.com/data/patches (Tencent + хотфиксы Riot)' };
+// сравниваем большой патч: свежий хотфикс без слепка — не спор, его показывает missingHotfixes
+const major = (p) => String(p).match(/^\d+\.\d+/)?.[0];
+current.agree = major(current.official.patch) === major(V);
 current.tencent = { patch: V };
 writeFileSync(join(BOX, 'current.json'), JSON.stringify(current, null, 1));
 
@@ -72,7 +77,7 @@ const cdOf = (sp) => { const c = sp.vars?.find((v) => v.type === 'cd')?.ranks; r
 // ── есть ли эти числа в тексте слепка ───────────────────────────────────────────
 const nums = (s) => (String(s ?? '').replace(/,(?=\d)/g, '.').match(/\d+(?:\.\d+)?/g) || []).map(Number).filter((x) => x !== 0);
 function hasNums(hay, want) { const set = new Set(hay); return want.length > 0 && want.every((x) => set.has(x)); }
-const MAJOR_RE = new RegExp(`^${V.replace('.', '\\.')}[a-z]?$`);
+const MAJOR_RE = new RegExp(`^${V.match(/^\d+\.\d+/)[0].replace('.', '\\.')}[a-z]?$`);
 // цепочка из патч-нотов против слепка. Слепок = основа; патч-нот важнее, только если он из текущего
 // большого патча, а в слепке до сих пор стоит старое значение.
 // Какие хотфиксы текущего патча в слепок ещё НЕ попали: там старых чисел больше, чем новых.
@@ -81,7 +86,7 @@ function pendingPatches() {
   for (const c of CH) {
     if (c.mode !== 'rift' || c.section !== 'champion' || !c.from || !MAJOR_RE.test(c.patch)) continue;
     const ch = champRaw[String(c.entityKey).split(':')[1]];
-    if (!ch) continue;
+    if (!ch || META.riot?.[c.patch]) continue; // этот хотфикс уже наложен на слепок
     const hay = nums(JSON.stringify([ch.stats, ch.spells.map((s) => [s.textCN, s.vars, s.cd])]));
     const x = (cnt[c.patch] ||= { now: 0, was: 0 });
     if (hasNums(hay, nums(c.to))) x.now++; else if (hasNums(hay, nums(c.from))) x.was++;
@@ -92,13 +97,17 @@ const champRaw = snap(V, 'champions');
 const PENDING = pendingPatches();
 current.snapshot.missingHotfixes = PENDING;
 writeFileSync(join(BOX, 'current.json'), JSON.stringify(current, null, 1));
-let st = { same: 0, newer: 0, old: 0, skip: 0 };
+let st = { official: 0, same: 0, newer: 0, old: 0, skip: 0 };
 const reviewNow = [];
-function check(doc, numsFor, cdFor) {
-  const hot = [];
+const sameNums = (a, b) => nums(a).join() === nums(b).join();
+// riot — строки хотфиксов из слепка. inCalc:false = в числа слепка не вошло, верен официальный текст
+function check(doc, riot, numsFor, cdFor) {
+  const hot = (riot || []).filter((r) => r.inCalc === false).map((r) => ({ patch: r.patch, date: r.date, part: r.partRu || r.part || undefined, stat: r.label || undefined, from: r.before ?? undefined, to: r.after ?? undefined, text: r.lineRu || r.line }));
   for (const h of doc.history) {
     if (h.mode !== 'rift') continue;
     const last = h.steps[h.steps.length - 1];
+    const off = (riot || []).find((r) => r.inCalc === false && r.patch === last.patch && normEn(r.part) === normEn(h.part) && sameNums(r.after, last.to) && sameNums(r.before, last.from));
+    if (off) { h.nowCheck = `ВЕРНО ${last.to} (официально, патч ${last.patch}); в числах now этой правки нет`; st.official++; continue; }
     const isCd = /cooldown|перезаряд/i.test(h.stat || '') && cdFor?.(h);
     const hay = isCd || numsFor(h);
     const to = nums(last.to), from = nums(last.from);
@@ -120,17 +129,24 @@ const snapDiff = new Map();
 for (const p of SP.list) {
   const c = snap(p.patch, 'changes');
   for (const e of c?.entries || []) {
+    if (!e.changes.length) continue; // только текст Riot — он уже в hotfixes
     const k = `${e.kind}:${e.id}`;
     if (!snapDiff.has(k)) snapDiff.set(k, []);
     snapDiff.get(k).push({ from: c.from, to: c.to, type: e.type, needsReview: e.needsReview || undefined, changes: e.changes.map(({ label, before, after, dir }) => ({ label, before, after, dir })) });
   }
 }
-const prevWith = (group) => [...SP.list].filter((p) => p.patch !== V && p.groups.includes(group)).map((p) => p.patch).pop() || null;
+// прошлые числа: ближайший более ранний слепок, где у этой сущности было ДРУГОЕ; нет такого — самый ранний, с пометкой same
+const before = (group) => SP.list.filter((p) => p.patch !== V && p.groups.includes(group)).map((p) => ({ patch: p.patch, all: snap(p.patch, group) })).reverse();
+function prevOf(list, id, part, cur) {
+  const had = list.filter((s) => s.all?.[id]);
+  const diff = had.find((s) => JSON.stringify(part(s.all[id])) !== JSON.stringify(part(cur)));
+  const s = diff || had.at(-1);
+  return s ? { patch: s.patch, same: !diff || undefined, was: s.all[id] } : null;
+}
 
 // ── 1. чемпионы ─────────────────────────────────────────────────────────────────
 const CHAMPS = snap(V, 'champions');
-const prevC = prevWith('champions');
-const CHAMPS0 = prevC ? snap(prevC, 'champions') : null;
+const CHAMPS0 = before('champions');
 // только НАЗВАНИЯ умений (en/ru) — чисел отсюда не берём
 const NAMES = read(join(PIPE, 'champion-abilities.json')).champions;
 const namesById = new Map(Object.values(NAMES).map((c) => [String(c.id), Object.fromEntries(c.abilities.map((a) => [String(a.key).toLowerCase().replace(/^p.*$/, 'passive'), a]))]));
@@ -142,16 +158,17 @@ for (const ch of Object.values(CHAMPS)) {
   doc.ru = ch.names.ru || doc.ru; doc.en = ch.nameEN;
   const nm = namesById.get(String(ch.id)) || {};
   doc.now = {
-    patch: V, asOf: META.tencentFileTime.heroes.slice(0, 10), source: `слепок патча ${V} (Tencent)`,
+    patch: V, asOf: asOf('heroes'), source: SOURCE,
     roles: ch.roles, stats: ch.stats,
     abilities: ch.spells.map((s) => ({ slot: s.slot, ru: nm[s.slot]?.nameRu, en: nm[s.slot]?.nameEn, cooldown: cdOf(s).length ? `${ranks(cdOf(s))} сек` : undefined, numbers: formulaLines(s), textCN: s.textCN?.at(-1) })),
   };
   doc.calc = calcPart(ch);
-  if (CHAMPS0?.[ch.id]) doc.prev = { patch: prevC, calc: calcPart(CHAMPS0[ch.id]) };
+  const old = prevOf(CHAMPS0, ch.id, calcPart, ch);
+  if (old) doc.prev = { patch: old.patch, same: old.same, calc: old.same ? undefined : calcPart(old.was) };
   doc.snapChanges = snapDiff.get(`champion:${ch.id}`);
   const slotOf = (h) => { const p = normEn(h.part); return p && ch.spells.find((s) => { const e = normEn(nm[s.slot]?.nameEn); return e && (e.includes(p) || p.includes(e)); }); };
   const spellNums = (s) => nums(JSON.stringify([s.textCN, s.vars, s.cd, s.formulas]));
-  check(doc, (h) => {
+  check(doc, ch.riot, (h) => {
     if (/^base/i.test(h.part || '')) return Object.values(ch.stats);
     const s = slotOf(h); return s ? spellNums(s) : null; // умение не опознали → не сверяем, а не гадаем
   }, (h) => { const s = slotOf(h); return s && cdOf(s).length ? cdOf(s) : null; });
@@ -161,8 +178,8 @@ for (const ch of Object.values(CHAMPS)) {
 
 // ── 2. предметы ─────────────────────────────────────────────────────────────────
 const ITEMS = snap(V, 'items');
-const prevI = prevWith('items');
-const ITEMS0 = prevI ? snap(prevI, 'items') : null;
+const ITEMS0 = before('items');
+const itemPart = (o) => ({ price: o.price, stats: o.stats, textCN: o.textCN });
 const SITE = new Map(read(join(HERE, '..', 'src', 'items.json')).map((i) => [normEn(i.en), i])); // русские описания сайта
 const itName = (id) => ITEMS[id]?.names?.ru || ITEMS[id]?.names?.en || ITEMS[id]?.nameCN;
 let items = 0, siteStale = 0;
@@ -179,11 +196,12 @@ for (const it of Object.values(ITEMS)) {
   // описание сайта берём, только если ВСЕ его числа есть в слепке — иначе оно отстало
   const siteOk = site?.effect && nums(site.effect).every((x) => hay.includes(x));
   if (site?.effect && !siteOk) siteStale++;
-  doc.now = { patch: V, asOf: META.tencentFileTime.items.slice(0, 10), source: `слепок патча ${V} (Tencent)`, price: it.price, tier: it.tier, category: it.category, stats: it.stats, buildsFrom: it.from?.map(itName), buildsInto: it.into?.map(itName), textCN: it.textCN, textRu: siteOk ? site.effect : undefined };
+  doc.now = { patch: V, asOf: asOf('items'), source: SOURCE, price: it.price, tier: it.tier, category: it.category, stats: it.stats, buildsFrom: it.from?.map(itName), buildsInto: it.into?.map(itName), textCN: it.textCN, textRu: siteOk ? site.effect : undefined };
   doc.calc = { names: it.names, stats: it.stats, textCN: it.textCN };
-  if (ITEMS0?.[it.id]) { const o = ITEMS0[it.id]; doc.prev = { patch: prevI, price: o.price, stats: o.stats, textCN: o.textCN, calc: { names: it.names, stats: o.stats, textCN: o.textCN } }; }
+  const old = prevOf(ITEMS0, it.id, itemPart, it);
+  if (old) doc.prev = old.same ? { patch: old.patch, same: true } : { patch: old.patch, ...itemPart(old.was), calc: { names: it.names, stats: old.was.stats, textCN: old.was.textCN } };
   doc.snapChanges = snapDiff.get(`item:${it.id}`);
-  check(doc, () => hay);
+  check(doc, it.riot, () => hay);
   saveDoc(doc, [doc.ru, doc.en, site?.ru]);
   items++;
 }
@@ -195,7 +213,7 @@ for (const r of Object.values(RUNES)) {
   const key = `rune:${TM.runes[r.id]?.slug || r.id}`;
   const doc = loadDoc(key, 'rune', r.names.en, r.names.ru);
   doc.ru = r.names.ru; doc.en = r.names.en;
-  doc.now = { patch: V, asOf: META.tencentFileTime.runes.slice(0, 10), source: `слепок патча ${V} (Tencent)`, kind: r.kind === 'keystone' ? 'кейстоун (главная руна)' : 'дополнительная', path: r.path, row: r.row, selectable: r.selectable, oldOrPcNames: r.aka, note: r.note, textCN: r.textCN };
+  doc.now = { patch: V, asOf: asOf('runes'), source: SOURCE, kind: r.kind === 'keystone' ? 'кейстоун (главная руна)' : 'дополнительная', path: r.path, row: r.row, selectable: r.selectable, oldOrPcNames: r.aka, note: r.note, textCN: r.textCN };
   doc.runePage = META.runePage;
   doc.snapChanges = snapDiff.get(`rune:${r.id}`);
   // история, записанная под старым именем (Glacial Augment → Ледяной властелин)
@@ -205,7 +223,7 @@ for (const r of Object.values(RUNES)) {
     doc.history.push(...old.history); doc.patches.push(...old.patches); e.names = []; // старая карточка больше не ищется отдельно
   }
   const hay = nums(JSON.stringify([r.textCN, r.shortCN]));
-  check(doc, () => hay);
+  check(doc, r.riot, () => hay);
   saveDoc(doc, [doc.ru, doc.en, ...(r.aka || [])]);
   runes++;
 }
@@ -230,6 +248,10 @@ for (const [patch, list] of byPatch) {
   const info = current.patches.find((p) => p.patch === patch) || {};
   writeFileSync(join(BOX, 'p', `${patch}.json`), JSON.stringify({ patch, date: list[0].date?.slice(0, 10), url: info.url || list[0].url, groups: Object.values(g) }));
 }
+// сверка разбора патч-нотов с official.json слепка: наш разбор не должен ничего терять
+const OFF = snap(V, 'official')?.rows || [];
+const lost = OFF.filter((r) => !CH.some((c) => c.patch === r.patch && (sameNums(c.text, r.line) || sameNums(c.textRu, r.lineRu))));
+for (const r of lost) reviewNow.push({ who: r.name, part: r.partRu || r.part, stat: r.label, check: `${r.patch}: «${r.lineRu || r.line}» есть в official.json, в нашем разборе патч-нота нет` });
 writeFileSync(join(HERE, 'out', 'review-now.json'), JSON.stringify(reviewNow));
 
 // ── 4. темы механик ─────────────────────────────────────────────────────────────
@@ -284,6 +306,7 @@ const FIXES = read(join(HERE, 'sources', 'fact-fixes.json')).fixes;
 const OLD = new Date(new Date(current.official.date) - 365 * 864e5).toISOString();
 const isOld = (c) => String(c.date) < OLD;
 const topicList = [];
+let fixedAtSource = 0;
 for (const [id, t] of Object.entries(TOPICS)) {
   const facts = [];
   for (const p of t.je) flatten(get(JE, p), '', facts);
@@ -292,7 +315,7 @@ for (const [id, t] of Object.entries(TOPICS)) {
     const re = new RegExp(fx.match);
     const before = facts.length;
     for (let i = facts.length - 1; i >= 0; i--) if (re.test(facts[i])) facts.splice(i, 1);
-    if (facts.length === before) console.log(`поправка больше не нужна? «${fx.match}» (${id}) ничего не нашла`);
+    if (facts.length === before) fixedAtSource++; // старого текста нет — источник уже исправлен, верим ему
     else if (fx.text) facts.unshift(`${fx.text}${fx.patch && !fx.old ? ` [официально, патч ${fx.patch}]` : ''}`);
   }
   const lines = CH.filter((c) => c.mode === 'rift' && ['map', 'ranked', 'spell', 'other'].includes(c.section) && t.re.test(`${c.topic || ''} ${c.entity || ''} ${c.text}`))
@@ -305,6 +328,8 @@ for (const [id, t] of Object.entries(TOPICS)) {
 index.topics = topicList;
 writeFileSync(join(BOX, 'index.json'), JSON.stringify(index));
 console.log(`Слепок ${V}: чемпионов ${champs}, предметов ${items}, рун ${runes}; хотфикс ${current.official.patch}`);
-console.log(`Сверка патч-нотов со слепком: совпало ${st.same}, хотфикс свежее ${st.newer}, старая запись (в игре уже другое) ${st.old}, не сверить ${st.skip}; описаний сайта отстало ${siteStale}; на проверку ${reviewNow.length}`);
+console.log(`Поправки фактов карты: всего ${FIXES.length}, уже исправлено в самом источнике ${fixedAtSource}`);
+console.log(`official.json: строк ${OFF.length}, нет в нашем разборе ${lost.length}`);
+console.log(`Сверка патч-нотов со слепком: совпало ${st.same}, верен текст Riot (в числах нет) ${st.official}, хотфикс свежее ${st.newer}, старая запись (в игре уже другое) ${st.old}, не сверить ${st.skip}; описаний сайта отстало ${siteStale}; на проверку ${reviewNow.length}`);
 console.log(`В слепок ещё не попали хотфиксы: ${PENDING.join(', ') || 'нет'}`);
 console.log('Темы механик:', topicList.map((t) => `${t.id} ${t.facts}ф/${t.changes}и`).join(', '));

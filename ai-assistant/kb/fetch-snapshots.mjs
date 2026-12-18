@@ -23,9 +23,9 @@ async function grab(url, file, must) {
 const P = await grab(`${SITE}/patches.json`, 'patches.json', true);
 for (const p of P.list) {
   const got = [];
-  for (const f of ['meta', 'champions', 'items', 'runes', 'changes', 'hotfixes']) {
+  for (const f of ['meta', 'champions', 'items', 'runes', 'changes', 'official']) {
     const must = p.groups.includes(f) || (f === 'changes' && Boolean(p.changes));
-    // чего ещё нет на сайте (hotfixes, старые группы) — просто пропускаем, появится — подхватим сами
+    // чего ещё нет на сайте (official, старые группы) — просто пропускаем, появится — подхватим сами
     if (await grab(`${SITE}/patches/${p.patch}/${f}.json`, `${p.patch}-${f}.json`, must)) got.push(f);
     else writeFileSync(join(DIR, `${p.patch}-${f}.json`), 'null');
   }
