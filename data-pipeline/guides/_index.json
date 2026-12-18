@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T21:02:15.645Z",
+  "updated": "2026-12-18T09:50:46.575Z",
   "count": 144,
   "champions": [
     {
@@ -12,7 +12,7 @@
       "slug": "ahri",
       "name": "Ahri",
       "role": "Мид",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "akali",
@@ -24,7 +24,7 @@
       "slug": "akshan",
       "name": "Akshan",
       "role": "Мид",
-      "tier": "B"
+      "tier": "D"
     },
     {
       "slug": "alistar",
@@ -144,7 +144,7 @@
       "slug": "ekko",
       "name": "Ekko",
       "role": "Мид",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "evelynn",
@@ -354,7 +354,7 @@
       "slug": "lillia",
       "name": "Lillia",
       "role": "Лес",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "lissandra",
@@ -468,7 +468,7 @@
       "slug": "norra",
       "name": "Norra",
       "role": "Мид",
-      "tier": "D"
+      "tier": "A"
     },
     {
       "slug": "nunu-and-willump",
@@ -576,7 +576,7 @@
       "slug": "senna",
       "name": "Senna",
       "role": "Саппорт",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "slug": "seraphine",
@@ -630,7 +630,7 @@
       "slug": "skarner",
       "name": "Skarner",
       "role": "Лес",
-      "tier": "C"
+      "tier": "D"
     },
     {
       "slug": "smolder",
@@ -666,7 +666,7 @@
       "slug": "syndra",
       "name": "Syndra",
       "role": "Мид",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "taliyah",
@@ -762,7 +762,7 @@
       "slug": "viego",
       "name": "Viego",
       "role": "Лес",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "viktor",
