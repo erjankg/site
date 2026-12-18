@@ -9,8 +9,6 @@
 //   иное → заглушка «Профиль»
 import { useEffect } from "react";
 import { cn } from "@/lib/utils"; // min: E
-import { Check, PencilRuler } from "lucide-react";
-import { useEditMode, toggleEditMode } from "./editMode";
 import { Rail } from "@/nav/Rail"; // min: $6
 import { MobileTabBar as PhoneNav } from "@/nav/MobileTabBar"; // min: eS
 import { navVariantsRich as useCtlStyle, navVariantsCompact as useDensity } from "@/nav/navConfig"; // min: _9, $9
@@ -200,26 +198,6 @@ export function Shell() {
         <PhoneNav active={active} go={go} />
         <CompareHost />
       </div>
-      <LayoutToggle />
     </>
-  );
-}
-
-// Глобальная плавающая кнопка «Раскладка»: вкл — двигаешь блоки на текущем экране; выкл — обычная навигация.
-function LayoutToggle() {
-  const on = useEditMode();
-  return (
-    <button
-      type="button"
-      onClick={toggleEditMode}
-      title="Режим раскладки: двигать и менять размер блоков"
-      className={cn(
-        "press fixed bottom-20 right-4 z-[95] flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-bold shadow-pop sm:bottom-4",
-        on ? "bg-txt text-txt-inv" : "bg-surface-2 text-txt",
-      )}
-    >
-      {on ? <Check className="size-4" /> : <PencilRuler className="size-4" />}
-      {on ? "Готово" : "Раскладка"}
-    </button>
   );
 }

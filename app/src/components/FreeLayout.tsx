@@ -3,9 +3,9 @@
 // даёт JSON (переносим в бой). На узком экране (телефон) блоки складываются в столбец, чтобы не разъехалось.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Copy, Eye, EyeOff, Redo2, RotateCcw, Undo2 } from "lucide-react";
+import { Check, Copy, Eye, EyeOff, GripVertical, PencilRuler, Redo2, RotateCcw, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useEditMode } from "@/app/editMode";
+import { useEditMode, toggleEditMode } from "@/app/editMode";
 
 // Ручки размера: по 4 угла и 4 стороны, центрированы на границе блока.
 const HANDLES: { dir: string; cls: string }[] = [
@@ -83,6 +83,12 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
   const [sel, setSel] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const drag = useRef<null | { id: string; dir: string; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number }>(null);
+  // Плавучая панель кнопок (её можно перетащить, чтобы редактировать то, что под ней)
+  const [tbPos, setTbPos] = useState(() => ({
+    x: typeof window !== "undefined" ? Math.max(8, window.innerWidth - 300) : 16,
+    y: typeof window !== "undefined" ? Math.max(8, window.innerHeight - 70) : 16,
+  }));
+  const tbDrag = useRef<null | { sx: number; sy: number; ox: number; oy: number }>(null);
 
   // История для «Назад»/«Вперёд»
   const boxesRef = useRef(boxes);
@@ -133,6 +139,13 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
+      const tb = tbDrag.current;
+      if (tb) {
+        const nx = Math.max(4, Math.min(tb.ox + (e.clientX - tb.sx), window.innerWidth - 60));
+        const ny = Math.max(4, Math.min(tb.oy + (e.clientY - tb.sy), window.innerHeight - 50));
+        setTbPos({ x: nx, y: ny });
+        return;
+      }
       const d = drag.current;
       if (!d) return;
       const dx = e.clientX - d.sx;
@@ -167,6 +180,7 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
       });
     };
     const onUp = () => {
+      tbDrag.current = null;
       const was = drag.current;
       drag.current = null;
       if (was) commit(boxesRef.current); // запомнить состояние после перетаскивания/ресайза
@@ -228,8 +242,57 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
   };
   const canvasH = Math.max(480, ...visible.map((b) => clamp(boxes[b.id]).y + clamp(boxes[b.id]).h + 16));
 
-  // Пока не редактируем и ничего не двигали — показываем обычную (аккуратную) раскладку.
-  if (!edit && !customized && normal) return <>{normal}</>;
+  // Единая плавучая панель: грип (перетащить панель), кнопка Раскладка/Готово, и в режиме — Назад/Вперёд/Копировать/Сброс.
+  const rnd = "press grid size-9 place-items-center rounded-full text-txt-2 disabled:opacity-40 hover:bg-txt/10";
+  const toolbar = createPortal(
+    <div className="fixed z-[95] flex items-center gap-0.5 rounded-full bg-surface-2 p-1 shadow-pop" style={{ left: tbPos.x, top: tbPos.y }}>
+      <span
+        onPointerDown={(e) => {
+          e.preventDefault();
+          tbDrag.current = { sx: e.clientX, sy: e.clientY, ox: tbPos.x, oy: tbPos.y };
+        }}
+        title="Перетащи панель"
+        className="grid size-7 cursor-move touch-none place-items-center text-txt-3"
+      >
+        <GripVertical className="size-4" />
+      </span>
+      <button
+        type="button"
+        onClick={toggleEditMode}
+        className={cn("press flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold", edit ? "bg-txt text-txt-inv" : "text-txt")}
+      >
+        {edit ? <Check className="size-4" /> : <PencilRuler className="size-4" />}
+        {edit ? "Готово" : "Раскладка"}
+      </button>
+      {edit && (
+        <>
+          <span className="mx-0.5 h-5 w-px bg-line" />
+          <button type="button" onClick={undo} disabled={!canUndo} title="Назад" className={rnd}>
+            <Undo2 className="size-4" />
+          </button>
+          <button type="button" onClick={redo} disabled={!canRedo} title="Вперёд" className={rnd}>
+            <Redo2 className="size-4" />
+          </button>
+          <button type="button" onClick={copy} title="Скопировать раскладку" className={rnd}>
+            {copied ? <Check className="size-4 text-good" /> : <Copy className="size-4" />}
+          </button>
+          <button type="button" onClick={reset} title="Всё по умолчанию" className={rnd}>
+            <RotateCcw className="size-4" />
+          </button>
+        </>
+      )}
+    </div>,
+    document.body,
+  );
+
+  // Пока не редактируем и ничего не двигали — показываем обычную (аккуратную) раскладку + панель.
+  if (!edit && !customized && normal)
+    return (
+      <>
+        {normal}
+        {toolbar}
+      </>
+    );
 
   return (
     <>
@@ -300,38 +363,7 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
         </div>
       )}
 
-      {/* Копировать/сбросить раскладку — компактно, внизу слева, только в режиме */}
-      {edit &&
-        createPortal(
-          <div className="fixed bottom-4 left-4 z-[95] flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={undo}
-              disabled={!canUndo}
-              title="Назад (отменить)"
-              className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop disabled:opacity-40"
-            >
-              <Undo2 className="size-4 text-txt-2" />
-            </button>
-            <button
-              type="button"
-              onClick={redo}
-              disabled={!canRedo}
-              title="Вперёд (повторить)"
-              className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop disabled:opacity-40"
-            >
-              <Redo2 className="size-4 text-txt-2" />
-            </button>
-            <span className="mx-0.5 h-5 w-px bg-line" />
-            <button type="button" onClick={copy} title="Скопировать раскладку" className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop">
-              {copied ? <Check className="size-4 text-good" /> : <Copy className="size-4 text-txt-2" />}
-            </button>
-            <button type="button" onClick={reset} title="Всё по умолчанию" className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop">
-              <RotateCcw className="size-4 text-txt-2" />
-            </button>
-          </div>,
-          document.body,
-        )}
+      {toolbar}
     </>
   );
 }
