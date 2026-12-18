@@ -1,0 +1,88 @@
+name: AI knowledge base (patch history)
+
+# База знаний ИИ-помощника (ai.pro-wildrift.com + @prowildriftbot) — каждый день:
+#  1. скачивает новые официальные патч-ноты Wild Rift (Riot, en + ru); старые берутся из кэша
+#  2. разбирает их в записи «было → стало» с патчем, датой и ссылкой
+#  3. добавляет «что сейчас» из готовых слепков патчей (pro-wildrift.com/data/patches), механики карты, советы из видео
+#  4. публикует одним снимком в ветку data-ai-kb (force-push, история не растёт; ИИ читает через jsDelivr)
+# Отдельный от update-data.yml: сбой здесь не мешает данным сайта, и наоборот.
+# Секреты не нужны (всё публичное), кроме GITHUB_TOKEN для push в ветку-ящик.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # 05:17 UTC — после update-data (03:23), чтобы взять свежие умения Tencent
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Перекачать ВСЕ патч-ноты заново (если Riot правил старые страницы)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-kb
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # архив патч-нотов (~11 МБ, 330 страниц): качаем только новые, остальное из кэша
+      - name: Кэш патч-нотов
+        uses: actions/cache@v4
+        with:
+          path: ai-assistant/kb/.cache/patches
+          key: wr-patches-${{ github.run_id }}
+          restore-keys: wr-patches-
+
+      # «что сейчас» — готовые слепки патчей с сайта (их делает update-data.yml), своей базы не строим
+      - name: Слепки патчей, словарь Tencent, русские названия сайта
+        run: |
+          set -e
+          node ai-assistant/kb/fetch-snapshots.mjs
+          node ai-assistant/build-kb.mjs
+
+      - name: Копия счётчика на сервере ИИ не устарела?
+        continue-on-error: true
+        run: node ai-assistant/kb/sync-calc.mjs --check || echo "::warning::счётчик wr-calc.mjs на сайте обновился — обновить копию и выложить сервер ИИ"
+
+      - name: Патч-ноты → записи «было → стало»
+        run: |
+          set -e
+          node ai-assistant/kb/fetch-patches.mjs ${{ inputs.refresh && '--refresh' || '' }}
+          node ai-assistant/kb/parse-patches.mjs
+          node ai-assistant/kb/build-history.mjs
+          node ai-assistant/kb/build-now.mjs
+          node ai-assistant/kb/build-videos.mjs
+
+      # проверочные вопросы: прошло меньше 80% → база сломалась, не публикуем (остаётся вчерашняя)
+      - name: Проверка вопросами
+        run: node ai-assistant/test-kb.mjs --min 80
+
+      - name: Публикация → ветка data-ai-kb
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PUB="$RUNNER_TEMP/data-ai-kb"
+          rm -rf "$PUB"
+          node ai-assistant/kb/publish-kb.mjs "$PUB"
+          cd "$PUB"
+          git init -q -b data-ai-kb
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "kb: $(node -p "require('./current.json').official.patch") $(date -u +%Y-%m-%d)"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-ai-kb
+          for f in current.json index.json v/facts.json review.json watch.json; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-ai-kb/$f" > /dev/null || true; done
