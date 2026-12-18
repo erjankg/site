@@ -68,11 +68,22 @@ export function HeroPage({
   const name = index.data?.champions.find((c) => c.heroId === id)?.nameRU || d.nameEN;
   const src = d.sources ?? {};
 
+  const summary =
+    rk && !rk.notInRating ? (
+      <>
+        <Stat label="WR" value={pct(rk.wr)} accent />
+        <Stat label="Пик" value={pct(rk.pr)} />
+        <Stat label="Бан" value={pct(rk.br)} />
+        {rk.wrRank != null && <Stat label="Место" value={`#${rk.wrRank}`} />}
+        {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
+      </>
+    ) : null;
+
   return (
     <div className="flex flex-col gap-3">
       <BackLink fallback={back.label} onFallback={() => go(back.route)} />
 
-      {/* Шапка */}
+      {/* Шапка. На ПК сводка WR/Пик/Бан/Место стоит прямо в шапке справа от имени. */}
       <div className="surface flex items-center gap-3 rounded-xl p-3">
         <ChampAvatar id={d.nameEN} size={56} className="!size-16" />
         <div className="min-w-0 flex-1">
@@ -86,19 +97,12 @@ export function HeroPage({
             ))}
           </div>
         </div>
+        {summary && <div className="hidden items-center gap-6 pr-1 md:flex">{summary}</div>}
         {rk?.tier && <TierBadge tier={rk.tier} />}
       </div>
 
-      {/* Сводка (компактно) — сразу под именем чемпа */}
-      {rk && !rk.notInRating && (
-        <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 sm:w-auto sm:justify-start sm:gap-8 sm:self-start sm:px-5">
-          <Stat label="WR" value={pct(rk.wr)} accent />
-          <Stat label="Пик" value={pct(rk.pr)} />
-          <Stat label="Бан" value={pct(rk.br)} />
-          {rk.wrRank != null && <Stat label="Место" value={`#${rk.wrRank}`} />}
-          {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
-        </div>
-      )}
+      {/* Сводка на телефоне — отдельным блоком под шапкой (на ПК она в шапке, см. выше) */}
+      {summary && <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 md:hidden">{summary}</div>}
       {rk?.notInRating && (
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">Вне рейтинга Tencent на этой линии: WR/PR не публикуются, матчапы и сборки ниже.</p>
       )}
