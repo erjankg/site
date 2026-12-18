@@ -4,7 +4,7 @@
 Источник — официальная библиотека Tencent (CN-версия Wild Rift).
 
 - `patches.json` — список патчей, текущий патч, сводка изменений.
-- `patches/<версия>/` — champions / items / runes / changes / hotfixes / ratings.
+- `patches/<версия>/` — champions / items / runes / changes / hotfixes / official / ratings.
 - `wr-calc.mjs` — счётчик: статы по уровням, цифры умений, сравнение «до/после».
 
-Патчи: 7.0 (архив, items), 7.3.
+Патчи: 7.0 (архив, items), 7.3, 7.3h.
