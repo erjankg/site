@@ -21,7 +21,8 @@ const MAP_FILE = `${__dirname}/tencent-map.json`;
 const OUT = `${__dirname}/i18n-names.json`;
 const HERO_URL = 'https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js';
 const DD = 'https://ddragon.leagueoflegends.com';
-const LOCALES = { en: 'en_US', es: 'es_MX', tr: 'tr_TR', pt: 'pt_BR' };
+// ru_RU — официальный русский Riot для предметов/рун/заклинаний (имена чемпионов — наши, из таблицы).
+const LOCALES = { en: 'en_US', es: 'es_MX', tr: 'tr_TR', pt: 'pt_BR', ru: 'ru_RU' };
 
 // старый сайт (до 2026-12-18) сокращал некоторые адреса — чтобы ссылки из Google не пропали
 const OLD_SLUG_ALIASES = {
@@ -100,12 +101,11 @@ async function main() {
     for (const [id, e] of Object.entries(entries || {})) {
       const en = e.en || null;
       const ddId = en ? byEn.get(key(en)) : null;
-      const names = { en: en || e.cn };
-      for (const lang of ['es', 'tr', 'pt']) {
-        const v = ddId != null ? dd[lang][ddKind][ddId] : null;
-        names[lang] = (typeof v === 'string' ? v : v?.name) || names.en;
-      }
-      names.ru = e.ru || names.en;
+      const ddName = (lang) => { const v = ddId != null ? dd[lang][ddKind][ddId] : null; return (typeof v === 'string' ? v : v?.name) || null; };
+      // официальное англ. имя Riot (с апострофами: Mejai's Soulstealer), иначе наше
+      const names = { en: ddName('en') || en || e.cn };
+      for (const lang of ['es', 'tr', 'pt']) names[lang] = ddName(lang) || names.en;
+      names.ru = ddName('ru') || e.ru || names.en;
       if (ddId != null) report[kind].dd++; else if (en) report[kind].noDD.push(en);
       out[id] = { names, icon: e.icon || null, slug: e.slug || null };
     }
@@ -114,6 +114,8 @@ async function main() {
   const items = localize('items', map.items, itemByEn, 'item');
   const runes = localize('runes', map.runes, runeByEn, 'rune');
   const spells = localize('spells', map.spells, spellByEn, 'spell');
+  // Snowball_* — служебные варианты снежка из ARAM, не заклинания для показа
+  for (const [id, sp] of Object.entries(spells)) if (/^Snowball_/i.test(sp.names.en)) delete spells[id];
 
   // старые адреса старого сайта /champions/<old>/ → новый slug
   const bySlugKey = new Map(Object.values(heroes).map((h) => [key(h.slug), h.slug]));
