@@ -13,14 +13,19 @@ import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow,
 
 const pct = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2).replace(/\.?0+$/, "") + "%");
 
+// Временно скрываем рекомендуемую сборку (просьба Эржана) — поставить true, чтобы вернуть.
+const SHOW_RECOMMENDED = false;
+
 type Tab = "matchups" | "partners" | "core" | "boots" | "runes" | "spells";
+// Левая колонка — тумблер Матчапы/Дуэты. Правая — остальное. Заклинания убраны (не нужны).
 const TABS: { key: Tab; label: string }[] = [
-  { key: "matchups", label: "Матчапы" },
-  { key: "partners", label: "Дуэты" },
   { key: "core", label: "Предметы" },
   { key: "boots", label: "Ботинки" },
   { key: "runes", label: "Руны" },
-  { key: "spells", label: "Заклинания" },
+];
+const LEFT_TABS: { key: Tab; label: string }[] = [
+  { key: "matchups", label: "Матчапы" },
+  { key: "partners", label: "Дуэты" },
 ];
 
 export function HeroPage({
@@ -43,7 +48,8 @@ export function HeroPage({
   }, [roles]);
   const [laneSel, setLaneSel] = useState<TRole | null>(null);
   const [rank, setRank] = useState<TRank>("diamond_plus");
-  const [tab, setTab] = useState<Tab>("matchups");
+  const [tab, setTab] = useState<Tab>("core");
+  const [leftTab, setLeftTab] = useState<Tab>("matchups");
   const lane = laneSel ?? defLane;
   const roleObj = roles.find((r) => r.role === lane);
   const rankKeys = roleObj ? (Object.keys(roleObj.ranks) as TRank[]) : [];
@@ -128,32 +134,56 @@ export function HeroPage({
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">Вне рейтинга Tencent на этой линии: WR/PR не публикуются, матчапы и сборки ниже.</p>
       )}
 
-      {/* ПК: сборка слева, вкладки (матчапы и пр.) справа — в две колонки. Телефон: друг под другом. */}
-      <div className={cn(rk?.recommended && map.data ? "grid gap-3 md:grid-cols-2 md:items-start" : "flex flex-col gap-3")}>
-        {/* Рекомендуемая сборка */}
-        {rk?.recommended && map.data && <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />}
+      {/* Блок «Рекомендуемая сборка» временно скрыт (мешает) — вернём позже, флаг ниже. */}
+      {SHOW_RECOMMENDED && rk?.recommended && map.data && (
+        <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
+      )}
 
-        {/* Вкладки + содержимое */}
-        <div className="flex min-w-0 flex-col gap-3">
-          <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
-            {TABS.map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => setTab(t.key)}
-                className={cn(
-                  "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-                  tab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
-                )}
-              >
-                {t.label}
-              </button>
-            ))}
+      {/* ПК: слева таблица Матчапы, справа остальное (предметы/ботинки/руны/дуэты). Телефон: друг под другом. */}
+      {map.data && (
+        <div className="grid gap-3 md:grid-cols-2 md:items-start">
+          {/* Левая колонка — тумблер Матчапы/Дуэты */}
+          <div className="flex min-w-0 flex-col gap-3">
+            <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
+              {LEFT_TABS.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setLeftTab(t.key)}
+                  className={cn(
+                    "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                    leftTab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <TabBody tab={leftTab} rk={rk} hero={d} map={map.data} go={go} src={src} />
           </div>
 
-          <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
+          {/* Правая колонка — вкладки остального */}
+          <div className="flex min-w-0 flex-col gap-3">
+            <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
+              {TABS.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setTab(t.key)}
+                  className={cn(
+                    "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                    tab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
