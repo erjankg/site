@@ -15,7 +15,7 @@ const REPO = resolve(HERE, '..');
 const WORK = resolve(REPO, '..', '_site-build');           // временная копия ветки (вне репо)
 const NPM_CACHE = resolve(REPO, '..', '_npm-cache');        // кэш npm на диске D (на C нет места)
 const DIST = resolve(HERE, 'dist');
-const DATA_BASE = 'https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/';
+const DATA_BASE = '/data/'; // через свой домен (worker.js), не jsDelivr
 const DRY = process.argv.includes('--dry');
 
 const run = (cmd, cwd = REPO, env = {}) => execSync(cmd, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });

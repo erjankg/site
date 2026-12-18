@@ -49,3 +49,4 @@ data-pipeline/tencent-map.json
 # сборка нового сайта для выкладки (deploy-site/deploy.mjs)
 deploy-site/dist/
 deploy-site/.wrangler/
+data-pipeline/i18n-names.json

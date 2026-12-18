@@ -1,12 +1,22 @@
 // Боевой сайт pro-wildrift.com = статичная сборка нового сайта (ветка new-site, папка app/)
-// на Cloudflare Workers (раздача файлов, бесплатно). Выкладка: node deploy-site/deploy.mjs
+// + воркер (worker.js): страницы для Google на 5 языках и перенаправления старых адресов.
+// Выкладка: node deploy-site/deploy.mjs
 {
   "name": "pro-wildrift-site",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // любой неизвестный адрес (старые ссылки из Google: /champions/aatrox/ и т.п.) → главная страница
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    // любой неизвестный адрес → главная страница сайта
+    "not_found_handling": "single-page-application",
+    // воркер включается только здесь; всё остальное отдаётся как файлы, без него
+    "run_worker_first": [
+      "/en", "/en/*", "/ru", "/ru/*", "/es", "/es/*", "/tr", "/tr/*", "/pt", "/pt/*",
+      "/sitemap.xml", "/robots.txt", "/data/*",
+      "/champions", "/champions/*", "/tier-list", "/tier-list/*", "/items/*", "/runes/*",
+      "/drafter/*", "/damage-calculator/*", "/map-strategy/*", "/coaching/*"
+    ]
   },
   "routes": [
     { "pattern": "pro-wildrift.com", "custom_domain": true },

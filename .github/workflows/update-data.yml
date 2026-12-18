@@ -52,6 +52,7 @@ jobs:
         run: |
           git fetch --depth=1 origin new-site:refs/remotes/origin/new-site || true
           node data-pipeline/build-tencent-map.mjs
+          node data-pipeline/build-i18n-names.mjs || echo "::warning::названия на 5 языках не собрались — в ящике останутся вчерашние"
 
       # ЯЩИК ДАННЫХ. hero-tech (~13 МБ) в main не коммитим — история репо пухла бы на ~13 МБ в день.
       # Кладём в отдельную ветку data-hero-tech ОДНИМ коммитом через force-push: новое затирает
@@ -74,7 +75,7 @@ jobs:
           git add -A
           git commit -q -m "data: hero-tech snapshot $(date -u +%Y-%m-%d)"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-hero-tech
-          for f in index.json ratings.json tencent-map.json DATA-BRIEF.md; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-hero-tech/$f" > /dev/null || true; done
+          for f in index.json ratings.json tencent-map.json i18n-names.json DATA-BRIEF.md; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-hero-tech/$f" > /dev/null || true; done
 
       - name: Предупредить о сбое hero-tech
         if: steps.herotech.outcome != 'success'
