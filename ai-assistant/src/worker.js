@@ -1,7 +1,7 @@
 // Cloudflare Worker: POST /ask {question} → {text}. Ключ ИИ живёт только здесь (секрет).
 
 import { answer } from './answer.js';
-import { telegramWebhook } from './telegram.js';
+import { telegramWebhook, reportVerify } from './telegram.js';
 
 const json = (data, status, cors) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors },
@@ -41,7 +41,12 @@ export default {
       return json({ text: `Лимит ${env.DAILY_LIMIT || 20} вопросов в день исчерпан — возвращайся завтра.` }, 429, cors);
     }
     try {
-      return json(await answer(env, body.question), 200, cors);
+      // prev = {q, a} прошлого вопроса присылает сама страница (сервер ничего не хранит)
+      const prev = body.prev && typeof body.prev.q === 'string' ? { q: body.prev.q.slice(0, 300), a: String(body.prev.a || '').slice(0, 600) } : null;
+      const r = await answer(env, body.question, prev);
+      if (r.verify) await reportVerify(env, ctx, { where: 'сайт', question: String(body.question).slice(0, 300), note: r.verify });
+      const { verify, ...pub } = r;
+      return json({ ...pub, verifyLogged: Boolean(verify) }, 200, cors);
     } catch (e) {
       const busy = e.status === 429;
       return json({ text: busy ? 'ИИ сейчас перегружен (бесплатный лимит). Попробуй через минуту.' : 'Ошибка ИИ, попробуй позже.', error: e.message }, busy ? 503 : 502, cors);

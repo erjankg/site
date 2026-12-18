@@ -35,6 +35,7 @@ export const providers = {
       return await geminiCall(env, main, system, prompt, Number(env.MAIN_TIMEOUT_MS || 15000));
     } catch (e) {
       const retry = [429, 500, 503].includes(e.status) || e.name === 'TimeoutError' || e.name === 'AbortError';
+      console.log(`основная модель ${main} не ответила: ${e.name} ${e.status || ''} ${String(e.message).slice(0, 200)}`);
       if (!backup || backup === main || !retry) throw e;
       return geminiCall(env, backup, system, prompt, 25000);
     }

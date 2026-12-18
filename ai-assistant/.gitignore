@@ -1,3 +1,5 @@
 src/items.json
 .wrangler/
 node_modules/
+kb/.cache/
+kb/out/

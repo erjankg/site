@@ -18,3 +18,27 @@
 **Запрос:** `POST https://ai.pro-wildrift.com/ask {"question":"..."}` → `{text, found, matched, model}`.
 Telegram: webhook `/tg` (секреты `TG_BOT_TOKEN`, `TG_SECRET`). Лимит 20 вопросов/день на человека (KV `LIMITS`).
 Модель `gemini-3.8-flash`, при перегрузе/8 с без ответа — `gemini-3.1-flash-lite` (`wrangler.jsonc`).
+
+## База знаний по патчам
+
+Откуда что берётся:
+- что сейчас (чемпионы, предметы, руны) — слепки https://pro-wildrift.com/data/patches.json, только чтение;
+- история до слепков, хотфиксы с буквой, карта — официальные патч-ноты Riot (`kb/parse-patches.mjs`);
+- советы — `kb/sources/videos.json` (своими словами), поправки к фактам карты — `kb/sources/fact-fixes.json`;
+- расчёты — `src/wr-calc.mjs`, копия счётчика с сайта (руками не править).
+
+Собрать и проверить:
+
+```
+node build-kb.mjs
+node kb/fetch-snapshots.mjs
+node kb/fetch-patches.mjs
+node kb/parse-patches.mjs
+node kb/build-history.mjs
+node kb/build-now.mjs
+node kb/build-videos.mjs
+node kb/sync-calc.mjs --check
+node test-kb.mjs
+```
+
+Публикация — ветка `data-ai-kb` (робот `.github/workflows/ai-kb.yml`). Сигналы «⚑ СВЕРИТЬ» идут в чат `ADMIN_CHAT_ID` (номер даёт команда бота /id).

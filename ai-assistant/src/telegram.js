@@ -8,7 +8,22 @@ const HELLO = `Привет! Я помощник <b>pro-wildrift.com</b> по Wi
 • как играть Ари против Зеда
 • кто контрит Ясуо на миде
 • что даёт Кровопийца
-• кто сильнейший лесник`;
+• кто сильнейший лесник
+• когда нерфили Ясуо / что изменили в 7.3h
+• сколько золота за пластину башни
+Можно уточнять: «а против Зеда?» — я помню прошлый вопрос 30 минут.`;
+
+const LAST_TTL = 30 * 60;
+
+// «игрок говорит, что база устарела» → Эржану в личку (ADMIN_CHAT_ID) + в журнал KV на 30 дней
+export async function reportVerify(env, ctx, { where, who, question, note }) {
+  const line = `⚑ СВЕРИТЬ (${where}${who ? ', ' + who : ''})\nВопрос: ${question}\nЧто сверить: ${note}`;
+  const jobs = [];
+  if (env.LIMITS) jobs.push(env.LIMITS.put(`verify:${Date.now()}`, line, { expirationTtl: 30 * 24 * 3600 }));
+  if (env.ADMIN_CHAT_ID && env.TG_BOT_TOKEN) jobs.push(tg(env, 'sendMessage', { chat_id: env.ADMIN_CHAT_ID, text: line }));
+  const all = Promise.allSettled(jobs);
+  if (ctx?.waitUntil) ctx.waitUntil(all); else await all;
+}
 
 const tg = (env, method, body) => fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/${method}`, {
   method: 'POST',
@@ -43,14 +58,23 @@ async function handle(env, update, overLimit) {
     await tg(env, 'sendMessage', { chat_id: chatId, text: HELLO, parse_mode: 'HTML' });
     return;
   }
+  // свой номер чата — чтобы вписать его в ADMIN_CHAT_ID (куда слать сигналы «сверить»)
+  if (text.startsWith('/id')) {
+    await tg(env, 'sendMessage', { chat_id: chatId, text: `Номер этого чата: ${chatId}` });
+    return;
+  }
   if (await overLimit(env, `tg${msg.from?.id || chatId}`)) {
     await send(env, chatId, `Лимит ${env.DAILY_LIMIT || 20} вопросов в день исчерпан — возвращайся завтра.`, msg.message_id);
     return;
   }
   await tg(env, 'sendChatAction', { chat_id: chatId, action: 'typing' });
   try {
-    const r = await answer(env, text.replace(/^\/\w+(@\w+)?\s*/, ''));
+    const q = text.replace(/^\/\w+(@\w+)?\s*/, '');
+    const prev = env.LIMITS ? await env.LIMITS.get(`last:${chatId}`, 'json').catch(() => null) : null;
+    const r = await answer(env, q, prev);
     await send(env, chatId, r.text, msg.message_id);
+    if (env.LIMITS && r.found) await env.LIMITS.put(`last:${chatId}`, JSON.stringify({ q: r.asked || q, a: r.text.slice(0, 600) }), { expirationTtl: LAST_TTL });
+    if (r.verify) await reportVerify(env, null, { where: 'Telegram', who: msg.from?.username ? '@' + msg.from.username : null, question: q, note: r.verify });
   } catch (e) {
     await send(env, chatId, e.status === 429 ? 'ИИ сейчас перегружен (бесплатный лимит). Попробуй через минуту.' : 'Ошибка ИИ, попробуй позже.', msg.message_id);
   }

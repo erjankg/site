@@ -1,0 +1,56 @@
+{
+ "_about": "Поправки к фактам карты из data-pipeline/jungle-economy.json (чужой файл, мы его не меняем). Каждая — по официальному патч-ноту Riot. match — что заменить (regex по строке факта), text — что говорить вместо.",
+ "fixes": [
+  {
+   "topic": "jungle",
+   "match": "Krugs в WR НЕТ",
+   "patch": "7.3",
+   "text": "Лагеря: синий страж, красный огнедрев, громп, волки мрака, остроклювы, КРАГИ (есть в Wild Rift: названы в патч-ноте 7.3) и пугливый краб",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+  },
+  {
+   "topic": "jungle",
+   "match": "(Громп|Волки|Крылатые \\(Raptors\\)) › respawn",
+   "patch": "3.5",
+   "text": "Малые лагеря (не эпические): возрождение 110 сек (1:50) — официально с патча 3.5 (было 105), более новых записей нет; подтверждает talanwr (видео 2025-06)",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/"
+  },
+  {
+   "topic": "jungle",
+   "match": "краб\\) › spawn",
+   "patch": "7.3",
+   "text": "Пугливый краб: первое появление 1:30 (официально с патча 7.3)",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+  },
+  {
+   "topic": "jungle",
+   "match": "› hp(_leader)?:",
+   "patch": "7.3",
+   "text": null,
+   "why": "здоровье монстров официально пересчитано в 7.3 — числа в patchChanges"
+  },
+  {
+   "topic": "minions",
+   "match": "melee ›.*› gold:",
+   "patch": "4.2",
+   "old": true,
+   "text": "Золото за ближнего миньона: примерно 60 (в патче 4.2, май 2023, стало 65 → 60; новее записей не нашли, сейчас не подтверждено)",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/"
+  },
+  {
+   "topic": "minions",
+   "match": "siege ›.*› gold:",
+   "patch": "4.2",
+   "old": true,
+   "text": "Золото за осадного миньона (пушку): примерно 80 (в патче 4.2, май 2023, стало 85 → 80; новее записей не нашли, сейчас не подтверждено)",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/"
+  },
+  {
+   "topic": "minions",
+   "match": "(caster|super) ›.*› gold:",
+   "patch": null,
+   "text": "Золото за дальнего миньона и супер-миньона: точного числа в нашей базе нет",
+   "why": "в jungle-economy стояли заглушки с ПК-версии"
+  }
+ ]
+}
