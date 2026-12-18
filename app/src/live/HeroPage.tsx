@@ -132,7 +132,7 @@ export function HeroPage({
           </button>
         ))}
         <span className="mx-1 h-5 w-px shrink-0 bg-line" />
-        {RANKS.filter((r) => rankKeys.includes(r.key)).map((r) => (
+        {RANKS.filter((r) => r.key !== "all" && rankKeys.includes(r.key)).map((r) => (
           <button
             key={r.key}
             type="button"

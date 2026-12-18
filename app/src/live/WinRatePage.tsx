@@ -129,8 +129,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         </label>
       </div>
 
-      {/* Таблица — на всю ширину */}
-      <div className="min-w-0">
+      {/* Таблица: ограничиваем ширину, чтобы WR/PR/BR шли сразу за именем, без огромной дыры. */}
+      <div className="min-w-0 max-w-[760px]">
         {ratings.loading || index.loading ? (
           <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
         ) : ratings.error ? (
