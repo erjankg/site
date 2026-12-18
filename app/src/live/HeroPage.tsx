@@ -8,10 +8,20 @@ import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { TierBadge } from "@/components/TierBadge";
 import { useHero, useMap, useIndex } from "./hooks";
-import { LANE_LABEL, LANE_ROLE, RANKS, dataDate, nameOf, iconOf } from "./resolve";
+import { LANE_ROLE, RANKS, nameOf, iconOf } from "./resolve";
+import { t, pct as fmtPct, fmtDateISO, useLang, getLang } from "@/i18n";
+
+const RANK_TKEY: Record<TRank, string> = {
+  diamond_plus: "diamond",
+  master_plus: "master",
+  challenger: "challenger",
+  apex: "apex",
+  all: "all",
+};
+const dataDate = (iso: string | undefined) => fmtDateISO(iso, getLang());
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 
-const pct = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2).replace(/\.?0+$/, "") + "%");
+const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
 
 // Временно скрываем рекомендуемую сборку (просьба Эржана) — поставить true, чтобы вернуть.
 const SHOW_RECOMMENDED = false;
@@ -33,6 +43,7 @@ export function HeroPage({
   go: (r: string) => void;
   back?: { label: string; route: string };
 }) {
+  useLang(); // перерисовка при смене языка
   const hero = useHero(id);
   const map = useMap();
   const index = useIndex();
@@ -50,26 +61,27 @@ export function HeroPage({
   const rankKeys = roleObj ? (Object.keys(roleObj.ranks) as TRank[]) : [];
   const rk = roleObj?.ranks[rank];
 
-  if (hero.loading) return <p className="py-16 text-center text-sm text-txt-3">Загружаю чемпиона…</p>;
+  if (hero.loading) return <p className="py-16 text-center text-sm text-txt-3">{t("hero.loading")}</p>;
   if (hero.error || !hero.data)
     return (
       <>
         <BackLink fallback={back.label} onFallback={() => go(back.route)} />
-        <p className="py-16 text-center text-sm text-bad">Не удалось загрузить чемпиона.</p>
+        <p className="py-16 text-center text-sm text-bad">{t("hero.loadErr")}</p>
       </>
     );
 
   const d = hero.data;
-  const name = index.data?.champions.find((c) => c.heroId === id)?.nameRU || d.nameEN;
+  const champ = index.data?.champions.find((c) => c.heroId === id);
+  const name = (getLang() === "ru" ? champ?.nameRU : champ?.nameEN) || champ?.nameEN || champ?.nameRU || d.nameEN;
   const src = d.sources ?? {};
 
   const summary =
     rk && !rk.notInRating ? (
       <>
-        <Stat label="WR" value={pct(rk.wr)} accent />
-        <Stat label="Пик" value={pct(rk.pr)} />
-        <Stat label="Бан" value={pct(rk.br)} />
-        {rk.wrRank != null && <Stat label="Место" value={`#${rk.wrRank}`} />}
+        <Stat label={t("stat.wr")} value={pct(rk.wr)} accent />
+        <Stat label={t("stat.pick")} value={pct(rk.pr)} />
+        <Stat label={t("stat.ban")} value={pct(rk.br)} />
+        {rk.wrRank != null && <Stat label={t("stat.place")} value={`#${rk.wrRank}`} />}
         {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
       </>
     ) : null;
@@ -87,7 +99,7 @@ export function HeroPage({
             {roles.map((r) => (
               <span key={r.role} className="flex items-center gap-1">
                 <RoleIcon role={LANE_ROLE[r.role]} className="size-3.5" />
-                {LANE_LABEL[r.role]}
+                {t("role." + LANE_ROLE[r.role])}
               </span>
             ))}
           </div>
@@ -99,7 +111,7 @@ export function HeroPage({
       {/* Сводка на телефоне — отдельным блоком под шапкой (на ПК она в шапке, см. выше) */}
       {summary && <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 md:hidden">{summary}</div>}
       {rk?.notInRating && (
-        <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">Вне рейтинга Tencent на этой линии: WR/PR не публикуются, матчапы и сборки ниже.</p>
+        <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">{t("hero.notInRating")}</p>
       )}
 
       {/* Линия + ранг — один ряд с прокруткой (без переноса на 2-ю строку) */}
@@ -114,7 +126,7 @@ export function HeroPage({
               lane === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
-            {LANE_LABEL[r.role]}
+            {t("role." + LANE_ROLE[r.role])}
           </button>
         ))}
         <span className="mx-1 h-5 w-px shrink-0 bg-line" />
@@ -128,7 +140,7 @@ export function HeroPage({
               rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
-            {r.label}
+            {t("rank." + RANK_TKEY[r.key])}
           </button>
         ))}
       </div>
@@ -149,17 +161,17 @@ export function HeroPage({
           {/* Остальное — предметы/ботинки/руны, вкладки на всю ширину */}
           <div className="flex min-w-0 flex-col gap-3">
             <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
-              {TABS.map((t) => (
+              {TABS.map((tb) => (
                 <button
-                  key={t.key}
+                  key={tb.key}
                   type="button"
-                  onClick={() => setTab(t.key)}
+                  onClick={() => setTab(tb.key)}
                   className={cn(
                     "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-                    tab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
+                    tab === tb.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
                   )}
                 >
-                  {t.label}
+                  {t("tab." + tb.key)}
                 </button>
               ))}
             </div>
@@ -289,7 +301,7 @@ function CappedRows({ rows, map, go, limit = 15 }: { rows: MatchupRow[]; map: Te
           onClick={() => setAll((v) => !v)}
           className="press mt-1 w-full rounded-md py-2 text-center text-xs font-semibold text-txt-2 hover:bg-txt/[0.06]"
         >
-          {all ? "Свернуть" : `Показать все (${rows.length})`}
+          {all ? t("hero.collapse") : `${t("hero.showAll")} (${rows.length})`}
         </button>
       )}
     </>
@@ -340,7 +352,7 @@ function TabBody({
     const rows = sortRows((hero.partners ?? []).filter((p) => (p.pr ?? 0) >= 1));
     return (
       <div className="surface rounded-xl p-2">
-        <Header label="Дуэты · с кем чаще побеждает (все линии и ранги)" date={dataDate(src.partners)} />
+        <Header label={t("hero.partnersSub")} date={dataDate(src.partners)} />
         <CappedRows rows={rows} map={map} go={go} />
       </div>
     );
@@ -353,7 +365,7 @@ function TabBody({
     if (!rows.length) return <Empty />;
     return (
       <div className="surface rounded-xl p-2">
-        <Header label="Матчапы · WR против соперника" date={dataDate(src.matchups)} />
+        <Header label={t("hero.matchupsSub")} date={dataDate(src.matchups)} />
         <CappedRows rows={rows} map={map} go={go} />
       </div>
     );
@@ -364,7 +376,7 @@ function TabBody({
     if (!rows.length) return <Empty />;
     return (
       <div className="surface rounded-xl p-2">
-        <Header label="Связки из 3 предметов" date={dataDate(src.core)} />
+        <Header label={t("tab.items")} date={dataDate(src.core)} />
         {rows.map((r: CoreRow, i) => (
           <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
             <span className="flex flex-1 flex-wrap items-center gap-1.5">
@@ -384,7 +396,7 @@ function TabBody({
     if (!rows.length) return <Empty note="Tencent не обновлял ботинки с июля — данных сейчас нет." />;
     return (
       <div className="surface rounded-xl p-2">
-        <Header label="Ботинки" date={dataDate(src.boots)} />
+        <Header label={t("tab.boots")} date={dataDate(src.boots)} />
         {rows.map((r: BootRow, i) => (
           <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
             <span className="flex flex-1 items-center gap-2">
@@ -403,7 +415,7 @@ function TabBody({
     if (!rows.length) return <Empty />;
     return (
       <div className="surface rounded-xl p-2">
-        <Header label="Наборы рун" date={dataDate(src.runes)} />
+        <Header label={t("tab.runes")} date={dataDate(src.runes)} />
         {rows.map((r: RuneRow, i) => (
           <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
             <span className="flex flex-1 flex-wrap items-center gap-1">

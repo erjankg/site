@@ -1,7 +1,6 @@
 // Рельс с подписями для ПК: 240px, группы «Главное / Инструменты / Сообщество»,
 // сворачивается до 76px (подписи скрыты, остаются иконки + title). Улучшение Claude №1.
 import {
-  CircleUser,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -9,6 +8,8 @@ import {
 import { cn } from "@/lib/utils"; // min: E
 import { MineBadge } from "@/app/lab";
 import { SECTIONS, type SectionGroup } from "./sections";
+import { LangSwitch } from "@/components/LangSwitch";
+import { t, useLang } from "@/i18n";
 
 const GROUPS: { key: SectionGroup; title: string }[] = [
   { key: "main", title: "Главное" },
@@ -27,6 +28,7 @@ export function RailLabeled({
   collapsed: boolean;
   onToggle: () => void;
 }) {
+  useLang(); // перерисовать при смене языка
   const item = (k: string, label: string, Icon: typeof Settings) => {
     const on = k === active;
     return (
@@ -90,17 +92,17 @@ export function RailLabeled({
               aria-hidden={collapsed || undefined}
               className={cn("px-3 pb-1 text-[11px] transition-opacity duration-200 font-semibold uppercase tracking-wider text-txt-3", collapsed && "overflow-hidden whitespace-nowrap opacity-0")}
             >
-              {g.title}
+              {t("group." + g.key)}
             </div>
             {SECTIONS.filter((s) => s.group === g.key).map((s) =>
-              item(s.key, s.label, s.icon),
+              item(s.key, t("nav." + s.key), s.icon),
             )}
           </div>
         ))}
       </div>
       <div className="flex shrink-0 flex-col gap-0.5 border-t border-line pt-2">
-        {item("profile", "Профиль", CircleUser)}
-        {item("settings", "Настройки", Settings)}
+        {!collapsed && <LangSwitch className="mx-1 mb-1" />}
+        {item("settings", t("nav.settings"), Settings)}
         <button
           type="button"
           onClick={onToggle}

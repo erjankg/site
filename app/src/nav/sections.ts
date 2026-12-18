@@ -13,6 +13,12 @@ export interface Section {
 }
 
 // min: Sd
+// Недоделанные разделы скрыты на запуске (Калькулятор, Драфт, Турниры, Пользователи — и Профиль/ИИ-чат отдельно).
+// Иконки для скрытых оставлены в импорте, чтобы вернуть одним добавлением строки.
+void Calculator;
+void Swords;
+void Trophy;
+void UserPlus;
 export const SECTIONS: Section[] = [
   { key: "champions", label: "Чемпионы", icon: Users, group: "main" },
   { key: "winrate", label: "Винрейт", icon: Percent, group: "main" },
@@ -20,13 +26,9 @@ export const SECTIONS: Section[] = [
   { key: "tiers", label: "Тир-листы", icon: ListOrdered, group: "main" },
   { key: "items", label: "Предметы", icon: Package, group: "tools" },
   { key: "runes", label: "Руны", icon: Hexagon, group: "tools" },
-  { key: "calc", label: "Калькулятор", icon: Calculator, group: "tools" },
   { key: "diff", label: "Сравнение", icon: GitCompare, group: "tools" },
   { key: "gold", label: "Золото", icon: Coins, group: "tools" },
-  { key: "draft", label: "Драфт", icon: Swords, group: "tools" },
   { key: "map", label: "Карта", icon: Map, group: "tools" },
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },
   { key: "patch", label: "Патч", icon: ScrollText, group: "social" },
-  { key: "tournaments", label: "Турниры", icon: Trophy, group: "social" },
-  { key: "users", label: "Пользователи", icon: UserPlus, group: "social" },
 ];

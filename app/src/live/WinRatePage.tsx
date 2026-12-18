@@ -7,13 +7,22 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
 import { TierBadge } from "@/components/TierBadge";
 import { useRatings, useIndex } from "./hooks";
-import { LANES, RANKS, LANE_LABEL, dataDate } from "./resolve";
+import { LANES, RANKS, LANE_ROLE } from "./resolve";
+import { t, pct, fmtDateISO, useLang } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
 
 type SortKey = "wr" | "pr" | "br";
-const num = (n: number | null) => (n == null ? "—" : n.toFixed(2).replace(/\.?0+$/, "") + "%");
+// Ключи словаря для рангов (значения TRank → rank.*)
+const RANK_TKEY: Record<TRank, string> = {
+  diamond_plus: "diamond",
+  master_plus: "master",
+  challenger: "challenger",
+  apex: "apex",
+  all: "all",
+};
 
 export function WinRatePage({ go }: { go: (r: string) => void }) {
+  const lang = useLang();
   const ratings = useRatings();
   const index = useIndex();
   const [lane, setLane] = useState<TRole>("Baron");
@@ -66,7 +75,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Винрейт</h1>
+      <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>
 
       {/* Линии — ряд сверху, как в приложении (чтобы имена не обрезались) */}
       <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
@@ -82,7 +91,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             )}
           >
             <RoleIcon role={l.role} className="size-4" />
-            {l.label}
+            {t("role." + l.role)}
           </button>
         ))}
       </div>
@@ -100,7 +109,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
               )}
             >
-              {r.label}
+              {t("rank." + RANK_TKEY[r.key])}
             </button>
           ))}
         </div>
@@ -109,7 +118,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Чемпион…"
+            placeholder={t("common.search")}
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3"
           />
         </label>
@@ -118,15 +127,15 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
       {/* Таблица — на всю ширину */}
       <div className="min-w-0">
         {ratings.loading || index.loading ? (
-          <p className="py-10 text-center text-sm text-txt-3">Загружаю данные…</p>
+          <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
         ) : ratings.error ? (
-          <p className="py-10 text-center text-sm text-bad">Не удалось загрузить данные: {ratings.error}</p>
+          <p className="py-10 text-center text-sm text-bad">{t("common.loadErr")}: {ratings.error}</p>
         ) : (
           <div className="surface overflow-hidden rounded-xl">
             {/* Шапка колонок */}
             <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:text-xs", COLS)}>
               <span className="text-center">#</span>
-              <span>Чемпион</span>
+              <span>{t("col.champion")}</span>
               {(["wr", "pr", "br"] as SortKey[]).map((k) => (
                 <button key={k} type="button" onClick={() => onSort(k)} className="flex items-center justify-end gap-0.5 uppercase">
                   {k}
@@ -137,12 +146,12 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
             {visible.length === 0 ? (
               <p className="py-10 text-center text-sm text-txt-3">
-                {q.trim() ? "Ничего не найдено." : "Пусто. На этой линии в этом ранге нет данных."}
+                {q.trim() ? t("common.notfound") : t("wr.empty")}
               </p>
             ) : (
               <ol>
                 {visible.map((x) => (
-                  <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} go={go} />
+                  <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} go={go} lang={lang} />
                 ))}
               </ol>
             )}
@@ -151,7 +160,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
         {ratings.data && (
           <p className="mt-2 px-1 text-[11px] text-txt-3">
-            Данные от {dataDate(ratings.data.date)} · {LANE_LABEL[lane]} · официальная стата Tencent (CN)
+            {t("wr.dataFrom")} {fmtDateISO(ratings.data.date, lang)} · {t("role." + LANE_ROLE[lane])} · {t("wr.source")}
           </p>
         )}
       </div>
@@ -170,9 +179,10 @@ function Trend({ t }: { t: number }) {
   );
 }
 
-function Row({ x, place, c, cols, showTrend, go }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; go: (r: string) => void }) {
-  const name = c?.nameRU || c?.nameEN || x.heroId;
-  const roles = (c?.roles ?? []).map((r) => LANE_LABEL[r]).join(" · ");
+function Row({ x, place, c, cols, showTrend, go, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; go: (r: string) => void; lang: import("@/i18n").Lang }) {
+  const num = (n: number | null) => pct(n, lang);
+  const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || c?.nameRU || x.heroId;
+  const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
   return (
     <li>
       <button

@@ -1,7 +1,7 @@
 // Left navigation rail: expanded (labels) / compact (icon + caption, 92px) / mini (2-col icon grid, 100px).
 // min: $6. Bundle line 1449.
 import { type LucideIcon } from "lucide-react";
-import { CircleUser, Settings } from "lucide-react"; // min: cd, Ou
+import { Settings } from "lucide-react"; // min: Ou
 import { cn } from "@/lib/utils"; // min: E
 import { SECTIONS } from "./sections"; // min: Sd
 
@@ -91,7 +91,6 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
         <div className="grid grid-cols-2 gap-1">
           {[
             ...SECTIONS,
-            { key: "profile", label: "Профиль", icon: CircleUser },
             { key: "settings", label: "Настройки", icon: Settings },
           ].map((s) =>
             item({ k: s.key, label: s.label, Icon: s.icon, on: s.key === active, onClick: () => onSelect?.(s.key) }),
@@ -109,7 +108,6 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
 
       {mode !== "mini" && (
         <div className="mt-auto flex flex-col gap-1 pt-2">
-          {item({ k: "profile", label: "Профиль", Icon: CircleUser, on: active === "profile", onClick: () => onSelect?.("profile") })}
           {item({ k: "settings", label: "Настройки", Icon: Settings, on: active === "settings", onClick: () => onSelect?.("settings") })}
         </div>
       )}
