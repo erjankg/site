@@ -8,6 +8,7 @@
 //            <папка>/hero-tech/hero_<id>_stats.json
 //            <папка>/ratings.json          — СВОДКА для таблиц/тир-листов: все чемпы × линии × ранги (только цифры)
 //            <папка>/tencent-map.json      — имена по id (предметы/руны/заклинания/чемпионы)
+//            <папка>/i18n-names.json       — названия на 5 языках + slug чемпионов (страницы для Google)
 //            <папка>/DATA-BRIEF.md         — описание данных для фронтенда (копия из корня репо)
 //            <папка>/README.md
 //   Сайт читает: https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/<файл>
@@ -54,6 +55,7 @@ for (const f of files) {
 }
 champions.sort((a, b) => (a.nameEN || '').localeCompare(b.nameEN || ''));
 if (map) copyFileSync(`${__dirname}/tencent-map.json`, `${out}/tencent-map.json`);
+if (existsSync(`${__dirname}/i18n-names.json`)) copyFileSync(`${__dirname}/i18n-names.json`, `${out}/i18n-names.json`);
 
 writeFileSync(`${out}/index.json`, JSON.stringify({
   updated: new Date().toISOString(),
@@ -79,6 +81,7 @@ writeFileSync(`${out}/README.md`, [
   '- `ratings.json` — сводка WR/PR/BR/тир всех чемпионов по линиям и рангам',
   '- `hero-tech/hero_<id>_stats.json` — стата чемпиона',
   '- `tencent-map.json` — названия по id',
+  '- `i18n-names.json` — названия на en/ru/es/tr/pt и адреса (slug) чемпионов',
   '',
 ].join('\n'), 'utf8');
 
