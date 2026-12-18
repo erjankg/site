@@ -2,7 +2,7 @@
  "_meta": {
   "title": "Wild Rift — экономика карты (кэмпы / миньоны / объекты / скейл)",
   "purpose": "Данные для интерактивной Карты (MASTERPLAN Э2/Э5): ползунок «минута игры» → золото/дез-таймер/спаун объектов.",
-  "patch": "7.2c",
+  "patch": "7.3h",
   "patchNote": "Точная per-патчевая настройка экономики 7.x Riot публично НЕ выкладывает поштучно. Большинство чисел (баффы, золото кэмпов, таймеры объектов) стабильны много патчей и взяты из источников ниже. Где источники расходятся по патчам (спаун дракона/Барона/Герольда) — указано оба значения в поле *_byPatch. Всё непроверяемое помечено \"demo\": true.",
   "generated": "2026-07-05",
   "generatedBy": "субагент-исполнитель данных (ручной ресёрч, без fetch-скрипта: у WR нет открытого API экономики)",
@@ -11,7 +11,8 @@
    "demo": "ПЛЕЙСХОЛДЕР — точного числа для актуального патча найти не удалось (часто Fandom блокирует бота 402). НЕ показывать как факт, пометить в UI как демо/≈, свериться вручную.",
    "gold": "золото за убийство (individual = одному игроку, team = делится/на команду)",
    "xp": "опыт за убийство",
-   "spawn_s / respawn_s / duration_s": "секунды игрового времени"
+   "spawn_s / respawn_s / duration_s": "секунды игрового времени",
+   "hp": "здоровье: [на минимальном уровне, на максимальном]; лагеря — уровни 1–15"
   },
   "unresolved": [
    "Точное золото/опыт per-type миньонов для 7.x (Fandom Gold(Wild Rift) недоступен боту).",
@@ -19,11 +20,48 @@
    "Формула дез-таймера чемпиона в WR (Riot не публикует; max lvl = 15, отличается от ПК lvl 18).",
    "Cloud Dragon бафф-число (в офиц. Elemental Rift Overview не расписан)."
   ],
-  "patchVerified": "7.2c (объекты сверены, мелочь открыта)",
-  "verifiedNote": "Герольд 6:00 и Старший 19:00 — офиц. Riot. Дракон 6:00 — сверено владельцем (выходит одновременно с Герольдом). Барон 12:00 — ноуты 6.0. Кэмпы/крабы/миньоны/дез-таймер ещё ждут сверки."
+  "patchVerified": null,
+  "verifiedNote": "2026-12-19: сверено с архивом официальных патч-нотов Riot. Патч последней записи каждой цифры — в _meta.official (новее записей нет). Не подтверждены: золото/опыт миньонов 7.x, дез-таймер, первое появление лагерей.",
+  "official": {
+   "jungleCamps.blueSentinel.gold": "3.5",
+   "jungleCamps.blueSentinel.hp": "7.3",
+   "jungleCamps.blueSentinel.evolved": "6.2",
+   "jungleCamps.redBrambleback.gold": "3.5",
+   "jungleCamps.redBrambleback.hp": "7.3",
+   "jungleCamps.redBrambleback.evolved": "6.2",
+   "jungleCamps.gromp.gold": "3.5",
+   "jungleCamps.gromp.hp": "7.3",
+   "jungleCamps.gromp.respawn": "3.5",
+   "jungleCamps.murkWolves.gold": "3.5",
+   "jungleCamps.murkWolves.hp": "7.3",
+   "jungleCamps.murkWolves.respawn": "3.5",
+   "jungleCamps.raptors.hp": "7.3b",
+   "jungleCamps.raptors.respawn": "3.5",
+   "jungleCamps.scuttleCrab.gold": "3.5",
+   "jungleCamps.scuttleCrab.spawn": "7.3",
+   "jungleCamps.scuttleCrab.hp": "7.3",
+   "jungleCamps.krugs.gold": "3.5",
+   "jungleCamps.krugs.hp": "7.3",
+   "jungleCamps.krugs.respawn": "3.5",
+   "epicMonsters.elementalDragons.gold": "4.2",
+   "epicMonsters.elementalDragons.respawn": "4.2",
+   "epicMonsters.elementalDragons.hp": "7.3",
+   "epicMonsters.elementalDragons.hp.levels": "5–15",
+   "epicMonsters.elderDragon.spawn": "6.2",
+   "epicMonsters.elderDragon.respawn": "3.3",
+   "epicMonsters.elderDragon.hp": "7.3",
+   "epicMonsters.elderDragon.hp.levels": "11–15",
+   "epicMonsters.riftHerald.gold": "4.2",
+   "epicMonsters.riftHerald.hp": "7.3",
+   "epicMonsters.riftHerald.hp.levels": "5–15",
+   "epicMonsters.baronNashor.buff.duration": "6.2",
+   "epicMonsters.baronNashor.hp": "7.3",
+   "epicMonsters.baronNashor.hp.levels": "9–15",
+   "scaling.goldOverTime.buffCamps": "3.5"
+  }
  },
  "jungleCamps": {
-  "_notes": "Wild Rift-джангл: Blue Sentinel, Red Brambleback, Gromp, Murk Wolves, Raptors, Scuttle Crab. Krugs в WR НЕТ (это ПК-LoL). Малые кэмпы спаун ~0:22, респаун 1:30. Баффы спаун 0:20, длительность 2:00, респаун 2:30.",
+  "_notes": "Лагеря Wild Rift: Синий страж, Красный огнедрев, Громп, Волки, Остроклювы, КРАГИ (есть в Wild Rift) и Краб. Малые лагеря и баффы: спаун ~0:20–0:22 (не из патч-нотов). Громп, волки, остроклювы и краги возрождаются через 110 сек (1:50) (Riot, патч 3.5), не 1:30. Здоровье — уровни 1–15 (патчи 7.3 и 7.3b). Золото мелких монстров — +1 за уровень (3.5).",
   "blueSentinel": {
    "ru": "Синий страж",
    "buff": {
@@ -33,22 +71,14 @@
     "sourced": true
    },
    "gold": {
-    "value": 140,
-    "scaling": [
-     {
-      "atMinute": 0,
-      "gold": 140
-     },
-     {
-      "atMinute": 8,
-      "gold": 215
-     },
-     {
-      "atMinute": 10,
-      "gold": 220
-     }
-    ],
-    "sourced": true
+    "value": 100,
+    "perLevel": 3,
+    "sourced": true,
+    "note": "100 + 3 за уровень монстра; новее записей Riot нет",
+    "evolved": {
+     "value": 135,
+     "perLevel": 4
+    }
    },
    "xp": {
     "value": null,
@@ -57,7 +87,13 @@
    },
    "spawn_s": 20,
    "respawn_s": 150,
-   "sourced": true
+   "sourced": true,
+   "hp": [
+    2200,
+    4650
+   ],
+   "empowered_s": 360,
+   "evolved_s": 660
   },
   "redBrambleback": {
    "ru": "Красный шипоспин",
@@ -68,22 +104,14 @@
     "sourced": true
    },
    "gold": {
-    "value": 140,
-    "scaling": [
-     {
-      "atMinute": 0,
-      "gold": 140
-     },
-     {
-      "atMinute": 8,
-      "gold": 215
-     },
-     {
-      "atMinute": 10,
-      "gold": 220
-     }
-    ],
-    "sourced": true
+    "value": 100,
+    "perLevel": 3,
+    "sourced": true,
+    "note": "100 + 3 за уровень монстра; новее записей Riot нет",
+    "evolved": {
+     "value": 135,
+     "perLevel": 4
+    }
    },
    "xp": {
     "value": null,
@@ -91,23 +119,33 @@
    },
    "spawn_s": 20,
    "respawn_s": 150,
-   "sourced": true
+   "sourced": true,
+   "hp": [
+    2200,
+    4650
+   ],
+   "empowered_s": 360,
+   "evolved_s": 660
   },
   "gromp": {
    "ru": "Громп",
    "buff": null,
    "gold": {
-    "value": 140,
+    "value": 100,
+    "perLevel": 4,
     "sourced": true,
-    "note": "самый ценный одиночный монстр"
+    "note": "100 + 4 за уровень монстра; новее записей Riot нет"
    },
    "xp": {
     "value": null,
     "demo": true
    },
-   "hp": 2500,
+   "hp": [
+    1800,
+    4390
+   ],
    "spawn_s": 22,
-   "respawn_s": 90,
+   "respawn_s": 110,
    "sourced": true
   },
   "murkWolves": {
@@ -116,50 +154,84 @@
    "units": [
     {
      "name": "Greater Murk Wolf (большой)",
-     "gold": 100
+     "gold": 65,
+     "hp": [
+      1200,
+      3230
+     ]
     },
     {
      "name": "Murk Wolf (малый)",
-     "gold": 20
+     "gold": 20,
+     "hp": [
+      600,
+      1510
+     ]
     },
     {
      "name": "Murk Wolf (малый)",
-     "gold": 20
+     "gold": 20,
+     "hp": [
+      600,
+      1510
+     ]
     }
    ],
    "gold": {
-    "total": 140,
-    "sourced": true
+    "total": 105,
+    "sourced": true,
+    "note": "сумма лагеря без прибавки за уровень"
    },
    "xp": {
     "value": null,
     "demo": true
    },
-   "hp_leader": 1830,
    "spawn_s": 22,
-   "respawn_s": 90,
-   "sourced": true
+   "respawn_s": 110,
+   "sourced": true,
+   "hp": [
+    1200,
+    3230
+   ]
   },
   "raptors": {
    "ru": "Крылатые (Raptors)",
    "buff": null,
-   "units": {
-    "count": 4,
-    "note": "1 крупный + 3 малых; поштучное золото не подтверждено"
-   },
+   "units": [
+    {
+     "name": "Crimson Raptor (большой)",
+     "gold": 45,
+     "hp": [
+      1100,
+      2850
+     ]
+    },
+    {
+     "name": "Raptor (малый)",
+     "gold": 20,
+     "hp": [
+      550,
+      1460
+     ],
+     "note": "сколько малых в лагере сейчас — не подтверждено"
+    }
+   ],
    "gold": {
-    "total": 120,
+    "total": null,
     "demo": true,
-    "note": "ДЕМО ≈120; точное золото за камп не подтверждено источником"
+    "note": "сумма лагеря не подтверждена; по монстрам — в units (патч 3.5)"
    },
    "xp": {
     "value": null,
     "demo": true
    },
-   "hp_leader": 1520,
    "spawn_s": 22,
-   "respawn_s": 90,
-   "sourced_timers": true
+   "respawn_s": 110,
+   "sourced_timers": true,
+   "hp": [
+    1100,
+    2850
+   ]
   },
   "scuttleCrab": {
    "ru": "Скатл-краб (речной краб)",
@@ -168,16 +240,59 @@
     "sourced": true
    },
    "gold": {
-    "value": 120,
-    "sourced": true
+    "value": 85,
+    "perLevel": 3,
+    "sourced": true,
+    "note": "85 + 3 за уровень монстра; новее записей Riot нет"
    },
    "xp": {
     "value": null,
     "demo": true
    },
    "location": "река",
-   "spawn_s": 85,
+   "spawn_s": 90,
    "respawn_s": 120,
+   "sourced": true,
+   "hp": [
+    1500,
+    3600
+   ]
+  },
+  "krugs": {
+   "ru": "Краги",
+   "buff": null,
+   "units": [
+    {
+     "name": "Krug (большой)",
+     "gold": 45,
+     "hp": [
+      1300,
+      3050
+     ]
+    },
+    {
+     "name": "Mini Krug (малый)",
+     "gold": 22,
+     "hp": [
+      550,
+      1560
+     ]
+    }
+   ],
+   "gold": {
+    "total": 67,
+    "sourced": true,
+    "note": "большой + один малый, без прибавки за уровень"
+   },
+   "xp": {
+    "value": null,
+    "demo": true
+   },
+   "hp": [
+    1300,
+    3050
+   ],
+   "respawn_s": 110,
    "sourced": true
   }
  },
@@ -202,9 +317,9 @@
    "melee": {
     "ru": "ближний (воин)",
     "gold": {
-     "value": 20,
+     "value": 60,
      "demo": true,
-     "note": "ПЛЕЙСХОЛДЕР по ПК-LoL (~21); WR-число не подтверждено"
+     "note": "СТАРАЯ ЗАПИСЬ (4.2, май 2023) — золото за ближнего миньона: примерно 60; новее записей Riot нет"
     },
     "xp": {
      "value": null,
@@ -215,9 +330,9 @@
    "caster": {
     "ru": "дальний (маг/стрелок)",
     "gold": {
-     "value": 14,
+     "value": null,
      "demo": true,
-     "note": "ПЛЕЙСХОЛДЕР по ПК-LoL; WR не подтверждено"
+     "note": "официальной записи нет"
     },
     "xp": {
      "value": null,
@@ -228,9 +343,9 @@
    "siege": {
     "ru": "осадный (пушка/cannon)",
     "gold": {
-     "value": 60,
+     "value": 80,
      "demo": true,
-     "note": "ПЛЕЙСХОЛДЕР ~60, растёт со временем; WR не подтверждено"
+     "note": "СТАРАЯ ЗАПИСЬ (4.2, май 2023) — золото за пушку: примерно 80; новее записей Riot нет"
     },
     "xp": {
      "value": null,
@@ -241,9 +356,9 @@
    "super": {
     "ru": "супер-миньон",
     "gold": {
-     "value": 60,
+     "value": null,
      "demo": true,
-     "note": "ПЛЕЙСХОЛДЕР; появляется после падения ингибитора/каннона базы"
+     "note": "официальной записи нет"
     },
     "xp": {
      "value": null,
@@ -271,13 +386,13 @@
   }
  },
  "epicMonsters": {
-  "_notes": "Спаун/респаун объектов менялся по патчам — где источники расходятся, даю *_byPatch (older = 2020-2021, p6 = патч 6.0 2025-2026).",
+  "_notes": "spawn_s / respawn_s — текущие значения; *_official = патч последней записи Riot.",
   "elementalDragons": {
    "ru": "Стихийные драконы",
    "gold": {
-    "individual": 100,
-    "sourced": true,
-    "note": "≈100 золота убийце/локально"
+    "individual": 40,
+    "team": 40,
+    "sourced": true
    },
    "xp": {
     "value": null,
@@ -315,13 +430,17 @@
     "sourced": true
    },
    "spawn_s": 360,
-   "respawn_s": 300,
+   "respawn_s": 270,
    "spawn_verified": {
-    "patch": "7.2c",
-    "src": "владелец (полупро-игрок), сверка в игре 2026-08-23",
-    "quote": "гера и дрейк выходят одновременно",
-    "note": "в офиц. ноутах 7.0 спаун дракона не назван; 5:00 — цифра из старого описания Стихийного Рифта, устарела"
-   }
+    "patch": "6.2",
+    "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+    "quote": "Spawn time: 5:00 → 6:00",
+    "note": "совпало со сверкой владельца в игре 2026-08-23"
+   },
+   "hp": [
+    4900,
+    10900
+   ]
   },
   "elderDragon": {
    "ru": "Старший дракон",
@@ -336,17 +455,18 @@
    "spawn_verified": {
     "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/elemental-rift-overview/",
     "quote": "Elder Dragon will spawn in at the nineteen minute mark."
-   }
+   },
+   "respawn_s": 240,
+   "hp": [
+    19000,
+    20200
+   ]
   },
   "riftHerald": {
    "ru": "Предвестник Рифта (Герольд)",
-   "gold_byPatch": {
-    "older": 300,
-    "p6": 125,
-    "note": "300 (старый Game Haus) vs 125 локально (Fandom, актуальнее)"
-   },
    "gold": {
-    "individual": 125,
+    "individual": 40,
+    "team": 40,
     "sourced": true
    },
    "xp": {
@@ -360,7 +480,11 @@
     "patch": "7.0",
     "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
     "quote": "At 6 minutes into the match, a neutral epic monster, the Rift Herald, will spawn in the Baron pit."
-   }
+   },
+   "hp": [
+    7100,
+    11100
+   ]
   },
   "baronNashor": {
    "ru": "Барон Нашор",
@@ -381,37 +505,38 @@
    "buff": {
     "name": "Hand of Baron (Рука Барона)",
     "effect": "усиливает ближних миньонов, сокращает время возврата (recall), даёт команде +Сила атаки и +Сила умений на время",
-    "sourced": true
+    "sourced": true,
+    "duration_s": 120,
+    "durationFirst_s": 90
    },
    "sourced": true,
-   "spawn_s": 720,
+   "spawn_s": 660,
    "respawn_s": 210,
    "spawn_verified": {
-    "patch": "6.0",
-    "note": "12:00, респаун 3.5 мин"
-   }
+    "patch": "6.2",
+    "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+    "quote": "Spawn time: 12:00 → 11:00"
+   },
+   "hp": [
+    14000,
+    18500
+   ]
   }
  },
  "scaling": {
   "_notes": "Ядро ползунка «минута игры»: как золото и дез-таймер растут со временем.",
   "goldOverTime": {
    "buffCamps": {
-    "points": [
-     {
-      "atMinute": 0,
-      "gold": 140
-     },
-     {
-      "atMinute": 8,
-      "gold": 215
-     },
-     {
-      "atMinute": 10,
-      "gold": 220
-     }
-    ],
+    "perLevel": {
+     "base": 100,
+     "add": 3
+    },
+    "evolved": {
+     "base": 135,
+     "add": 4
+    },
     "sourced": true,
-    "note": "Синий/Красный бафф растут ступенями"
+    "note": "золото баффа растёт с уровнем монстра, не по минутам"
    },
    "siegeMinion": {
     "demo": true,
@@ -499,6 +624,11 @@
    "name": "Experience (champion) — Liquipedia Wild Rift",
    "url": "https://liquipedia.net/wildrift/Experience_(champion)",
    "used": "max level = 15, механика опыта (без точных чисел)"
+  },
+  {
+   "name": "Патч-ноты Riot 3.3, 3.5, 4.2, 6.2, 7.3, 7.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+   "used": "лагеря (золото, здоровье, возрождение), краги, краб, драконы, Герольд, Барон — сверка 2026-12-19"
   }
  ]
 }
