@@ -1,0 +1,15 @@
+// Боевой сайт pro-wildrift.com = статичная сборка нового сайта (ветка new-site, папка app/)
+// на Cloudflare Workers (раздача файлов, бесплатно). Выкладка: node deploy-site/deploy.mjs
+{
+  "name": "pro-wildrift-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // любой неизвестный адрес (старые ссылки из Google: /champions/aatrox/ и т.п.) → главная страница
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "pro-wildrift.com", "custom_domain": true },
+    { "pattern": "www.pro-wildrift.com", "custom_domain": true }
+  ]
+}
