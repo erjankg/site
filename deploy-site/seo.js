@@ -224,7 +224,7 @@ ${alts}
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0F1013">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>${CSS}</style></head><body>
-<header><a class="logo" href="/${lang}/">PRO-WILDRIFT</a><nav><a href="/${lang}/tier-list/">${t.tierList}</a><a href="/${lang}/champions/">${t.champions}</a><a href="/">${t.openApp.split(' ')[0]} ↗</a></nav><div class="langs">${langLinks}</div></header>
+<header><a class="logo" href="/${lang}/">PRO-WILDRIFT</a><nav><a href="/${lang}/tier-list/">${t.tierList}</a><a href="/${lang}/champions/">${t.champions}</a><a href="/?lang=${lang}">${t.openApp.split(' ')[0]} ↗</a></nav><div class="langs">${langLinks}</div></header>
 <main>${body}</main>
 <footer>${t.disclaimer}</footer></body></html>`;
 }
@@ -243,7 +243,7 @@ async function home(lang) {
   const t = T[lang]; const { names, ratings } = await base(); const d = dateOf(lang, ratings.date);
   const lanes = LANES.map((l) => `<h2>${esc(t.topByLane(t.lanes[l.key]))}</h2>${tierTable(lang, names, rowsOf(ratings, l.key), 5)}<p><a href="/${lang}/tier-list/${l.slug}/">${t.tierList}: ${t.lanes[l.key]} →</a></p>`).join('');
   return page(lang, { path: '/', title: t.homeTitle(names.patch || ''), desc: t.homeDesc(d), modified: ratings.date,
-    body: `<h1>${t.homeH1}</h1><p class="lead">${t.homeLead}</p><a class="cta" href="/#winrate">${t.openApp}</a>${lanes}<p class="muted">${t.source(d)}</p>` });
+    body: `<h1>${t.homeH1}</h1><p class="lead">${t.homeLead}</p><a class="cta" href="/?lang=${lang}#winrate">${t.openApp}</a>${lanes}<p class="muted">${t.source(d)}</p>` });
 }
 
 async function tierList(lang, laneSlug) {
@@ -254,11 +254,11 @@ async function tierList(lang, laneSlug) {
     const other = LANES.map((l) => `<a href="/${lang}/tier-list/${l.slug}/"${l === lane ? ' aria-current="page"' : ''}>${t.lanes[l.key]}</a>`).join(' · ');
     return page(lang, { path: `/tier-list/${laneSlug}/`, title: t.laneTitle(ln, p), desc: t.laneDesc(ln, d), modified: ratings.date,
       crumbs: [{ name: t.tierList, url: `/${lang}/tier-list/` }, { name: ln, url: `/${lang}/tier-list/${laneSlug}/` }],
-      body: `<h1>${esc(t.laneH1(ln, p))}</h1><p class="muted">${other}</p><p class="muted">${t.ranks.diamond_plus}</p>${tierTable(lang, names, rowsOf(ratings, lane.key), 100)}<a class="cta" href="/#winrate">${t.openApp}</a><p class="muted">${t.source(d)}</p>` });
+      body: `<h1>${esc(t.laneH1(ln, p))}</h1><p class="muted">${other}</p><p class="muted">${t.ranks.diamond_plus}</p>${tierTable(lang, names, rowsOf(ratings, lane.key), 100)}<a class="cta" href="/?lang=${lang}#winrate">${t.openApp}</a><p class="muted">${t.source(d)}</p>` });
   }
   const body = LANES.map((l) => `<h2 id="${l.slug}"><a href="/${lang}/tier-list/${l.slug}/">${t.lanes[l.key]}</a></h2>${tierTable(lang, names, rowsOf(ratings, l.key), 15)}`).join('');
   return page(lang, { path: '/tier-list/', title: t.tlTitle(p), desc: t.tlDesc(d), modified: ratings.date, crumbs: [{ name: t.tierList, url: `/${lang}/tier-list/` }],
-    body: `<h1>${esc(t.tlH1(p))}</h1><p class="lead">${t.ranks.diamond_plus} · ${t.source(d)}</p>${body}<a class="cta" href="/#winrate">${t.openApp}</a>` });
+    body: `<h1>${esc(t.tlH1(p))}</h1><p class="lead">${t.ranks.diamond_plus} · ${t.source(d)}</p>${body}<a class="cta" href="/?lang=${lang}#winrate">${t.openApp}</a>` });
 }
 
 async function championsList(lang) {
@@ -304,7 +304,7 @@ async function champion(lang, slug) {
 
   const hardNames = hard.slice(0, 3).map((m) => heroName(names, m.heroId, lang)).join(', ');
   const body = `<div class="hero"><img src="${esc(names.heroes[id]?.avatar || '')}" alt="${esc(name)}" width="72" height="72"><div><h1>${esc(t.heroH1(name))}</h1><p class="lead">${roles.map((r) => esc(t.lanes[r.role])).join(' · ')}${mainRk?.wr != null ? ` · ${t.wr} ${pct(lang, mainRk.wr)} (${t.ranks.diamond_plus})` : ''}</p></div></div>
-<a class="cta" href="/#hero-${id}">${t.openApp}</a>
+<a class="cta" href="/?lang=${lang}#hero-${id}">${t.openApp}</a>
 ${recHtml}
 ${hard.length ? `<div class="cols"><div><h2>${t.hard}</h2><div class="card"><p class="muted">${esc(t.vs(name))}</p>${muList(hard, 'bad')}</div></div><div><h2>${t.easy}</h2><div class="card"><p class="muted">${esc(t.vs(name))}</p>${muList(easy, 'good')}</div></div></div>` : ''}
 ${duos.length ? `<h2>${t.duos}</h2><div class="card"><p class="muted">${t.duosNote}</p>${muList(duos, 'good')}</div>` : ''}
