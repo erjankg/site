@@ -89,6 +89,20 @@ export function HeroPage({
         {rk?.tier && <TierBadge tier={rk.tier} />}
       </div>
 
+      {/* Сводка (компактно) — сразу под именем чемпа */}
+      {rk && !rk.notInRating && (
+        <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 sm:w-auto sm:justify-start sm:gap-8 sm:self-start sm:px-5">
+          <Stat label="WR" value={pct(rk.wr)} accent />
+          <Stat label="Пик" value={pct(rk.pr)} />
+          <Stat label="Бан" value={pct(rk.br)} />
+          {rk.wrRank != null && <Stat label="Место" value={`#${rk.wrRank}`} />}
+          {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
+        </div>
+      )}
+      {rk?.notInRating && (
+        <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">Вне рейтинга Tencent на этой линии: WR/PR не публикуются, матчапы и сборки ниже.</p>
+      )}
+
       {/* Линия + ранг — один ряд с прокруткой (без переноса на 2-ю строку) */}
       <div className="scroll-thin -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
         {roles.map((r) => (
@@ -119,20 +133,6 @@ export function HeroPage({
           </button>
         ))}
       </div>
-
-      {/* Сводка (компактно) */}
-      {rk && !rk.notInRating && (
-        <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 sm:w-auto sm:justify-start sm:gap-8 sm:self-start sm:px-5">
-          <Stat label="WR" value={pct(rk.wr)} accent />
-          <Stat label="Пик" value={pct(rk.pr)} />
-          <Stat label="Бан" value={pct(rk.br)} />
-          {rk.wrRank != null && <Stat label="Место" value={`#${rk.wrRank}`} />}
-          {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
-        </div>
-      )}
-      {rk?.notInRating && (
-        <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">Вне рейтинга Tencent на этой линии: WR/PR не публикуются, матчапы и сборки ниже.</p>
-      )}
 
       {/* Блок «Рекомендуемая сборка» временно скрыт (мешает) — вернём позже, флаг ниже. */}
       {SHOW_RECOMMENDED && rk?.recommended && map.data && (
