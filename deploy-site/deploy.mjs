@@ -44,7 +44,9 @@ try {
   const html = resolve(DIST, 'index.html');
   let h = readFileSync(html, 'utf8');
   const boot = `<script>try{[["wr-lab3","0"],["wr-lab-mine","hide"]].forEach(function(p){if(localStorage.getItem(p[0])===null)localStorage.setItem(p[0],p[1])})}catch(e){}</script>`;
-  h = h.replace('<head>', `<head>\n    ${boot}`);
+  // метка владения сайтом для Google Search Console (ресурс https://pro-wildrift.com/ подтверждён ею со старого сайта)
+  const verify = '<meta name="google-site-verification" content="TIUrZqRHsoStR6ASx-k6uKFFQsrSIJu7qYFuuSZ1z-g" />';
+  h = h.replace('<head>', `<head>\n    ${verify}\n    ${boot}`);
   h = h.replace(/<title>[^<]*<\/title>/, '<title>PRO-WILDRIFT — винрейты, матчапы и сборки Wild Rift</title>\n    <meta name="description" content="Винрейт, пик и бан чемпионов Wild Rift по линиям и рангам, матчапы, дуэты и рекомендуемые сборки — официальная статистика Tencent, обновляется каждый день." />');
   writeFileSync(html, h);
   writeFileSync(resolve(DIST, 'version.txt'), `new-site ${sha} · ${new Date().toISOString()}\n`);

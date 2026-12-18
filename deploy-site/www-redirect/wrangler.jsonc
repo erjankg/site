@@ -1,0 +1,7 @@
+// Отдельный крошечный воркер только для www: перенаправляет на основной адрес.
+{
+  "name": "pro-wildrift-www",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.pro-wildrift.com", "custom_domain": true }]
+}

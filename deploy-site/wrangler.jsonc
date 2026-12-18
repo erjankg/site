@@ -19,7 +19,6 @@
     ]
   },
   "routes": [
-    { "pattern": "pro-wildrift.com", "custom_domain": true },
-    { "pattern": "www.pro-wildrift.com", "custom_domain": true }
+    { "pattern": "pro-wildrift.com", "custom_domain": true }
   ]
 }

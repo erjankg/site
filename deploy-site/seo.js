@@ -221,7 +221,7 @@ function page(lang, { path, title, desc, body, crumbs = [], image, modified }) {
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}/en${path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PRO-WILDRIFT"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}/${lang}${path}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0F1013">
+<meta name="google-site-verification" content="TIUrZqRHsoStR6ASx-k6uKFFQsrSIJu7qYFuuSZ1z-g"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0F1013">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>${CSS}</style></head><body>
 <header><a class="logo" href="/${lang}/">PRO-WILDRIFT</a><nav><a href="/${lang}/tier-list/">${t.tierList}</a><a href="/${lang}/champions/">${t.champions}</a><a href="/?lang=${lang}">${t.openApp.split(' ')[0]} ↗</a></nav><div class="langs">${langLinks}</div></header>
