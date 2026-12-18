@@ -143,6 +143,10 @@ const D: Record<string, Entry> = {
   "wr.empty": { ru: "На этой линии в этом ранге нет данных.", en: "No data for this lane and rank.", es: "Sin datos para esta línea y rango.", tr: "Bu koridor ve rütbe için veri yok.", pt: "Sem dados para esta rota e elo." },
   "wr.source": { ru: "официальная стата Tencent (CN)", en: "official Tencent stats (CN)", es: "estadísticas oficiales de Tencent (CN)", tr: "resmi Tencent istatistikleri (CN)", pt: "estatísticas oficiais da Tencent (CN)" },
   "wr.dataFrom": { ru: "Данные от", en: "Data from", es: "Datos del", tr: "Veri tarihi", pt: "Dados de" },
+  "wr.movers": { ru: "Движения за сутки", en: "Movers (24h)", es: "Movimientos (24h)", tr: "Hareket (24s)", pt: "Movimentos (24h)" },
+  "wr.up": { ru: "Растут", en: "Climbing", es: "Suben", tr: "Yükselen", pt: "Subindo" },
+  "wr.down": { ru: "Падают", en: "Falling", es: "Bajan", tr: "Düşen", pt: "Caindo" },
+  "wr.noMovers": { ru: "Без заметных движений.", en: "No notable moves.", es: "Sin movimientos.", tr: "Belirgin hareket yok.", pt: "Sem movimentos." },
   // Страница чемпиона
   "hero.loading": { ru: "Загружаю чемпиона…", en: "Loading champion…", es: "Cargando campeón…", tr: "Şampiyon yükleniyor…", pt: "Carregando campeão…" },
   "hero.loadErr": { ru: "Не удалось загрузить чемпиона.", en: "Couldn’t load champion.", es: "No se pudo cargar el campeón.", tr: "Şampiyon yüklenemedi.", pt: "Falha ao carregar o campeão." },

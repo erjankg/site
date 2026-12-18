@@ -65,6 +65,15 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
     return { visible: vis, placeOf: place };
   }, [ratings.data, byId, lane, rank, q, sort, asc]);
 
+  // «Движения за сутки»: кто больше всего поднялся/опустился в рейтинге WR (wrTrend) на этой линии/ранге.
+  const movers = useMemo(() => {
+    if (!ratings.data) return { up: [] as RatingRow[], down: [] as RatingRow[] };
+    const base = ratings.data.rows.filter((x) => x.role === lane && x.rank === rank && x.wrTrend);
+    const up = base.filter((x) => x.wrTrend > 0).sort((a, b) => b.wrTrend - a.wrTrend).slice(0, 6);
+    const down = base.filter((x) => x.wrTrend < 0).sort((a, b) => a.wrTrend - b.wrTrend).slice(0, 6);
+    return { up, down };
+  }, [ratings.data, lane, rank]);
+
   const onSort = (k: SortKey) => {
     if (k === sort) setAsc((v) => !v);
     else {
@@ -78,7 +87,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_3rem_2.5rem_2.5rem] sm:grid-cols-[2rem_13rem_4rem_3.6rem_3.6rem_1fr]";
 
   return (
-    <section className="mx-auto flex w-full max-w-[900px] flex-col gap-3">
+    <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
       <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>
 
       {/* Линии — ряд сверху, как в приложении (чтобы имена не обрезались) */}
@@ -131,7 +140,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         </label>
       </div>
 
-      {/* Таблица */}
+      {/* ПК/планшет: список слева, панель «Движения за сутки» справа. Телефон — только список. */}
+      <div className="md:grid md:grid-cols-[minmax(0,520px)_240px] md:items-start md:justify-center md:gap-5 lg:grid-cols-[minmax(0,560px)_300px]">
       <div className="min-w-0">
         {ratings.loading || index.loading ? (
           <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
@@ -171,7 +181,62 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           </p>
         )}
       </div>
+
+        <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />
+      </div>
     </section>
+  );
+}
+
+function MoversPanel({
+  movers,
+  byId,
+  go,
+  lang,
+}: {
+  movers: { up: RatingRow[]; down: RatingRow[] };
+  byId: Record<string, IndexChampion>;
+  go: (r: string) => void;
+  lang: import("@/i18n").Lang;
+}) {
+  const row = (x: RatingRow) => {
+    const c = byId[x.heroId];
+    const nm = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || x.heroId;
+    return (
+      <button
+        key={x.heroId}
+        type="button"
+        onClick={() => go(`hero-${x.heroId}`)}
+        className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left hover:bg-txt/[0.06]"
+      >
+        <ChampAvatar id={c?.nameEN ?? ""} size={24} />
+        <span className="min-w-0 flex-1 truncate text-sm">{nm}</span>
+        <Trend t={x.wrTrend} />
+      </button>
+    );
+  };
+  return (
+    <aside className="surface hidden rounded-xl p-3 md:block">
+      <h2 className="mb-2 text-sm font-semibold">{t("wr.movers")}</h2>
+      {movers.up.length === 0 && movers.down.length === 0 ? (
+        <p className="py-4 text-center text-xs text-txt-3">{t("wr.noMovers")}</p>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {movers.up.length > 0 && (
+            <div>
+              <p className="caps mb-1 px-1.5 text-[10px] text-good">↑ {t("wr.up")}</p>
+              {movers.up.map(row)}
+            </div>
+          )}
+          {movers.down.length > 0 && (
+            <div>
+              <p className="caps mb-1 px-1.5 text-[10px] text-bad">↓ {t("wr.down")}</p>
+              {movers.down.map(row)}
+            </div>
+          )}
+        </div>
+      )}
+    </aside>
   );
 }
 
