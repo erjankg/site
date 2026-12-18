@@ -4,7 +4,7 @@ import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { championDetails } from "@/data/championDetails"; // min: g5
-import { LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/data/winrates"; // min: yr
+import { LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/live/tierRows";
 import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
 
 // min: ox

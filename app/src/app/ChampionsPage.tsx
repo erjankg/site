@@ -2,9 +2,9 @@
 // min: NS — плитка-портрет чемпа.
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
-import { CHAMPIONS } from "@/data/champions"; // min: ma
-import { getWinrateRows as statsForRank } from "@/data/winrates"; // min: po
-import { SNAPSHOT_DATE_LABEL as DATA_DATE } from "@/data/winrates"; // min: Dr
+import { useIndex } from "@/live/hooks";
+import { useLiveTierRows } from "@/live/tierRows";
+import { LANE_ROLE } from "@/live/resolve";
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { RoleFilter as RoleChips } from "@/tables/RoleFilter"; // min: Ac
@@ -32,17 +32,29 @@ export function ChampionsPage() {
     }
   };
 
+  // Список и роли — из живого index.json; ключ чемпа = nameEN (иконка и ссылка #champion-<nameEN>).
+  const index = useIndex();
+  const live = useLiveTierRows("diamond_plus");
+  const CHAMPIONS = useMemo(
+    () =>
+      (index.data?.champions ?? [])
+        .map((c) => ({ id: c.nameEN, ru: c.nameRU || c.nameEN, roles: c.roles.map((r) => LANE_ROLE[r]) as string[] }))
+        .sort((a, b) => a.ru.localeCompare(b.ru, "ru")),
+    [index.data],
+  );
+  const DATA_DATE = live.date;
+
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: CHAMPIONS.length };
     for (const ch of CHAMPIONS) for (const r of ch.roles) c[r] = (c[r] ?? 0) + 1;
     return c;
-  }, []);
+  }, [CHAMPIONS]);
 
   // Винрейт берём из строки с максимальным пикрейтом (по выбранной роли или по всем)
   const wr = useMemo(() => {
     const out: Record<string, number> = {};
     const bestPr: Record<string, number> = {};
-    for (const row of statsForRank("diamond_plus")) {
+    for (const row of live.rows) {
       if (role !== "all" && row.role !== role) continue;
       if (bestPr[row.id] == null || row.pr > bestPr[row.id]) {
         bestPr[row.id] = row.pr;
@@ -50,7 +62,7 @@ export function ChampionsPage() {
       }
     }
     return out;
-  }, [role]);
+  }, [role, live.rows]);
 
   const list = role === "all" ? CHAMPIONS : CHAMPIONS.filter((c) => c.roles.includes(role));
 
@@ -59,7 +71,7 @@ export function ChampionsPage() {
       <PageHeader
         title="Чемпионы"
         subtitle="Нажми на чемпа — сборка, руны и матчапы. Цифра в иконке — винрейт (Алмаз+)."
-        meta={`WR Алмаз+ · ${DATA_DATE}`}
+        meta={DATA_DATE ? `WR Алмаз+ · данные ${DATA_DATE}` : "WR Алмаз+"}
       />
       <div className="sticky top-[var(--sticky-top)] z-[6]">
         <div className="surface rounded-lg p-1 shadow-raised">
@@ -67,6 +79,11 @@ export function ChampionsPage() {
         </div>
       </div>
       <Card>
+        {(index.loading || index.error) && (
+          <p className={cn("mb-2 text-sm", index.error ? "text-bad" : "text-txt-3")}>
+            {index.error ? "Не удалось загрузить список чемпионов. Обнови страницу чуть позже." : "Загружаю чемпионов…"}
+          </p>
+        )}
         <div className="mb-2 hidden items-center justify-end gap-1 sm:flex" role="radiogroup" aria-label="Сколько в строке">
           <span className="mr-1 text-xs text-txt-3">В строке</span>
           {[0, 6, 7, 8, 10].map((n) => (

@@ -8,7 +8,9 @@ import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
 import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
 import { ROLES } from "@/data/roles"; // min: dt
-import { RANKS, getWinrateRows as getTierRows, LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/data/winrates";
+import { RANKS } from "@/live/resolve";
+import { useLiveTierRows, LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/live/tierRows";
+import type { TRank } from "@/live/types";
 import { rankOption } from "@/components/rankOption"; // min: Cr, gc, po, _s, yr
 import { TIERS } from "@/data/tiers"; // min: Ht, h5
 import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
@@ -17,9 +19,10 @@ import { BuildPreview } from "./BuildPreview"; // min: lx
 import { TierListRow } from "./TierListRow"; // min: dx
 
 export function MetaTierList({ view: e }: { view: string }) {
-  const [rank, setRank] = useState("diamond_plus");
+  const [rank, setRank] = useState<TRank>("diamond_plus");
   const [role, setRole] = useState("mid");
-  const rows = useMemo(() => getTierRows(rank).filter((c) => c.role === role), [rank, role]);
+  const live = useLiveTierRows(rank);
+  const rows = useMemo(() => live.rows.filter((c) => c.role === role), [live.rows, role]);
   const [selId, setSelId] = useState<string | null>(null);
   const d = rows.find((c) => c.id === selId) ?? null;
 
@@ -46,7 +49,7 @@ export function MetaTierList({ view: e }: { view: string }) {
             ariaLabel: c.label,
           }))}
         />
-        <Segmented fullWidth label="Ранг" value={rank} onChange={setRank} options={RANKS.map(rankOption)} />
+        <Segmented fullWidth label="Ранг" value={rank} onChange={(v) => setRank(v as TRank)} options={RANKS.map(rankOption)} />
       </div>
       <div className="sticky top-[var(--sticky-top)] z-[6]">
         <div className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">
@@ -75,6 +78,11 @@ export function MetaTierList({ view: e }: { view: string }) {
         </div>
       </div>
       <Card>
+        {(live.loading || live.error) && (
+          <p className={cn("mb-2 text-sm", live.error ? "text-bad" : "text-txt-3")}>
+            {live.error ? "Не удалось загрузить рейтинг. Обнови страницу чуть позже." : "Загружаю рейтинг…"}
+          </p>
+        )}
         <TierRows>
           {TIERS.map((c) => {
             const m = rows.filter((u) => u.tier === c).sort((u, h) => h.wr - u.wr);
@@ -125,6 +133,7 @@ export function MetaTierList({ view: e }: { view: string }) {
             );
           })}
         </TierRows>
+        {live.date && <p className="mt-3 text-xs text-txt-3">Данные Tencent от {live.date}. Серым — мало игр, цифры неточные.</p>}
       </Card>
     </>
   );

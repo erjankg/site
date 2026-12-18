@@ -7,8 +7,17 @@ import type { HeroFile, IndexFile, RatingsFile, TencentMap } from "./types";
 
 export const DATA_BASE: string = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/?$/, "/") ?? "";
 
-const json = async <T,>(path: string): Promise<T> => {
-  const res = await fetch(`${DATA_BASE}${path}`, { cache: "default" });
+// Патчи и счётчик (patches.json, patches/<версия>/…, wr-calc.mjs).
+// На боевом всё лежит под одним /data/ → тот же адрес. В превью это ДРУГАЯ ветка CDN:
+// …@data-hero-tech/ → …@data-patches/. Можно задать явно через VITE_PATCH_BASE.
+export const PATCH_BASE: string = (() => {
+  const explicit = (import.meta.env.VITE_PATCH_BASE as string | undefined)?.replace(/\/?$/, "/");
+  if (explicit) return explicit;
+  return DATA_BASE.includes("@data-hero-tech/") ? DATA_BASE.replace("@data-hero-tech/", "@data-patches/") : DATA_BASE;
+})();
+
+const json = async <T,>(path: string, base: string = DATA_BASE): Promise<T> => {
+  const res = await fetch(`${base}${path}`, { cache: "default" });
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
   return (await res.json()) as T;
 };
@@ -29,4 +38,15 @@ export const loadHero = (heroId: string) => {
     heroP.set(heroId, p);
   }
   return p;
+};
+
+// Патчи: общий список и файлы версии (по одному разу).
+const patchP = new Map<string, Promise<unknown>>();
+export const loadPatchFile = <T,>(path: string): Promise<T> => {
+  let p = patchP.get(path);
+  if (!p) {
+    p = json<T>(path, PATCH_BASE);
+    patchP.set(path, p);
+  }
+  return p as Promise<T>;
 };

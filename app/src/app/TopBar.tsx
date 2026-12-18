@@ -4,7 +4,7 @@ import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { CHAMPIONS } from "@/data/champions"; // min: ma
 import { items as ITEMS } from "@/data/catalog"; // min: va
 import { runes as RUNES } from "@/data/catalog"; // min: on
-import { SNAPSHOT_DATE_LABEL as DATA_DATE } from "@/data/winrates"; // min: Dr
+import { useDataDateLabel } from "@/live/tierRows";
 import { SearchField as SearchInput } from "@/components/SearchField"; // min: Jt
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { GameIcon } from "@/components/GameIcon"; // min: be
@@ -91,6 +91,7 @@ export function SearchHits({
 }
 
 export function TopBar({ go }: { go: (route: string) => void }) {
+  const DATA_DATE = useDataDateLabel() || "—";
   const { query, setQuery, inputRef, hits } = useSiteSearch();
   return (
     <div data-topbar="" className="sticky top-0 z-20 hidden px-4 pb-2 pt-3 sm:block sm:pl-3 sm:pr-6 short:static short:block">

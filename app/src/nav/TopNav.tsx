@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, CircleUser } from "lucide-react";
 import { cn } from "@/lib/utils"; // min: E
-import { SNAPSHOT_DATE_LABEL as DATA_DATE } from "@/data/winrates"; // min: Dr
+import { useDataDateLabel } from "@/live/tierRows";
 import { SearchField as SearchInput } from "@/components/SearchField"; // min: Jt
 import { SearchHits, useSiteSearch } from "@/app/TopBar";
 import { MineBadge } from "@/app/lab";
@@ -26,6 +26,7 @@ const TWO_TOOLS = SECTIONS.filter((s) => s.group === "tools");
 const TWO_MORE = [byKey("patch"), byKey("tournaments"), byKey("users"), { key: "profile", label: "Профиль", icon: CircleUser }];
 
 export function TopNav({ active, go, two }: { active: string; go: (r: string) => void; two: boolean }) {
+  const DATA_DATE = useDataDateLabel() || "—";
   const { query, setQuery, inputRef, hits } = useSiteSearch();
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
