@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, Eye, EyeOff, GripVertical, PencilRuler, Redo2, RotateCcw, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useEditMode, toggleEditMode } from "@/app/editMode";
+import { useEditMode, toggleEditMode, EDIT_ALLOWED } from "@/app/editMode";
 
 export interface FBlock {
   id: string;
@@ -256,7 +256,7 @@ export function FreeLayout({ pageKey, blocks }: { pageKey: string; blocks: FBloc
 
   // Плавучая панель — одна, перетаскиваемая, всегда на экране.
   const rnd = "press grid size-9 place-items-center rounded-full text-txt-2 disabled:opacity-40 hover:bg-txt/10";
-  const toolbar = createPortal(
+  const toolbar = !EDIT_ALLOWED ? null : createPortal(
     <div className="fixed z-[95] flex items-center gap-0.5 rounded-full bg-surface-2 p-1 shadow-pop" style={{ left: tbPos.x, top: tbPos.y }}>
       <span
         onPointerDown={(e) => {

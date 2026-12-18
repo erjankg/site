@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowUp, Check, Copy, Eye, EyeOff, GripVertical, Minus, Plus, PencilRuler, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EDIT_ALLOWED } from "@/app/editMode";
 
 export interface LBlock {
   id: string;
@@ -140,7 +141,7 @@ export function LayoutEditor({ pageKey, blocks }: { pageKey: string; blocks: LBl
       )}
 
       {/* Плавающая панель редактора */}
-      {createPortal(
+      {EDIT_ALLOWED && createPortal(
         <div className="fixed bottom-4 right-4 z-[90] flex items-center gap-1.5">
           {edit && (
             <>
