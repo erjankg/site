@@ -58,7 +58,7 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
   const editOn = useEditMode();
   const [boxes, setBoxes] = useState<Boxes>(() => load(storeKey, blocks));
   const [copied, setCopied] = useState(false);
-  const [wide, setWide] = useState(true);
+  const [cw, setCw] = useState(1200); // ширина холста — чтобы подрезать блоки под экран
   const [customized, setCustomized] = useState(() => {
     try {
       return localStorage.getItem(storeKey) != null;
@@ -66,17 +66,18 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
       return false;
     }
   });
-  const edit = editOn && wide;
+  const edit = editOn; // редактор доступен на любой ширине
   const canvasRef = useRef<HTMLDivElement>(null);
   const drag = useRef<null | { id: string; mode: "move" | "resize"; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number }>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 680px)");
-    const on = () => setWide(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
+    const el = canvasRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setCw(el.clientWidth || 1200));
+    ro.observe(el);
+    setCw(el.clientWidth || 1200);
+    return () => ro.disconnect();
+  }, [edit, customized]);
 
   useEffect(() => {
     if (!customized) return; // дефолт не сохраняем, чтобы не включать свободный режим без нужды
@@ -133,22 +134,13 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
     } catch {}
   };
 
-  // высота холста
-  const canvasH = Math.max(560, ...visible.map((b) => (boxes[b.id]?.y ?? 0) + (boxes[b.id]?.h ?? 0) + 16));
-
-  // Узкий экран (телефон/планшет) — обычная раскладка (свободный режим только на ПК).
-  if (!wide) {
-    if (normal) return <>{normal}</>;
-    return (
-      <div className="flex flex-col gap-3">
-        {visible.map((b) => (
-          <div key={b.id} className="min-w-0">
-            {b.node}
-          </div>
-        ))}
-      </div>
-    );
-  }
+  // позиция/размер блока, подрезанные под ширину холста (чтоб не вылезало за экран)
+  const clamp = (bx: Box) => {
+    const w = Math.min(bx.w, cw);
+    const x = Math.max(0, Math.min(bx.x, cw - w));
+    return { x, y: bx.y, w, h: bx.h };
+  };
+  const canvasH = Math.max(480, ...visible.map((b) => clamp(boxes[b.id]).y + clamp(boxes[b.id]).h + 16));
 
   // Пока не редактируем и ничего не двигали — показываем обычную (аккуратную) раскладку.
   if (!edit && !customized && normal) return <>{normal}</>;
@@ -170,7 +162,7 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
       )}
       <div ref={canvasRef} className="relative w-full" style={{ height: canvasH }}>
         {visible.map((b) => {
-          const bx = boxes[b.id];
+          const bx = clamp(boxes[b.id]);
           return (
             <div
               key={b.id}
