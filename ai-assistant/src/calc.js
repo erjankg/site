@@ -47,6 +47,8 @@ export function calcBlock(q, docs, it) {
     const c = compare({ ...base, items: [] }, { ...base, items: gear });
     out.withItems = { items: items.map((d) => d.ru), meaning: 'без предметов → с предметами', stats: statLines(c, true), abilities: spellLines(c, names, true), notModeled: c.notModeled.length ? `пассивки не посчитаны: ${c.notModeled.join(', ')}` : undefined };
     const old = items.filter((d) => d.prev?.calc);
+    const same = items.filter((d) => d.prev?.same);
+    if (same.length && (it.history || it.patch)) out.itemsUnchanged = `числа предмета не менялись со слепка ${same[0].prev.patch}: ${same.map((d) => d.ru).join(', ')}`;
     if (old.length && (it.history || it.patch)) {
       const c2 = compare({ ...base, items: items.map((d) => d.prev?.calc || d.calc) }, { ...base, items: gear });
       out.itemBeforeAfter = { meaning: `те же предметы: слепок ${old[0].prev.patch} → ${old[0].now.patch}`, stats: statLines(c2, true), abilities: spellLines(c2, names, true) };
@@ -59,9 +61,10 @@ export function calcBlock(q, docs, it) {
     if (me.prev?.calc) {
       const c = compare({ ...base, champ: me.prev.calc, items: gear }, { ...base, items: gear });
       out.championBeforeAfter = { meaning: `слепок ${me.prev.patch} → ${me.now.patch}`, stats: statLines(c, true), abilities: spellLines(c, names, true) };
-    } else out.championBeforeAfter = 'посчитать «до/после патча» нельзя: слепок чемпионов пока один. Отдельные изменения «было → стало» — в statHistory и hotfixesNewerThanSnapshot';
+    } else if (me.prev?.same) out.championBeforeAfter = `в посчитанных числах изменений нет: слепки ${me.prev.patch} и ${me.now.patch} совпадают${me.hotfixes ? '; правки, которых в числах нет, — в warnings' : ''}`;
+    else out.championBeforeAfter = 'прошлых чисел этого чемпиона в базе нет; отдельные изменения «было → стало» — в statHistory';
   }
-  const hot = [me, ...items, foe].filter((d) => d?.hotfixes).map((d) => `${d.ru}: ${d.hotfixes.map((h) => `${h.part} ${h.stat} ${h.from} → ${h.to} (${h.patch})`).join('; ')}`);
-  if (hot.length) out.warnings = `посчитано по слепку, эти хотфиксы ещё НЕ учтены: ${hot.join(' | ')}`;
+  const hot = [me, ...items, foe].filter((d) => d?.hotfixes).map((d) => `${d.ru}: ${d.hotfixes.map((h) => `${h.part ? h.part + ': ' : ''}${h.text || `${h.stat} ${h.from} → ${h.to}`} (${h.patch})`).join('; ')}`);
+  if (hot.length) out.warnings = `эти официальные правки в расчёт НЕ вошли: ${hot.join(' | ')}`;
   return out;
 }
