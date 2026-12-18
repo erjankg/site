@@ -98,6 +98,9 @@ for (let i = 1; i < index.list.length; i++) {
 }
 writeIfChanged(join(REPO, 'patches.json'), index);
 
+// Счётчик — рядом с данными, чтобы формат данных и формулы всегда совпадали (/data/wr-calc.mjs).
+copyFileSync(join(HERE, 'wr-calc.mjs'), join(REPO, 'wr-calc.mjs'));
+
 writeFileSync(join(REPO, 'README.md'), `# Wild Rift — слепки патчей (pro-wildrift.com)
 
 Ветка обновляется роботом каждый день. История не стирается: каждый патч — своя папка.
@@ -105,6 +108,7 @@ writeFileSync(join(REPO, 'README.md'), `# Wild Rift — слепки патче�
 
 - \`patches.json\` — список патчей, текущий патч, сводка изменений.
 - \`patches/<версия>/\` — champions / items / runes / changes / hotfixes / ratings.
+- \`wr-calc.mjs\` — счётчик: статы по уровням, цифры умений, сравнение «до/после».
 
 Патчи: ${index.list.map((e) => e.patch + (e.backfill ? ' (архив, ' + e.groups.join('+') + ')' : '')).join(', ')}.
 `);

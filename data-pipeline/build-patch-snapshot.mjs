@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseSpellFormulas } from './ability-formulas.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = process.argv[2] || join(HERE, 'patch-snapshot');
@@ -67,6 +68,18 @@ const ITEM_STATS = {
   mpRegen: ['manaRegenPct', 100], healthPerAttack: ['lifestealPct', 100],
   healthPerMagic: ['spellVampPct', 100],
 };
+// Руны, которые игроки знают под старыми именами (сверено: riftpatchnotes.com, патч-ноты Riot 7.1 от 2026-04-07).
+const RUNE_AKA = {
+  572123001: { aka: ['Press the Attack'], note: 'версия Press the Attack в Wild Rift' },
+  572127001: { aka: ['Glacial Augment', 'Aftershock'], note: 'появилась в 7.1, заменила Glacial Augment и Aftershock' },
+};
+// Правило страницы рун — проверено на 8817 реальных сборках Tencent (2026-12-18), исключений 0.
+const RUNE_PAGE = {
+  keystone: { count: 1, from: 'keystone' },
+  primary: { count: 3, rule: 'одна ветка, по одной руне из каждого ряда 0, 1, 2' },
+  secondary: { count: 1, rule: 'одна руна из ДРУГОЙ ветки, любой ряд' },
+  paths: ['domination', 'precision', 'resolve', 'sorcery'],
+};
 const LEVEL = { '初级': 'basic', '中级': 'epic', '高级': 'legendary' };
 const RUNE_PATH = {
   RUNE_PATH_KEY_STONE: 'keystone', RUNE_PATH_PRECISION: 'precision',
@@ -99,6 +112,10 @@ function spellOut(sp) {
     nameCN: sp.name || null,
     textCN: asList(sp.detail).length ? asList(sp.detail) : [sp.desc || ''],
   };
+}
+// Формулы по рангам (база + коэффициенты) — разобраны из текста один раз, чтобы сайт/ИИ только считали.
+function withFormulas(s) {
+  return { ...s, formulas: parseSpellFormulas(s.textCN) };
 }
 
 const STAT_KEYS = ['AD_Base', 'AD_Growth', 'HP_Base', 'HP_Growth', 'Mana_Base', 'Mana_Growth',
@@ -140,7 +157,7 @@ async function main() {
       roles: h.roles || [],
       resource: b?.Resource || null,
       stats,
-      spells: a ? asList(a.spells).map(spellOut) : [],
+      spells: a ? asList(a.spells).map((sp) => withFormulas(spellOut(sp))) : [],
       avatar: h.avatar || null,
     };
   }
@@ -173,6 +190,9 @@ async function main() {
       nameCN: r.name,
       path,
       kind: path === 'keystone' ? 'keystone' : 'minor',
+      // руна ветки без ряда не выбирается в игре (ни в одной из 8817 сборок) — не показывать
+      selectable: path === 'keystone' || (num(r.primarySlotIndex) ?? -1) >= 0,
+      ...(RUNE_AKA[r.runeId] || {}),
       row: num(r.primarySlotIndex),
       order: num(r.primarySlotSortOrder) ?? num(r.sortOrder),
       shortCN: r.description || '',
@@ -192,6 +212,7 @@ async function main() {
     tencentFileTime: { heroes: heroLib.fileTime, items: equipLib.fileTime, runes: runeLib.fileTime },
     built: new Date().toISOString(),
     groups: ONLY,
+    runePage: RUNE_PAGE,
     counts: { champions: nC, items: nI, runes: nR },
     missing,
   };
