@@ -5,5 +5,6 @@
 
 - `patches.json` — список патчей, текущий патч, сводка изменений.
 - `patches/<версия>/` — champions / items / runes / changes / hotfixes / ratings.
+- `wr-calc.mjs` — счётчик: статы по уровням, цифры умений, сравнение «до/после».
 
 Патчи: 7.0 (архив, items), 7.3.
