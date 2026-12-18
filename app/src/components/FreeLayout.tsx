@@ -10,6 +10,8 @@ export interface FBlock {
   id: string;
   title: string;
   node: React.ReactNode;
+  w?: number; // стартовая ширина в свободном режиме
+  h?: number; // стартовая высота
 }
 interface Box {
   x: number;
@@ -26,9 +28,15 @@ const SNAP = 8;
 const snap = (n: number) => Math.round(n / SNAP) * SNAP;
 
 function defaults(blocks: FBlock[]): Boxes {
-  // по умолчанию — в ряд, каждый ~380 шириной, высота 520
+  // по умолчанию — аккуратный столбец сверху вниз (с высотами блоков), дальше двигаешь свободно.
   const b: Boxes = {};
-  blocks.forEach((bl, i) => (b[bl.id] = { x: i * 472, y: 0, w: 460, h: 540 }));
+  let y = 0;
+  for (const bl of blocks) {
+    const w = bl.w ?? 720;
+    const h = bl.h ?? 360;
+    b[bl.id] = { x: 0, y, w, h };
+    y += h + 12;
+  }
   return b;
 }
 function load(key: string, blocks: FBlock[]): Boxes {

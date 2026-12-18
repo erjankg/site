@@ -91,59 +91,59 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
       <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>
 
-      {/* Линии — ряд сверху, как в приложении (чтобы имена не обрезались) */}
-      <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
-        {LANES.map((l) => (
-          <button
-            key={l.key}
-            type="button"
-            onClick={() => setLane(l.key)}
-            aria-pressed={lane === l.key}
-            className={cn(
-              "press flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-              lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-            )}
-          >
-            <RoleIcon role={l.role} className="size-4" />
-            {t("role." + l.role)}
-          </button>
-        ))}
-      </div>
-
-      {/* Ранг + поиск */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="scroll-thin -mx-1 flex min-w-0 gap-1.5 overflow-x-auto px-1 pb-1">
-          {RANKS.map((r) => (
-            <button
-              key={r.key}
-              type="button"
-              onClick={() => setRank(r.key)}
-              className={cn(
-                "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-                rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-              )}
-            >
-              <span className="flex items-center gap-1">
-                <RankIcon rank={r.key as RankKey} size={14} />
-                {t("rank." + RANK_TKEY[r.key])}
-              </span>
-            </button>
-          ))}
-        </div>
-        <label className="glass-ctl flex h-9 shrink-0 items-center gap-2 rounded-md px-2.5 sm:ml-auto sm:w-52">
-          <Search className="size-4 shrink-0 text-txt-3" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t("common.search")}
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3"
-          />
-        </label>
-      </div>
-
-      {/* ПК/планшет: список слева, панель «Движения за сутки» справа. Телефон — только список.
-          Глобальная кнопка «Раскладка» делает блоки свободными. По умолчанию — аккуратная сетка. */}
+      {/* Весь контент — блоки для редактора раскладки: линии, ранги+поиск, таблица, движения.
+          Включи «Раскладку» — двигай/меняй размер/скрывай любой. По умолчанию — обычный вид. */}
       {(() => {
+        const lanesNode = (
+          <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+            {LANES.map((l) => (
+              <button
+                key={l.key}
+                type="button"
+                onClick={() => setLane(l.key)}
+                aria-pressed={lane === l.key}
+                className={cn(
+                  "press flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                  lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+                )}
+              >
+                <RoleIcon role={l.role} className="size-4" />
+                {t("role." + l.role)}
+              </button>
+            ))}
+          </div>
+        );
+        const ranksNode = (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="scroll-thin -mx-1 flex min-w-0 gap-1.5 overflow-x-auto px-1 pb-1">
+              {RANKS.map((r) => (
+                <button
+                  key={r.key}
+                  type="button"
+                  onClick={() => setRank(r.key)}
+                  className={cn(
+                    "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                    rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+                  )}
+                >
+                  <span className="flex items-center gap-1">
+                    <RankIcon rank={r.key as RankKey} size={14} />
+                    {t("rank." + RANK_TKEY[r.key])}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <label className="glass-ctl flex h-9 shrink-0 items-center gap-2 rounded-md px-2.5 sm:ml-auto sm:w-52">
+              <Search className="size-4 shrink-0 text-txt-3" />
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={t("common.search")}
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3"
+              />
+            </label>
+          </div>
+        );
         const listNode = (
           <div className="min-w-0">
             {ratings.loading || index.loading ? (
@@ -187,13 +187,19 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           <FreeLayout
             pageKey="winrate"
             blocks={[
-              { id: "list", title: "Таблица", node: listNode },
-              { id: "movers", title: "Движения за сутки", node: moversNode },
+              { id: "lanes", title: "Линии", node: lanesNode, w: 560, h: 56 },
+              { id: "ranks", title: "Ранги + поиск", node: ranksNode, w: 560, h: 64 },
+              { id: "list", title: "Таблица", node: listNode, w: 560, h: 560 },
+              { id: "movers", title: "Движения за сутки", node: moversNode, w: 300, h: 420 },
             ]}
             normal={
-              <div className="md:grid md:grid-cols-[minmax(0,520px)_240px] md:items-start md:justify-center md:gap-5 lg:grid-cols-[minmax(0,560px)_300px]">
-                {listNode}
-                {moversNode}
+              <div className="flex flex-col gap-3">
+                {lanesNode}
+                {ranksNode}
+                <div className="md:grid md:grid-cols-[minmax(0,520px)_240px] md:items-start md:justify-center md:gap-5 lg:grid-cols-[minmax(0,560px)_300px]">
+                  {listNode}
+                  {moversNode}
+                </div>
               </div>
             }
           />
