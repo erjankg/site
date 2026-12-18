@@ -156,13 +156,12 @@ export function HeroPage({
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
-      {/* Свободная раскладка: «✎ Раскладка» внизу справа — таскай блоки и тяни за угол (ПК). */}
-      {map.data && (
-        <FreeLayout
-          pageKey="hero"
-          blocks={[
-            { id: "matchups", title: t("tab.matchups"), node: <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} /> },
-            { id: "partners", title: t("tab.partners"), node: <TabBody tab="partners" rk={rk} hero={d} map={map.data} go={go} src={src} /> },
+      {/* Свободная раскладка: глобальная кнопка «Раскладка» внизу справа. По умолчанию — аккуратная сетка. */}
+      {map.data &&
+        (() => {
+          const heroBlocks = [
+            { id: "matchups", title: t("tab.matchups"), node: <TabBody tab="matchups" rk={rk} hero={d} map={map.data!} go={go} src={src} /> },
+            { id: "partners", title: t("tab.partners"), node: <TabBody tab="partners" rk={rk} hero={d} map={map.data!} go={go} src={src} /> },
             {
               id: "items",
               title: t("tab.items"),
@@ -183,13 +182,27 @@ export function HeroPage({
                       </button>
                     ))}
                   </div>
-                  <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
+                  <TabBody tab={tab} rk={rk} hero={d} map={map.data!} go={go} src={src} />
                 </div>
               ),
             },
-          ]}
-        />
-      )}
+          ];
+          return (
+            <FreeLayout
+              pageKey="hero"
+              blocks={heroBlocks}
+              normal={
+                <div className="grid gap-3 md:grid-cols-2 md:items-start lg:grid-cols-3">
+                  {heroBlocks.map((b) => (
+                    <div key={b.id} className="min-w-0">
+                      {b.node}
+                    </div>
+                  ))}
+                </div>
+              }
+            />
+          );
+        })()}
     </div>
   );
 }

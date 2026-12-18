@@ -7,6 +7,7 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
 import { TierBadge } from "@/components/TierBadge";
+import { FreeLayout } from "@/components/FreeLayout";
 import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
 import { LANES, RANKS, LANE_ROLE } from "./resolve";
@@ -140,50 +141,64 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         </label>
       </div>
 
-      {/* ПК/планшет: список слева, панель «Движения за сутки» справа. Телефон — только список. */}
-      <div className="md:grid md:grid-cols-[minmax(0,520px)_240px] md:items-start md:justify-center md:gap-5 lg:grid-cols-[minmax(0,560px)_300px]">
-      <div className="min-w-0">
-        {ratings.loading || index.loading ? (
-          <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
-        ) : ratings.error ? (
-          <p className="py-10 text-center text-sm text-bad">{t("common.loadErr")}: {ratings.error}</p>
-        ) : (
-          <div className="surface overflow-hidden rounded-xl">
-            {/* Шапка колонок */}
-            <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:text-xs", COLS)}>
-              <span className="text-center">#</span>
-              <span>{t("col.champion")}</span>
-              {(["wr", "pr", "br"] as SortKey[]).map((k) => (
-                <button key={k} type="button" onClick={() => onSort(k)} className="flex items-center justify-end gap-0.5 uppercase">
-                  {k}
-                  {sort === k && (asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
-                </button>
-              ))}
-            </div>
-
-            {visible.length === 0 ? (
-              <p className="py-10 text-center text-sm text-txt-3">
-                {q.trim() ? t("common.notfound") : t("wr.empty")}
+      {/* ПК/планшет: список слева, панель «Движения за сутки» справа. Телефон — только список.
+          Глобальная кнопка «Раскладка» делает блоки свободными. По умолчанию — аккуратная сетка. */}
+      {(() => {
+        const listNode = (
+          <div className="min-w-0">
+            {ratings.loading || index.loading ? (
+              <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
+            ) : ratings.error ? (
+              <p className="py-10 text-center text-sm text-bad">
+                {t("common.loadErr")}: {ratings.error}
               </p>
             ) : (
-              <ol>
-                {visible.map((x) => (
-                  <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} go={go} lang={lang} />
-                ))}
-              </ol>
+              <div className="surface overflow-hidden rounded-xl">
+                <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:text-xs", COLS)}>
+                  <span className="text-center">#</span>
+                  <span>{t("col.champion")}</span>
+                  {(["wr", "pr", "br"] as SortKey[]).map((k) => (
+                    <button key={k} type="button" onClick={() => onSort(k)} className="flex items-center justify-end gap-0.5 uppercase">
+                      {k}
+                      {sort === k && (asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
+                    </button>
+                  ))}
+                </div>
+                {visible.length === 0 ? (
+                  <p className="py-10 text-center text-sm text-txt-3">{q.trim() ? t("common.notfound") : t("wr.empty")}</p>
+                ) : (
+                  <ol>
+                    {visible.map((x) => (
+                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} go={go} lang={lang} />
+                    ))}
+                  </ol>
+                )}
+              </div>
+            )}
+            {ratings.data && (
+              <p className="mt-2 px-1 text-[11px] text-txt-3">
+                {t("wr.dataFrom")} {fmtDateISO(ratings.data.date, lang)} · {t("role." + LANE_ROLE[lane])} · {t("wr.source")}
+              </p>
             )}
           </div>
-        )}
-
-        {ratings.data && (
-          <p className="mt-2 px-1 text-[11px] text-txt-3">
-            {t("wr.dataFrom")} {fmtDateISO(ratings.data.date, lang)} · {t("role." + LANE_ROLE[lane])} · {t("wr.source")}
-          </p>
-        )}
-      </div>
-
-        <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />
-      </div>
+        );
+        const moversNode = <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />;
+        return (
+          <FreeLayout
+            pageKey="winrate"
+            blocks={[
+              { id: "list", title: "Таблица", node: listNode },
+              { id: "movers", title: "Движения за сутки", node: moversNode },
+            ]}
+            normal={
+              <div className="md:grid md:grid-cols-[minmax(0,520px)_240px] md:items-start md:justify-center md:gap-5 lg:grid-cols-[minmax(0,560px)_300px]">
+                {listNode}
+                {moversNode}
+              </div>
+            }
+          />
+        );
+      })()}
     </section>
   );
 }
