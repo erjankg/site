@@ -68,6 +68,9 @@ export { MineBadge };
 
 export function DesignStrip({ lab }: { lab: Lab }) {
   const collapsed = lab.min === "1";
+  // Выбранные настройки прячем (место не жрут). Можно вернуть кнопкой «изменить выбранные».
+  const [showDecided, setShowDecided] = useState(false);
+  const decidedCount = ["nav", "width", "zoom"].filter((k) => lab.decided.includes(k)).length;
   const ref = useRef<HTMLDivElement>(null);
   // высота полосы нужна, чтобы липкий рельс помещался в экран, пока полоса не уехала вверх
   useEffect(() => {
@@ -85,6 +88,7 @@ export function DesignStrip({ lab }: { lab: Lab }) {
   const row = (title: string, n: number | null, node: React.ReactNode, key?: string) => {
     const pending = key ? !lab.decided.includes(key) : false;
     const done = key ? !pending : false;
+    if (done && !showDecided) return null; // выбранное скрыто, пока не нажали «изменить выбранные»
     return (
       <div className="wr-choose flex items-center gap-2" data-pending={pending ? "" : undefined}>
         <span className="flex items-center gap-1.5 whitespace-nowrap text-xs text-txt-3">
@@ -117,6 +121,15 @@ export function DesignStrip({ lab }: { lab: Lab }) {
         <span className="wr-choose-legend">
           {left ? <><span className="wr-choose-pill">ВЫБЕРИ</span> осталось выбрать: {left}</> : <span className="wr-chosen-pill">✓ всё выбрано</span>}
         </span>
+        {!collapsed && decidedCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowDecided((v) => !v)}
+            className="glass-ctl press rounded-md px-2 py-0.5 text-xs text-txt-2"
+          >
+            {showDecided ? "скрыть выбранные" : `изменить выбранные (${decidedCount})`}
+          </button>
+        )}
         {!collapsed && (
           <>
             {row(

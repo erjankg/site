@@ -23,10 +23,6 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "boots", label: "Ботинки" },
   { key: "runes", label: "Руны" },
 ];
-const LEFT_TABS: { key: Tab; label: string }[] = [
-  { key: "matchups", label: "Матчапы" },
-  { key: "partners", label: "Дуэты" },
-];
 
 export function HeroPage({
   id,
@@ -49,7 +45,6 @@ export function HeroPage({
   const [laneSel, setLaneSel] = useState<TRole | null>(null);
   const [rank, setRank] = useState<TRank>("diamond_plus");
   const [tab, setTab] = useState<Tab>("core");
-  const [leftTab, setLeftTab] = useState<Tab>("matchups");
   const lane = laneSel ?? defLane;
   const roleObj = roles.find((r) => r.role === lane);
   const rankKeys = roleObj ? (Object.keys(roleObj.ranks) as TRank[]) : [];
@@ -143,30 +138,15 @@ export function HeroPage({
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
-      {/* ПК: слева таблица Матчапы, справа остальное (предметы/ботинки/руны/дуэты). Телефон: друг под другом. */}
+      {/* Матчапы и Дуэты — два отдельных блока рядом на ПК, друг под другом на телефоне. */}
       {map.data && (
-        <div className="grid gap-3 md:grid-cols-2 md:items-start">
-          {/* Левая колонка — тумблер Матчапы/Дуэты */}
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
-              {LEFT_TABS.map((t) => (
-                <button
-                  key={t.key}
-                  type="button"
-                  onClick={() => setLeftTab(t.key)}
-                  className={cn(
-                    "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-                    leftTab === t.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
-                  )}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-            <TabBody tab={leftTab} rk={rk} hero={d} map={map.data} go={go} src={src} />
+        <>
+          <div className="grid gap-3 md:grid-cols-2 md:items-start">
+            <TabBody tab="matchups" rk={rk} hero={d} map={map.data} go={go} src={src} />
+            <TabBody tab="partners" rk={rk} hero={d} map={map.data} go={go} src={src} />
           </div>
 
-          {/* Правая колонка — вкладки остального */}
+          {/* Остальное — предметы/ботинки/руны, вкладки на всю ширину */}
           <div className="flex min-w-0 flex-col gap-3">
             <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
               {TABS.map((t) => (
@@ -186,7 +166,7 @@ export function HeroPage({
 
             <TabBody tab={tab} rk={rk} hero={d} map={map.data} go={go} src={src} />
           </div>
-        </div>
+        </>
       )}
     </div>
   );

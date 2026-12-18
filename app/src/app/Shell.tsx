@@ -30,7 +30,6 @@ import { RailLabeled } from "@/nav/RailLabeled";
 import { TopNav } from "@/nav/TopNav";
 import { BackgroundArt } from "./BackgroundArt";
 import { DesignStrip, useLab } from "./lab";
-import { TopBar } from "./TopBar";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
 import { useRailMode } from "./useRailMode";
@@ -124,7 +123,6 @@ export function Shell() {
         )}
         <div className="min-w-0 flex-1">
           <div className="w-full">
-            {!topNav && <TopBar go={go} />}
             <div
               data-page=""
               className={cn(
