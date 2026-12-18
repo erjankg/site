@@ -32,6 +32,15 @@ if (!REPO) { console.error('node publish-patches.mjs <папка_ветки> [--
 const today = new Date().toISOString().slice(0, 10);
 const readJ = (p, d = null) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : d);
 const writeJ = (p, d) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, JSON.stringify(d)); };
+// Пишем, только если поменялось СОДЕРЖИМОЕ (отметки времени built/updated не в счёт) —
+// иначе каждую ночь был бы пустой коммит «изменилось только время».
+const STAMPS = new Set(['built', 'updated']);
+const strip = (d) => JSON.stringify(d, (k, v) => (STAMPS.has(k) ? undefined : v));
+function writeIfChanged(p, d) {
+  if (existsSync(p) && strip(readJ(p)) === strip(d)) return false;
+  writeJ(p, d);
+  return true;
+}
 
 // 7.0 < 7.1 < 7.2 < 7.2a < 7.2c < 7.3 < 8.0
 function cmpPatch(a, b) {
@@ -60,7 +69,7 @@ if (existsSync(join(dest, 'meta.json'))) {
 
 // 2) Сам слепок.
 mkdirSync(dest, { recursive: true });
-copyFileSync(join(SNAP, 'meta.json'), join(dest, 'meta.json'));
+writeIfChanged(join(dest, 'meta.json'), snap.meta);
 for (const g of GROUPS) copyFileSync(join(SNAP, `${g}.json`), join(dest, `${g}.json`));
 if (RATINGS && existsSync(RATINGS)) copyFileSync(RATINGS, join(dest, 'ratings.json'));
 
@@ -84,10 +93,10 @@ index.updated = new Date().toISOString();
 for (let i = 1; i < index.list.length; i++) {
   const a = index.list[i - 1].patch, b = index.list[i].patch;
   const d = diffSnapshots(loadSnapshot(join(REPO, 'patches', a)), loadSnapshot(join(REPO, 'patches', b)));
-  writeJ(join(REPO, 'patches', b, 'changes.json'), d);
+  writeIfChanged(join(REPO, 'patches', b, 'changes.json'), d);
   index.list[i].changes = { from: a, compared: d.compared, ...d.summary };
 }
-writeJ(join(REPO, 'patches.json'), index);
+writeIfChanged(join(REPO, 'patches.json'), index);
 
 writeFileSync(join(REPO, 'README.md'), `# Wild Rift — слепки патчей (pro-wildrift.com)
 
