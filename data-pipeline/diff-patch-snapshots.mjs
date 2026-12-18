@@ -23,6 +23,20 @@ const CHAMP_STAT_LABEL = {
   HPRegen_Base: 'реген здоровья', HPRegen_Growth: 'реген здоровья за уровень',
   MPRegen_Base: 'реген маны', MPRegen_Growth: 'реген маны за уровень',
 };
+const VAR_LABEL = { cd: 'перезарядка', MP: 'стоимость' };
+const STAT_RU = { ad: 'силы атаки', bonusAd: 'доп. силы атаки', ap: 'силы умений', maxHp: 'макс. здоровья', bonusHp: 'доп. здоровья', armor: 'брони', bonusArmor: 'доп. брони', mr: 'сопр. магии', bonusMr: 'доп. сопр. магии', maxMana: 'макс. маны', targetMaxHp: 'макс. здоровья цели', targetMissingHp: 'недостающего здоровья цели', targetCurrentHp: 'текущего здоровья цели' };
+const KIND_RU = { damage: 'урон', heal: 'лечение', shield: 'щит', value: 'значение' };
+const ranks = (l) => (l.every((x) => x === l[0]) ? `${l[0]}` : l.join('/'));
+// j-й компонент формулы по всем рангам → «50/85/120/155 + 30% силы умений»; null — разобран не полностью
+function formulaAt(sp, j) {
+  const col = (sp.formulas || []).map((f) => f[j]);
+  if (!col.length || col.some((c) => !c || c.unknown || c.basePct != null || c.ratios.length !== col[0].ratios.length || c.kind !== col[0].kind)) return null;
+  const sum = (f) => col.reduce((a, c) => a + f(c), 0);
+  const bits = [];
+  if (col.some((c) => c.base)) bits.push(ranks(col.map((c) => c.base || 0)));
+  col[0].ratios.forEach((r, k) => bits.push(`${ranks(col.map((c) => c.ratios[k].pct))}% ${STAT_RU[r.stat] || r.stat}`));
+  return { kind: col[0].kind, shape: col[0].ratios.map((r) => r.stat).join(), text: bits.join(' + '), parts: [sum((c) => c.base || 0), ...col[0].ratios.map((_, k) => sum((c) => c.ratios[k].pct))] };
+}
 const SLOT = { passive: 'Пассивка', q: 'Q', w: 'W', e: 'E', r: 'R' };
 
 const toNum = (v) => {
@@ -54,8 +68,10 @@ function diffChampion(a, b) {
     const s1 = A[slot], s2 = B[slot];
     if (!s1 || !s2) continue;
     const label = SLOT[slot] || slot;
-    if (s1.cd !== s2.cd) out.push({ field: `${slot}.cd`, label: `${label}: перезарядка`, before: s1.cd, after: s2.cd, dir: dirOf('cd', s1.cd, s2.cd) });
-    if (s1.cost !== s2.cost) out.push({ field: `${slot}.cost`, label: `${label}: стоимость`, before: s1.cost, after: s2.cost, dir: dirOf('cost', s1.cost, s2.cost) });
+    const has = (t) => [s1, s2].every((s) => (s.vars || []).some((v) => v.type === t));
+    // перезарядка и стоимость по рангам есть в vars — второй раз одним числом не повторяем
+    if (s1.cd !== s2.cd && !has('cd')) out.push({ field: `${slot}.cd`, label: `${label}: перезарядка`, before: s1.cd, after: s2.cd, dir: dirOf('cd', s1.cd, s2.cd) });
+    if (s1.cost !== s2.cost && !has('MP')) out.push({ field: `${slot}.cost`, label: `${label}: стоимость`, before: s1.cost, after: s2.cost, dir: dirOf('cost', s1.cost, s2.cost) });
     const V1 = Object.fromEntries((s1.vars || []).map((v) => [v.type, v.ranks]));
     const V2 = Object.fromEntries((s2.vars || []).map((v) => [v.type, v.ranks]));
     let numeric = false;
@@ -65,8 +81,20 @@ function diffChampion(a, b) {
       const r1 = V1[t] || [], r2 = V2[t] || [];
       const dirs = r2.map((v, i) => dirOf(t, r1[i], v)).filter((d) => d !== 'adjust');
       const dir = dirs.length && dirs.every((d) => d === dirs[0]) ? dirs[0] : 'adjust';
-      out.push({ field: `${slot}.${t}`, label: `${label}: ${t}`, before: r1.join('/'), after: r2.join('/'), dir });
+      out.push({ field: `${slot}.${t}`, label: `${label}: ${VAR_LABEL[t] || t}`, before: r1.length ? ranks(r1) : '', after: r2.length ? ranks(r2) : '', dir });
     }
+    // Формулы: числа вместе с коэффициентами (у vars коэффициентов нет)
+    const width = Math.min(...[s1, s2].map((s) => Math.max(0, ...(s.formulas || []).map((f) => f.length))));
+    for (let j = 0; j < width; j++) {
+      const f1 = formulaAt(s1, j), f2 = formulaAt(s2, j);
+      if (!f1 || !f2 || f1.kind !== f2.kind || f1.text === f2.text) continue;
+      numeric = true;
+      const dirs = f1.shape === f2.shape ? [...new Set(f1.parts.map((x, i) => Math.sign(f2.parts[i] - x)).filter(Boolean))] : [];
+      out.push({ field: `${slot}.formula${j}`, label: `${label}: ${KIND_RU[f1.kind] || f1.kind}`, before: f1.text, after: f2.text, base: f1.parts.length > 0 ? f1.text.split(' + ')[0] : null, dir: dirs.length === 1 ? (dirs[0] > 0 ? 'buff' : 'nerf') : 'adjust' });
+    }
+    // «базовый урон» из vars уже виден внутри строки формулы — не повторяем
+    for (let i = out.length - 1; i >= 0; i--) if (out[i].field.startsWith(`${slot}.`) && !/formula\d/.test(out[i].field) && out.some((x) => x.base && x.field.startsWith(`${slot}.formula`) && x.base === out[i].before)) out.splice(i, 1);
+    for (const x of out) delete x.base;
     if (!numeric && !same(s1.textCN, s2.textCN)) {
       out.push({ field: `${slot}.text`, label: `${label}: описание`, before: s1.textCN.at(-1), after: s2.textCN.at(-1), dir: 'adjust', needsReview: true });
     }
