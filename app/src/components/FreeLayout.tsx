@@ -2,9 +2,22 @@
 // и тянуть за угол/края — любой размер. Сохраняется в браузере на страницу. «Скопировать раскладку»
 // даёт JSON (переносим в бой). На узком экране (телефон) блоки складываются в столбец, чтобы не разъехалось.
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Eye, EyeOff, Move, RotateCcw } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Check, Copy, Eye, EyeOff, Redo2, RotateCcw, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEditMode } from "@/app/editMode";
+
+// Ручки размера: по 4 угла и 4 стороны, центрированы на границе блока.
+const HANDLES: { dir: string; cls: string }[] = [
+  { dir: "nw", cls: "left-0 top-0 -translate-x-1/2 -translate-y-1/2 cursor-nwse-resize" },
+  { dir: "n", cls: "left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 cursor-ns-resize" },
+  { dir: "ne", cls: "right-0 top-0 translate-x-1/2 -translate-y-1/2 cursor-nesw-resize" },
+  { dir: "e", cls: "right-0 top-1/2 translate-x-1/2 -translate-y-1/2 cursor-ew-resize" },
+  { dir: "se", cls: "right-0 bottom-0 translate-x-1/2 translate-y-1/2 cursor-nwse-resize" },
+  { dir: "s", cls: "left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 cursor-ns-resize" },
+  { dir: "sw", cls: "left-0 bottom-0 -translate-x-1/2 translate-y-1/2 cursor-nesw-resize" },
+  { dir: "w", cls: "left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize" },
+];
 
 export interface FBlock {
   id: string;
@@ -67,8 +80,40 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
     }
   });
   const edit = editOn; // редактор доступен на любой ширине
+  const [sel, setSel] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<null | { id: string; mode: "move" | "resize"; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number }>(null);
+  const drag = useRef<null | { id: string; dir: string; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number }>(null);
+
+  // История для «Назад»/«Вперёд»
+  const boxesRef = useRef(boxes);
+  boxesRef.current = boxes;
+  const hist = useRef<{ stack: Boxes[]; i: number }>({ stack: [boxes], i: 0 });
+  const [, bump] = useState(0);
+  const commit = (snap: Boxes) => {
+    const h = hist.current;
+    h.stack = h.stack.slice(0, h.i + 1);
+    h.stack.push(snap);
+    h.i = h.stack.length - 1;
+    bump((n) => n + 1);
+  };
+  const undo = () => {
+    const h = hist.current;
+    if (h.i <= 0) return;
+    h.i--;
+    setBoxes(h.stack[h.i]);
+    setCustomized(true);
+    bump((n) => n + 1);
+  };
+  const redo = () => {
+    const h = hist.current;
+    if (h.i >= h.stack.length - 1) return;
+    h.i++;
+    setBoxes(h.stack[h.i]);
+    setCustomized(true);
+    bump((n) => n + 1);
+  };
+  const canUndo = hist.current.i > 0;
+  const canRedo = hist.current.i < hist.current.stack.length - 1;
 
   useEffect(() => {
     const el = canvasRef.current;
@@ -95,11 +140,37 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
       setBoxes((b) => {
         const cur = b[d.id];
         if (!cur) return b;
-        if (d.mode === "move") return { ...b, [d.id]: { ...cur, x: Math.max(0, snap(d.ox + dx)), y: Math.max(0, snap(d.oy + dy)) } };
-        return { ...b, [d.id]: { ...cur, w: Math.max(MINW, snap(d.ow + dx)), h: Math.max(MINH, snap(d.oh + dy)) } };
+        if (d.dir === "move") return { ...b, [d.id]: { ...cur, x: Math.max(0, snap(d.ox + dx)), y: Math.max(0, snap(d.oy + dy)) } };
+        let x = d.ox,
+          y = d.oy,
+          w = d.ow,
+          h = d.oh;
+        if (d.dir.includes("e")) w = d.ow + dx;
+        if (d.dir.includes("s")) h = d.oh + dy;
+        if (d.dir.includes("w")) {
+          w = d.ow - dx;
+          x = d.ox + dx;
+        }
+        if (d.dir.includes("n")) {
+          h = d.oh - dy;
+          y = d.oy + dy;
+        }
+        if (w < MINW) {
+          if (d.dir.includes("w")) x = d.ox + d.ow - MINW;
+          w = MINW;
+        }
+        if (h < MINH) {
+          if (d.dir.includes("n")) y = d.oy + d.oh - MINH;
+          h = MINH;
+        }
+        return { ...b, [d.id]: { ...cur, x: Math.max(0, snap(x)), y: Math.max(0, snap(y)), w: snap(w), h: snap(h) } };
       });
     };
-    const onUp = () => (drag.current = null);
+    const onUp = () => {
+      const was = drag.current;
+      drag.current = null;
+      if (was) commit(boxesRef.current); // запомнить состояние после перетаскивания/ресайза
+    };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     return () => {
@@ -108,23 +179,38 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
     };
   }, []);
 
-  const start = (id: string, mode: "move" | "resize") => (e: React.PointerEvent) => {
+  const start = (id: string, dir: string) => (e: React.PointerEvent) => {
     e.preventDefault();
+    e.stopPropagation();
+    setSel(id);
     setCustomized(true);
     const b = boxes[id];
-    drag.current = { id, mode, sx: e.clientX, sy: e.clientY, ox: b.x, oy: b.y, ow: b.w, oh: b.h };
+    drag.current = { id, dir, sx: e.clientX, sy: e.clientY, ox: b.x, oy: b.y, ow: b.w, oh: b.h };
   };
 
   const visible = blocks.filter((b) => !boxes[b.id]?.hidden);
   const hidden = blocks.filter((b) => boxes[b.id]?.hidden);
-  const hide = (id: string) => setBoxes((b) => ({ ...b, [id]: { ...b[id], hidden: true } }));
-  const show = (id: string) => setBoxes((b) => ({ ...b, [id]: { ...b[id], hidden: false } }));
+  const hide = (id: string) => {
+    const n = { ...boxes, [id]: { ...boxes[id], hidden: true } };
+    setBoxes(n);
+    setCustomized(true);
+    commit(n);
+  };
+  const show = (id: string) => {
+    const n = { ...boxes, [id]: { ...boxes[id], hidden: false } };
+    setBoxes(n);
+    setCustomized(true);
+    commit(n);
+  };
   const reset = () => {
-    setBoxes(defaults(blocks));
+    const d = defaults(blocks);
+    setBoxes(d);
     try {
       localStorage.removeItem(storeKey);
     } catch {}
     setCustomized(false);
+    hist.current = { stack: [d], i: 0 };
+    bump((n) => n + 1);
   };
   const copy = () => {
     try {
@@ -147,52 +233,56 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
 
   return (
     <>
-      {edit && (
-        <div className="mb-2 flex items-center gap-2 rounded-lg border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs text-txt-2">
-          <span className="font-semibold text-gold">Раскладка:</span>
-          <span>тяни за шапку — двигать, за угол — размер.</span>
-          <button type="button" onClick={copy} className="press ml-auto flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1 font-semibold">
-            {copied ? <Check className="size-3.5 text-good" /> : <Copy className="size-3.5" />}
-            {copied ? "Скопировано" : "Скопировать"}
-          </button>
-          <button type="button" onClick={reset} title="Сбросить" className="press flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1">
-            <RotateCcw className="size-3.5" />
-          </button>
-        </div>
-      )}
-      <div ref={canvasRef} className="relative w-full" style={{ height: canvasH }}>
+      <div
+        ref={canvasRef}
+        className="relative w-full"
+        style={{ height: canvasH }}
+        onPointerDown={(e) => {
+          if (e.target === e.currentTarget) setSel(null); // клик по пустому — снять выделение
+        }}
+      >
         {visible.map((b) => {
           const bx = clamp(boxes[b.id]);
+          const on = sel === b.id;
           return (
             <div
               key={b.id}
-              className={cn("absolute overflow-hidden rounded-xl", edit && "outline-dashed outline-1 outline-line-strong")}
+              onPointerDown={edit ? start(b.id, "move") : undefined}
+              className={cn(
+                "absolute rounded-xl",
+                edit && "cursor-move touch-none outline outline-1 outline-accent/40 hover:outline-accent/70",
+                edit && on && "z-20 outline-2 outline-accent",
+              )}
               style={{ left: bx.x, top: bx.y, width: bx.w, height: bx.h }}
             >
-              {edit && (
-                <div
-                  onPointerDown={start(b.id, "move")}
-                  className="flex cursor-grab touch-none items-center gap-1 bg-surface-2 px-2 py-1 active:cursor-grabbing"
+              <div className={cn("h-full overflow-auto rounded-xl scroll-thin", edit && "pointer-events-none select-none")}>{b.node}</div>
+
+              {/* кнопка «скрыть» у выделенного */}
+              {edit && on && (
+                <button
+                  type="button"
+                  title="Скрыть"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={() => {
+                    hide(b.id);
+                    setSel(null);
+                  }}
+                  className="absolute right-1 top-1 z-30 grid size-6 place-items-center rounded-full bg-surface-2 text-txt-2 shadow-pop"
                 >
-                  <Move className="size-4 text-txt-3" />
-                  <span className="flex-1 truncate text-xs font-semibold">{b.title}</span>
-                  <span className="tnum mr-1 text-[10px] text-txt-3">
-                    {bx.w}×{bx.h}
-                  </span>
-                  <button type="button" title="Скрыть" onClick={() => hide(b.id)} className="press grid size-6 place-items-center rounded text-txt-2 hover:bg-txt/10">
-                    <EyeOff className="size-3.5" />
-                  </button>
-                </div>
+                  <EyeOff className="size-3.5" />
+                </button>
               )}
-              <div className={cn("h-full overflow-auto scroll-thin", edit && "pointer-events-none select-none")}>{b.node}</div>
-              {edit && (
-                <div
-                  onPointerDown={start(b.id, "resize")}
-                  title="Тяни — размер"
-                  className="absolute bottom-0 right-0 z-10 size-5 cursor-nwse-resize touch-none rounded-tl bg-txt/70"
-                  style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
-                />
-              )}
+
+              {/* ручки размера по углам и сторонам — только у выделенного */}
+              {edit &&
+                on &&
+                HANDLES.map((hd) => (
+                  <span
+                    key={hd.dir}
+                    onPointerDown={start(b.id, hd.dir)}
+                    className={cn("absolute z-30 size-2.5 rounded-full border border-bg bg-accent", hd.cls)}
+                  />
+                ))}
             </div>
           );
         })}
@@ -209,6 +299,39 @@ export function FreeLayout({ pageKey, blocks, normal }: { pageKey: string; block
           ))}
         </div>
       )}
+
+      {/* Копировать/сбросить раскладку — компактно, внизу слева, только в режиме */}
+      {edit &&
+        createPortal(
+          <div className="fixed bottom-4 left-4 z-[95] flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={undo}
+              disabled={!canUndo}
+              title="Назад (отменить)"
+              className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop disabled:opacity-40"
+            >
+              <Undo2 className="size-4 text-txt-2" />
+            </button>
+            <button
+              type="button"
+              onClick={redo}
+              disabled={!canRedo}
+              title="Вперёд (повторить)"
+              className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop disabled:opacity-40"
+            >
+              <Redo2 className="size-4 text-txt-2" />
+            </button>
+            <span className="mx-0.5 h-5 w-px bg-line" />
+            <button type="button" onClick={copy} title="Скопировать раскладку" className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop">
+              {copied ? <Check className="size-4 text-good" /> : <Copy className="size-4 text-txt-2" />}
+            </button>
+            <button type="button" onClick={reset} title="Всё по умолчанию" className="press flex size-10 items-center justify-center rounded-full bg-surface-2 shadow-pop">
+              <RotateCcw className="size-4 text-txt-2" />
+            </button>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
