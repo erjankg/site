@@ -129,7 +129,7 @@ export function HeroPage({
       )}
 
       {/* ПК: сборка слева, вкладки (матчапы и пр.) справа — в две колонки. Телефон: друг под другом. */}
-      <div className={cn(rk?.recommended && map.data ? "grid gap-3 lg:grid-cols-2 lg:items-start" : "flex flex-col gap-3")}>
+      <div className={cn(rk?.recommended && map.data ? "grid gap-3 md:grid-cols-2 md:items-start" : "flex flex-col gap-3")}>
         {/* Рекомендуемая сборка */}
         {rk?.recommended && map.data && <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />}
 
