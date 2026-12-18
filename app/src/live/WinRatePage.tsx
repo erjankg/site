@@ -73,10 +73,12 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
     }
   };
 
-  const COLS = "grid-cols-[2.1rem_minmax(0,1fr)_3.1rem_2.2rem_2.2rem] sm:grid-cols-[2.4rem_minmax(0,1fr)_3.8rem_3.3rem_3.3rem]";
+  // Мобайл: имя тянется, цифры у правого края, но всё влезает (мелкий шрифт). ПК: имя фикс. 13rem,
+  // цифры сразу за именем, в конце 1fr-пустышка (данные близко к чемпу, не улетают к краю).
+  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_3rem_2.5rem_2.5rem] sm:grid-cols-[2rem_13rem_4rem_3.6rem_3.6rem_1fr]";
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="mx-auto flex w-full max-w-[900px] flex-col gap-3">
       <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>
 
       {/* Линии — ряд сверху, как в приложении (чтобы имена не обрезались) */}
@@ -129,8 +131,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         </label>
       </div>
 
-      {/* Таблица: ограничиваем ширину, чтобы WR/PR/BR шли сразу за именем, без огромной дыры. */}
-      <div className="min-w-0 max-w-[760px]">
+      {/* Таблица */}
+      <div className="min-w-0">
         {ratings.loading || index.loading ? (
           <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
         ) : ratings.error ? (
@@ -201,18 +203,18 @@ function Row({ x, place, c, cols, showTrend, go, lang }: { x: RatingRow; place: 
           {x.tier && <TierBadge tier={x.tier} size="sm" />}
         </span>
         <span className="flex min-w-0 items-center gap-2">
-          <ChampAvatar id={c?.nameEN ?? ""} size={32} />
+          <ChampAvatar id={c?.nameEN ?? ""} size={30} />
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold">{name}</span>
             {roles && <span className="block truncate text-[11px] text-txt-3">{roles}</span>}
           </span>
         </span>
-        <span className="flex items-center justify-end gap-1">
-          <span className="tnum text-sm font-semibold">{num(x.wr)}</span>
+        <span className="flex items-center justify-end gap-0.5">
+          <span className="tnum text-[12px] font-semibold sm:text-sm">{num(x.wr)}</span>
           {showTrend && <Trend t={x.wrTrend} />}
         </span>
-        <span className="tnum text-right text-[13px] text-txt-2">{num(x.pr)}</span>
-        <span className="tnum text-right text-[13px] text-txt-2">{num(x.br)}</span>
+        <span className="tnum text-right text-[11px] text-txt-2 sm:text-[13px]">{num(x.pr)}</span>
+        <span className="tnum text-right text-[11px] text-txt-2 sm:text-[13px]">{num(x.br)}</span>
       </button>
     </li>
   );
