@@ -16,10 +16,12 @@ export interface RatingRow {
   wrRank: number | null;
   prRank: number | null;
   wrTrend: number; // сдвиг мест за сутки: +вверх / −вниз / 0
+  prevTier?: TTier | null; // тир на прошлую дату (prevDate); null — ещё нет данных
 }
 export interface RatingsFile {
   updated: string;
   date: string;
+  prevDate?: string | null;
   count: number;
   rows: RatingRow[];
 }
@@ -143,4 +145,20 @@ export interface HeroFile {
   rankCompare: Record<string, RankCompareSeries>;
   partners: MatchupRow[];
   proBuilds: ProBuild[];
+}
+
+// builds.json: лучшая сборка для тир-листа. Ключ "heroId|role|rank" (для rank=all сборок нет → diamond_plus).
+export interface TierBuild {
+  items: string[] | null;
+  boots: string | null;
+  keystone: string | null;
+  spells: string[] | null;
+  wr: number | null;
+  pr: number | null;
+}
+export interface BuildsFile {
+  updated: string;
+  date: string;
+  count: number;
+  builds: Record<string, TierBuild | null>;
 }

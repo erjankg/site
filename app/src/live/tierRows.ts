@@ -4,11 +4,12 @@ import { useMemo } from "react";
 import type { Role } from "@/data/roles";
 import { useIndex, useRatings } from "./hooks";
 import { LANE_ROLE, dataDate } from "./resolve";
-import type { TRank, TTier } from "./types";
+import type { TRank, TRole, TTier } from "./types";
 
 export interface LiveTierRow {
   id: string; // ключ чемпиона в приложении = nameEN (иконки, ссылка #champion-<nameEN>)
   heroId: string;
+  lane: TRole; // линия как в данных Tencent (для ключа сборки)
   ru: string;
   en: string;
   role: Role;
@@ -17,8 +18,9 @@ export interface LiveTierRow {
   pr: number;
   br: number;
   trend: number;
-  // Прошлого снимка в ratings.json нет — значок «поднялся/упал» не показываем (prevTier = tier).
+  // Тир на прошлую дату. Пока робот не принёс прошлую дату — равен текущему (значок не рисуется).
   prevTier: TTier;
+  prevDate: string;
 }
 
 // Пикрейт (%) ниже которого строка помечается «мало игр».
@@ -38,6 +40,7 @@ export function useLiveTierRows(rank: TRank) {
       out.push({
         id: c.nameEN,
         heroId: r.heroId,
+        lane: r.role,
         ru: c.nameRU || c.nameEN,
         en: c.nameEN,
         role: LANE_ROLE[r.role],
@@ -46,7 +49,8 @@ export function useLiveTierRows(rank: TRank) {
         pr: r.pr ?? 0,
         br: r.br ?? 0,
         trend: r.wrTrend,
-        prevTier: r.tier,
+        prevTier: r.prevTier ?? r.tier,
+        prevDate: dataDate(ratings.data.prevDate ?? undefined),
       });
     }
     return out;

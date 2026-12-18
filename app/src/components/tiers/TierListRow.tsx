@@ -1,45 +1,27 @@
-// min: dx — "Со сборкой" (list) view row of the meta tier list
-import { cn } from "@/lib/utils"; // min: E
-import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
-import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
-import { GameIcon } from "@/components/GameIcon"; // min: be
-import { championDetails } from "@/data/championDetails"; // min: g5
+// Вид «Со сборкой» тир-листа «Мета»: чемп + винрейт + лучшая сборка из builds.json
+// (кейстоун, 3 предмета, ботинки, заклинания). Нет сборки — честно «сборки нет».
+import { cn } from "@/lib/utils";
+import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar";
+import { WinRateValue as WinRate } from "@/components/WinRateValue";
 import { LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/live/tierRows";
-import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
-
-// min: ox
-const SPELL_RU: Record<string, string> = {
-  flash: "Скачок",
-  ignite: "Воспламенение",
-  smite: "Кара",
-  teleport: "Телепорт",
-  heal: "Исцеление",
-  exhaust: "Изнурение",
-  barrier: "Барьер",
-  cleanse: "Очищение",
-  ghost: "Призрак",
-};
+import { IdIcon } from "@/live/IdIcon";
+import type { TencentMap, TierBuild } from "@/live/types";
+import { TierDeltaBadge } from "./TierDeltaBadge";
 
 export function TierListRow({
   r: e,
   sel: a,
   onSel: n,
+  build,
+  map,
 }: {
-  r: { id: string; ru: string; wr: number; pr: number; tier: string; prevTier?: string | null };
+  r: { id: string; ru: string; wr: number; pr: number; tier: string; prevTier?: string | null; prevDate?: string };
   sel: boolean;
   onSel: () => void;
+  build: TierBuild | null | undefined;
+  map: TencentMap | null;
 }) {
-  const t = championDetails[e.id]?.guide;
-  const s = [
-    ...(t?.builds?.[0]?.items?.core ?? []).slice(0, 3),
-    ...(t?.builds?.[0]?.items?.boots ?? []).slice(0, 1),
-  ];
-  const o = t?.runes?.[0];
-  const spells = (t?.spells?.[0]?.combo ?? "")
-    .split("+")
-    .map((A) => A.trim())
-    .filter(Boolean);
-
+  const has = !!(map && build && (build.keystone || build.items?.length || build.boots || build.spells?.length));
   return (
     <button
       type="button"
@@ -59,23 +41,20 @@ export function TierListRow({
           <TierDeltaBadge r={e} />
         </span>
       </span>
-      {t ? (
+      {has ? (
         <span className="flex min-w-0 flex-1 items-center justify-end gap-1">
-          {o && (
-            <span title={o.ru ?? o.en}>
-              <GameIcon kind="runes" name={o.en} size={28} round />
+          {build!.keystone && <IdIcon kind="runes" id={build!.keystone} map={map!} />}
+          {(build!.items ?? []).slice(0, 3).map((id, i) => (
+            <IdIcon key={id + i} kind="items" id={id} map={map!} />
+          ))}
+          {build!.boots && <IdIcon kind="items" id={build!.boots} map={map!} />}
+          {(build!.spells ?? []).length > 0 && (
+            <span className="ml-1 hidden gap-0.5 sm:flex">
+              {build!.spells!.map((id) => (
+                <IdIcon key={id} kind="spells" id={id} map={map!} size={20} />
+              ))}
             </span>
           )}
-          {s.map((A, g) => (
-            <span key={A.en + g} title={A.ru ?? A.en}>
-              <GameIcon kind="items" name={A.en} size={28} />
-            </span>
-          ))}
-          <span className="hidden gap-0.5 text-[10px] text-txt-3 sm:flex sm:flex-col">
-            {spells.map((A) => (
-              <span key={A}>{SPELL_RU[A] ?? A}</span>
-            ))}
-          </span>
         </span>
       ) : (
         <span className="flex-1 text-right text-xs text-txt-3">сборки нет</span>

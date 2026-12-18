@@ -1,17 +1,15 @@
-// min: lx — compact first-rune + 3 core items, shown in the meta tier "selected champ" bar
-import { GameIcon } from "@/components/GameIcon"; // min: be
-import { championDetails } from "@/data/championDetails"; // min: g5
+// Компактно: кейстоун + 3 предмета из builds.json — в полосе выбранного чемпа тир-листа «Мета».
+import { IdIcon } from "@/live/IdIcon";
+import type { TencentMap, TierBuild } from "@/live/types";
 
-export function BuildPreview({ id: e }: { id: string }) {
-  const guide = championDetails[e]?.guide;
-  const core = (guide?.builds?.[0]?.items?.core ?? []).slice(0, 3);
-  const rune = guide?.runes?.[0];
-  return guide ? (
+export function BuildPreview({ build, map }: { build: TierBuild | null | undefined; map: TencentMap | null }) {
+  if (!build || !map) return null;
+  return (
     <span className="flex shrink-0 items-center gap-0.5">
-      {rune && <GameIcon kind="runes" name={rune.en} size={28} round />}
-      {core.map((p, c) => (
-        <GameIcon key={p.en + c} kind="items" name={p.en} size={28} />
+      {build.keystone && <IdIcon kind="runes" id={build.keystone} map={map} />}
+      {(build.items ?? []).slice(0, 3).map((id, i) => (
+        <IdIcon key={id + i} kind="items" id={id} map={map} />
       ))}
     </span>
-  ) : null;
+  );
 }

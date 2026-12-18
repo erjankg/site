@@ -1,7 +1,7 @@
 // React-хуки над загрузчиком. Общие файлы — один раз, файл чемпиона — лениво.
 import { useEffect, useState } from "react";
-import { loadHero, loadIndex, loadMap, loadRatings } from "./store";
-import type { HeroFile, IndexFile, RatingsFile, TencentMap } from "./types";
+import { loadBuilds, loadHero, loadIndex, loadMap, loadRatings } from "./store";
+import type { BuildsFile, HeroFile, IndexFile, RatingsFile, TencentMap } from "./types";
 
 interface Async<T> {
   data: T | null;
@@ -30,3 +30,4 @@ export const useRatings = () => useAsync<RatingsFile>(loadRatings, "ratings");
 export const useIndex = () => useAsync<IndexFile>(loadIndex, "index");
 export const useMap = () => useAsync<TencentMap>(loadMap, "map");
 export const useHero = (heroId: string) => useAsync<HeroFile>(() => loadHero(heroId), `hero:${heroId}`);
+export const useBuilds = () => useAsync<BuildsFile>(loadBuilds, "builds");

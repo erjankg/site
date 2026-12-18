@@ -2,7 +2,8 @@
 // min: Ay. Bundle line 1451.
 import * as React from "react";
 import { cn } from "@/lib/utils"; // min: E
-import { CHAMP_BASE_BY_ID, CHAMP_BASE_STATS, statAtLevel, type BaseStatKey } from "@/data/champBaseStats"; // min: my, On, Bt
+import { formatStat, type BaseStatKey } from "@/data/champBaseStats";
+import { useLiveStats } from "@/live/baseStatsLive";
 import { LevelSlider } from "@/components/LevelSlider"; // min: eo
 import { StatIcon } from "@/components/StatIcon"; // min: cn
 import { FilterBar } from "./FilterBar"; // min: p5
@@ -24,6 +25,10 @@ interface StatsTableProps {
 // min: Ay
 export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
   const [lvl, setLvl] = React.useState(1);
+  const live = useLiveStats();
+  const { champs: CHAMP_BASE_STATS, at: statAtLevel, approx } = live;
+  const liveRef = React.useRef(live);
+  liveRef.current = live;
   const [role, setRole] = React.useState<RoleFilterValue>("all");
   const [sort, setSort] = React.useState<{ key: SortKey; dir: number }>({ key: "hp", dir: -1 });
   const [pinned, onRowsClick] = usePinnedRow();
@@ -60,17 +65,24 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
       }
       offCell.current = null;
       const col = cell.dataset.col as BaseStatKey;
-      const champ = CHAMP_BASE_BY_ID[row.dataset.id!];
+      const champ = liveRef.current.byId[row.dataset.id!];
       if (!champ) return hideTip();
       // Без подсветки столбца/строки: цифра под тултипом просто чуть увеличивается.
       table.querySelector("[data-tipcell]")?.removeAttribute("data-tipcell");
       cell.setAttribute("data-tipcell", "");
       table.dataset.tipon = "";
-      lvlRef.current; // no-op read left in the bundle
       const def = STATS_COLUMNS.find((c) => c.key === col)!;
-      tip.innerHTML = champ.grow[col]
-        ? `<b>${def.label}</b><br><span class="tip-big">+${champ.grow[col]}${col === "as" ? "%" : ""}</span> <span class="tip-dim">за уровень</span>`
-        : `<b>${def.label}</b><br><span class="tip-dim">не растёт с уровнем</span>`;
+      const { at, approx: apx } = liveRef.current;
+      const L = lvlRef.current;
+      const note = apx.has(col) ? `<br><span class="tip-dim">ориентировочно: взято из ПК-версии</span>` : "";
+      // Рост в Wild Rift неравномерный — показываем прибавку именно к следующему уровню.
+      const inc = L < 15 ? at(champ, col, L + 1) - at(champ, col, L) : 0;
+      tip.innerHTML =
+        champ.grow[col] && L < 15
+          ? `<b>${def.label}</b><br><span class="tip-big">+${formatStat(col, inc)}</span> <span class="tip-dim">к ${L + 1} уровню</span>${note}`
+          : champ.grow[col]
+            ? `<b>${def.label}</b><br><span class="tip-dim">максимальный уровень</span>${note}`
+            : `<b>${def.label}</b><br><span class="tip-dim">не растёт с уровнем</span>${note}`;
       const rect = cell.getBoundingClientRect();
       const x = e.pointerType === "mouse" ? e.clientX : rect.left + rect.width / 2;
       const y = e.pointerType === "mouse" ? e.clientY : rect.top;
@@ -86,14 +98,14 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
     const c: Partial<Record<RoleFilterValue, number>> = { all: CHAMP_BASE_STATS.length };
     for (const ch of CHAMP_BASE_STATS) for (const r of ch.roles) c[r] = (c[r] ?? 0) + 1;
     return c;
-  }, []);
+  }, [CHAMP_BASE_STATS]);
 
   const filtered = React.useMemo(
     () =>
       (role === "all" ? CHAMP_BASE_STATS : CHAMP_BASE_STATS.filter((c) => c.roles.includes(role))).filter(
         (c) => !only || only.includes(c.id),
       ),
-    [role, only],
+    [role, only, CHAMP_BASE_STATS],
   );
 
   const sorted = React.useMemo(() => {
@@ -105,14 +117,14 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
       return Number.isNaN(v) ? Infinity * sort.dir : v;
     };
     return [...filtered].sort((a, b) => (val(a) - val(b)) * sort.dir || a.ru.localeCompare(b.ru, "ru"));
-  }, [filtered, sort, lvl]);
+  }, [filtered, sort, lvl, statAtLevel]);
 
   const best = React.useMemo(() => {
     const b: Partial<Record<BaseStatKey, number>> = {};
     for (const col of STATS_COLUMNS)
       b[col.key] = Math.max(...filtered.map((c) => statAtLevel(c, col.key, lvl)).filter((v) => !Number.isNaN(v)));
     return b;
-  }, [filtered, lvl]);
+  }, [filtered, lvl, statAtLevel]);
 
   const rows = sorted;
 
@@ -166,7 +178,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
                       stack
                       on={on}
                       dir={sort.dir}
-                      title={col.label}
+                      title={approx.has(col.key) ? `${col.label} — ориентировочно (из ПК-версии)` : col.label}
                       onClick={() => setSort(on ? { key: col.key, dir: sort.dir * -1 } : { key: col.key, dir: -1 })}
                     >
                       <StatIcon stat={col.icon} size={16} />
@@ -177,9 +189,14 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
               })}
             </div>
           </div>
+          {(live.loading || live.error) && (
+            <p className={cn("px-3 py-6 text-center text-sm", live.error ? "text-bad" : "text-txt-3")}>
+              {live.error ? "Не удалось загрузить статы. Обнови страницу чуть позже." : "Загружаю статы…"}
+            </p>
+          )}
           <div role="rowgroup" onClick={onRowsClick}>
             {rows.map((c) => (
-              <StatsRow key={c.id} r={c} lvl={lvl} best={best} pin={pinned === c.id} />
+              <StatsRow key={c.id} r={c} lvl={lvl} best={best} pin={pinned === c.id} at={statAtLevel} approx={approx} />
             ))}
           </div>
         </div>
@@ -187,8 +204,14 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
       <GrowthTip ref={tipRef} />
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-txt-3">
         <span>
-          {sorted.length} чемп. · уровень {lvl} · зелёным — лучший в колонке · тапни число — рост за уровень
+          {sorted.length} чемп. · уровень {lvl} · зелёным — лучший в колонке · тапни число — прибавка к следующему уровню
         </span>
+        {live.patch && (
+          <span>
+            Патч {live.patch}
+            {approx.size > 0 && " · скорость атаки и дальность ориентировочно (из ПК-версии), помечены ≈"}
+          </span>
+        )}
       </div>
     </div>
   );

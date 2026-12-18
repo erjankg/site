@@ -1,0 +1,128 @@
+// «Статы» на живых данных: patches/<current>/stats.json (лёгкий файл, ~5 КБ сжатый) +
+// рост по уровням через statsAt из /data/wr-calc.mjs (кривая Wild Rift НЕ линейная).
+// Список и роли чемпионов — из index.json, имя — nameRU → nameEN.
+import { useEffect, useMemo, useState } from "react";
+import type { BaseStatKey, ChampBaseStats } from "@/data/champBaseStats";
+import type { Role } from "@/data/roles";
+import { PATCH_BASE, loadPatchFile } from "./store";
+import { useIndex } from "./hooks";
+import { LANE_ROLE } from "./resolve";
+
+type StatRow = Record<string, number | string> & { nameEN: string; resource: string };
+interface StatsFile {
+  patch: string;
+  fromPcLol: string[];
+  champions: Record<string, StatRow>;
+}
+interface PatchesFile {
+  current: string;
+}
+interface Calc {
+  statsAt: (champ: { stats: StatRow }, level: number, items?: unknown[]) => Record<string, number>;
+  GROWTH_FACTORS: number[];
+  MAX_LEVEL: number;
+}
+
+// Абсолютный адрес счётчика: на боевом PATCH_BASE = "/data/" (относительный), в превью — CDN.
+const calcUrl = () => new URL(`${PATCH_BASE}wr-calc.mjs`, location.href).href;
+let calcP: Promise<Calc> | null = null;
+export const loadCalc = () => (calcP ??= import(/* @vite-ignore */ calcUrl()) as Promise<Calc>);
+
+let statsP: Promise<StatsFile> | null = null;
+const loadStats = () =>
+  (statsP ??= loadPatchFile<PatchesFile>("patches.json").then((p) =>
+    loadPatchFile<StatsFile>(`patches/${p.current}/stats.json`),
+  ));
+
+// Какие колонки взяты из ПК-версии (помечаем «ориентировочно»).
+const PC_FIELD_TO_KEY: Record<string, BaseStatKey> = { AS_Base: "as", AS_Growth: "as", Range_Base: "range" };
+
+export interface LiveStats {
+  champs: ChampBaseStats[];
+  byId: Record<string, ChampBaseStats>;
+  at: (c: ChampBaseStats, key: BaseStatKey, lvl: number) => number;
+  approx: Set<BaseStatKey>;
+  patch: string;
+  loading: boolean;
+  error: string | null;
+}
+
+export function useLiveStats(): LiveStats {
+  const index = useIndex();
+  const [st, setSt] = useState<{ file: StatsFile; calc: Calc } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    Promise.all([loadStats(), loadCalc()]).then(
+      ([file, calc]) => alive && setSt({ file, calc }),
+      (e) => alive && setError(String(e?.message ?? e)),
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  return useMemo<LiveStats>(() => {
+    const empty = { champs: [], byId: {}, approx: new Set<BaseStatKey>(), patch: "" };
+    if (!st || !index.data)
+      return { ...empty, at: () => NaN, loading: !error && !index.error, error: error || index.error };
+    const { file, calc } = st;
+    const idx = new Map(index.data.champions.map((c) => [c.heroId, c]));
+    const raw: Record<string, StatRow> = {};
+    const n = (v: unknown) => (typeof v === "number" ? v : 0);
+    const champs: ChampBaseStats[] = Object.entries(file.champions).map(([heroId, s]) => {
+      const c = idx.get(heroId);
+      const id = s.nameEN;
+      raw[id] = s;
+      const mana = s.resource === "Mana";
+      return {
+        id,
+        ru: c?.nameRU || s.nameEN,
+        en: s.nameEN,
+        roles: (c?.roles ?? []).map((r) => LANE_ROLE[r]) as Role[],
+        res: s.resource,
+        base: {
+          hp: n(s.HP_Base), ad: n(s.AD_Base), armor: n(s.Armor_Base), mr: n(s.MR_Base),
+          mana: mana ? n(s.Mana_Base) : NaN, as: n(s.AS_Base), range: n(s.Range_Base), ms: n(s.MS_Base),
+          hpregen: n(s.HPRegen_Base), mpregen: mana ? n(s.MPRegen_Base) : NaN,
+        },
+        grow: {
+          hp: n(s.HP_Growth), ad: n(s.AD_Growth), armor: n(s.Armor_Growth), mr: n(s.MR_Growth),
+          mana: mana ? n(s.Mana_Growth) : 0, as: n(s.AS_Growth), range: 0, ms: 0,
+          hpregen: n(s.HPRegen_Growth), mpregen: mana ? n(s.MPRegen_Growth) : 0,
+        },
+      };
+    });
+    const byId = Object.fromEntries(champs.map((c) => [c.id, c]));
+
+    // Сумма прироста к уровню L — та же кривая, что внутри statsAt (одна на всех).
+    const G = (lvl: number) =>
+      calc.GROWTH_FACTORS.slice(1, Math.max(1, Math.min(calc.MAX_LEVEL, lvl))).reduce((a, b) => a + b, 0);
+    const cache = new Map<string, Record<string, number>>();
+    const statsAt = (id: string, lvl: number) => {
+      const k = `${id}|${lvl}`;
+      let v = cache.get(k);
+      if (!v) {
+        v = calc.statsAt({ stats: raw[id] }, lvl);
+        cache.set(k, v);
+      }
+      return v;
+    };
+    const at = (c: ChampBaseStats, key: BaseStatKey, lvl: number): number => {
+      switch (key) {
+        case "hp": return statsAt(c.id, lvl).maxHp;
+        case "ad": return statsAt(c.id, lvl).ad;
+        case "armor": return statsAt(c.id, lvl).armor;
+        case "mr": return statsAt(c.id, lvl).mr;
+        case "ms": return statsAt(c.id, lvl).ms;
+        case "mana": return Number.isNaN(c.base.mana) ? NaN : statsAt(c.id, lvl).maxMana;
+        case "range": return c.base.range;
+        // Скорость атаки растёт в % от базы; регены — по той же кривой Wild Rift.
+        case "as": return c.base.as * (1 + (c.grow.as / 100) * G(lvl));
+        default: return c.base[key] + c.grow[key] * G(lvl);
+      }
+    };
+    const approx = new Set<BaseStatKey>((file.fromPcLol ?? []).map((f) => PC_FIELD_TO_KEY[f]).filter(Boolean));
+    return { champs, byId, at, approx, patch: file.patch, loading: false, error: null };
+  }, [st, index.data, index.error, error]);
+}

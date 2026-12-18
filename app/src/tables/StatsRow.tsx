@@ -1,7 +1,7 @@
 // One row of the base-stats table; best value in column highlighted. min: gy. Bundle line 1451.
 import { memo } from "react";
 import { cn } from "@/lib/utils"; // min: E
-import { formatStat, statAtLevel, type BaseStatKey, type ChampBaseStats } from "@/data/champBaseStats"; // min: hy, Bt
+import { formatStat, type BaseStatKey, type ChampBaseStats } from "@/data/champBaseStats";
 import { ChampLink } from "@/components/ChampLink"; // min: Zg
 import { STATS_COLUMNS, STATS_GRID } from "./statsTableConfig"; // min: si, u5
 
@@ -11,11 +11,15 @@ export const StatsRow = memo(function StatsRow({
   lvl,
   best,
   pin,
+  at,
+  approx,
 }: {
   r: ChampBaseStats;
   lvl: number;
   best: Partial<Record<BaseStatKey, number>>;
   pin?: boolean;
+  at: (c: ChampBaseStats, key: BaseStatKey, lvl: number) => number;
+  approx: Set<BaseStatKey>;
 }) {
   return (
     <div
@@ -28,7 +32,7 @@ export const StatsRow = memo(function StatsRow({
         <ChampLink id={r.id} name={r.ru} />
       </div>
       {STATS_COLUMNS.map((col) => {
-        const v = statAtLevel(r, col.key, lvl);
+        const v = at(r, col.key, lvl);
         const isBest = best[col.key] !== undefined && Math.abs(v - best[col.key]!) < 1e-9;
         return (
           <div
@@ -41,6 +45,7 @@ export const StatsRow = memo(function StatsRow({
               isBest ? "font-semibold text-good" : "text-txt",
             )}
           >
+            {approx.has(col.key) && !Number.isNaN(v) && <span className="mr-px text-txt-3">≈</span>}
             {formatStat(col.key, v)}
           </div>
         );

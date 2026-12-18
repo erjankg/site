@@ -6,14 +6,14 @@ export function TierDeltaBadge({
   r: e,
   className: a,
 }: {
-  r: { tier: string; prevTier?: string | null };
+  r: { tier: string; prevTier?: string | null; prevDate?: string };
   className?: string;
 }) {
   const n = tierDelta(e);
   if (n.k === "same") return null;
   // Без прошлого снимка (prevTier пуст) значок не показываем — «NEW» был бы неправдой.
   if (n.k === "new") return null;
-  const title = `${n.k === "up" ? "Поднялся" : "Упал"} с ${e.prevTier}`;
+  const title = `${n.k === "up" ? "Поднялся" : "Упал"} с ${e.prevTier}${e.prevDate ? ` (было ${e.prevDate})` : ""}`;
   return (
     <span
       title={title}

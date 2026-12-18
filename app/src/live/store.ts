@@ -3,7 +3,7 @@
 // На боевом Claude Code переключает DATA_BASE на CDN:
 //   https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/
 // через переменную окружения VITE_DATA_BASE (см. .env), иначе — относительный путь.
-import type { HeroFile, IndexFile, RatingsFile, TencentMap } from "./types";
+import type { BuildsFile, HeroFile, IndexFile, RatingsFile, TencentMap } from "./types";
 
 export const DATA_BASE: string = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/?$/, "/") ?? "";
 
@@ -30,6 +30,8 @@ const heroP = new Map<string, Promise<HeroFile>>();
 
 export const loadRatings = () => (ratingsP ??= json<RatingsFile>("ratings.json"));
 export const loadIndex = () => (indexP ??= json<IndexFile>("index.json"));
+let buildsP: Promise<BuildsFile> | null = null;
+export const loadBuilds = () => (buildsP ??= json<BuildsFile>("builds.json"));
 export const loadMap = () => (mapP ??= json<TencentMap>("tencent-map.json"));
 export const loadHero = (heroId: string) => {
   let p = heroP.get(heroId);

@@ -9,7 +9,8 @@ import { TierBadge } from "@/components/TierBadge"; // min: Qt
 import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
 import { ROLES } from "@/data/roles"; // min: dt
 import { RANKS } from "@/live/resolve";
-import { useLiveTierRows, LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/live/tierRows";
+import { useLiveTierRows, LOW_SAMPLE_PR as LOW_PICK_RATE, type LiveTierRow } from "@/live/tierRows";
+import { useBuilds, useMap } from "@/live/hooks";
 import type { TRank } from "@/live/types";
 import { rankOption } from "@/components/rankOption"; // min: Cr, gc, po, _s, yr
 import { TIERS } from "@/data/tiers"; // min: Ht, h5
@@ -23,6 +24,11 @@ export function MetaTierList({ view: e }: { view: string }) {
   const [role, setRole] = useState("mid");
   const live = useLiveTierRows(rank);
   const rows = useMemo(() => live.rows.filter((c) => c.role === role), [live.rows, role]);
+  const builds = useBuilds();
+  const tmap = useMap();
+  // Для «Все ранги» сборок нет — берём Алмаз+.
+  const buildOf = (u: LiveTierRow) =>
+    builds.data?.builds[`${u.heroId}|${u.lane}|${rank === "all" ? "diamond_plus" : rank}`] ?? null;
   const [selId, setSelId] = useState<string | null>(null);
   const d = rows.find((c) => c.id === selId) ?? null;
 
@@ -70,10 +76,13 @@ export function MetaTierList({ view: e }: { view: string }) {
                   <span>бан {d.br}%</span>
                 </span>
               </span>
-              <BuildPreview id={d.id} />
+              <BuildPreview build={buildOf(d)} map={tmap.data} />
             </>
           ) : (
-            <span className="text-sm text-txt-3">Нажми на чемпа — тут его цифры и сборка</span>
+            <span className="text-sm leading-snug text-txt-3">
+              Нажми на чемпа — тут его цифры и сборка.
+              <span className="block text-xs">Тир учитывает винрейт, пик и бан.</span>
+            </span>
           )}
         </div>
       </div>
@@ -122,6 +131,8 @@ export function MetaTierList({ view: e }: { view: string }) {
                           r={u}
                           sel={selId === u.id}
                           onSel={() => setSelId(selId === u.id ? null : u.id)}
+                          build={buildOf(u)}
+                          map={tmap.data}
                         />
                       ))}
                     </div>
@@ -133,7 +144,7 @@ export function MetaTierList({ view: e }: { view: string }) {
             );
           })}
         </TierRows>
-        {live.date && <p className="mt-3 text-xs text-txt-3">Данные Tencent от {live.date}. Серым — мало игр, цифры неточные.</p>}
+        {live.date && <p className="mt-3 text-xs text-txt-3">Данные Tencent от {live.date}. Тир учитывает винрейт, пик и бан — поэтому и с винрейтом 48% можно стоять высоко. Серым — мало игр, цифры неточные. Сборка — лучшая по данным{rank === "all" ? " Алмаз+" : ""}.</p>}
       </Card>
     </>
   );
