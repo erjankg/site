@@ -6,6 +6,7 @@
 //   patches.json                       — { current, list:[{patch, firstSeen, lastSeen, groups, ...}] }
 //   patches/<версия>/meta.json         — откуда и когда
 //   patches/<версия>/champions.json    — статы + умения (если были в источнике)
+//   patches/<версия>/stats.json        — только базовые статы чемпионов (лёгкий файл для таблицы «Статы»)
 //   patches/<версия>/items.json        — предметы
 //   patches/<версия>/runes.json        — руны
 //   patches/<версия>/changes.json      — что изменилось относительно ПРЕДЫДУЩЕГО патча
@@ -80,6 +81,11 @@ function publish(snap, extra = {}) {
   }
   writeIfChanged(join(dest, 'meta.json'), snap.meta);
   for (const g of GROUPS) writeIfChanged(join(dest, `${g}.json`), snap[g]);
+  if (snap.champions) writeIfChanged(join(dest, 'stats.json'), {
+    patch: V,
+    fromPcLol: ['AS_Base', 'AS_Growth', 'Range_Base'], // взяты из ПК-версии: для Wild Rift ориентировочные
+    champions: Object.fromEntries(Object.entries(snap.champions).map(([id, c]) => [id, { nameEN: c.nameEN, resource: c.resource, ...c.stats }])),
+  });
   let entry = index.list.find((e) => e.patch === V);
   if (!entry) { entry = { patch: V, firstSeen: BACKFILL ? null : today }; index.list.push(entry); }
   Object.assign(entry, {
@@ -169,7 +175,7 @@ writeFileSync(join(REPO, 'README.md'), `# Wild Rift — слепки патче�
 Источник — официальная библиотека Tencent (CN-версия Wild Rift).
 
 - \`patches.json\` — список патчей, текущий патч, сводка изменений.
-- \`patches/<версия>/\` — champions / items / runes / changes / hotfixes / official / ratings.
+- \`patches/<версия>/\` — champions / stats / items / runes / changes / hotfixes / official / ratings.
 - \`wr-calc.mjs\` — счётчик: статы по уровням, цифры умений, сравнение «до/после».
 
 Патчи: ${index.list.map((e) => e.patch + (e.backfill ? ' (архив, ' + e.groups.join('+') + ')' : '')).join(', ')}.
