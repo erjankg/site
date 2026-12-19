@@ -1,7 +1,7 @@
 // Cloudflare Worker: POST /ask {question} → {text}. Ключ ИИ живёт только здесь (секрет).
 
 import { answer } from './answer.js';
-import { telegramWebhook, reportVerify } from './telegram.js';
+import { telegramWebhook, reportVerify, prepare } from './telegram.js';
 
 const json = (data, status, cors) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors },
@@ -43,7 +43,8 @@ export default {
     try {
       // prev = {q, a} прошлого вопроса присылает сама страница (сервер ничего не хранит)
       const prev = body.prev && typeof body.prev.q === 'string' ? { q: body.prev.q.slice(0, 300), a: String(body.prev.a || '').slice(0, 600) } : null;
-      const r = await answer(env, body.question, prev);
+      // channel: 'tg' — посмотреть ответ так, как его получит Telegram (картинка и кнопки — в JSON)
+      const r = await answer(env, body.question, prev, body.channel === 'tg' ? { prepare } : {});
       if (r.verify) await reportVerify(env, ctx, { where: 'сайт', question: String(body.question).slice(0, 300), note: r.verify });
       const { verify, ...pub } = r;
       return json({ ...pub, verifyLogged: Boolean(verify) }, 200, cors);

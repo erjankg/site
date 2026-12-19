@@ -16,7 +16,7 @@ export const SYSTEM = `Ты — помощник сайта pro-wildrift.com п�
 ПАТЧИ И ИСТОРИЯ (блок knowledge):
 9. Текущий патч — knowledge.currentPatch.now. Говоришь о числах умений, предметов, рун, механик — всегда называй патч.
 10. Что сейчас: now (слепок патча). Если есть hotfixesNewerThanSnapshot — для этих строк верно значение «to» оттуда, а не now.
-11. Игрок назвал устаревшее значение → поправь: «Нет, это устарело: в патче 7.3 изменили (было 65 → стало 75), сейчас, в 7.3h, — 75». Цепочки — в statHistory.chain, recentChanges, changesBetweenSnapshots, mechanics.patchChanges. Поле check говорит, действует ли запись сейчас. Игрок прав → подтверди и назови патч.
+11. Игрок назвал устаревшее значение → поправь: «Нет, это устарело: в патче 7.3 изменили (было 65 → стало 75), сейчас, в 7.3h, — 75». Цепочки — в statHistory.chain, recentChanges, changesBetweenSnapshots, mechanics.patchChanges. Поле check говорит, действует ли запись сейчас. Игрок прав → подтверди и назови патч. «Увеличили/уменьшили» пиши, только если так изменилось каждое число; часть выросла, а часть упала → «переделали: было X → стало Y».
 12. Пометка until «СТАРАЯ ЗАПИСЬ» → число говори только со словом «примерно» и патчем: «примерно 60 — последняя запись из патча 4.2, сейчас не подтверждено». Никогда не подавай его как нынешнее. Строка из старого патча — это «как стало в том патче», а не обязательно «как сейчас». Нет подтверждения в now → говори «по последней записи, патч N». changesBetweenSnapshots с needsReview — только осторожно.
 13. textCN — китайское описание из игры. Пойми его и перескажи СВОИМИ словами на языке игрока. Китайские иероглифы в ответ не вставляй. Название умения или предмета — как в полях ru/en.
 14. calculator — уже посчитанные числа. Бери их как есть и сам НЕ считай и не складывай. Назови уровень, предметы и что счётчик не учёл (notModeled, warnings). «не посчитано» → так и скажи. Нужного расчёта нет → скажи, что посчитать не можешь.
@@ -31,10 +31,16 @@ export const SYSTEM = `Ты — помощник сайта pro-wildrift.com п�
 export const noHan = (t) => t.replace(/ ?[«"(“]?[\u3400-\u9fff]+[»")”]?/g, '');
 
 // prev = {q, a} — прошлый вопрос и ответ этого же человека (для уточнений вида «а против Зеда?»)
-export async function answer(env, question, prev) {
+// «привет», «спасибо», «ок» — не уточнение к прошлому вопросу
+const CHAT = /^(привет\S*|здравствуй\S*|салам\S*|хай|ку|hi|hello|как (ты|дела)|спасибо\S*|спс|благодарю|рахмат|thanks?|thx|ок|окей|понял\S*|ясно|класс|круто|топ|пока)(?=$|[\s,.!?)])/i;
+export const isChat = (q) => CHAT.test(q) && q.split(/\s+/).length <= 4;
+
+// opts.prepare(asked, r) → {style, ...}: канал дополняет правила подачей (Telegram) и готовит картинку
+export async function answer(env, question, prev, opts = {}) {
   const q = String(question || '').trim().slice(0, 500);
   if (!q) return { text: 'Задай вопрос про чемпиона, матчап, предмет или мету.', found: false };
 
+  const chat = isChat(q);
   // уточнение про другого чемпиона/предмет: собираем полный вопрос сами; прошлый ответ тогда не показываем —
   // иначе ИИ тащит из него чужие числа
   const joined = await joinFollowup(q, prev?.q, env);
@@ -42,10 +48,13 @@ export async function answer(env, question, prev) {
   let r = await retrieve(asked, env);
   // короткое уточнение без имён → ищем вместе с прошлым вопросом
   const thin = !r.matched.champions.length && !r.matched.items.length && !r.matched.kb?.entities?.length && !r.matched.kb?.mechanics?.length;
-  const useBefore = !joined && prev?.q && (thin || !r.found);
+  const useBefore = !chat && !joined && prev?.q && (thin || !r.found);
   if (useBefore) {
     const r2 = await retrieve(`${prev.q} ${q}`, env);
     if (r2.found) { r = r2; asked = `${prev.q} ${q}`.slice(0, 300); }
+  }
+  if (!r.found && chat && opts.prepare) {
+    return { text: /^(спас|спс|благ|рахм|thank|thx)/i.test(q) ? 'Не за что 👊 Будет ещё вопрос по игре — пиши.' : 'Привет! 👋 Спрашивай про чемпиона, сборку, матчап или патч — например, «что собирать на Зеда».', found: false };
   }
   if (!r.found) {
     return {
@@ -54,10 +63,12 @@ export async function answer(env, question, prev) {
     };
   }
   const before = joined ? `ЭТО УТОЧНЕНИЕ. Полный вопрос: ${joined}\n\n` : useBefore ? `ПРОШЛЫЙ ВОПРОС ИГРОКА (для понимания, о чём речь; числа бери только из ДАННЫХ):\n${prev.q}\nТВОЙ ПРОШЛЫЙ ОТВЕТ (кратко):\n${String(prev.a || '').slice(0, 600)}\n\n` : '';
+  const extra = opts.prepare ? await opts.prepare(asked, r) : {};
+  if (extra.text) return { text: extra.text, asked, found: true, matched: r.matched, model: 'без ИИ', verify: null, media: extra.media, buttons: extra.buttons };
   const prompt = `ДАННЫЕ:\n${JSON.stringify(r.context)}\n\n${before}ВОПРОС ИГРОКА:\n${q}`;
-  const out = await providers[env.PROVIDER || 'gemini']({ env, system: SYSTEM, prompt });
+  const out = await providers[env.PROVIDER || 'gemini']({ env, system: SYSTEM + (extra.style || ''), prompt });
   // флажок «сверить»: ИИ считает, что база могла устареть → отрезаем от ответа игроку и отдаём отдельно
   const m = out.text.match(/\n?\s*⚑\s*СВЕРИТЬ:?\s*([^\n]*)\s*$/);
   const text = noHan(m ? out.text.slice(0, m.index).trimEnd() : out.text);
-  return { text, asked, found: true, matched: r.matched, model: out.model, verify: m ? m[1].trim() || q : null };
+  return { text: extra.polish ? extra.polish(text) : text, asked, found: true, matched: r.matched, model: out.model, verify: m ? m[1].trim() || q : null, media: extra.media, buttons: extra.buttons };
 }

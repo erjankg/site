@@ -87,11 +87,16 @@ function idsToNames(map, kind, ids) {
   return (ids || []).map((id) => nameOf(map[kind][id], id));
 }
 
+// линия из вопроса, а не назвал — та, где его берут чаще
+function pickRole(file, roleAsked) {
+  const byPr = (r) => r.ranks?.diamond_plus?.pr ?? r.ranks?.all?.pr ?? 0;
+  return (file.roles || []).find((r) => r.role === roleAsked) || [...(file.roles || [])].sort((a, b) => byPr(b) - byPr(a))[0];
+}
+
 function champBlock(map, ratingsDate, file, roleAsked, rank) {
   const name = nameOf(map.heroes[file.heroId], file.heroId);
   const roles = file.roles || [];
-  const byPr = (r) => r.ranks?.diamond_plus?.pr ?? r.ranks?.all?.pr ?? 0;
-  const roleObj = roles.find((r) => r.role === roleAsked) || [...roles].sort((a, b) => byPr(b) - byPr(a))[0];
+  const roleObj = pickRole(file, roleAsked);
   if (!roleObj) return { name, note: 'нет данных Tencent по этому чемпиону' };
   const rk = roleObj.ranks[rank] ? rank : 'diamond_plus';
   const r = roleObj.ranks[rk] || {};
@@ -119,7 +124,7 @@ function champBlock(map, ratingsDate, file, roleAsked, rank) {
     out.recommendedBuild = {
       note: 'самый выигрышный вариант среди популярных; lowSample = мало игр',
       items: rec.core && { items: idsToNames(map, 'items', rec.core.items), winrate: rec.core.wr, pickrate: rec.core.pr, lowSample: rec.core.lowSample || undefined },
-      boots: rec.boots && { item: nameOf(map.items[rec.boots.item], rec.boots.item), winrate: rec.boots.wr, pickrate: rec.boots.pr, date: file.sources?.boots },
+      boots: rec.boots && { meaning: rec.boots.prRank === 1 ? 'самые выигрышные ботинки, и берут их чаще всего' : 'ботинки с лучшим винрейтом; чаще всего берут ДРУГИЕ', popular: rec.boots.prRank === 1, item: nameOf(map.items[rec.boots.item], rec.boots.item), winrate: rec.boots.wr, pickrate: rec.boots.pr, date: file.sources?.boots },
       runes: rec.runes && { runes: idsToNames(map, 'runes', rec.runes.runes), winrate: rec.runes.wr, pickrate: rec.runes.pr },
       spells: rec.spells && { spells: idsToNames(map, 'spells', rec.spells.spells), winrate: rec.spells.wr, pickrate: rec.spells.pr },
       date: file.sources?.core,
@@ -232,9 +237,11 @@ export async function retrieve(question, env) {
     rankNote: rank === 'diamond_plus' ? 'ранг по умолчанию — Алмаз+ (игрок его не назвал)' : undefined,
   };
 
+  let picked = [];
   if (champs.length) {
     const files = await Promise.all(champs.slice(0, 3).map((c) => box(`hero-tech/hero_${c.id}_stats.json`).catch(() => null)));
     const ok = files.filter(Boolean);
+    picked = ok.map((f) => ({ id: String(f.heroId), role: pickRole(f, roles[0])?.role }));
     ctx.champions = ok.map((f) => champBlock(map, ratings.date, f, roles[0], rank));
     if (ok.length >= 2) ctx.pair = pairBlock(map, ok[0], ok[1], rank);
   }
@@ -276,6 +283,7 @@ export async function retrieve(question, env) {
     found,
     context: ctx,
     matched: {
+      heroes: picked,
       champions: champs.slice(0, 3).map((c) => c.names[0]), items: items.map((i) => i.ru), roles, rank, wantsMeta,
       kb: kn && { calc: Boolean(kn.context.calculator), patch: kn.context.askedPatch?.patch, entities: kn.context.entities?.map((e) => e.what), mechanics: kn.context.mechanics?.map((m) => m.topic), advice: kn.context.playerAdvice?.list.length || 0, intents: Object.keys(kn.intents).filter((k) => kn.intents[k]) },
     },

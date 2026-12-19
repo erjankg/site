@@ -16,8 +16,12 @@
 - `npx wrangler deploy` — выложить
 
 **Запрос:** `POST https://ai.pro-wildrift.com/ask {"question":"..."}` → `{text, found, matched, model}`.
+Telegram: вопрос о сборке (Алмаз+) → карточка-картинка + подпись из тех же чисел (код, без ИИ, `src/media.js`); остальное → ИИ в живом тоне,
+арт чемпиона или иконка, кнопки с готовыми вопросами. Карточки рисует `cards/render.mjs` (Chrome) → ветка `data-ai-cards`, каждую ночь из `ai-kb.yml`.
+Проверка отправки без настоящего Telegram: `node ai-assistant/test-tg.mjs`. Посмотреть ответ как в Telegram: POST /ask с `channel: "tg"`.
+
 Telegram: webhook `/tg` (секреты `TG_BOT_TOKEN`, `TG_SECRET`). Лимит 20 вопросов/день на человека (KV `LIMITS`).
-Модель `gemini-3.8-flash`, при перегрузе/8 с без ответа — `gemini-3.1-flash-lite` (`wrangler.jsonc`).
+Модель `gemini-3.8-flash`, молчит 4 с или перегружена — параллельно `gemini-3.1-flash-lite`, берём первого (`wrangler.jsonc`).
 
 ## База знаний по патчам
 

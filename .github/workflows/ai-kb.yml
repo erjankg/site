@@ -5,6 +5,7 @@ name: AI knowledge base (patch history)
 #  2. раскладывает её по чемпионам, предметам, рунам и темам карты
 #  3. добавляет «что сейчас» из готовых слепков патчей, механики карты, советы из видео
 #  4. публикует одним снимком в ветку data-ai-kb (force-push, история не растёт; ИИ читает через raw.githubusercontent, запасной — jsDelivr)
+#  5. (отдельная работа cards) рисует картинки «что собирать» для Telegram → ветка data-ai-cards
 # Отдельный от update-data.yml: сбой здесь не мешает данным сайта, и наоборот.
 # Секреты не нужны (всё публичное), кроме GITHUB_TOKEN для push в ветку-ящик.
 
@@ -72,3 +73,32 @@ jobs:
           git commit -q -m "kb: $(node -p "require('./current.json').official.patch") $(date -u +%Y-%m-%d)"
           git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-ai-kb
           for f in current.json index.json v/facts.json review.json watch.json; do curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data-ai-kb/$f" > /dev/null || true; done
+
+  # не зависит от базы: сбой здесь — у бота остаются вчерашние карточки
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Карточки сборок (Chrome уже стоит на машине GitHub)
+        run: node ai-assistant/cards/render.mjs "$RUNNER_TEMP/cards"
+
+      - name: Публикация → ветка data-ai-cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cd "$RUNNER_TEMP/cards"
+          git init -q -b data-ai-cards
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "cards: $(node -p "require('./index.json').date")"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-ai-cards
