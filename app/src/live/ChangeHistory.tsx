@@ -217,7 +217,7 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
 
   return (
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label="Умения" className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
+      <div role="tablist" aria-label="Умения" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((t) => (
           <button
             key={t}
@@ -229,11 +229,10 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
             className={cn(
               "press relative flex h-10 min-w-0 items-center justify-center rounded-md px-1.5 text-sm font-bold sm:px-3",
               tab === t ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-              !bySlot.has(t) && tab !== t && "opacity-50",
             )}
           >
             <span className="truncate">{t === "stats" ? (ru ? "Статы" : "Stats") : SLOT_KEY[t]}</span>
-            {t !== "stats" && t !== "other" && nameOf(t) && <span className="ml-1.5 hidden max-w-[9rem] truncate text-xs font-semibold sm:inline">{nameOf(t)}</span>}
+            {t !== "stats" && t !== "other" && nameOf(t) && <span className="ml-1.5 hidden min-w-0 truncate text-xs font-semibold lg:inline">{nameOf(t)}</span>}
             {bySlot.has(t) && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-gold" aria-label="есть изменения" />}
           </button>
         ))}
