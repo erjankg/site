@@ -24,7 +24,7 @@ export const RANK_LONG_LABEL: Record<RankKey, string> = {
 };
 
 // «Leg Q» (легендарная очередь, ключ apex) везде пишется кроваво-красным. На выбранной (светлой) кнопке — темнее, чтобы читалось.
-export const legQClass = (key: string, active?: boolean) => (key === "apex" ? (active ? "text-[#8b0000]" : "text-[#d0021b]") : "");
+export const legQClass = (key: string, active?: boolean) => (key === "apex" ? (active ? "text-[#8e2430]" : "text-[#c2454f]") : "");
 // Без иконки (подпись видна и на телефоне): «Все» и «Leg Q»
 export const textOnlyRank = (key: string) => key === "all" || key === "apex";
 
