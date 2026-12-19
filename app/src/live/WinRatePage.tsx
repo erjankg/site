@@ -207,13 +207,14 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         );
         // ПК (lg+): всё слева, карточка выбранного чемпиона справа — с самого верха страницы.
         // Липнет к той же высоте, на которой стоит изначально, поэтому при прокрутке вообще не сдвигается.
+        // Верх карточки — на уровне кнопок линий (под заголовком), а не вровень с заголовком: mt-12 и top-14 (8+48 px) идут парой.
         return wide ? (
           <div className="grid grid-cols-[minmax(0,600px)_minmax(320px,1fr)] items-start gap-5">
             <div className="flex min-w-0 flex-col gap-3">
               {title}
               {layout}
             </div>
-            <div className="sticky top-2">
+            <div className="sticky top-14 mt-12">
               {selRow && (
                 <ChampCard x={selRow} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} lang={lang} />
               )}
