@@ -15,7 +15,7 @@
 
 | дата | что изменилось | файлы | на экране |
 |---|---|---|---|
-| 2026-12-19 | Страница чемпиона → «Обзор» → блок «Умения»: вместо заглушки — 5 строк (буква P/Q/W/E/R, название, описание ru/en). Иконки Tencent битые → буква | `src/live/HeroPage.tsx` (Abilities, SkillIcon), `src/live/spellTexts.ts` | да (ждёт «да» на выкладку) |
+| 2026-12-19 | Страница чемпиона → «Обзор» → блок «Умения»: вместо заглушки — 5 строк (буква P/Q/W/E/R, название, описание ru/en). Иконки Tencent битые → буква | `src/live/HeroPage.tsx` (Abilities, SkillIcon), `src/live/spellTexts.ts` | да, выложено 2026-12-19 |
 | 2026-12-19 | Предметы и руны из живых данных Tencent: цены, статы, описания ru/en, блок «Сборка» (из чего собирается / во что входит), руны по реальным рядам | `scripts/gen-catalog.mjs`, `src/data/catalog.ts`, `src/data/runeTrees.ts`, `src/lib/icons.ts`, `src/components/DescText.tsx`, `src/components/StatText.tsx`, `src/pages/ItemPage.tsx`, `RunePage.tsx`, `RunesPage.tsx`, `ItemsPage.tsx`, `src/components/compare/CompareHost.tsx`, `src/components/items/ItemTooltip.tsx`, `src/calc/RunePicker.tsx`, `src/calc/runePresets.ts` | да |
 | 2026-12-19 | Фоны: 12 живых видео-фонов в высоком качестве, отдельная вертикальная версия для телефона, кнопка «Посмотреть фон» | `src/app/…` настройки фона, `public/` видео | да |
 | 2026-12-19 | Телефон: в «Ещё» добавлен ряд «Сайт» → Настройки | nav | да |
