@@ -52,6 +52,20 @@ export default {
         const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/${branch}/${file}`, { cf: { cacheTtlByStatus: { '200-299': ttl, '300-599': 0 }, cacheEverything: true } });
         return new Response(r.body, { status: r.status, headers: { 'Content-Type': type, 'Cache-Control': r.ok ? `public, max-age=${Math.min(ttl, 900)}` : 'no-store' } });
       }
+      // Видео (фоны /bg, рендеры /renders): отдаём кусками (Range → 206) — без этого Safari не зацикливает видео.
+      if (/^\/(bg|renders)\/[\w-]+\.mp4$/.test(p)) {
+        const r = await env.ASSETS.fetch(new Request(url.toString()));
+        if (!r.ok) return r;
+        const buf = await r.arrayBuffer(), size = buf.byteLength;
+        const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=604800' };
+        const m = (request.headers.get('Range') || '').match(/^bytes=(\d*)-(\d*)$/);
+        if (!m || (m[1] === '' && m[2] === '')) return new Response(buf, { headers: { ...h, 'Content-Length': String(size) } });
+        let start = m[1] === '' ? size - Number(m[2]) : Number(m[1]);
+        let end = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), size - 1) : size - 1;
+        if (start < 0) start = 0;
+        if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+        return new Response(buf.slice(start, end + 1), { status: 206, headers: { ...h, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1) } });
+      }
       if (p === '/robots.txt') return new Response(ROBOTS, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       if (p === '/sitemap.xml') return new Response(await sitemap(), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
       // /en → /en/, /ru/champions/fiora → …/fiora/
