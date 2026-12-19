@@ -13,7 +13,7 @@ const BOX = join(HERE, 'out', 'box');
 const OUT = process.argv[2];
 if (!OUT) { console.error('укажи папку: node publish-kb.mjs <папка>'); process.exit(2); }
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
-const LIVE = process.env.KB_LIVE || 'https://cdn.jsdelivr.net/gh/erjankg/site@data-ai-kb';
+const LIVE = process.env.KB_LIVE || 'https://raw.githubusercontent.com/erjankg/site/data-ai-kb';
 
 const index = read(join(BOX, 'index.json'));
 const current = read(join(BOX, 'current.json'));

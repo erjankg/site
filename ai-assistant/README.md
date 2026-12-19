@@ -4,7 +4,7 @@
 
 **Откуда данные:**
 - Винрейты, тиры, матчапы, связки предметов, руны, заклинания, ботинки, напарники — **ящик Tencent**
-  (`https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/`), который робот обновляет каждую ночь.
+  (`https://raw.githubusercontent.com/erjankg/site/data-hero-tech/`), который робот обновляет каждую ночь.
   Сервер читает его при вопросе (кэш 1 ч) — пересобирать ничего не нужно.
 - Описания предметов (статы, эффект) — наша Firestore → `src/items.json` (`node build-kb.mjs` после правок в админке).
 - Старые скрейпы чужих сайтов (`data-pipeline/guides`, `matchups`, `counters.json`) ИИ **не использует**.
@@ -23,8 +23,8 @@ Telegram: webhook `/tg` (секреты `TG_BOT_TOKEN`, `TG_SECRET`). Лимит
 
 Откуда что берётся:
 - что сейчас (чемпионы, предметы, руны) — слепки https://pro-wildrift.com/data/patches.json, только чтение;
-- история до слепков, хотфиксы с буквой, карта — официальные патч-ноты Riot (`kb/parse-patches.mjs`);
-- советы — `kb/sources/videos.json` (своими словами), поправки к фактам карты — `kb/sources/fact-fixes.json`;
+- история до слепков, хотфиксы с буквой, карта — готовая история 150+ патчей `patches/<патч>/notes.json` из того же места (`kb/read-notes.mjs`);
+- советы — `kb/sources/videos.json` (своими словами); факты карты — `data-pipeline/jungle-economy.json` (сверен с Riot, ведёт Claude данных);
 - расчёты — `src/wr-calc.mjs`, копия счётчика с сайта (руками не править).
 
 Собрать и проверить:
@@ -32,8 +32,7 @@ Telegram: webhook `/tg` (секреты `TG_BOT_TOKEN`, `TG_SECRET`). Лимит
 ```
 node build-kb.mjs
 node kb/fetch-snapshots.mjs
-node kb/fetch-patches.mjs
-node kb/parse-patches.mjs
+node kb/read-notes.mjs
 node kb/build-history.mjs
 node kb/build-now.mjs
 node kb/build-videos.mjs

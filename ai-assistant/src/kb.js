@@ -1,11 +1,11 @@
 import { calcBlock } from './calc.js';
+import { branchJson } from './cdn.js';
 
 // База знаний ИИ с историей патчей (ящик data-ai-kb, собирается роботом из kb/).
 //   current.json — какой патч сейчас; index.json — все сущности и темы; e/<ключ>.json — история сущности;
 //   t/<тема>.json — механики карты; v/facts.json — советы сильных игроков из видео.
 // На сервере читаем с CDN (кэш 1 ч), в тестах — с диска через setKbLoader.
 
-const KB_DEFAULT = 'https://cdn.jsdelivr.net/gh/erjankg/site@data-ai-kb';
 const TTL_MS = 60 * 60 * 1000;
 const mem = new Map();
 let loader = null;
@@ -14,14 +14,7 @@ export const setKbLoader = (fn) => { loader = fn; };
 export async function kb(env, path) {
   const hit = mem.get(path);
   if (hit && Date.now() - hit.t < TTL_MS) return hit.v;
-  let v;
-  if (loader) v = await loader(path);
-  else {
-    const base = env?.KB_BASE || KB_DEFAULT;
-    const res = await fetch(`${base}/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } });
-    if (!res.ok) throw new Error(`база знаний: ${path} → HTTP ${res.status}`);
-    v = await res.json();
-  }
+  const v = loader ? await loader(path) : await branchJson('data-ai-kb', path);
   mem.set(path, { v, t: Date.now() });
   return v;
 }
@@ -88,6 +81,7 @@ function entityView(doc, it) {
   if (doc.prev && !doc.prev.same && it.history && doc.section === 'item') { const { calc, ...p } = doc.prev; out.previousSnapshot = p; }
   const pats = doc.patches || [];
   const asked = it.patch ? pats.filter((p) => p.patch === it.patch) : [];
+  if (it.patch && !asked.length) out.askedPatch = `в патче ${it.patch} изменений у «${out.what}» в патч-нотах нет`;
   out.recentChanges = [...asked, ...recentPatches(doc, it.history ? 6 : 2).filter((p) => !asked.includes(p))]
     .map((p) => ({ ...p, why: p.why?.slice(0, 250), lines: p.lines.map((l) => `${l.part ? l.part + ': ' : ''}${l.text}${l.mode ? ` [режим ${l.mode}]` : ''}`) }));
   if (deep) {

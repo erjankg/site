@@ -37,11 +37,11 @@ const facts = src.facts.map((f, i) => {
   if (f.dependsOn) {
     const re = new RegExp(f.dependsOn, 'i');
     const after = changes
-      .filter((c) => c.mode === 'rift' && (c.section !== 'champion' || out.champKeys.includes(c.entityKey)) && c.date && c.date.slice(0, 10) > v.date && re.test(`${c.entity || ''} ${c.stat || ''} ${c.topic || ''} ${c.text}`))
+      .filter((c) => c.mode === 'rift' && (c.section !== 'champion' || out.champKeys.includes(c.entityKey)) && c.date && c.date.slice(0, 10) > v.date && re.test(`${c.entity || ''} ${c.stat || ''} ${c.text}`))
       .sort((a, b) => b.patchKey - a.patchKey);
     if (after.length) {
       stale++;
-      out.changedSince = { count: after.length, latest: after.slice(0, 5).map((c) => ({ patch: c.patch, what: c.entityRu || c.entity || c.topic, text: c.textRu || c.text })) };
+      out.changedSince = { count: after.length, latest: after.slice(0, 5).map((c) => ({ patch: c.patch, what: c.entityRu || c.entity, text: c.textRu || c.text })) };
     }
   }
   return out;

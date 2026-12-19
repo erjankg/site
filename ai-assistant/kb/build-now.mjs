@@ -146,7 +146,14 @@ function prevOf(list, id, part, cur) {
 
 // ── 1. чемпионы ─────────────────────────────────────────────────────────────────
 const CHAMPS = snap(V, 'champions');
-const CHAMPS0 = before('champions');
+// Старый слепок мог быть разобран старым разборщиком: текст умения тот же, а числа «не посчитаны».
+// Одинаковый текст = одинаковые числа, поэтому берём разбор из нынешнего слепка, иначе выйдет ложное «было → стало».
+const sameReading = (old, cur) => {
+  if (!old || !cur) return old;
+  const now = new Map(cur.spells.flatMap((s) => s.formulas.flat().map((x) => [`${s.slot}|${x.variant}|${x.text}`, x])));
+  return { ...old, spells: old.spells.map((s) => ({ ...s, formulas: s.formulas.map((r) => r.map((x) => now.get(`${s.slot}|${x.variant}|${x.text}`) || x)) })) };
+};
+const CHAMPS0 = before('champions').map((s) => ({ ...s, all: s.all && Object.fromEntries(Object.entries(s.all).map(([id, c]) => [id, sameReading(c, CHAMPS[id])])) }));
 // только НАЗВАНИЯ умений (en/ru) — чисел отсюда не берём
 const NAMES = read(join(PIPE, 'champion-abilities.json')).champions;
 const namesById = new Map(Object.values(NAMES).map((c) => [String(c.id), Object.fromEntries(c.abilities.map((a) => [String(a.key).toLowerCase().replace(/^p.*$/, 'passive'), a]))]));
@@ -228,67 +235,71 @@ for (const r of Object.values(RUNES)) {
   runes++;
 }
 // заклинания: имена для поиска; слепка по ним нет — только патч-ноты
-for (const e of index.entities) if (!e.names) e.names = [e.ru, e.en].filter((n) => n && !/>|→/.test(n));
+// заголовки групп («Items and Runes», «REMOVED») — не названия, по ним не ищем
+const GROUP = /CHAMPION|RUNE|\bITEMS?\b|REMOVED|RETURNING|ADJUST|SPELL|SYSTEM|CHANGE|UPDATE|FEATURE|^(MAGIC|PHYSICAL|DEFENSE|ATTACK|SUPPORT|BOOTS|ENCHANTS?|DOMINATION|PRECISION|RESOLVE|INSPIRATION|SORCERY)$/i;
+for (const e of index.entities) if (!e.names) e.names = [e.ru, e.en].filter((n) => n && !/>|→/.test(n) && (e.ru || !GROUP.test(n)));
 
 // ── 3б. патч целиком ───────────────────────────────────────────────────────────
 mkdirSync(join(BOX, 'p'), { recursive: true });
 // «Краги: здоровье 1300–3050»: без подписи-родителя строка теряет смысл
-const withParent = (c) => { const p = c.parentRu || c.parent, t = c.textRu || c.text; return p && p.length <= 60 ? `${p.replace(/[:.]\s*$/, '')} › ${t}` : t; };
+const withParent = (c) => { const p = c.parentRu || c.parent, t = c.textRu || c.text; return p && p.length <= 60 && !/^(Нов|Измен|Коррект|New|Adjust|Change|Update)\S*$/i.test(p) ? `${p.replace(/[:.]\s*$/, '')} › ${t}` : t; };
 const byPatch = new Map();
 for (const c of CH) { if (!byPatch.has(c.patch)) byPatch.set(c.patch, []); byPatch.get(c.patch).push(c); }
+const ORDER = ['champion', 'item', 'rune', 'spell', 'map', 'ranked', 'other']; // баланс вперёд, магазин и события в конец
 for (const [patch, list] of byPatch) {
   if (!/^\d+\.\d+[a-z]?$/.test(patch)) continue;
   const g = {};
   for (const c of list) {
     if (c.mode !== 'rift') continue;
-    const what = c.entityRu || c.entity || c.topic || '—';
+    const what = c.entityRu || c.entity || '—';
     const x = (g[`${c.section}|${what}`] ||= { section: c.section, what, why: (c.whyRu || c.why || '').slice(0, 160) || undefined, lines: [] });
     x.lines.push(`${c.partRu || c.part ? `${c.partRu || c.part}: ` : ''}${withParent(c)}`);
   }
   const info = current.patches.find((p) => p.patch === patch) || {};
-  writeFileSync(join(BOX, 'p', `${patch}.json`), JSON.stringify({ patch, date: list[0].date?.slice(0, 10), url: info.url || list[0].url, groups: Object.values(g) }));
+  writeFileSync(join(BOX, 'p', `${patch}.json`), JSON.stringify({ patch, date: list[0].date?.slice(0, 10), url: info.url || list[0].url, groups: Object.values(g).sort((x, y) => ORDER.indexOf(x.section) - ORDER.indexOf(y.section)) }));
 }
-// сверка разбора патч-нотов с official.json слепка: наш разбор не должен ничего терять
-const OFF = snap(V, 'official')?.rows || [];
-const lost = OFF.filter((r) => !CH.some((c) => c.patch === r.patch && (sameNums(c.text, r.line) || sameNums(c.textRu, r.lineRu))));
-for (const r of lost) reviewNow.push({ who: r.name, part: r.partRu || r.part, stat: r.label, check: `${r.patch}: «${r.lineRu || r.line}» есть в official.json, в нашем разборе патч-нота нет` });
 writeFileSync(join(HERE, 'out', 'review-now.json'), JSON.stringify(reviewNow));
 
 // ── 4. темы механик ─────────────────────────────────────────────────────────────
 const TOPICS = {
-  turrets: { ru: 'Башни, пластины, ингибиторы, нексус', re: /TURRET|TOWER|PLATING|PLATE|INHIBITOR|NEXUS|OUTER|INNER/i, je: [] },
-  dragons: { ru: 'Драконы, души, Старший дракон', re: /DRAGON|DRAKE|SOUL|ELDER|INFERNAL|OCEAN|MOUNTAIN|CLOUD|CHEMTECH|HEXTECH/i, je: ['epicMonsters.elementalDragons', 'epicMonsters.elderDragon'] },
-  baron: { ru: 'Барон Нашор', re: /BARON NASHOR|\bBARON\b(?! LANE)|NASHOR/i, je: ['epicMonsters.baronNashor'] },
-  herald: { ru: 'Герольд', re: /HERALD/i, je: ['epicMonsters.riftHerald'] },
-  jungle: { ru: 'Лес: лагеря, баффы, крабы, кара', re: /JUNGLE|CAMP|BUFF|BRAMBLEBACK|SENTINEL|SCUTTLE|GROMP|RAPTOR|WOLVES|SMITE|MONSTER/i, je: ['jungleCamps'] },
-  minions: { ru: 'Миньоны и волны', re: /MINION|WAVE|CANNON|SIEGE|CASTER|MELEE/i, je: ['minions'] },
-  respawn: { ru: 'Возрождение и таймер смерти', re: /RESPAWN|DEATH TIMER|DEATH/i, je: ['scaling.deathTimer'] },
+  turrets: { ru: 'Башни, пластины, ингибиторы, нексус', re: /TURRET|TOWER|PLATING|PLATE|INHIBITOR|NEXUS|OUTER|INNER/i, tags: ['turrets'], je: ['turrets'] },
+  dragons: { ru: 'Драконы, души, Старший дракон', re: /DRAGON|DRAKE|SOUL|ELDER|INFERNAL|OCEAN|MOUNTAIN|CLOUD|CHEMTECH|HEXTECH/i, tags: ['dragon', 'elder'], je: ['epicMonsters.elementalDragons', 'epicMonsters.elderDragon'] },
+  baron: { ru: 'Барон Нашор', re: /BARON NASHOR|\bBARON\b(?! LANE)|NASHOR/i, tags: ['baron'], je: ['epicMonsters.baronNashor'] },
+  herald: { ru: 'Герольд', re: /HERALD/i, tags: ['herald'], je: ['epicMonsters.riftHerald'] },
+  jungle: { ru: 'Лес: лагеря, баффы, крабы, кара', re: /JUNGLE|CAMP|BUFF|BRAMBLEBACK|SENTINEL|SCUTTLE|GROMP|RAPTOR|WOLVES|SMITE|MONSTER/i, tags: ['jungle', 'scuttle'], je: ['jungleCamps'] },
+  minions: { ru: 'Миньоны и волны', re: /MINION|WAVE|CANNON|SIEGE|CASTER|MELEE/i, tags: ['minions'], je: ['minions'] },
+  respawn: { ru: 'Возрождение и таймер смерти', re: /RESPAWN|DEATH TIMER|DEATH/i, tags: ['respawn'], je: ['scaling.deathTimer'] },
   bounty: { ru: 'Награды за убийства, шатдауны', re: /BOUNT|SHUTDOWN|KILL GOLD|ASSIST/i, je: [] },
-  economy: { ru: 'Золото, опыт, уровни, темп игры', re: /GOLD|EXPERIENCE|\bEXP\b|\bXP\b|LEVEL|TEMPO|PACING/i, je: ['scaling.goldOverTime'] },
+  economy: { ru: 'Золото, опыт, уровни, темп игры', re: /GOLD|EXPERIENCE|\bEXP\b|\bXP\b|LEVEL|TEMPO|PACING/i, tags: ['gold', 'xp'], je: ['scaling.goldOverTime'] },
   ranked: { ru: 'Рейтинговые игры', re: /RANK|LEAGUE POINT|\bLP\b|MMR|LEGENDARY QUEUE/i, je: [] },
   vision: { ru: 'Обзор и тотемы', re: /WARD|VISION|TRINKET|SWEEP/i, je: [] },
 };
 const JE = read(join(PIPE, 'jungle-economy.json'));
 const JE_PATCH = JE._meta?.patch || '7.2c';
 const get = (o, path) => path.split('.').reduce((a, k) => a?.[k], o);
+// подписи полей по-русски: и ИИ понятнее, и поиск по словам вопроса их находит
+const FIELD = { spawn: 'первое появление', respawn: 'возрождение', gold: 'золото', xp: 'опыт', hp: 'здоровье', buff: 'бафф', effect: 'что даёт', duration: 'длительность', durationFirst: 'длительность за первого', individual: 'каждому за убийство', team: 'команде', units: 'монстры лагеря', total: 'всего', location: 'где', perLevel: 'прибавка за уровень', evolved: 'эволюционировавший', empowered: 'усиление с', types: 'виды', wave: 'волна', firstSpawn: 'первая волна', interval: 'раз в', intervalMidgame: 'в середине игры', baseComposition: 'состав', melee: 'ближний миньон', caster: 'дальний миньон', siege: 'пушка (осадный миньон)', siegeMinion: 'пушка (осадный миньон)', super: 'супер-миньон', countPerWave: 'в волне', siegeCadence: 'как часто пушка', table: 'время возрождения чемпиона по минуте игры', maxLevel: 'максимальный уровень', buffCamps: 'золото за лагеря с баффом', base: 'базово', add: 'плюс за уровень', passiveGoldPerSec: 'пассивное золото в секунду', outer: 'внешняя башня', inner: 'внутренняя башня', inhibitor: 'башня ингибитора', goldPerPlate: 'золото за пластину', goldTotal: 'золото за все пластины башни', teamGoldEach: 'золото каждому в команде', firstTurretBonus: 'бонус золота за первую башню', plateThresholdsPct: 'пластины падают на % здоровья', armorMr: 'броня и сопр. магии', outerDecay: 'ослабление внешней башни', from: 'с', to: 'до', every: 'каждые', steps: 'раз', goldMin: 'минимум золота за пластину', armorMrMin: 'минимум брони', chargeGold: 'золото за таран', dragonSlayer: 'Убийца драконов (аналог души)', rift: 'что меняется на карте', buffPermanent: 'бафф навсегда', demoNote: 'заметка' };
+const field = (k) => FIELD[k] || k;
 // дерево jungle-economy → строки «путь: значение [пометка]»
 function flatten(node, label, out) {
   if (node == null) return;
   if (typeof node !== 'object') { out.push(`${label}: ${node}`); return; }
   if (Array.isArray(node)) {
     if (node.every((x) => typeof x !== 'object')) out.push(`${label}: ${node.join(', ')}`);
+    else if (node.every((x) => x && 'from_s' in x && 'min_s' in x)) out.push(`${label}: ${node.map((x) => `минуты ${x.from_s / 60}${x.to_s ? `–${x.to_s / 60}` : '+'}: ${x.min_s === x.max_s ? x.min_s : `${x.min_s}–${x.max_s}`} сек`).join('; ')}`);
     else if (node.every((x) => x && 'atMinute' in x)) out.push(`${label}: ${node.map((x) => `${Object.entries(x).filter(([k]) => k !== 'atMinute').map(([, v]) => v).join('/')} (мин ${x.atMinute})`).join(', ')}`);
     else node.forEach((x, i) => flatten(x, `${label}[${i + 1}]`, out));
     return;
   }
-  const flag = node.demo ? ' [DEMO — не проверено, называть только как «примерно»]' : node.sourced ? ` [проверено источником, патч ${JE_PATCH}]` : '';
+  const flag = node.demo && !node.tableSourced ? ' [DEMO — не проверено, называть только как «примерно»]' : node.sourced || node.tableSourced ? ` [проверено источником, патч ${JE_PATCH}]` : '';
   const name = node.ru ? `${label ? label + ' › ' : ''}${node.ru}` : label;
   if ('value' in node) { out.push(`${name}: ${node.value ?? 'нет данных'}${node.note ? ' (' + node.note + ')' : ''}${flag}`); return; }
-  if (node.note && !node.value) out.push(`${name} — заметка: ${node.note}${flag}`);
+  if (node.note && !node.value) out.push(`${name} — заметка: ${node.note.replace(/\s*approxTableDemo[^.]*\.?/, '').replace(/^table — /, '')}${flag}`);
   for (const [k, v] of Object.entries(node)) {
-    if (['ru', 'demo', 'sourced', 'note', '_notes'].includes(k)) continue;
-    if (k.endsWith('_s') && typeof v === 'number') { out.push(`${name} › ${k.replace(/_s$/, '')}: ${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}${flag}`); continue; }
-    flatten(v, `${name} › ${k}`, out);
+    if (['ru', 'demo', 'sourced', 'tableSourced', 'note', '_notes', 'approxTableDemo', 'spawn_verified', 'respawn_s_byPatch', 'spawnNote'].includes(k)) continue;
+    if (k === 'hp' && Array.isArray(v) && v.length === 2) { out.push(`${name} › здоровье: ${v[0]} на 1 уровне монстра → ${v[1]} на максимальном${flag}`); continue; }
+    if (k.endsWith('_s') && typeof v === 'number') { out.push(`${name} › ${field(k.replace(/_s$/, ''))}: ${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}${flag}`); continue; }
+    flatten(v, v?.ru ? name : `${name} › ${field(k)}`, out);
   }
   if (node._notes) out.push(`${name} — общее: ${node._notes}`);
 }
@@ -301,26 +312,16 @@ for (const c of CH.filter((x) => x.stat && x.mode === 'rift').sort((a, b) => a.p
   if (p && p.patch !== c.patch) untilOf.set(p.id, c.patch);
   lastSeen.set(k, c);
 }
-const FIXES = read(join(HERE, 'sources', 'fact-fixes.json')).fixes;
 // старше года — не выдаём за «сейчас»
 const OLD = new Date(new Date(current.official.date) - 365 * 864e5).toISOString();
 const isOld = (c) => String(c.date) < OLD;
 const topicList = [];
-let fixedAtSource = 0;
 for (const [id, t] of Object.entries(TOPICS)) {
   const facts = [];
   for (const p of t.je) flatten(get(JE, p), '', facts);
-  // официальные поправки к этим фактам (kb/sources/fact-fixes.json)
-  for (const fx of FIXES.filter((x) => x.topic === id)) {
-    const re = new RegExp(fx.match);
-    const before = facts.length;
-    for (let i = facts.length - 1; i >= 0; i--) if (re.test(facts[i])) facts.splice(i, 1);
-    if (facts.length === before) fixedAtSource++; // старого текста нет — источник уже исправлен, верим ему
-    else if (fx.text) facts.unshift(`${fx.text}${fx.patch && !fx.old ? ` [официально, патч ${fx.patch}]` : ''}`);
-  }
-  const lines = CH.filter((c) => c.mode === 'rift' && ['map', 'ranked', 'spell', 'other'].includes(c.section) && t.re.test(`${c.topic || ''} ${c.entity || ''} ${c.text}`))
+  const lines = CH.filter((c) => c.mode === 'rift' && ['map', 'ranked', 'spell', 'other'].includes(c.section) && (c.tags?.some((x) => t.tags?.includes(x)) || t.re.test(`${c.entity || ''} ${c.part || ''} ${c.text}`)))
     .sort((a, b) => b.patchKey - a.patchKey)
-    .map((c) => ({ from: c.patch, until: untilOf.get(c.id) || (isOld(c) ? `СТАРАЯ ЗАПИСЬ (${c.patch}, ${c.date?.slice(0, 4)} год), новее не нашли — говорить «примерно», сейчас не подтверждено` : c.stat ? 'новее записей не нашли' : undefined), patch: c.patch, date: c.date?.slice(0, 10), what: c.entityRu || c.entity || c.topic, text: withParent(c), why: c.whyRu || c.why || undefined, url: c.url }));
+    .map((c) => ({ from: c.patch, until: untilOf.get(c.id) || (isOld(c) ? `СТАРАЯ ЗАПИСЬ (${c.patch}, ${c.date?.slice(0, 4)} год), новее не нашли — говорить «примерно», сейчас не подтверждено` : c.stat ? 'новее записей не нашли' : undefined), patch: c.patch, date: c.date?.slice(0, 10), what: [c.entityRu || c.entity, c.partRu || c.part].filter(Boolean).join(' › '), text: withParent(c), why: c.whyRu || c.why || undefined, url: c.url }));
   writeFileSync(join(BOX, 't', `${id}.json`), JSON.stringify({ id, ru: t.ru, nowPatch: NOW_PATCH, facts: { source: `факты карты на патч ${JE_PATCH}. Если patchChanges новее ${JE_PATCH} говорит другое — верен patchChanges`, lines: facts }, patchChanges: lines }));
   topicList.push({ id, ru: t.ru, facts: facts.length, changes: lines.length, lastPatch: lines[0]?.patch || null });
 }
@@ -328,8 +329,6 @@ for (const [id, t] of Object.entries(TOPICS)) {
 index.topics = topicList;
 writeFileSync(join(BOX, 'index.json'), JSON.stringify(index));
 console.log(`Слепок ${V}: чемпионов ${champs}, предметов ${items}, рун ${runes}; хотфикс ${current.official.patch}`);
-console.log(`Поправки фактов карты: всего ${FIXES.length}, уже исправлено в самом источнике ${fixedAtSource}`);
-console.log(`official.json: строк ${OFF.length}, нет в нашем разборе ${lost.length}`);
 console.log(`Сверка патч-нотов со слепком: совпало ${st.same}, верен текст Riot (в числах нет) ${st.official}, хотфикс свежее ${st.newer}, старая запись (в игре уже другое) ${st.old}, не сверить ${st.skip}; описаний сайта отстало ${siteStale}; на проверку ${reviewNow.length}`);
 console.log(`В слепок ещё не попали хотфиксы: ${PENDING.join(', ') || 'нет'}`);
 console.log('Темы механик:', topicList.map((t) => `${t.id} ${t.facts}ф/${t.changes}и`).join(', '));

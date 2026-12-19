@@ -1,16 +1,14 @@
 // Данные ИИ = наш ящик Tencent (ветка data-hero-tech), который робот обновляет каждую ночь.
 // Читаем его при вопросе (с кэшем), поэтому ИИ всегда отвечает по свежему снимку — пересобирать ничего не надо.
+import { branchJson } from './cdn.js';
 
-export const BOX = 'https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech';
 const TTL_MS = 60 * 60 * 1000; // в памяти сервера держим час
 const mem = new Map();
 
 export async function box(path) {
   const hit = mem.get(path);
   if (hit && Date.now() - hit.t < TTL_MS) return hit.v;
-  const res = await fetch(`${BOX}/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } });
-  if (!res.ok) throw new Error(`ящик данных: ${path} → HTTP ${res.status}`);
-  const v = await res.json();
+  const v = await branchJson('data-hero-tech', path);
   mem.set(path, { v, t: Date.now() });
   return v;
 }

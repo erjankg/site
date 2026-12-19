@@ -23,16 +23,16 @@ const notes = patches.filter((p) => p.type === 'notes' && p.key > 0);
 const latest = notes[notes.length - 1];
 let tencent = null;
 try {
-  const r = await fetch('https://cdn.jsdelivr.net/gh/erjankg/site@data-hero-tech/i18n-names.json');
+  const r = await fetch('https://raw.githubusercontent.com/erjankg/site/data-hero-tech/i18n-names.json');
   if (r.ok) tencent = (await r.json()).patch || null;
 } catch {}
-const newer = patches.filter((p) => p.type === 'article' && p.key > latest.key);
+const newer = patches.filter((p) => p.type !== 'notes' && p.key > latest.key);
 const current = {
   built: new Date().toISOString(),
   official: { patch: latest.patch, date: latest.date, title: latest.title, url: latest.url },
   tencent: tencent ? { patch: tencent, note: 'версия из данных Tencent (без буквы подпатча)' } : null,
   agree: tencent ? latest.patch.startsWith(tencent) : null,
-  announced: newer.map((p) => ({ patch: p.patch, date: p.date, title: p.title, url: p.url, note: 'анонс/статья, не патч-нот с балансом' })),
+  announced: newer.map((p) => ({ patch: p.patch, date: p.date, title: p.title, url: p.url, note: p.type === 'article' ? 'анонс/статья, не патч-нот с балансом' : 'патч-нот уже вышел, его правки появятся в базе после ночного обновления' })),
   patches: patches.filter((p) => p.key > 0).map((p) => ({ patch: p.patch, date: p.date?.slice(0, 10), type: p.type, title: p.titleRu || p.title, url: p.urlRu || p.url })),
 };
 writeFileSync(join(OUT, 'current.json'), JSON.stringify(current, null, 1));
@@ -40,8 +40,8 @@ writeFileSync(join(OUT, 'current.json'), JSON.stringify(current, null, 1));
 // ── сущности и их история ────────────────────────────────────────────────────────
 const ents = new Map();
 for (const c of changes) {
-  const key = c.entityKey || (c.entity ? `${c.section}:${norm(c.entity)}` : `${c.section}:${norm(c.topic || 'misc')}`);
-  if (!ents.has(key)) ents.set(key, { key, section: c.section, en: c.entity || c.topic || null, ru: c.entityRu || null, changes: [] });
+  const key = c.entityKey || (c.entity ? `${c.section}:${norm(c.entity)}` : `${c.section}:${'misc'}`);
+  if (!ents.has(key)) ents.set(key, { key, section: c.section, en: c.entity || null, ru: c.entityRu || null, changes: [] });
   const e = ents.get(key);
   if (!e.ru && c.entityRu) e.ru = c.entityRu;
   e.changes.push(c);

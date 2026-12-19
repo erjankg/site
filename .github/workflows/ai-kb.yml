@@ -1,10 +1,10 @@
 name: AI knowledge base (patch history)
 
 # База знаний ИИ-помощника (ai.pro-wildrift.com + @prowildriftbot) — каждый день:
-#  1. скачивает новые официальные патч-ноты Wild Rift (Riot, en + ru); старые берутся из кэша
-#  2. разбирает их в записи «было → стало» с патчем, датой и ссылкой
-#  3. добавляет «что сейчас» из готовых слепков патчей (pro-wildrift.com/data/patches), механики карты, советы из видео
-#  4. публикует одним снимком в ветку data-ai-kb (force-push, история не растёт; ИИ читает через jsDelivr)
+#  1. скачивает готовую историю 150+ патчей и слепки (ветка data-patches, делает update-data)
+#  2. раскладывает её по чемпионам, предметам, рунам и темам карты
+#  3. добавляет «что сейчас» из готовых слепков патчей, механики карты, советы из видео
+#  4. публикует одним снимком в ветку data-ai-kb (force-push, история не растёт; ИИ читает через raw.githubusercontent, запасной — jsDelivr)
 # Отдельный от update-data.yml: сбой здесь не мешает данным сайта, и наоборот.
 # Секреты не нужны (всё публичное), кроме GITHUB_TOKEN для push в ветку-ящик.
 
@@ -12,11 +12,6 @@ on:
   schedule:
     - cron: '17 5 * * *'   # 05:17 UTC — после update-data (03:23), чтобы взять свежие умения Tencent
   workflow_dispatch:
-    inputs:
-      refresh:
-        description: 'Перекачать ВСЕ патч-ноты заново (если Riot правил старые страницы)'
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -38,15 +33,7 @@ jobs:
         with:
           node-version: '22'
 
-      # архив патч-нотов (~11 МБ, 330 страниц): качаем только новые, остальное из кэша
-      - name: Кэш патч-нотов
-        uses: actions/cache@v4
-        with:
-          path: ai-assistant/kb/.cache/patches
-          key: wr-patches-${{ github.run_id }}
-          restore-keys: wr-patches-
-
-      # «что сейчас» — готовые слепки патчей с сайта (их делает update-data.yml), своей базы не строим
+      # «что сейчас» — готовые слепки патчей из ветки data-patches (их делает update-data.yml), своей базы не строим
       - name: Слепки патчей, словарь Tencent, русские названия сайта
         run: |
           set -e
@@ -57,11 +44,10 @@ jobs:
         continue-on-error: true
         run: node ai-assistant/kb/sync-calc.mjs --check || echo "::warning::счётчик wr-calc.mjs на сайте обновился — обновить копию и выложить сервер ИИ"
 
-      - name: Патч-ноты → записи «было → стало»
+      - name: История патчей + слепки → база ИИ
         run: |
           set -e
-          node ai-assistant/kb/fetch-patches.mjs ${{ inputs.refresh && '--refresh' || '' }}
-          node ai-assistant/kb/parse-patches.mjs
+          node ai-assistant/kb/read-notes.mjs
           node ai-assistant/kb/build-history.mjs
           node ai-assistant/kb/build-now.mjs
           node ai-assistant/kb/build-videos.mjs

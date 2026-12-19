@@ -2,7 +2,8 @@
 import { compare, spellTable, statsAt, MAX_LEVEL } from './wr-calc.mjs';
 
 const LABEL = { passive: 'Пассивка', q: 'Q', w: 'W', e: 'E', r: 'R' };
-const r1 = (v) => (v == null ? 'не посчитано' : String(Math.round(v * 10) / 10));
+const NONE = 'не посчитано';
+const r1 = (v) => (v == null ? NONE : String(Math.round(v * 10) / 10));
 
 export function levelIn(q) {
   const m = q.match(/(\d{1,2})\s?(?:й|м|ом|ый|ой|го)?\s(?:уров|лвл|лв|lvl|level)/) || q.match(/(?:уров\S*|лвл|lvl|level)\s(\d{1,2})/);
@@ -18,6 +19,8 @@ function spellLines(cmp, names, onlyDiff) {
     for (const x of rows.values()) {
       const a = x.a.join('/'), b = x.b.join('/');
       if (onlyDiff && a === b) continue;
+      // одной стороны нет — это пробел в данных, а не изменение
+      if (onlyDiff && x.a.some((v, i) => (v === NONE) !== (x.b[i] === NONE))) { out.push(`${LABEL[sp.slot] || sp.slot}${names[sp.slot] ? ` «${names[sp.slot]}»` : ''} · ${x.label}: сравнить нельзя, есть числа только одного слепка (это НЕ изменение)`); continue; }
       out.push(`${LABEL[sp.slot] || sp.slot}${names[sp.slot] ? ` «${names[sp.slot]}»` : ''} · ${x.label}: ${onlyDiff ? `${a} → ${b}` : b}${x.why ? ` (${x.why})` : ''}`);
     }
   }
@@ -60,7 +63,9 @@ export function calcBlock(q, docs, it) {
   if (it.history || it.patch) {
     if (me.prev?.calc) {
       const c = compare({ ...base, champ: me.prev.calc, items: gear }, { ...base, items: gear });
-      out.championBeforeAfter = { meaning: `слепок ${me.prev.patch} → ${me.now.patch}`, stats: statLines(c, true), abilities: spellLines(c, names, true) };
+      const stats = statLines(c, true), abilities = spellLines(c, names, true);
+      out.championBeforeAfter = stats.length || abilities.length ? { meaning: `слепок ${me.prev.patch} → ${me.now.patch}`, stats, abilities }
+        : `в посчитанных числах разницы нет (слепки ${me.prev.patch} и ${me.now.patch}); изменения текста — в statHistory`;
     } else if (me.prev?.same) out.championBeforeAfter = `в посчитанных числах изменений нет: слепки ${me.prev.patch} и ${me.now.patch} совпадают${me.hotfixes ? '; правки, которых в числах нет, — в warnings' : ''}`;
     else out.championBeforeAfter = 'прошлых чисел этого чемпиона в базе нет; отдельные изменения «было → стало» — в statHistory';
   }
