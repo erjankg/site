@@ -33,6 +33,7 @@ import { BackgroundArt } from "./BackgroundArt";
 import { useLab } from "./lab";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
+import { isHidden } from "@/nav/hidden";
 import { useRailMode } from "./useRailMode";
 import { useFavs } from "./favorites";
 import { useVariants } from "./variants";
@@ -65,7 +66,7 @@ export function Shell() {
   // Прямо в рендере (как в сборке): старый #meta → #winrate
   route === "meta" && history.replaceState(history.state, "", "#winrate");
 
-  const active =
+  const active0 =
     route === "meta"
       ? "winrate"
       : heroId
@@ -81,6 +82,8 @@ export function Shell() {
               : route.startsWith("map")
                 ? "map"
                 : route;
+  // «map:…» и прочие подадреса скрытого раздела тоже ведут на «Винрейт»
+  const active = isHidden(active0) ? "winrate" : active0;
 
   const railMode = useRailMode();
   const lab = useLab();

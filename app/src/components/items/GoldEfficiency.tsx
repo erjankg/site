@@ -1,3 +1,4 @@
+import { isHidden } from "@/nav/hidden";
 // Золотоэффективность предмета: сколько золота «стоят» его статы по ориентирным ценам и как это соотносится с ценой предмета.
 // Цены статов — общий ориентир (демо): в Wild Rift точные значения отличаются, поэтому важна разница между патчами, а не абсолют.
 import { useMemo, useState } from "react";
@@ -52,6 +53,7 @@ function PatchSelect({ value, onChange, id }: { value: number; onChange: (n: num
 }
 
 export function GoldEfficiency({ en, stats, price }: { en: string; stats: Record<string, number>; price: number }) {
+  if (isHidden("gold")) return null; // «Золото» пока скрыто (nav/hidden.ts)
   const [a, setA] = useState(-1);
   const [b, setB] = useState(PATCHES.length - 1);
   const A = useMemo(() => calc(stats, price, en, a), [stats, price, en, a]);

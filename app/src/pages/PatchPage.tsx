@@ -5,6 +5,7 @@
 // Направление (баф/нерф) в патчноутах не размечено — показываем нейтрально «было → стало», без выдуманных цветов.
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { isHidden } from "@/nav/hidden";
 import { SectionHeader as PageHeader } from "@/components/SectionHeader";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { fmtDateISO } from "@/i18n";
@@ -120,7 +121,7 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
               Патчноут Riot
             </a>
           )}
-          {COMPARABLE.has(ref.patch) && go && (
+          {COMPARABLE.has(ref.patch) && go && !isHidden("diff") && (
             <button type="button" onClick={() => go("diff")} className="press rounded-md bg-txt/10 px-2 py-1 font-semibold text-txt">
               Сравнить в цифрах →
             </button>
