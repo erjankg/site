@@ -39,7 +39,7 @@ export function colorize(text: string) {
 }
 
 // min: Cx — for these labels "less is better" (cooldown/cost/cast time) → invert direction
-const INVERTED_RE = /(КД|CD|cooldown|перезаряд|стоимост|cost|mana cost|время каста|cast time)/i;
+const INVERTED_RE = /(КД|CD|cooldown|перезаряд|стоимост|цена|price|cost|mana cost|время каста|cast time)/i;
 
 // min: Ji — first number in a string
 export const firstNumber = (e: string) => {
