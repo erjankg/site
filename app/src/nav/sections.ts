@@ -19,7 +19,9 @@ void Calculator;
 void Swords;
 void Trophy;
 void UserPlus;
-export const SECTIONS: Section[] = [
+import { visible } from "./hidden";
+
+const ALL_SECTIONS: Section[] = [
   { key: "champions", label: "Чемпионы", icon: Users, group: "main" },
   { key: "winrate", label: "Винрейт", icon: Percent, group: "main" },
   { key: "stats", label: "Статы", icon: ChartColumn, group: "main" },
@@ -32,3 +34,4 @@ export const SECTIONS: Section[] = [
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },
   { key: "patch", label: "Патч", icon: ScrollText, group: "social" },
 ];
+export const SECTIONS: Section[] = visible(ALL_SECTIONS, (s) => s.key);

@@ -10,20 +10,27 @@ import { SearchHits, useSiteSearch } from "@/app/TopBar";
 import { MineBadge } from "@/app/lab";
 import { SECTIONS } from "./sections";
 import { MORE_FOOTER } from "./navConfig";
+import { isHidden } from "./hidden";
 
 const byKey = (k: string) => SECTIONS.find((s) => s.key === k)!;
 // Основные ссылки (первые ~6) — реальные маршруты из SECTIONS
 const PRIMARY = ["champions", "winrate", "stats", "items", "runes", "tiers"].map(byKey);
+// Скрытые разделы (nav/hidden.ts) в SECTIONS отсутствуют → byKey даёт undefined, такие убираем.
 const MORE = [
   ...["calc", "draft", "map", "patch", "tournaments"].map(byKey),
   byKey("coach"),
   byKey("users"),
-  { key: "profile", label: "Профиль", icon: CircleUser },
-];
+  ...(isHidden("profile") ? [] : [{ key: "profile", label: "Профиль", icon: CircleUser }]),
+].filter(Boolean);
 // Вариант «две строки»: верхняя строка — главные разделы, вторая — группа «Инструменты»
 const TWO_TOP = ["champions", "winrate", "stats", "tiers"].map(byKey);
 const TWO_TOOLS = SECTIONS.filter((s) => s.group === "tools");
-const TWO_MORE = [byKey("patch"), byKey("tournaments"), byKey("users"), { key: "profile", label: "Профиль", icon: CircleUser }];
+const TWO_MORE = [
+  byKey("patch"),
+  byKey("tournaments"),
+  byKey("users"),
+  ...(isHidden("profile") ? [] : [{ key: "profile", label: "Профиль", icon: CircleUser }]),
+].filter(Boolean);
 
 export function TopNav({ active, go, two }: { active: string; go: (r: string) => void; two: boolean }) {
   const DATA_DATE = useDataDateLabel() || "—";

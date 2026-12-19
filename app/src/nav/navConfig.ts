@@ -21,7 +21,9 @@ export const NAV_TABLES: NavItem[] = [
 export const NAV_BAR_ROUTES = [...NAV_LEFT, ...NAV_TABLES, ...NAV_RIGHT].map(([e]) => e);
 
 // min: K9 — группы в листе «Ещё»
-export const MORE_GROUPS: { title: string; items: NavItem[] }[] = [
+import { visible } from "./hidden";
+
+const ALL_MORE_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: "Игра",
     items: [
@@ -49,11 +51,13 @@ export const MORE_GROUPS: { title: string; items: NavItem[] }[] = [
     ],
   },
 ];
+export const MORE_GROUPS = ALL_MORE_GROUPS.map((g) => ({ ...g, items: visible(g.items, (i) => i[0]) })).filter((g) => g.items.length);
 // min: q9 — служебные ссылки внизу листа
-export const MORE_FOOTER: [string, string, LucideIcon][] = [
+const ALL_MORE_FOOTER: [string, string, LucideIcon][] = [
   ["drafts", "Черновики", DraftsIcon],
   ["sitemap", "Карта сайта", SitemapIcon],
 ];
+export const MORE_FOOTER = visible(ALL_MORE_FOOTER, (i) => i[0]);
 
 // min: _9, $9 — остатки вариантов из лаба (возвращают константы; в этом диапазоне не вызываются)
 export function navVariantsRich() {
