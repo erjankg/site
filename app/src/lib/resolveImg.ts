@@ -39,8 +39,9 @@ export function resolveImg<T extends string | undefined | null>(url: T): T | str
   const m = (manifest as Record<string, string>)[url];
   if (m) {
     const key = m.replace(/^\.?\//, "");
-    return pack[key] ?? (key.startsWith("img/") ? own ?? EMPTY : "./" + key);
+    return pack[key] ?? (key.startsWith("img/") ? (own ? pack[own.replace(/^\.\//, "")] ?? own : EMPTY) : "./" + key);
   }
-  if (own) return own;
+  // сборка-артефакт: свои иконки (public/ic) тоже лежат в пачке под ключом «ic/…» — так не надо выкладывать 1300 файлов
+  if (own) return pack[own.replace(/^\.\//, "")] ?? own;
   return /^(https?:)?\/\//.test(url) || url.startsWith("/icons/") ? EMPTY : url;
 }

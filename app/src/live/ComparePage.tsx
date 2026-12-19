@@ -8,6 +8,7 @@ import { SectionHeader as PageHeader } from "@/components/SectionHeader";
 import { LevelSlider } from "@/components/LevelSlider";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
+import { EntityPicker } from "@/components/EntityPicker";
 import { loadCalc } from "./baseStatsLive";
 import { loadHistory, loadPatches, loadSnapChampions, loadSnapItems, loadSnapRunes, useLoad, type HistoryFile, type SnapChampion, type SnapItem, type SnapRune } from "./patchLive";
 
@@ -206,13 +207,13 @@ export function ComparePage() {
           <p className="px-1 text-xs text-txt-3">
             Изменились с {from} до {to}: {changed.length}
           </p>
-          <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+          <div className="flex flex-wrap gap-1.5">
             {changed.map((e) => (
               <button
                 key={e.id}
                 type="button"
                 onClick={() => pick(e.id)}
-                className={cn("press flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold ring-1", TYPE_CLS[e.tag], subjectId === e.id ? "bg-txt/15" : "glass-ctl")}
+                className={cn("press flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold ring-1", subjectId === e.id ? "bg-txt text-txt-inv ring-0" : cn("glass-ctl", TYPE_CLS[e.tag]))}
               >
                 {e.name}
                 <span className="font-normal opacity-70">{TYPE_LABEL[e.tag]}</span>
@@ -223,9 +224,10 @@ export function ComparePage() {
       )}
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <Pick label="Чемпион" value={champId ?? ""} onChange={(id) => setPicked((v) => ({ ...v, champion: id }))} options={options("champion")} />
-        {mode === "item" && <Pick label="Предмет" value={subjectId ?? ""} onChange={pick} options={options("item")} />}
-        {mode === "rune" && <Pick label="Руна" value={subjectId ?? ""} onChange={pick} options={options("rune")} />}
+        {/* Выбор — окно с иконками и фильтром (не выпадающий список) */}
+        <EntityPicker kind="champion" label="Чемпион" value={champId ?? null} onChange={(id) => setPicked((v) => ({ ...v, champion: id }))} ids={options("champion").map(([id]) => id)} />
+        {mode === "item" && <EntityPicker kind="item" label="Предмет" value={subjectId ?? null} onChange={pick} ids={options("item").map(([id]) => id)} />}
+        {mode === "rune" && <EntityPicker kind="rune" label="Руна" value={subjectId ?? null} onChange={pick} ids={options("rune").map(([id]) => id)} />}
         <div className="glass-ctl flex items-center rounded-md px-3 py-1.5 sm:col-span-2">
           <LevelSlider value={level} onChange={setLevel} className="w-full" />
         </div>
@@ -237,7 +239,7 @@ export function ComparePage() {
             key={id}
             type="button"
             onClick={() => setExtra((v) => v.filter((x) => x !== id))}
-            className="press flex h-8 items-center gap-1.5 rounded-md bg-txt/10 px-2 text-xs font-medium text-txt"
+            className="press glass-ctl flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-txt"
             title="Убрать"
           >
             <GameIcon kind="items" name="" size={20} fallbackSrc={items.data?.[id]?.icon} />
@@ -245,22 +247,7 @@ export function ComparePage() {
           </button>
         ))}
         {extra.length < MAX_EXTRA && (
-          <select
-            value=""
-            onChange={(e) => e.target.value && setExtra((v) => [...v, e.target.value])}
-            className="glass-ctl h-8 rounded-md bg-transparent px-2 text-xs text-txt-2 outline-none"
-          >
-            <option value="" className="bg-pop">
-              + добавить предмет
-            </option>
-            {options("item")
-              .filter(([id]) => !extra.includes(id) && !(mode === "item" && id === subjectId))
-              .map(([id, name]) => (
-                <option key={id} value={id} className="bg-pop text-txt">
-                  {name}
-                </option>
-              ))}
-          </select>
+          <EntityPicker kind="item" label="+ добавить предмет" value={null} ids={options("item").map(([id]) => id).filter((id) => !extra.includes(id) && !(mode === "item" && id === subjectId))} onChange={(id) => setExtra((v) => [...v, id])} />
         )}
       </div>
 

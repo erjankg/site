@@ -16,11 +16,11 @@ import { t } from "@/i18n";
 export type PickKind = "champion" | "item" | "rune";
 type Opt = { id: string; name: string; en: string; groups: string[] };
 
-function useOptions(kind: PickKind, champIds?: string[]): { opts: Opt[]; filters: { key: string; label: React.ReactNode; title: string }[] } {
+function useOptions(kind: PickKind, ids?: string[]): { opts: Opt[]; filters: { key: string; label: React.ReactNode; title: string }[] } {
   const index = useIndex();
   return useMemo(() => {
     if (kind === "champion") {
-      const list = (index.data?.champions ?? []).filter((c) => !champIds || champIds.includes(c.heroId));
+      const list = (index.data?.champions ?? []).filter((c) => !ids || ids.includes(c.heroId));
       return {
         opts: list.map((c) => ({ id: c.heroId, name: c.nameRU || c.nameEN, en: c.nameEN, groups: c.roles })),
         filters: LANES.map((l) => ({ key: l.key, label: <RoleIcon role={l.role} className="size-4" />, title: t("role." + l.role) })),
@@ -28,14 +28,14 @@ function useOptions(kind: PickKind, champIds?: string[]): { opts: Opt[]; filters
     }
     if (kind === "item")
       return {
-        opts: catalogItems.map((i) => ({ id: i.id, name: i.ru, en: i.en, groups: [i.cat] })),
+        opts: catalogItems.filter((i) => !ids || ids.includes(i.id)).map((i) => ({ id: i.id, name: i.ru, en: i.en, groups: [i.cat] })),
         filters: ITEM_CATEGORY_TABS.map((c) => ({ key: c.key, label: c.short, title: c.label })),
       };
     return {
-      opts: catalogRunes.map((r) => ({ id: r.id, name: r.ru, en: r.en, groups: [r.key ? "key" : r.tree ?? ""] })),
+      opts: catalogRunes.filter((r) => !ids || ids.includes(r.id)).map((r) => ({ id: r.id, name: r.ru, en: r.en, groups: [r.key ? "key" : r.tree ?? ""] })),
       filters: [{ key: "key", label: "Ключевые", title: "Ключевые руны" }, ...RUNE_TREES.map((tr) => ({ key: tr.key, label: tr.ru, title: tr.ru }))],
     };
-  }, [kind, index.data, champIds]);
+  }, [kind, index.data, ids]);
 }
 
 /** Поле выбора: показывает выбранное (иконка + имя); по нажатию — окно-выбиралка. */
@@ -44,18 +44,18 @@ export function EntityPicker({
   value,
   onChange,
   label,
-  champIds,
+  ids,
   mark,
 }: {
   kind: PickKind;
   value: string | null;
   onChange: (id: string) => void;
   label: string;
-  champIds?: string[]; // ограничить список чемпионов (например, теми, по кому есть данные)
+  ids?: string[]; // ограничить список (например, теми, по кому есть данные)
   mark?: (id: string) => boolean; // точка «менялся в последнем патче»
 }) {
   const [open, setOpen] = useState(false);
-  const { opts, filters } = useOptions(kind, champIds);
+  const { opts, filters } = useOptions(kind, ids);
   const cur = opts.find((o) => o.id === value);
   return (
     <>
