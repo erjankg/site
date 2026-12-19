@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { MORE_GROUPS, type NavItem } from "./navConfig";
+import { MORE_GROUPS, MORE_FOOTER, type NavItem } from "./navConfig";
 import { MineBadge } from "@/components/MineBadge";
 
 const DESC: Record<string, string> = {
@@ -15,6 +15,9 @@ const DESC: Record<string, string> = {
   users: "Игроки и лобби",
   tournaments: "Расписание и сетки",
   profile: "Избранное и настройки",
+  settings: "Фон, язык, вид",
+  drafts: "Сохранённые драфты",
+  sitemap: "Все разделы сайта",
 };
 
 // «Ещё» на весь экран НАД таб-баром (таб-бар остаётся видимым). Метка №5 — мои улучшения.
@@ -67,6 +70,12 @@ export function MoreFull({ active, go, close }: { active: string; go: (r: string
             <div className="grid grid-cols-2 gap-2">{g.items.map((i) => card(i, n++))}</div>
           </section>
         ))}
+        {MORE_FOOTER.length > 0 && (
+          <section className="mb-4">
+            <div className="caps mb-2 text-txt-3">Сайт</div>
+            <div className="grid grid-cols-2 gap-2">{MORE_FOOTER.map((i) => card(i, n++))}</div>
+          </section>
+        )}
       </div>
     </div>
   );
