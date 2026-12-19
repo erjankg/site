@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PARSER = 1;
+const PARSER = 2;
 const BASE = 'https://wildrift.leagueoflegends.com';
 const FRESH_DAYS = 45;
 const up = (s) => String(s || '').toUpperCase();
@@ -146,7 +146,8 @@ export function parsePage(page, ruPage, names) {
       kind = ent && (!sec || ['map', 'champion', 'other', ent.kind].includes(sec) || ent.kind !== 'champion') ? ent.kind : sec || 'other';
       name = ent?.en || x.heads.at(-1) || x.title || part || 'Gameplay';
     }
-    const row = { kind, id: ent?.id ?? null, name: ent?.en || name, nameRu: ent?.ru || null, part: part || null, partRu, ...split(x.text), line: x.text, lineRu: x.ru?.text || null };
+    if (kind === 'champion' && !ent) kind = 'other'; // «Champion Score», аугменты — не чемпионы
+    const row = { kind, id: ent?.id ?? null, key: ent?.icon || null, name: ent?.en || name, nameRu: ent?.ru || null, part: part || null, partRu, ...split(x.text), line: x.text, lineRu: x.ru?.text || null };
     if (mode !== 'rift') row.mode = mode;
     if (parent) { row.parent = parent.en; row.parentRu = parent.ru; }
     const w = x.why ? { en: x.why, ru: x.ru?.why || null } : why;
@@ -173,12 +174,12 @@ function pack(patch, pages, rows) {
 // Имена: все слепки ветки (удалённые предметы старых патчей тоже).
 function loadNames(repo) {
   const names = new Map();
-  const add = (kind, id, en, ru) => { if (en && !names.has(key(en))) names.set(key(en), { kind, id, en, ru: ru || null }); };
+  const add = (kind, id, en, ru, icon) => { if (en && !names.has(key(en))) names.set(key(en), { kind, id, en, ru: ru || null, icon: icon || null }); };
   const index = JSON.parse(readFileSync(join(repo, 'patches.json'), 'utf8'));
   for (const { patch } of [...index.list].reverse()) for (const [file, kind] of [['champions', 'champion'], ['items', 'item'], ['runes', 'rune']]) {
     const f = join(repo, 'patches', patch, `${file}.json`);
     if (!existsSync(f)) continue;
-    for (const [id, x] of Object.entries(JSON.parse(readFileSync(f, 'utf8')))) for (const n of [x.names?.en, x.nameEN, ...(x.aka || [])]) add(kind, id, n, x.names?.ru);
+    for (const [id, x] of Object.entries(JSON.parse(readFileSync(f, 'utf8')))) for (const n of [x.names?.en, x.nameEN, ...(x.aka || [])]) add(kind, id, n, x.names?.ru, kind === 'champion' ? x.nameEN : null);
   }
   for (const [a, b] of [['Nunu & Willump', 'Nunu'], ['Wukong', 'MonkeyKing'], ['Dr. Mundo', 'DrMundo']]) if (names.has(key(b)) && !names.has(key(a))) names.set(key(a), names.get(key(b)));
   for (const s of ['Flash', 'Ignite', 'Smite', 'Ghost', 'Heal', 'Barrier', 'Exhaust', 'Teleport', 'Cleanse']) add('spell', s.toLowerCase(), s, null);

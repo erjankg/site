@@ -74,7 +74,8 @@
    "minions.wave.intervalMidgame": "4.2",
    "scaling.goldOverTime.passiveGoldPerSec": "4.2",
    "scaling.deathTimer.table": "4.2",
-   "turrets": "7.3"
+   "turrets": "7.3",
+   "turrets.afterPlate": "7.3a"
   }
  },
  "jungleCamps": {
@@ -759,7 +760,7 @@
   }
  ],
  "turrets": {
-  "_notes": "Правила 7.3: золото дают пластины, отдельной награды за саму башню больше нет.",
+  "_notes": "Правила 7.3: золото дают пластины, отдельной награды за саму башню больше нет. teamGoldEach — каждому игроку команды за РАЗРУШЕНИЕ башни целиком, не за пластину.",
   "sourced": true,
   "plateThresholdsPct": [
    90,
@@ -796,6 +797,11 @@
    "goldMin": 100,
    "armorMr": -15,
    "armorMrMin": 0
+  },
+  "afterPlate": {
+   "armorMr": 20,
+   "duration_s": 10,
+   "note": "после потери пластины (7.3: 30 на 20 с → 7.3a: 20 на 10 с)"
   }
  }
 }
