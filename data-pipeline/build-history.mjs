@@ -13,7 +13,8 @@
 // Запуск: node data-pipeline/build-history.mjs <папка ветки data-patches>
 // ───────────────────────────────────────────────────────────────────────────
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { run, fetchAbilityNames, itemStatKey } from './hotfix-overlay.mjs';
 import { parseEffects, parseRiot, passiveText } from './effects.mjs';
 import { VAR_LABEL } from './diff-patch-snapshots.mjs';
@@ -48,6 +49,69 @@ for (const p of [...order].reverse()) for (const r of notes[p].rows) {
   else if (r.kind === 'champion' && r.id && (m = r.line.match(/(?:attacks|strikes)\b.*?\b(\d+)% of normal critical strike damage/i))) (critMult[r.id] ||= []).push([p, 100, +m[1]]);
   else if (r.kind === 'champion' && r.id && /^Standard Critical Strike Damage$/i.test(r.label || '')) (critMult[r.id] ||= []).push([p, parseFloat(r.before), parseFloat(r.after)]);
 }
+// ── скорость атаки (официальная таблица Riot 7.3) и дальность: [[с какого патча, значение], …] от нового к старому ──
+const HERE = dirname(fileURLToPath(import.meta.url));
+const local = (f) => JSON.parse(readFileSync(join(HERE, f), 'utf8'));
+const ATK = local('wr-attack.json');
+const attack = {}, range = {};
+for (const c of Object.values(snap.champions)) {
+  const own = (p) => notes[p].rows.filter((r) => r.kind === 'champion' && r.id === c.id && !r.mode && /^base/i.test(r.part || '')).map((r) => r.line);
+  if (ATK.as[c.nameEN]) {
+    let cur = [...ATK.as[c.nameEN]];
+    const line = [[ATK.asFrom, cur]];
+    for (const p of [...order].reverse()) {
+      if (ord(p) <= ord(ATK.asFrom)) continue;
+      const next = [...cur];
+      for (const l of own(p)) {
+        const m = l.match(/^(Attack Speed Ratio|Base Attack Speed|Base Bonus Attack Speed|Attack Speed per level)\s*[:：]?\s*[\d.]+\s*→\s*([\d.]+)/i);
+        if (m) next[['attack speed ratio', 'base attack speed', 'base bonus attack speed', 'attack speed per level'].indexOf(m[1].toLowerCase())] = +m[2];
+      }
+      if (!same(next, cur)) line.unshift([p, (cur = next)]);
+    }
+    attack[c.id] = line;
+  }
+  if (ATK.range[c.nameEN]) {
+    let cur = ATK.range[c.nameEN];
+    const line = [];
+    for (const p of order) {
+      if (ord(p) <= ord(FROM)) break;
+      for (const l of own(p)) {
+        const m = l.match(/^(?:Basic |Base )?Attack Range\s*[:：]\s*([\d.]+)\s*→\s*([\d.]+)/i);
+        if (!m) continue;
+        const [was, now] = [m[1], m[2]].map((x) => (+x < 20 ? Math.round(+x * 100) : +x)); // Riot пишет то 5.45, то 545
+        if (now !== cur) console.log(`::warning::дальность ${c.nameEN}: в нотах ${p} ${now}, у нас ${cur}`);
+        line.push([p, now]);
+        cur = was;
+      }
+    }
+    range[c.id] = [...line, [FROM, cur]];
+  }
+}
+
+// ── подписи чисел умений и рост с уровнем: сверяем с сегодняшними формулами ──
+const labels = {}, levels = {};
+const spellOf = (name, slot) => { const c = Object.values(snap.champions).find((x) => x.nameEN === name); return [c, c?.spells.find((s) => s.slot === slot)]; };
+const lost = [];
+for (const l of readFileSync(join(HERE, 'texts/ability-labels.txt'), 'utf8').split(/\r?\n/)) {
+  const m = l.match(/^(\w+)\.(\w+)\/(\d+) (.+)$/);
+  if (!m) continue;
+  const [c, s] = spellOf(m[1], m[2]);
+  if (!s || s.formulas.at(-1)?.length !== +m[3]) { lost.push(`${m[1]}.${m[2]}`); continue; }
+  const row = Array(+m[3]).fill(null);
+  for (const x of m[4].split('; ')) { const i = x.indexOf('='); row[+x.slice(0, i)] = x.slice(i + 1); }
+  (labels[c.id] ||= {})[m[2]] = row;
+}
+for (const [k, v] of Object.entries(local('level-scaling.json'))) {
+  if (k === '_') continue;
+  const [name, slot, n] = k.split('.');
+  const [c, s] = spellOf(name, slot);
+  const f = s?.formulas.at(-1)?.[+n];
+  if (!f || (v.tencent != null && f.base !== v.tencent) || (v.unknown && !f.unknown)) { lost.push(k); continue; }
+  const { src, tencent, unknown, ...fix } = v;
+  ((levels[c.id] ||= {})[slot] ||= []).push({ i: +n, ...(tencent != null ? { was: tencent } : {}), ...fix });
+}
+if (lost.length) console.log(`::warning::числа изменились, подписи/рост с уровнем надо перепроверить: ${lost.join(', ')}`);
+
 const critNow = critBase.at(-1)?.[2] ?? 200;
 const critOf = (id, upTo) => {
   const base = critBase.filter(([p]) => ord(p) <= ord(upTo)).at(-1)?.[2] ?? critBase[0]?.[1] ?? 200;
@@ -192,13 +256,14 @@ const out = {
   from: FROM, to: CUR,
   patches: order.map((p) => ({ patch: p, date: notes[p].date })),
   crit: { base: critNow, mult: Object.fromEntries(Object.keys(critMult).map((id) => [id, critOf(id, CUR).mult])) },
+  attack, range, labels, levels,
   undo, effects: live, born, text, varLabels: VAR_LABEL,
 };
 const file = join(REPO, 'patches', CUR, 'history.json');
 writeFileSync(file, JSON.stringify(out));
 // крит. урон — и в лёгкий stats.json для вкладки «Статы»
 const sf = join(REPO, 'patches', CUR, 'stats.json'), sj = JSON.parse(readFileSync(sf, 'utf8'));
-for (const [id, c] of Object.entries(sj.champions)) { const k = critOf(id, CUR); c.CritDmg = k.v; if (k.mult !== 100) c.CritMult = k.mult; else delete c.CritMult; }
+for (const [id, c] of Object.entries(sj.champions)) { const k = critOf(id, CUR); c.CritDmg = k.v; if (k.mult !== 100) c.CritMult = k.mult; else delete c.CritMult; if (attack[id]) c.AS = attack[id][0][1]; else delete c.AS; if (range[id]) c.Range = range[id][0][1]; else delete c.Range; }
 writeFileSync(sf, JSON.stringify(sj));
 const total = stat.ok + stat.text;
 console.log(`✓ history.json: ${FROM} → ${CUR}, патчей ${order.length}; строк «было → стало» ${total}, в цифры вошло ${stat.ok} (${Math.round((stat.ok / total) * 100)}%), остальные текстом; предметы с архивом ${FROM}: совпало ${check.same}, поправлено ${check.fixed}; ${(JSON.stringify(out).length / 1024).toFixed(0)} КБ`);

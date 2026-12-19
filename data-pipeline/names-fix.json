@@ -1,0 +1,24 @@
+{
+  "_": "Названия, которых нет в нашем каталоге и в LoL. ru взят из русских патч-нотов Wild Rift (7.0–7.3); \"own\": true — у Riot русского названия нет, перевод наш. Применяют build-tencent-map.mjs и build-i18n-names.mjs.",
+  "items": {
+    "2113": { "en": "Ring of Revelation", "ru": "Кольцо откровений" },
+    "2160": { "en": "Staff of Flowing Waters", "ru": "Посох водного потока" },
+    "2170": { "en": "Oceanid's Trident", "ru": "Трезубец океаниды", "own": true },
+    "2295": { "en": "Quicksilver Sash", "ru": "Кушак стремительного серебра" },
+    "2326": { "en": "Jaurim's Fist", "ru": "Кулак Чаурим" },
+    "2416": { "en": "Immortal Treads", "ru": "Бессмертные шаги" },
+    "2906": { "en": "Stealth Potion", "ru": "Зелье невидимости", "own": true },
+    "2907": { "en": "Legionary Potion", "ru": "Легионерское зелье" },
+    "2908": { "en": "Quicksilver Potion", "ru": "Ртутное зелье", "own": true },
+    "2909": { "en": "Flash Potion", "ru": "Зелье скачка", "own": true },
+    "2910": { "en": "Revival Potion", "ru": "Зелье возрождения", "own": true },
+    "2911": { "en": "Dispersal Potion", "ru": "Зелье рассеивания", "own": true },
+    "2912": { "en": "Dragon Soul Potion", "ru": "Зелье души дракона", "own": true },
+    "2913": { "en": "Zaunite Potion", "ru": "Зелье Зауна", "own": true }
+  },
+  "runes": {
+    "572311001": { "en": "Backbone", "ru": "Адаптивный панцирь", "own": true },
+    "572319001": { "en": "Ultimate Shield", "ru": "Абсолютный щит", "own": true }
+  },
+  "heroes": { "10027": { "ru": "Нила" } }
+}

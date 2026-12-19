@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PARSER = 3;
+const PARSER = 5;
 const BASE = 'https://wildrift.leagueoflegends.com';
 const FRESH_DAYS = 45;
 const up = (s) => String(s || '').toUpperCase();
@@ -125,11 +125,18 @@ export function parsePage(page, ruPage, names) {
   }
 
   const rows = [];
-  let g = null, sub = null, why = null, stack = [];
+  let g = null, sub = null, why = null, stack = [], other = null;
   for (const x of en) {
-    if (x.g !== g) { g = x.g; sub = null; why = null; stack = []; }
+    if (x.g !== g) { g = x.g; sub = null; why = null; stack = []; other = null; }
     const heads = x.heads.map(up), arrow = x.text.includes('→');
     if (heads.some((h) => SKIP.test(h))) continue;
+    const inChamp = x.champ || [...x.heads].reverse().map(find).find(Boolean)?.kind === 'champion';
+    if (inChamp && x.kind === 'p' && !arrow) { // «Garen» / «Base Stats» посреди чужого блока: дальше строки про другого чемпиона
+      const n = x.text.length <= 24 ? find(x.text) : null;
+      if (n?.kind === 'champion') { other = { ent: n, part: null, partRu: null }; stack = []; continue; }
+      if (!x.champ && /^In Patch \d/.test(x.text)) { other = { ent: null, part: 'Attack Speed', partRu: 'Скорость атаки' }; why = { en: x.text, ru: x.ru?.text || null }; stack = []; continue; } // общий рассказ после последнего чемпиона
+      if (other?.ent && x.text.length <= 60) { other.part = x.text.replace(/\s*[:：]$/, ''); other.partRu = x.ru?.text || null; continue; }
+    }
     if (x.kind === 'p') { // «Base Stats», «Infinity:» — подзаголовок, длинный абзац — причина
       if (!arrow) { if (x.text.length <= 60 && !/[.!?]$/.test(x.text)) { sub = { en: x.text.replace(/\s*[:：]$/, ''), ru: x.ru?.text.replace(/\s*[:：]$/, '') || null }; stack = []; } else why = { en: x.text, ru: x.ru?.text || null }; continue; }
     }
@@ -146,6 +153,7 @@ export function parsePage(page, ruPage, names) {
       kind = ent ? ent.kind : sec || 'other';
       name = ent?.en || x.heads.at(-1) || x.title || part || 'Gameplay';
     }
+    if (other) { ent = other.ent; kind = ent ? 'champion' : 'map'; name = ent?.en || 'Gameplay'; part = other.part; partRu = other.partRu; }
     if (kind === 'champion' && !ent) kind = 'other'; // «Champion Score», аугменты — не чемпионы
     const row = { kind, id: ent?.id ?? null, key: ent?.icon || null, name: ent?.en || name, nameRu: ent?.ru || null, part: part || null, partRu, ...split(x.text), line: x.text, lineRu: x.ru?.text || null };
     if (mode !== 'rift') row.mode = mode;

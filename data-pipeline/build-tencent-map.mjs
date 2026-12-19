@@ -142,6 +142,10 @@ async function main() {
     out.heroes[h.heroId] = { en, cn: h.name, ru: ruById[h.heroId] && ruById[h.heroId] !== en ? ruById[h.heroId] : null };
   }
 
+  // названия, которых нет в каталоге (names-fix.json: из русских патч-нотов Riot)
+  const fix = JSON.parse(readFileSync(`${__dirname}/names-fix.json`, 'utf8'));
+  for (const kind of ['items', 'runes', 'heroes']) for (const [id, n] of Object.entries(fix[kind])) if (out[kind][id]) Object.assign(out[kind][id], n.en ? { en: n.en } : {}, { ru: n.ru });
+
   // ── отчёт ──
   const report = {};
   for (const kind of ['items', 'runes', 'spells']) {

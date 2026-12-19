@@ -1,0 +1,23 @@
+{
+  "_": "Числа, которые растут с уровнем, а Tencent отдаёт только для 1 уровня. Проверка при сборке: from (или первое число steps) обязано совпасть с числом Tencent, иначе запись не применяется. Ключ: чемпион.слот.номер формулы. of/ratios/unit/base — исправление самой формулы.",
+  "Kaisa.passive.0": {"tencent":5,"range":[5,19],"src":"Riot 7.3: 4 + 1 × уровень"},
+  "Kaisa.passive.1": {"tencent":2,"range":[1.2,4],"src":"Riot 7.3: 1 + 0,2 × уровень за заряд"},
+  "Kaisa.passive.2": {"tencent":15,"kind":"damage","src":"Tencent: взрыв плазмы — урон, а не лечение"},
+  "Akali.passive.0": {"tencent":37,"range":[37,205],"src":"wildriftfire: 25 + 12 × уровень"},
+  "Twitch.passive.0": {"tencent":1,"steps":[[1,1],[4,2],[7,3],[10,4],[13,5]],"src":"Riot 7.3: 1 / 2 / 3 / 4 / 5 (ур. 1/4/7/10/13)"},
+  "Gwen.passive.1": {"tencent":12,"range":[12,30],"src":"вики Wild Rift"},
+  "Ambessa.w.0": {"tencent":50,"range":[50,330],"src":"Riot 7.1f"},
+  "Aurora.passive.2": {"tencent":18,"range":[1,18],"src":"Tencent: 1 ~ 18","hide":[1]},
+  "Fizz.passive.0": {"tencent":24,"range":[24,80],"src":"Riot 6.0: 20 + 4 × уровень"},
+  "Swain.passive.0": {"tencent":4.5,"steps":[[1,4.5],[5,5],[9,5.5],[13,6]],"of":"maxSelf","ratios":[{"stat":"ap","pct":0.2}],"src":"Riot 7.3a: 4,5–6% + 0,2% силы умений; уровни 1/5/9/13 — Riot 6.2k"},
+  "Talon.passive.0": {"tencent":100,"range":[100,300],"src":"wildriftfire 7.3h"},
+  "Lillia.passive.1": {"tencent":20,"range":[20,76],"src":"вики Wild Rift"},
+  "Lillia.passive.2": {"tencent":10,"range":[10,108],"src":"вики Wild Rift"},
+  "Vex.passive.0": {"tencent":26,"range":[26,166],"src":"riftpatchnotes: 6.1b"},
+  "Nocturne.passive.1": {"tencent":16,"range":[16,30],"src":"вики Wild Rift"},
+  "MissFortune.q.1": {"unknown":true,"unit":"%","ratios":[{"stat":"critDmg","pct":60}],"src":"Tencent: 60% крит. урона"},
+  "Mel.passive.3": {"tencent":33,"range":[3,33],"src":"Tencent: 3 ~ 33","hide":[2]},
+  "Hwei.passive.1": {"tencent":280,"range":[30,280],"src":"Riot 7.3b","hide":[0]},
+  "Ksante.passive.1": {"tencent":2,"range":[1,2],"src":"Tencent: 1% ~ 2%","hide":[0]},
+  "Heimerdinger.q.3": {"hide":[3],"src":"вторая половина той же формулы здоровья турели"}
+}

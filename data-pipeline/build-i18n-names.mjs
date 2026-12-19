@@ -47,6 +47,9 @@ async function main() {
   const ver = (await getJSON(`${DD}/api/versions.json`))[0];
   console.log(`→ Data Dragon ${ver}`);
 
+  const fix = JSON.parse(readFileSync(`${__dirname}/names-fix.json`, 'utf8'));
+  for (const kind of ['items', 'runes', 'heroes']) for (const [id, n] of Object.entries(fix[kind])) if (map[kind]?.[id]) Object.assign(map[kind][id], n.en ? { en: n.en } : {}, { ru: n.ru });
+
   const dd = {};
   for (const [lang, loc] of Object.entries(LOCALES)) {
     const base = `${DD}/cdn/${ver}/data/${loc}`;
