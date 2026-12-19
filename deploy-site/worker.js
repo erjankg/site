@@ -61,6 +61,13 @@ export default {
         h.set('Cache-Control', 'public, max-age=604800');
         return new Response(r.body, { status: r.status, headers: h });
       }
+      // Арты чемпионов: берём у Riot (Data Dragon) один раз, дальше отдаём со своего домена; браузер хранит неделю
+      const splash = p.match(/^\/splash\/(\w+_\d+)\.jpg$/);
+      if (splash) {
+        const r = await fetch(`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${splash[1]}.jpg`, { cf: { cacheTtlByStatus: { '200-299': 2592000, '300-599': 0 }, cacheEverything: true } });
+        if (!r.ok || !(r.headers.get('Content-Type') || '').includes('image')) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+        return new Response(r.body, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' } });
+      }
       // Видео (фоны /bg, рендеры /renders): отдаём кусками (Range → 206) — без этого Safari не зацикливает видео.
       if (/^\/(bg|renders)\/[\w-]+\.mp4$/.test(p)) {
         const r = await env.ASSETS.fetch(new Request(url.toString()));
