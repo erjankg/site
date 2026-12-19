@@ -34,6 +34,7 @@ try {
   const app = resolve(WORK, 'app');
   run(`npm ci --no-audit --no-fund --cache "${NPM_CACHE}"`, app);
   run('node scripts/gen-catalog.mjs', app); // предметы/руны/описания — из свежих данных на момент выкладки
+  run('node scripts/fetch-icons.mjs', app, { SHARP_FROM: REPO }); // свои копии иконок: докачать новые из патча
   run('npx vite build', app, { VITE_DATA_BASE: DATA_BASE });
 
   rmSync(DIST, { recursive: true, force: true });
