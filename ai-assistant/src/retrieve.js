@@ -206,6 +206,8 @@ export async function joinFollowup(question, prevQ, env) {
   return null;
 }
 
+const NOT_ATTACHED = 'матчапы, сборки и прочие винрейты в базе ЕСТЬ, просто к этому вопросу не приложены — не говори, что их нет';
+
 export async function retrieve(question, env) {
   const { qWords, forced } = expandAliases(words(question));
   const [map, ratings] = await Promise.all([box('tencent-map.json'), box('ratings.json')]);
@@ -254,10 +256,14 @@ export async function retrieve(question, env) {
   }
   // вопрос про числа/историю, а не «как играть» — винрейты и сборки не прикладываем, экономим место
   const aboutPlay = /против|контр|собира|сборк|билд|играть|винрейт|матчап|напарник|дуо|counter|build|play|against/i.test(question);
-  if (kn && (kn.intents.history || kn.intents.kit || kn.intents.calc || kn.intents.claim) && !wantsMeta && !aboutPlay) { delete ctx.champions; delete ctx.pair; delete ctx.rankUsed; delete ctx.rankNote; }
+  if (kn && (kn.intents.history || kn.intents.kit || kn.intents.calc || kn.intents.claim) && !wantsMeta && !aboutPlay) { delete ctx.champions; delete ctx.pair; delete ctx.rankUsed; delete ctx.rankNote; if (champs.length) ctx.notAttached = NOT_ATTACHED; }
 
-  // посчитали счётчиком одного чемпиона — винрейты и мета тут ни при чём
-  if (kn?.context.calculator && champs.length < 2 && !aboutPlay) { delete ctx.champions; delete ctx.meta; }
+  // посчитали счётчиком одного чемпиона — матчапы, сборки и мета ни при чём, но общий винрейт оставляем: «стал ли сильнее»
+  if (kn?.context.calculator && champs.length < 2 && !aboutPlay) {
+    delete ctx.meta;
+    if (items.length) delete ctx.champions;
+    if (ctx.champions) { ctx.champions = ctx.champions.map(({ name, role, rank: rk, stats, statsDate }) => ({ name, role, rank: rk, stats, statsDate })); ctx.notAttached = NOT_ATTACHED; }
+  }
 
   // «когда появляется барон» — вопрос про карту, а не про сильнейших топов
   if (kn?.context.mechanics && !wantsMeta) delete ctx.meta;

@@ -132,7 +132,7 @@ for (const p of SP.list) {
     if (!e.changes.length) continue; // только текст Riot — он уже в hotfixes
     const k = `${e.kind}:${e.id}`;
     if (!snapDiff.has(k)) snapDiff.set(k, []);
-    snapDiff.get(k).push({ from: c.from, to: c.to, type: e.type, needsReview: e.needsReview || undefined, changes: e.changes.map(({ label, before, after, dir }) => ({ label, before, after, dir })) });
+    snapDiff.get(k).push({ from: c.from, to: c.to, type: e.type, needsReview: e.needsReview || undefined, fields: e.changes.map((x) => x.field), changes: e.changes.map(({ label, before, after, dir }) => ({ label, before, after, dir })) });
   }
 }
 // прошлые числа: ближайший более ранний слепок, где у этой сущности было ДРУГОЕ; нет такого — самый ранний, с пометкой same
@@ -146,12 +146,23 @@ function prevOf(list, id, part, cur) {
 
 // ── 1. чемпионы ─────────────────────────────────────────────────────────────────
 const CHAMPS = snap(V, 'champions');
-// Старый слепок мог быть разобран старым разборщиком: текст умения тот же, а числа «не посчитаны».
-// Одинаковый текст = одинаковые числа, поэтому берём разбор из нынешнего слепка, иначе выйдет ложное «было → стало».
+// Старый слепок мог быть разобран старым разборщиком: умение не менялось, а строки чисел другие — вышло бы ложное «было → стало».
+// Менялось ли умение, говорит сам слепок (changes.json, поле «e.formula0»). Нет → берём нынешний разбор.
+// Менялось, но строк чисел другое количество → они бы съехали: старых чисел не даём («сравнить нельзя»).
+const formulaChanged = (id, slot) => (snapDiff.get(`champion:${id}`) || []).some((d) => d.fields.some((x) => String(x).startsWith(`${slot}.formula`)));
 const sameReading = (old, cur) => {
   if (!old || !cur) return old;
-  const now = new Map(cur.spells.flatMap((s) => s.formulas.flat().map((x) => [`${s.slot}|${x.variant}|${x.text}`, x])));
-  return { ...old, spells: old.spells.map((s) => ({ ...s, formulas: s.formulas.map((r) => r.map((x) => now.get(`${s.slot}|${x.variant}|${x.text}`) || x)) })) };
+  return { ...old, spells: old.spells.map((s) => {
+    const n = cur.spells.find((x) => x.slot === s.slot);
+    if (!n) return s;
+    if (!formulaChanged(cur.id, s.slot)) return { ...s, formulas: n.formulas };
+    const texts = new Set(n.formulas.flat().map((x) => x.text));
+    const now = new Map(n.formulas.flat().map((x) => [`${x.variant}|${x.text}`, x]));
+    return { ...s, formulas: s.formulas.map((r, k) => {
+      const known = r.filter((x) => !x.unknown || texts.has(x.text)); // не разобранные обрывки сдвигают строки
+      return known.length === n.formulas[k]?.length ? known.map((x) => now.get(`${x.variant}|${x.text}`) || x) : [];
+    }) };
+  }) };
 };
 const CHAMPS0 = before('champions').map((s) => ({ ...s, all: s.all && Object.fromEntries(Object.entries(s.all).map(([id, c]) => [id, sameReading(c, CHAMPS[id])])) }));
 // только НАЗВАНИЯ умений (en/ru) — чисел отсюда не берём
@@ -172,7 +183,7 @@ for (const ch of Object.values(CHAMPS)) {
   doc.calc = calcPart(ch);
   const old = prevOf(CHAMPS0, ch.id, calcPart, ch);
   if (old) doc.prev = { patch: old.patch, same: old.same, calc: old.same ? undefined : calcPart(old.was) };
-  doc.snapChanges = snapDiff.get(`champion:${ch.id}`);
+  doc.snapChanges = snapDiff.get(`champion:${ch.id}`)?.map(({ fields, ...d }) => d);
   const slotOf = (h) => { const p = normEn(h.part); return p && ch.spells.find((s) => { const e = normEn(nm[s.slot]?.nameEn); return e && (e.includes(p) || p.includes(e)); }); };
   const spellNums = (s) => nums(JSON.stringify([s.textCN, s.vars, s.cd, s.formulas]));
   check(doc, ch.riot, (h) => {
@@ -207,7 +218,7 @@ for (const it of Object.values(ITEMS)) {
   doc.calc = { names: it.names, stats: it.stats, textCN: it.textCN };
   const old = prevOf(ITEMS0, it.id, itemPart, it);
   if (old) doc.prev = old.same ? { patch: old.patch, same: true } : { patch: old.patch, ...itemPart(old.was), calc: { names: it.names, stats: old.was.stats, textCN: old.was.textCN } };
-  doc.snapChanges = snapDiff.get(`item:${it.id}`);
+  doc.snapChanges = snapDiff.get(`item:${it.id}`)?.map(({ fields, ...d }) => d);
   check(doc, it.riot, () => hay);
   saveDoc(doc, [doc.ru, doc.en, site?.ru]);
   items++;
@@ -222,7 +233,7 @@ for (const r of Object.values(RUNES)) {
   doc.ru = r.names.ru; doc.en = r.names.en;
   doc.now = { patch: V, asOf: asOf('runes'), source: SOURCE, kind: r.kind === 'keystone' ? 'кейстоун (главная руна)' : 'дополнительная', path: r.path, row: r.row, selectable: r.selectable, oldOrPcNames: r.aka, note: r.note, textCN: r.textCN };
   doc.runePage = META.runePage;
-  doc.snapChanges = snapDiff.get(`rune:${r.id}`);
+  doc.snapChanges = snapDiff.get(`rune:${r.id}`)?.map(({ fields, ...d }) => d);
   // история, записанная под старым именем (Glacial Augment → Ледяной властелин)
   for (const a of r.aka || []) for (const e of index.entities) {
     if (e.key === key || !normEn(e.en).endsWith(normEn(a))) continue;
