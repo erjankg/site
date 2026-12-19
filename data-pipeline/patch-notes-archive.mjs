@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PARSER = 2;
+const PARSER = 3;
 const BASE = 'https://wildrift.leagueoflegends.com';
 const FRESH_DAYS = 45;
 const up = (s) => String(s || '').toUpperCase();
@@ -52,7 +52,7 @@ async function fetchPage(slug, locale) {
 const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', rarr: '→', hellip: '…' };
 const clean = (s) => String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
-  .replace(/&([a-z]+);/gi, (m, e) => ENT[e] ?? ' ').replace(/[\u200b\ufeff]/g, '').replace(/\s*(?:->|⇒|➔|➜)\s*/g, ' → ').replace(/\s+/g, ' ').trim();
+  .replace(/&([a-z]+);/gi, (m, e) => ENT[e] ?? ' ').replace(/[\u200b\ufeff]/g, '').replace(/\s*(?:>>>|->|⇒|➔|➜)\s*/g, ' → ').replace(/\s+::\s+/g, ': ').replace(/\s+/g, ' ').trim();
 export function htmlBlocks(html) {
   const out = [], re = /<(\/?)(h[1-6]|p|li|ul|ol)\b[^>]*>/gi;
   let depth = 0, buf = null, last = 0, m;
@@ -143,7 +143,7 @@ export function parsePage(page, ruPage, names) {
       ent = hi ? find(hi) : null;
       if (!ent && sub && find(sub.en)) ent = find(sub.en); else if (sub) { part = sub.en; partRu = sub.ru; }
       const sec = [...heads].reverse().map((h) => first(SECTION, h)).find(Boolean) || (sub && first(SECTION, up(sub.en))) || null;
-      kind = ent && (!sec || ['map', 'champion', 'other', ent.kind].includes(sec) || ent.kind !== 'champion') ? ent.kind : sec || 'other';
+      kind = ent ? ent.kind : sec || 'other';
       name = ent?.en || x.heads.at(-1) || x.title || part || 'Gameplay';
     }
     if (kind === 'champion' && !ent) kind = 'other'; // «Champion Score», аугменты — не чемпионы
