@@ -50,6 +50,12 @@ const champions = [];
 const ratings = [];
 const builds = {};
 const dates = {};
+// Драфтер: все матчапы линии и напарники одним файлом на ранг (вместо 144 файлов по ~80 КБ).
+// draft/<rank>.json: m[role] = [[heroId, соперник, wr этого чемпа против соперника, pr], …]
+// draft/partners.json: p = [[heroId, напарник, wr вместе, pr], …] — общие на все ранги; pr < 1% = шум (как на странице чемпа), не берём
+const draftM = {};
+const draftP = [];
+const r2 = (x) => (x == null ? null : Math.round(x * 100) / 100);
 for (const f of files) {
   copyFileSync(`${SRC}/${f}`, `${out}/hero-tech/${f}`);
   const h = JSON.parse(readFileSync(`${SRC}/${f}`, 'utf8'));
@@ -63,7 +69,12 @@ for (const f of files) {
       items: rec.core?.items ?? null, boots: rec.boots?.item ?? null, keystone: rec.runes?.runes?.[0] ?? null, spells: rec.spells?.spells ?? null,
       wr: rec.core?.wr ?? null, pr: rec.core?.pr ?? null,
     };
+    for (const m of st.matchups || []) {
+      if (m.wr == null) continue;
+      ((draftM[rank] ??= {})[r.role] ??= []).push([h.heroId, m.heroId, r2(m.wr), r2(m.pr)]);
+    }
   }
+  for (const p of h.partners || []) if (p.wr != null && (p.pr ?? 0) >= 1) draftP.push([h.heroId, p.heroId, r2(p.wr), r2(p.pr)]);
   champions.push({
     heroId: h.heroId,
     nameEN: h.nameEN,
@@ -90,6 +101,10 @@ for (const r of ratings) { const p = prevRow.get(rowKey(r)); r.prevTier = (sameD
 const prevDate = (sameDay ? prev.prevDate : prev?.date) ?? null;
 writeFileSync(`${out}/ratings.json`, JSON.stringify({ updated: new Date().toISOString(), date, prevDate, count: ratings.length, rows: ratings }), 'utf8');
 writeFileSync(`${out}/builds.json`, JSON.stringify({ updated: new Date().toISOString(), date: dates.core ?? null, count: Object.keys(builds).length, key: 'heroId|role|rank', builds }), 'utf8');
+mkdirSync(`${out}/draft`, { recursive: true });
+for (const [rank, m] of Object.entries(draftM))
+  writeFileSync(`${out}/draft/${rank}.json`, JSON.stringify({ updated: new Date().toISOString(), date: dates.matchups ?? null, rank, m }), 'utf8');
+writeFileSync(`${out}/draft/partners.json`, JSON.stringify({ updated: new Date().toISOString(), date: dates.partners ?? null, p: draftP }), 'utf8');
 const brief = `${__dirname}/../DATA-BRIEF.md`;
 if (existsSync(brief)) copyFileSync(brief, `${out}/DATA-BRIEF.md`);
 
@@ -106,6 +121,7 @@ writeFileSync(`${out}/README.md`, [
   '- `builds.json` — рекомендуемая сборка каждого чемпиона по линиям и рангам (для списков)',
   '- `hero-tech/hero_<id>_stats.json` — стата чемпиона',
   '- `tencent-map.json` — названия по id',
+  '- `draft/<ранг>.json` — для драфтера: все матчапы по линиям одним файлом; `draft/partners.json` — напарники',
   '- `i18n-names.json` — названия на en/ru/es/tr/pt и адреса (slug) чемпионов',
   '',
 ].join('\n'), 'utf8');
