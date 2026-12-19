@@ -70,7 +70,7 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
           {GAME_SHEET.map((r) => {
             const v = r.stat === "crit" ? crit.dmg : r.stat ? live.at(champ, r.stat, level) : NaN;
             const text =
-              r.fixed ?? (!Number.isFinite(v) ? "—" : `${live.approx.has(r.stat!) ? "≈ " : ""}${r.stat === "as" ? v.toFixed(2) : Math.round(v)}${r.stat === "crit" ? "%" : ""}`);
+              r.fixed ?? (!Number.isFinite(v) ? "—" : `${live.approx(champ.id, r.stat!) ? "≈ " : ""}${r.stat === "as" ? v.toFixed(2) : Math.round(v)}${r.stat === "crit" ? "%" : ""}`);
             return (
               <div key={r.label} className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-line/40 py-1.5">
                 <dt className="text-right text-xs leading-tight text-txt-2">{r.label}</dt>
@@ -98,7 +98,7 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
                 <StatIcon stat={r.key} size={18} />
                 <span className="truncate text-sm text-txt-2">{r.label}</span>
                 <span className="tnum text-right font-semibold">
-                  {live.approx.has(r.key) ? "≈ " : ""}
+                  {live.approx(champ.id, r.key) ? "≈ " : ""}
                   {r.key === "as" ? v.toFixed(2) : Math.round(v)}
                 </span>
                 <span className={cn("tnum text-right text-sm", near ? "text-txt-3" : diff > 0 ? "text-good" : "text-bad")}>
@@ -108,7 +108,7 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
             );
           })}
         </ul>
-        {live.approx.size > 0 && <p className="mt-2 text-xs text-txt-3">≈ — ориентировочно: взято из ПК-версии игры.</p>}
+        {(live.approx(champ.id, "as") || live.approx(champ.id, "range")) && <p className="mt-2 text-xs text-txt-3">≈ — ориентировочно: взято из ПК-версии игры.</p>}
       </Card>
     </>
   );

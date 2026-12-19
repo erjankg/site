@@ -332,7 +332,7 @@ function Pick({ label, value, onChange, options }: { label: string; value: strin
 }
 
 const GRID = "grid grid-cols-[minmax(0,1fr)_4.25rem_4.25rem_3.75rem] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_6rem_6rem_5rem]";
-const fmt = (v: number | null) => (v == null ? "" : Number.isInteger(v) ? String(v) : v.toFixed(1));
+const fmt = (v: number | null) => (v == null ? "" : Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100));
 
 function Board({ title, left, right, rows, icon }: { title?: string; left: string; right: string; rows: CmpRow[]; icon?: string }) {
   return (

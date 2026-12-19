@@ -19,7 +19,7 @@ export const StatsRow = memo(function StatsRow({
   best: Partial<Record<BaseStatKey, number>>;
   pin?: boolean;
   at: (c: ChampBaseStats, key: BaseStatKey, lvl: number) => number;
-  approx: Set<BaseStatKey>;
+  approx: (id: string, key: BaseStatKey) => boolean;
 }) {
   return (
     <div
@@ -45,7 +45,7 @@ export const StatsRow = memo(function StatsRow({
               isBest ? "font-semibold text-good" : "text-txt",
             )}
           >
-            {approx.has(col.key) && !Number.isNaN(v) && <span className="mr-px text-txt-3">≈</span>}
+            {approx(r.id, col.key) && !Number.isNaN(v) && <span className="mr-px text-txt-3">≈</span>}
             {formatStat(col.key, v)}
           </div>
         );

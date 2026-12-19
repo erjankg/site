@@ -1,10 +1,21 @@
-// resolveImg(url): в сборке-артефакте (VITE_LOCAL_IMG=1) заменяет удалённый URL на локальный файл из манифеста
-// (public-img/manifest.json, см. scripts/fetch-images.mjs); в обычной сборке возвращает url без изменений,
-// а манифест в бандл не попадает (виртуальный модуль в vite.config.ts пустой).
+// resolveImg(url): 1) если у нас есть своя копия иконки (public/ic, см. scripts/fetch-icons.mjs) — отдаёт её:
+// сайт не зависит от чужих серверов, а в Claude Design картинки видны; 2) новой иконки ещё нет в списке — исходный адрес.
+// В сборке-артефакте (VITE_LOCAL_IMG=1) сперва смотрит в пачку картинок из манифеста
+// (public-img/manifest.json, см. scripts/fetch-images.mjs); в обычной сборке манифест в бандл не попадает
+// (виртуальный модуль в vite.config.ts пустой).
 import manifest from "virtual:img-manifest";
+import localIcons from "@/data/generated/local-icons.json";
 
 const LOCAL = import.meta.env.VITE_LOCAL_IMG === "1";
 const EMPTY = "data:,"; // нет локального файла → пустой src: сработает onError (инициалы/фолбэк) без сетевого запроса
+
+const OWN = new Set(Object.entries(localIcons as Record<string, string[]>).flatMap(([dir, list]) => list.map((f) => `${dir}-${f}`)));
+// Имя файла по адресу — та же формула, что в scripts/fetch-icons.mjs
+function ownIcon(url: string): string | null {
+  if (!/^https?:\/\//.test(url)) return null;
+  const name = url.replace(/[?#].*$/, "").split("/").slice(-2).join("-").replace(/\.(png|jpe?g|webp)$/i, "").replace(/[^\w.-]/g, "_");
+  return OWN.has(name) ? `${LOCAL ? "./" : import.meta.env.BASE_URL}ic/${name}.webp` : null;
+}
 
 // Пачка картинок (img-pack.json: {"img/x.webp": "data:..."}) — грузится один раз до старта приложения (main.tsx).
 let pack: Record<string, string> = {};
@@ -19,11 +30,14 @@ export async function loadImgPack(): Promise<void> {
 }
 
 export function resolveImg<T extends string | undefined | null>(url: T): T | string {
-  if (!LOCAL || !url) return url;
+  if (!url) return url;
+  const own = ownIcon(url);
+  if (!LOCAL) return own ?? url;
   const m = (manifest as Record<string, string>)[url];
   if (m) {
     const key = m.replace(/^\.?\//, "");
-    return pack[key] ?? (key.startsWith("img/") ? EMPTY : "./" + key);
+    return pack[key] ?? (key.startsWith("img/") ? own ?? EMPTY : "./" + key);
   }
+  if (own) return own;
   return /^(https?:)?\/\//.test(url) || url.startsWith("/icons/") ? EMPTY : url;
 }

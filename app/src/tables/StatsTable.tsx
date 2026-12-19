@@ -74,7 +74,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
       const def = STATS_COLUMNS.find((c) => c.key === col)!;
       const { at, approx: apx } = liveRef.current;
       const L = lvlRef.current;
-      const note = apx.has(col) ? `<br><span class="tip-dim">ориентировочно: взято из ПК-версии</span>` : "";
+      const note = apx(champ.id, col) ? `<br><span class="tip-dim">ориентировочно: взято из ПК-версии</span>` : "";
       // Рост в Wild Rift неравномерный — показываем прибавку именно к следующему уровню.
       const inc = L < 15 ? at(champ, col, L + 1) - at(champ, col, L) : 0;
       tip.innerHTML =
@@ -178,7 +178,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
                       stack
                       on={on}
                       dir={sort.dir}
-                      title={approx.has(col.key) ? `${col.label} — ориентировочно (из ПК-версии)` : col.label}
+                      title={col.label}
                       onClick={() => setSort(on ? { key: col.key, dir: sort.dir * -1 } : { key: col.key, dir: -1 })}
                     >
                       <StatIcon stat={col.icon} size={16} />
@@ -209,7 +209,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
         {live.patch && (
           <span>
             Патч {live.patch}
-            {approx.size > 0 && " · скорость атаки и дальность ориентировочно (из ПК-версии), помечены ≈"}
+            {CHAMP_BASE_STATS.some((c) => approx(c.id, "as") || approx(c.id, "range")) && " · ≈ — ориентировочно (из ПК-версии)"}
           </span>
         )}
       </div>

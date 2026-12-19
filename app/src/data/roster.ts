@@ -1,7 +1,7 @@
 // Champion roster (Wild Rift). Recovered verbatim from bundle v43, lines ~1352.
 // min: pw  (wrapped as cw = { champions: pw })
 // Every icon is the Data Dragon 14.24.1 square: `${DDRAGON}${key}.png` (kept literal for 1:1 parity).
-// Note: some ru values are untranslated in the source (Chogath, Hwei, Nilah, Skarner, Yunara) — kept as-is.
+//
 
 export type RosterRole = "Top" | "Jungle" | "Mid" | "Adc" | "Support";
 
@@ -32,7 +32,7 @@ export const roster: RosterChampion[] = [
   { key: "Braum", name: "Braum", ru: "Браум", roles: ["Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Braum.png" },
   { key: "Caitlyn", name: "Caitlyn", ru: "Кейтлин", roles: ["Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Caitlyn.png" },
   { key: "Camille", name: "Camille", ru: "Камилла", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Camille.png" },
-  { key: "Chogath", name: "Chogath", ru: "Chogath", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Chogath.png" },
+  { key: "Chogath", name: "Chogath", ru: "Чо'Гат", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Chogath.png" },
   { key: "Corki", name: "Corki", ru: "Корки", roles: ["Mid", "Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Corki.png" },
   { key: "Darius", name: "Darius", ru: "Дариус", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Darius.png" },
   { key: "Diana", name: "Diana", ru: "Диана", roles: ["Jungle", "Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Diana.png" },
@@ -51,7 +51,7 @@ export const roster: RosterChampion[] = [
   { key: "Gwen", name: "Gwen", ru: "Гвен", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Gwen.png" },
   { key: "Hecarim", name: "Hecarim", ru: "Гекарим", roles: ["Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Hecarim.png" },
   { key: "Heimerdinger", name: "Heimer", ru: "Хеймердингер", roles: ["Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Heimerdinger.png" },
-  { key: "Hwei", name: "Hwei", ru: "Hwei", roles: ["Mid", "Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Hwei.png" },
+  { key: "Hwei", name: "Hwei", ru: "Хвей", roles: ["Mid", "Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Hwei.png" },
   { key: "Irelia", name: "Irelia", ru: "Ирелия", roles: ["Top", "Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Irelia.png" },
   { key: "Janna", name: "Janna", ru: "Жанна", roles: ["Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Janna.png" },
   { key: "JarvanIV", name: "Jarvan", ru: "Джарван IV", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/JarvanIV.png" },
@@ -91,7 +91,7 @@ export const roster: RosterChampion[] = [
   { key: "Nasus", name: "Nasus", ru: "Насус", roles: ["Top"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nasus.png" },
   { key: "Nautilus", name: "Nautilus", ru: "Наутилус", roles: ["Top", "Jungle", "Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nautilus.png" },
   { key: "Nidalee", name: "Nidalee", ru: "Нидали", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nidalee.png" },
-  { key: "Nilah", name: "Nilah", ru: "Nilah", roles: ["Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nilah.png" },
+  { key: "Nilah", name: "Nilah", ru: "Нила", roles: ["Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nilah.png" },
   { key: "Nocturne", name: "Nocturne", ru: "Ноктюрн", roles: ["Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nocturne.png" },
   { key: "Norra", name: "Norra", ru: "Норра", roles: ["Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Norra.png" },
   { key: "Nunu", name: "Nunu", ru: "Нуну", roles: ["Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Nunu.png" },
@@ -119,7 +119,7 @@ export const roster: RosterChampion[] = [
   { key: "Singed", name: "Singed", ru: "Синджед", roles: ["Top"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Singed.png" },
   { key: "Sion", name: "Sion", ru: "Сион", roles: ["Top"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Sion.png" },
   { key: "Sivir", name: "Sivir", ru: "Сивир", roles: ["Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Sivir.png" },
-  { key: "Skarner", name: "Skarner", ru: "Skarner", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Skarner.png" },
+  { key: "Skarner", name: "Skarner", ru: "Скарнер", roles: ["Top", "Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Skarner.png" },
   { key: "Smolder", name: "Smolder", ru: "Смолдер", roles: ["Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Smolder.png" },
   { key: "Sona", name: "Sona", ru: "Сона", roles: ["Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Sona.png" },
   { key: "Soraka", name: "Soraka", ru: "Сорака", roles: ["Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Soraka.png" },
@@ -151,7 +151,7 @@ export const roster: RosterChampion[] = [
   { key: "XinZhao", name: "XinZhao", ru: "Син Жао", roles: ["Jungle"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/XinZhao.png" },
   { key: "Yasuo", name: "Yasuo", ru: "Ясуо", roles: ["Top", "Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Yasuo.png" },
   { key: "Yone", name: "Yone", ru: "Йоне", roles: ["Top", "Jungle", "Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Yone.png" },
-  { key: "Yunara", name: "Yunara", ru: "Yunara", roles: ["Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Yunara.png" },
+  { key: "Yunara", name: "Yunara", ru: "Юнара", roles: ["Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Yunara.png" },
   { key: "Yuumi", name: "Yuumi", ru: "Юми", roles: ["Support"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Yuumi.png" },
   { key: "Zed", name: "Zed", ru: "Зед", roles: ["Jungle", "Mid"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Zed.png" },
   { key: "Zeri", name: "Zeri", ru: "Зери", roles: ["Adc"], icon: "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/Zeri.png" },

@@ -3,9 +3,13 @@
 import { memo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { resolveImg } from "@/lib/resolveImg";
-import { CHAMPION_BY_ID } from "@/data/champions"; // min: Se
+import { CHAMPION_BY_ID, CHAMPIONS } from "@/data/champions"; // min: Se
 // EXTERNAL: Rg — map champId -> local/embedded icon override (defined outside this span)
 import { CHAMPION_ICON_OVERRIDES } from "@/data/championIconOverrides"; // min: Rg
+
+// Имя может прийти и как «Kha'Zix», «Lee Sin» — тот же чемпион, что Khazix, LeeSin
+const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
 
 // min: mw
 function fallbackIconUrl(id: string): string {
@@ -31,7 +35,7 @@ interface ChampionIconProps {
 
 // min: Kp
 export const ChampionIcon = memo(function ChampionIcon({ id, size, className, rounded = "xl" }: ChampionIconProps) {
-  const champ = CHAMPION_BY_ID[id];
+  const champ = CHAMPION_BY_ID[id] ?? BY_LOOSE[loose(id)];
   const sources = [CHAMPION_ICON_OVERRIDES[id], champ?.icon, fallbackIconUrl(id)].filter(Boolean) as string[];
   const [srcIndex, setSrcIndex] = useState(0);
   const name = champ?.name ?? id;

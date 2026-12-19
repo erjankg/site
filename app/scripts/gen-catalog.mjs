@@ -59,14 +59,14 @@ const CAT = { Attack: 'AD', Spell: 'AP', Defence: 'Защита', Support: 'По
 const cat = (x) => (x.category === 'Active' ? (x.stats?.moveSpeed ? 'Ботинки' : 'Чары') : CAT[x.category] || 'Прочее');
 // Названия, которых нет (или они кривые) в данных Tencent
 const NAME_FIX = {
-  2170: { en: "Oceanid's Trident", ru: 'Трезубец Океаниды' },
-  2160: { en: 'Staff of Flowing Water', ru: 'Посох текущей воды' },
-  2416: { en: 'Immortal Treads', ru: 'Бессмертная поступь' },
-  2326: { en: "Jaurim's Fist", ru: 'Кулак Джаурима' },
-  2113: { en: 'Ring of Revelation', ru: 'Кольцо откровения' },
-  2295: { en: 'Quicksilver Sash', ru: 'Ртутный кушак' },
-  572311001: { en: 'Backbone', ru: 'Стальной хребет' },
-  572319001: { en: 'Ultimate Shield', ru: 'Щит суперспособности' },
+  2170: { en: "Oceanid's Trident", ru: 'Трезубец океаниды' },
+  2160: { en: 'Staff of Flowing Waters', ru: 'Посох водного потока' },
+  2416: { en: 'Immortal Treads', ru: 'Бессмертные шаги' },
+  2326: { en: "Jaurim's Fist", ru: 'Кулак Чаурим' },
+  2113: { en: 'Ring of Revelation', ru: 'Кольцо откровений' },
+  2295: { en: 'Quicksilver Sash', ru: 'Кушак стремительного серебра' },
+  572311001: { en: 'Backbone', ru: 'Адаптивный панцирь' },
+  572319001: { en: 'Ultimate Shield', ru: 'Абсолютный щит' },
 };
 const nameOf = (x) => {
   const fix = NAME_FIX[x.id];

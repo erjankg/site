@@ -8,10 +8,10 @@ import { PATCH_BASE, loadPatchFile } from "./store";
 import { useIndex } from "./hooks";
 import { LANE_ROLE } from "./resolve";
 
-type StatRow = Record<string, number | string> & { nameEN: string; resource: string };
+/** AS = [коэффициент, база, стартовый бонус, прирост за уровень]; Range — дальность в Wild Rift */
+type StatRow = Record<string, number | string | number[]> & { nameEN: string; resource: string };
 interface StatsFile {
   patch: string;
-  fromPcLol: string[];
   champions: Record<string, StatRow>;
 }
 interface PatchesFile {
@@ -34,14 +34,13 @@ const loadStats = () =>
     loadPatchFile<StatsFile>(`patches/${p.current}/stats.json`),
   ));
 
-// Какие колонки взяты из ПК-версии (помечаем «ориентировочно»).
-const PC_FIELD_TO_KEY: Record<string, BaseStatKey> = { AS_Base: "as", AS_Growth: "as", Range_Base: "range" };
+// Скорость атаки — официальная таблица Riot (7.3), дальность — Wild Rift. Чего нет для чемпиона — из ПК-версии, с пометкой «≈».
 
 export interface LiveStats {
   champs: ChampBaseStats[];
   byId: Record<string, ChampBaseStats>;
   at: (c: ChampBaseStats, key: BaseStatKey, lvl: number) => number;
-  approx: Set<BaseStatKey>;
+  approx: (id: string, key: BaseStatKey) => boolean;
   /** Крит. урон чемпиона, %, и его доля от обычного (Ясуо 95, Джин 85…); 100 — как у всех */
   crit: (id: string) => { dmg: number; mult: number };
   patch: string;
@@ -65,7 +64,7 @@ export function useLiveStats(): LiveStats {
   }, []);
 
   return useMemo<LiveStats>(() => {
-    const empty = { crit: () => ({ dmg: 200, mult: 100 }), champs: [], byId: {}, approx: new Set<BaseStatKey>(), patch: "" };
+    const empty = { crit: () => ({ dmg: 200, mult: 100 }), champs: [], byId: {}, approx: () => false, patch: "" };
     if (!st || !index.data)
       return { ...empty, at: () => NaN, loading: !error && !index.error, error: error || index.error };
     const { file, calc } = st;
@@ -85,7 +84,7 @@ export function useLiveStats(): LiveStats {
         res: s.resource,
         base: {
           hp: n(s.HP_Base), ad: n(s.AD_Base), armor: n(s.Armor_Base), mr: n(s.MR_Base),
-          mana: mana ? n(s.Mana_Base) : NaN, as: n(s.AS_Base), range: n(s.Range_Base), ms: n(s.MS_Base),
+          mana: mana ? n(s.Mana_Base) : NaN, as: s.AS ? n(calc.statsAt({ stats: s }, 1).attackSpeed) : n(s.AS_Base), range: n(s.Range ?? s.Range_Base), ms: n(s.MS_Base),
           hpregen: n(s.HPRegen_Base), mpregen: mana ? n(s.MPRegen_Base) : NaN,
         },
         grow: {
@@ -119,12 +118,12 @@ export function useLiveStats(): LiveStats {
         case "ms": return statsAt(c.id, lvl).ms;
         case "mana": return Number.isNaN(c.base.mana) ? NaN : statsAt(c.id, lvl).maxMana;
         case "range": return c.base.range;
-        // Скорость атаки растёт в % от базы; регены — по той же кривой Wild Rift.
-        case "as": return c.base.as * (1 + (c.grow.as / 100) * G(lvl));
+        // Скорость атаки — официальная формула 7.3 (wr-calc.mjs); без данных WR растёт в % от базы. Регены — по той же кривой.
+        case "as": return raw[c.id]?.AS ? statsAt(c.id, lvl).attackSpeed : c.base.as * (1 + (c.grow.as / 100) * G(lvl));
         default: return c.base[key] + c.grow[key] * G(lvl);
       }
     };
-    const approx = new Set<BaseStatKey>((file.fromPcLol ?? []).map((f) => PC_FIELD_TO_KEY[f]).filter(Boolean));
+    const approx = (id: string, key: BaseStatKey) => (key === "as" && !raw[id]?.AS) || (key === "range" && !raw[id]?.Range);
     const crit = (id: string) => ({ dmg: n(raw[id]?.CritDmg) || 200, mult: n(raw[id]?.CritMult) || 100 });
     return { champs, byId, at, approx, crit, patch: file.patch, loading: false, error: null };
   }, [st, index.data, index.error, error]);
