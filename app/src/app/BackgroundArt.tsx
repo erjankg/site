@@ -34,7 +34,7 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
   // Арты чемпионов ярче общего фона — притемняем их сильнее, чтобы текст и блоки читались.
   const dim = Math.min(Number(v.dim) / 100 + (champSrc ? 0.14 : 0), 0.96);
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 w-full" style={{ height }}>
+    <div aria-hidden="true" data-bg-art="" className="pointer-events-none fixed left-0 top-0 z-0 w-full" style={{ height }}>
       <img
         src={resolveImg(src)}
         alt=""

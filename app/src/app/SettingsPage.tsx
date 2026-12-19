@@ -2,17 +2,26 @@
 import { cn } from "@/lib/utils";
 import { BG_VIDEOS } from "@/data/bgVideos";
 import { SPLASH_FALLBACK } from "@/data/splashArt";
+import { useCallback, useState } from "react";
 import { setVariant, useVariants } from "./variants";
+import { BgPeek } from "./BgPeek";
 
 export function SettingsPage() {
   const v = useVariants();
+  const [peek, setPeek] = useState(false);
+  const closePeek = useCallback(() => setPeek(false), []);
   const opts = [{ id: "", label: "Треш (обычный, по умолчанию)", poster: SPLASH_FALLBACK }, ...BG_VIDEOS];
   return (
     <section className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
       <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Настройки</h1>
 
       <div className="surface flex flex-col gap-3 rounded-xl p-4">
-        <h2 className="font-display text-lg font-bold">Фон</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold">Фон</h2>
+          <button type="button" onClick={() => setPeek(true)} className="press glass-ctl h-9 rounded-md px-3 text-sm font-semibold text-txt">
+            Посмотреть фон
+          </button>
+        </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {opts.map((o) => {
             const on = v.bgVideo === o.id;
@@ -62,6 +71,7 @@ export function SettingsPage() {
         producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot
         Games, Inc. Фан-сайт: не одобрен Riot Games и не выражает мнение компании.
       </p>
+      {peek && <BgPeek close={closePeek} />}
     </section>
   );
 }
