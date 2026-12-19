@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
-import { TierBadge } from "@/components/TierBadge";
 import { FreeLayout } from "@/components/FreeLayout";
 import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
@@ -307,10 +306,9 @@ function Row({ x, place, c, cols, showTrend, pick, active, lang }: { x: RatingRo
         aria-pressed={active || undefined}
         className={cn("grid w-full items-center gap-1 border-b border-line/40 px-2.5 py-1.5 text-left transition-colors hover:bg-txt/[0.06]", active && "bg-txt/[0.09]", cols)}
       >
-        {/* место + тир под ним */}
-        <span className="flex flex-col items-center gap-0.5 leading-none">
+        {/* место (тир здесь не показываем — по просьбе владельца, на всех экранах) */}
+        <span className="flex flex-col items-center leading-none">
           <span className={cn("tnum text-sm font-bold", place <= 3 ? "text-gold" : "text-txt-2")}>{place}</span>
-          {x.tier && <TierBadge tier={x.tier} size="sm" />}
         </span>
         <span className="flex min-w-0 items-center gap-2">
           <ChampAvatar id={c?.nameEN ?? ""} size={30} />
