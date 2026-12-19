@@ -1,225 +1,393 @@
-// min: f9 — route #patch: all changes of the patch range (champions / items / runes / system),
-// type filter tiles (new/buff/nerf/adjust), "★ only my champs", expandable rows with colorized details,
-// "Сравнить до и после" modal and deep links. Source: index.html line 1739.
-// External (outside 1715–1745):
-//   ma  — champions list ({id,...});  va — items list ({id,en,ru,...});  on — runes list ({id,en,...})
-//   Ca  — patch-changes data {patch, range:[from,to], champions[], items[], runes[], system[]}
-//         entry: {en, ru, type:"new"|"buff"|"nerf"|"adjust", patch, summary_ru, details[], source}
-//   Ir  — ChangeTypeIcon ({type,size,className});  Ks — change type labels (RU)
-//   R5  — PatchLine: one detail line with colorized numbers / «было → стало»
-//   B5  — BeforeAfterModal ({title, details, onClose, onCalc})
-//   wa PageHeader, Xe Segmented, q Card, Ie ChampAvatar, be GameIcon ({kind,name,size,round,patch}), D2 ChevronDown
+// Вкладка «Патч» на живых данных.
+//  «Изменения» — перемотка по всем патчам (patches.json → notes), список изменений патча (notes.json):
+//    обычная игра по разделам, другие режимы отдельно, причина от Riot под объектом.
+//  «История карты» — как менялись Барон, драконы, лес и т.д. (mechanics.json, фильтр по метке), грузится только при открытии.
+// Направление (баф/нерф) в патчноутах не размечено — показываем нейтрально «было → стало», без выдуманных цветов.
 import { useMemo, useState } from "react";
-import { cn } from "@/lib/utils"; // min: E
-import { ChevronDown } from "lucide-react"; // min: D2
-import { CHAMPIONS as CHAMP_LIST } from "@/data/champions"; // min: ma
-import { items as ITEMS } from "@/data/catalog"; // min: va
-import { runes as RUNES } from "@/data/catalog"; // min: on
-import { patchLog as PATCH_CHANGES } from "@/data/patch73"; // min: Ca
-import { PatchBadge as ChangeTypeIcon } from "@/components/PatchBadge";
-import { CHANGE_TYPE_LABEL as CHANGE_TYPE_LABELS } from "@/lib/patchLookup"; // min: Ir, Ks
-import { PatchLine } from "@/components/PatchLine"; // min: R5
-import { BeforeAfterModal } from "@/components/BeforeAfterModal"; // min: B5
-import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
-import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
-import { Panel as Card } from "@/components/Panel"; // min: q
-import { ChampAvatar } from "@/components/ChampAvatar"; // min: Ie
-import { GameIcon } from "@/components/GameIcon"; // min: be
+import { cn } from "@/lib/utils";
+import { SectionHeader as PageHeader } from "@/components/SectionHeader";
+import { ChampAvatar } from "@/components/ChampAvatar";
+import { fmtDateISO } from "@/i18n";
+import { useMap } from "@/live/hooks";
+import { IdIcon } from "@/live/IdIcon";
+import type { TencentMap } from "@/live/types";
+import {
+  KIND_LABEL,
+  KIND_ORDER,
+  MODE_LABEL,
+  TAG_LABEL,
+  TAG_ORDER,
+  loadMechanics,
+  loadNotes,
+  loadPatches,
+  splitLine,
+  useLoad,
+  type NoteKind,
+  type NoteMode,
+  type NoteRow,
+  type NoteTag,
+  type NotesFile,
+} from "@/live/patchLive";
 
-// min: bn
-const norm = (e: string) => e.toLowerCase().replace(/[^a-z0-9]/g, "");
-// min: Hm — patch-note names → champion ids that differ
-const CHAMP_ALIASES: Record<string, string> = { nunuwillump: "nunu", wukong: "monkeyking" };
-// min: jm, h9, g9
-const champByNorm: Record<string, string> = Object.fromEntries(CHAMP_LIST.map((e: any) => [norm(e.id), e.id]));
-const itemByNorm: Record<string, string> = Object.fromEntries(ITEMS.map((e: any) => [norm(e.en), e.id]));
-const runeByNorm: Record<string, string> = Object.fromEntries(RUNES.map((e: any) => [norm(e.en), e.id]));
-// min: A9
-const SECTION_RU: Record<string, string> = { champions: "Чемпионы", items: "Предметы", runes: "Руны" };
-// min: u0
-const TYPES = ["new", "buff", "nerf", "adjust"] as const;
+// Патчи, для которых есть сравнение в цифрах (слепки 7.3 и 7.3h).
+const COMPARABLE = new Set(["7.3h"]);
+// Больше стольких строк — объекты свёрнуты, раскрываются нажатием.
+const COLLAPSE_OVER = 150;
 
-const champIdOf = (en: string) => champByNorm[CHAMP_ALIASES[norm(en)] ?? norm(en)];
+type Tab = "notes" | "history";
 
-export function PatchPage({ favs }: { favs: string[] }) {
-  const [type, setType] = useState<string>("all");
-  const [section, setSection] = useState("all");
-  const [mine, setMine] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
-  const [compare, setCompare] = useState<any>(null);
-  const count = (w: any[], f: string) => w.filter((v) => v.type === f).length;
-  const all = [...PATCH_CHANGES.champions, ...PATCH_CHANGES.items, ...PATCH_CHANGES.runes];
-  const groups = useMemo(
-    () =>
-      (["champions", "items", "runes"] as const)
-        .map((w) => {
-          let f = PATCH_CHANGES[w];
-          type !== "all" && (f = f.filter((v: any) => v.type === type));
-          mine && w === "champions" && (f = f.filter((v: any) => favs.includes(champIdOf(v.en) ?? "")));
-          return {
-            k: w,
-            xs: [...f].sort(
-              (v: any, A: any) => TYPES.indexOf(v.type) - TYPES.indexOf(A.type) || v.ru.localeCompare(A.ru, "ru"),
-            ),
-          };
-        })
-        .filter((w) => section === "all" || section === w.k),
-    [type, section, mine, favs],
-  );
+export function PatchPage({ go }: { go?: (r: string) => void }) {
+  const [tab, setTab] = useState<Tab>("notes");
+  const patches = useLoad("patches", loadPatches);
+  const current = patches.data?.current ?? "";
+
   return (
-    <>
-      <PageHeader
-        title={`Патч ${PATCH_CHANGES.patch}`}
-        subtitle={`Все изменения ${PATCH_CHANGES.range[0]}–${PATCH_CHANGES.range[1]} из официальных патчноутов Riot. Значки — как в игре: N новое · ↑ усилено · ↓ ослаблено · ⟳ изменено.`}
-      />
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {TYPES.map((w) => (
+    <section className="mx-auto flex w-full max-w-[860px] flex-col gap-3">
+      <PageHeader title="Патч" />
+      <div className="flex gap-1.5">
+        {(
+          [
+            { k: "notes", l: "Изменения патча" },
+            { k: "history", l: "История карты" },
+          ] as { k: Tab; l: string }[]
+        ).map((t) => (
           <button
-            key={w}
+            key={t.k}
             type="button"
-            aria-pressed={type === w}
-            onClick={() => setType(type === w ? "all" : w)}
-            className={cn("press flex items-center gap-3 rounded-lg p-3 text-left", type === w ? "bg-txt text-txt-inv" : "glass-ctl")}
+            onClick={() => setTab(t.k)}
+            className={cn("press h-9 flex-1 rounded-md px-3 text-sm font-semibold", tab === t.k ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
           >
-            <ChangeTypeIcon type={w} size={24} />
-            <span>
-              <span className="block text-sm opacity-70">{CHANGE_TYPE_LABELS[w]}</span>
-              <span className="tnum font-display text-2xl font-extrabold">{count(all, w)}</span>
-            </span>
+            {t.l}
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <Segmented
-          size="sm"
-          label="Что показать"
-          value={section}
-          onChange={setSection}
-          options={[
-            { value: "all", label: "Всё" },
-            { value: "champions", label: "Чемпы" },
-            { value: "items", label: "Предметы" },
-            { value: "runes", label: "Руны" },
-            { value: "system", label: "Система" },
-          ]}
-        />
-        <button
-          type="button"
-          aria-pressed={mine}
-          onClick={() => setMine(!mine)}
-          className={cn("press h-9 rounded-md px-3 text-sm", mine ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-        >
-          ★ Только мои чемпы
-        </button>
-      </div>
-      {(section === "all" || section === "system") && type === "all" && !mine && (
-        <Card title="Система" subtitle="Общие изменения игры">
-          <ul className="flex flex-col gap-1.5">
-            {PATCH_CHANGES.system.map((w: any) => (
-              <li key={w.title_ru} className="glass-inset rounded-md px-3 py-2">
-                <div className="flex items-baseline gap-2">
-                  <b>{w.title_ru}</b>
-                  <span className="text-xs text-txt-3">{w.patch}</span>
-                </div>
-                <p className="text-sm text-txt-2">{w.summary_ru}</p>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-      {section !== "system" &&
-        groups.map(({ k: w, xs: f }) => (
-          <Card key={w} title={`${SECTION_RU[w]} · ${f.length}`}>
-            {f.length ? (
-              <ul className="grid gap-1.5 lg:grid-cols-2">
-                {f.map((v: any) => {
-                  const A = `${w}:${v.en}`;
-                  const g = w === "champions" ? champIdOf(v.en) : w === "items" ? itemByNorm[norm(v.en)] : runeByNorm[norm(v.en)];
-                  const k = open === A;
-                  return (
-                    <li key={A} className="glass-inset rounded-md">
-                      <button
-                        type="button"
-                        aria-expanded={k}
-                        onClick={() => setOpen(k ? null : A)}
-                        className="press flex w-full items-center gap-3 rounded-md p-2 text-left"
-                      >
-                        <span className="relative shrink-0">
-                          {w === "champions" && g ? (
-                            <ChampAvatar id={g} size={40} />
-                          ) : (
-                            <GameIcon kind={w === "runes" ? "runes" : "items"} name={v.en} size={40} round={w === "runes"} />
-                          )}
-                          <ChangeTypeIcon type={v.type} size={14} className="absolute -bottom-1 left-1/2 -translate-x-1/2" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-baseline gap-2">
-                            <b className="truncate">{v.ru}</b>
-                            <span className="shrink-0 text-xs text-txt-3">{v.patch}</span>
-                          </span>
-                          <span className="line-clamp-1 text-sm text-txt-2">{v.summary_ru.replace(/^[\d.a-z]+:\s*/, "")}</span>
-                        </span>
-                        <ChevronDown className={cn("size-4 shrink-0 text-txt-3 transition-transform", k && "rotate-180")} />
-                      </button>
-                      {k && (
-                        <div className="border-t border-line px-3 py-2">
-                          <ul className="flex flex-col gap-1.5 text-sm">
-                            {v.details.map((y: string) => (
-                              <li key={y}>
-                                <PatchLine d={y} />
-                              </li>
-                            ))}
-                          </ul>
-                          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                            {v.details.some((y: string) => y.includes("→")) && (
-                              <button type="button" onClick={() => setCompare(v)} className="font-semibold underline underline-offset-4">
-                                Сравнить до и после
-                              </button>
-                            )}
-                            {w === "champions" && g && (
-                              <a href={`#champion-${g}:patches`} className="underline underline-offset-4">
-                                Страница чемпа
-                              </a>
-                            )}
-                            {w === "items" && g && (
-                              <a href={`#item-${g}`} className="underline underline-offset-4">
-                                Страница предмета
-                              </a>
-                            )}
-                            {w === "runes" && g && (
-                              <a href={`#rune-${g}`} className="underline underline-offset-4">
-                                Страница руны
-                              </a>
-                            )}
-                            <a href={v.source} target="_blank" rel="noreferrer" className="text-txt-3 underline underline-offset-4">
-                              Патчноут Riot
-                            </a>
-                          </div>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="text-txt-3">{mine ? "Твоих ★ чемпов в этих патчах не трогали." : "Ничего"}</p>
+      {patches.error && <p className="text-sm text-bad">Не удалось загрузить список патчей. Обнови страницу чуть позже.</p>}
+      {patches.loading && !patches.data && <p className="text-sm text-txt-3">Загружаю патчи…</p>}
+      {patches.data && (tab === "notes" ? <NotesTab list={patches.data.notes} current={current} go={go} /> : <HistoryTab current={current} />)}
+    </section>
+  );
+}
+
+// ───────────── Изменения патча ─────────────
+
+function NotesTab({ list, current, go }: { list: { patch: string; date: string; url?: string; count?: number }[]; current: string; go?: (r: string) => void }) {
+  const newestFirst = useMemo(() => [...list].reverse(), [list]);
+  const [sel, setSel] = useState(current || newestFirst[0]?.patch || "");
+  const ref = newestFirst.find((p) => p.patch === sel);
+  const notes = useLoad(sel ? `notes:${sel}` : null, () => loadNotes(sel));
+  const map = useMap();
+
+  return (
+    <>
+      {/* Перемотка: новые слева */}
+      <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+        {newestFirst.map((p) => (
+          <button
+            key={p.patch}
+            type="button"
+            onClick={() => setSel(p.patch)}
+            className={cn(
+              "press flex h-11 shrink-0 flex-col items-center justify-center rounded-lg px-3.5 leading-tight",
+              sel === p.patch ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
-          </Card>
+          >
+            <span className="flex items-center gap-1 text-sm font-semibold">
+              {p.patch}
+              {p.patch === current && <span className="rounded-sm bg-good/20 px-1 text-[9px] font-bold text-good">ТЕКУЩИЙ</span>}
+            </span>
+            <span className="text-[10px] opacity-70">{fmtDateISO(p.date)}</span>
+          </button>
         ))}
-      {compare && (
-        <BeforeAfterModal
-          title={compare.ru}
-          details={compare.details}
-          onClose={() => setCompare(null)}
-          onCalc={() => {
-            setCompare(null);
-            location.hash = "calc";
-          }}
-        />
+      </div>
+
+      {ref && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-txt-3">
+          <span>
+            Патч <b className="text-txt-2">{ref.patch}</b> · {fmtDateISO(ref.date)}
+            {ref.count ? ` · изменений: ${ref.count}` : ""}
+          </span>
+          {ref.url && (
+            <a href={ref.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-txt">
+              Патчноут Riot
+            </a>
+          )}
+          {COMPARABLE.has(ref.patch) && go && (
+            <button type="button" onClick={() => go("diff")} className="press rounded-md bg-txt/10 px-2 py-1 font-semibold text-txt">
+              Сравнить в цифрах →
+            </button>
+          )}
+        </div>
       )}
-      <p className="text-sm text-txt-3">
-        Тип (усилено/ослаблено) определён по цифрам: Riot его не пишет. Смешанные правки — «изменено». Русские названия части новинок сверим в клиенте.
-      </p>
+
+      {notes.error && <p className="text-sm text-bad">Не удалось загрузить изменения патча {sel}.</p>}
+      {notes.loading && !notes.data && <p className="py-6 text-center text-sm text-txt-3">Загружаю изменения…</p>}
+      {notes.data && notes.data.patch === sel && <NotesList file={notes.data} map={map.data} />}
+    </>
+  );
+}
+
+interface Group {
+  key: string;
+  kind: NoteKind;
+  id?: string;
+  name: string;
+  title: string;
+  rows: NoteRow[];
+}
+
+const groupRows = (rows: NoteRow[]): Group[] => {
+  const out = new Map<string, Group>();
+  for (const r of rows) {
+    const key = `${r.kind}|${r.id ?? r.name}`;
+    let g = out.get(key);
+    if (!g) {
+      g = { key, kind: r.kind, id: r.id, name: r.name, title: r.nameRu || r.name, rows: [] };
+      out.set(key, g);
+    }
+    g.rows.push(r);
+  }
+  return [...out.values()];
+};
+
+function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
+  const [kind, setKind] = useState<NoteKind | "all">("all");
+  const [q, setQ] = useState("");
+  const main = useMemo(() => file.rows.filter((r) => !r.mode), [file]);
+  const modes = useMemo(() => file.rows.filter((r) => r.mode), [file]);
+  const counts = useMemo(() => {
+    const c: Partial<Record<NoteKind, number>> = {};
+    for (const g of groupRows(main)) c[g.kind] = (c[g.kind] ?? 0) + 1;
+    return c;
+  }, [main]);
+  const big = file.rows.length > COLLAPSE_OVER;
+
+  const query = q.trim().toLowerCase();
+  const match = (g: Group) => !query || g.title.toLowerCase().includes(query) || g.name.toLowerCase().includes(query);
+  const sections = KIND_ORDER.filter((k) => counts[k] && (kind === "all" || kind === k)).map((k) => ({
+    k,
+    groups: groupRows(main.filter((r) => r.kind === k)).filter(match),
+  }));
+  const modeSections = (Object.keys(MODE_LABEL) as NoteMode[])
+    .map((m) => ({ m, groups: groupRows(modes.filter((r) => r.mode === m)).filter(match) }))
+    .filter((s) => s.groups.length && kind === "all");
+
+  if (file.rows.length === 0) return <p className="py-10 text-center text-sm text-txt-3">В этом патче изменений нет.</p>;
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <Chip on={kind === "all"} onClick={() => setKind("all")} label="Все" />
+        {KIND_ORDER.filter((k) => counts[k]).map((k) => (
+          <Chip key={k} on={kind === k} onClick={() => setKind(k)} label={KIND_LABEL[k]} n={counts[k]} />
+        ))}
+        {big && (
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Найти чемпа или предмет"
+            className="glass-ctl h-8 min-w-0 flex-1 basis-40 rounded-md px-2.5 text-sm text-txt outline-none placeholder:text-txt-3"
+          />
+        )}
+      </div>
+
+      {sections.map(({ k, groups }) =>
+        groups.length ? (
+          <Section key={k} title={KIND_LABEL[k]} groups={groups} why={file.why} map={map} collapsed={big} />
+        ) : null,
+      )}
+      {modeSections.map(({ m, groups }) => (
+        <Section key={m} title={`Режим: ${MODE_LABEL[m]}`} hint="не влияет на обычную игру" groups={groups} why={file.why} map={map} collapsed={big} />
+      ))}
+      {query && sections.every((s) => !s.groups.length) && !modeSections.length && (
+        <p className="py-6 text-center text-sm text-txt-3">Ничего не нашлось.</p>
+      )}
+    </>
+  );
+}
+
+function Chip({ on, onClick, label, n }: { on: boolean; onClick: () => void; label: string; n?: number }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn("press h-8 shrink-0 rounded-md px-2.5 text-xs font-semibold", on ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+    >
+      {label}
+      {n !== undefined && <span className="ml-1 opacity-60">{n}</span>}
+    </button>
+  );
+}
+
+function Section({
+  title,
+  hint,
+  groups,
+  why,
+  map,
+  collapsed,
+}: {
+  title: string;
+  hint?: string;
+  groups: Group[];
+  why?: NotesFile["why"];
+  map: TencentMap | null;
+  collapsed: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <h2 className="px-1 pt-1 text-sm font-bold text-txt-2">
+        {title} <span className="font-normal text-txt-3">{groups.length}</span>
+        {hint && <span className="ml-2 text-xs font-normal text-txt-3">· {hint}</span>}
+      </h2>
+      <div className="surface flex flex-col divide-y divide-line/60 rounded-xl">
+        {groups.map((g) => (
+          <GroupBlock key={g.key} g={g} why={why} map={map} startOpen={!collapsed} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ObjIcon({ g, map }: { g: { kind: NoteKind; id?: string; name: string }; map: TencentMap | null }) {
+  if (g.kind === "champion") return <ChampAvatar id={g.name} size={32} />;
+  if (!g.id || !map) return null;
+  if (g.kind === "item" && map.items[g.id]) return <IdIcon kind="items" id={g.id} map={map} size={32} />;
+  if (g.kind === "rune" && map.runes[g.id]) return <IdIcon kind="runes" id={g.id} map={map} size={32} />;
+  return null;
+}
+
+function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why"]; map: TencentMap | null; startOpen: boolean }) {
+  const [open, setOpen] = useState(startOpen);
+  // Подразделы (умение / раздел предмета) в порядке появления.
+  const parts = useMemo(() => {
+    const m = new Map<string, NoteRow[]>();
+    for (const r of g.rows) {
+      const k = r.partRu || r.part || "";
+      m.set(k, [...(m.get(k) ?? []), r]);
+    }
+    return [...m.entries()];
+  }, [g.rows]);
+  const reasons = useMemo(
+    () => [...new Set(g.rows.map((r) => r.why).filter((w): w is number => w !== undefined))].map((i) => why?.[i]).filter(Boolean),
+    [g.rows, why],
+  );
+
+  return (
+    <div className="px-3 py-2.5">
+      <button type="button" onClick={() => setOpen((v) => !v)} className="flex w-full items-center gap-2.5 text-left" aria-expanded={open}>
+        <ObjIcon g={g} map={map} />
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">{g.title}</span>
+        <span className="shrink-0 text-xs text-txt-3">
+          {g.rows.length} {open ? "▴" : "▾"}
+        </span>
+      </button>
+      {open && (
+        <div className="mt-1.5 flex flex-col gap-1.5">
+          {parts.map(([part, rows]) => (
+            <div key={part}>
+              {part && <p className="text-xs font-semibold text-txt-2">{part}</p>}
+              <ul className="flex flex-col gap-0.5">
+                {rows.map((r, i) => (
+                  <Line key={i} r={r} />
+                ))}
+              </ul>
+            </div>
+          ))}
+          {reasons.map((w, i) => (
+            <p key={i} className="border-l-2 border-line pl-2 text-xs italic text-txt-3">
+              {w!.ru || w!.en}
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Внутри патча: «Объект · раздел» один раз, строки под ним (порядок файла).
+const subGroups = (rows: NoteRow[]): [string, NoteRow[]][] => {
+  const m = new Map<string, NoteRow[]>();
+  for (const r of rows) {
+    const part = r.partRu || r.part;
+    const k = `${r.nameRu || r.name}${part ? ` · ${part}` : ""}`;
+    m.set(k, [...(m.get(k) ?? []), r]);
+  }
+  return [...m.entries()];
+};
+
+function Line({ r }: { r: NoteRow }) {
+  const s = splitLine(r);
+  return (
+    <li className={cn("text-[13px] leading-snug", r.parent && "ml-3")}>
+      {s.label !== undefined ? (
+        <>
+          <span className="text-txt-2">{s.label}: </span>
+          <span className="tnum text-txt-3">{s.before}</span>
+          <span className="text-txt-3"> → </span>
+          <span className="tnum font-semibold text-txt">{s.after}</span>
+        </>
+      ) : (
+        <span className="text-txt-2">{s.text}</span>
+      )}
+    </li>
+  );
+}
+
+// ───────────── История карты ─────────────
+
+function HistoryTab({ current }: { current: string }) {
+  const [tag, setTag] = useState<NoteTag>("baron");
+  const mech = useLoad(current ? `mech:${current}` : null, () => loadMechanics(current));
+  const counts = useMemo(() => {
+    const c: Partial<Record<NoteTag, number>> = {};
+    for (const r of mech.data?.rows ?? []) for (const t of r.tags ?? []) c[t] = (c[t] ?? 0) + 1;
+    return c;
+  }, [mech.data]);
+  // Новые патчи сверху, внутри патча — порядок файла.
+  const byPatch = useMemo(() => {
+    const m = new Map<string, { patch: string; date?: string; rows: NoteRow[] }>();
+    for (const r of mech.data?.rows ?? []) {
+      if (!r.tags?.includes(tag)) continue;
+      const k = r.patch ?? "?";
+      if (!m.has(k)) m.set(k, { patch: k, date: r.date, rows: [] });
+      m.get(k)!.rows.push(r);
+    }
+    return [...m.values()].reverse();
+  }, [mech.data, tag]);
+
+  return (
+    <>
+      <p className="px-1 text-xs text-txt-3">Как менялись таймеры и механика карты от патча к патчу. Выбери, что смотреть:</p>
+      <div className="flex flex-wrap gap-1.5">
+        {TAG_ORDER.map((t) => (
+          <Chip key={t} on={tag === t} onClick={() => setTag(t)} label={TAG_LABEL[t]} n={mech.data ? (counts[t] ?? 0) : undefined} />
+        ))}
+      </div>
+      {mech.error && <p className="text-sm text-bad">Не удалось загрузить историю карты.</p>}
+      {mech.loading && !mech.data && <p className="py-6 text-center text-sm text-txt-3">Загружаю историю…</p>}
+      {mech.data && (
+        <div className="surface flex flex-col divide-y divide-line/60 rounded-xl">
+          {byPatch.length === 0 && <p className="py-8 text-center text-sm text-txt-3">Изменений нет.</p>}
+          {byPatch.map((p) => (
+            <div key={p.patch} className="px-3 py-2.5">
+              <p className="mb-1 text-xs font-bold text-txt-2">
+                Патч {p.patch}
+                {p.date && <span className="ml-1.5 font-normal text-txt-3">{fmtDateISO(p.date)}</span>}
+              </p>
+              {subGroups(p.rows).map(([head, rows]) => (
+                <div key={head} className="mb-1 last:mb-0">
+                  <p className="text-xs font-semibold text-txt-2">{head}</p>
+                  <ul className="flex flex-col gap-0.5">
+                    {rows.map((r, i) => (
+                      <Line key={i} r={r} />
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }

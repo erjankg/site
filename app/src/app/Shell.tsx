@@ -22,8 +22,8 @@ import { ItemsPage } from "@/pages/ItemsPage"; // min: fx
 import { RunesPage } from "@/pages/RunesPage"; // min: yx
 import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: H9
 import { MapPage } from "@/pages/MapPage"; // min: d9
-import { PatchMockPage } from "@/pages/PatchMockPage";
-import { CompareMockPage } from "@/pages/CompareMockPage";
+import { PatchPage } from "@/pages/PatchPage";
+import { ComparePage } from "@/live/ComparePage";
 import { GoldPage } from "@/pages/GoldPage";
 import { CompareHost } from "@/components/compare/CompareHost";
 import { RailLabeled } from "@/nav/RailLabeled";
@@ -163,9 +163,9 @@ export function Shell() {
                 ) : active === "map" ? (
                   <MapPage />
                 ) : active === "patch" ? (
-                  <PatchMockPage />
+                  <PatchPage go={go} />
                 ) : active === "diff" ? (
-                  <CompareMockPage />
+                  <ComparePage />
                 ) : active === "gold" ? (
                   <GoldPage go={go} />
                 ) : active === "tournaments" ? (
