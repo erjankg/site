@@ -33,8 +33,8 @@ export function ChampCard({
   const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
   const rk = hero.data?.roles.find((r) => r.role === lane)?.ranks[rank];
   const mu = (rk?.matchups ?? []).filter((m) => m.wr != null);
-  const best = [...mu].sort((a, b) => b.wr - a.wr).slice(0, 4);
-  const worst = [...mu].sort((a, b) => a.wr - b.wr).slice(0, 4);
+  const best = [...mu].sort((a, b) => b.wr - a.wr).slice(0, 5);
+  const worst = [...mu].sort((a, b) => a.wr - b.wr).slice(0, 5);
   const builds = [...(rk?.core ?? [])].sort((a, b) => b.pr - a.pr).slice(0, 2);
   const boots = [...(rk?.boots ?? [])].sort((a, b) => b.pr - a.pr)[0];
 
@@ -78,9 +78,10 @@ export function ChampCard({
       ) : (
         // Правило отступов: цифры стоят рядом с иконками. Если карточка широкая — делим на 2 колонки,
         // а не растягиваем строки на всю ширину.
+        // Сборки сверху; ниже две колонки рядом: «лучше всего против» и «хуже всего против», по топ-5 (на любой ширине карточки).
         <div className="@container">
-        <div className="grid gap-4 @[28rem]:grid-cols-2">
-          <div className="min-w-0">
+        <div className="grid gap-4">
+          <div className="min-w-0 max-w-sm">
           {builds.length > 0 && (
             <Block title={t("card.builds", lang)}>
               {builds.map((b, i) => (
@@ -105,16 +106,16 @@ export function ChampCard({
             </Block>
           )}
           </div>
-          <div className="flex min-w-0 flex-col gap-4">
+          <div className="grid min-w-0 grid-cols-2 gap-3">
           {best.length > 0 && (
-            <Block title={t("card.best", lang)}>
+            <Block title={t("card.best", lang)} className="min-w-0">
               {best.map((m) => (
                 <Opp key={m.heroId} m={m} map={map.data!} go={go} lang={lang} />
               ))}
             </Block>
           )}
           {worst.length > 0 && (
-            <Block title={t("card.worst", lang)}>
+            <Block title={t("card.worst", lang)} className="min-w-0 col-start-2">
               {worst.map((m) => (
                 <Opp key={m.heroId} m={m} map={map.data!} go={go} lang={lang} />
               ))}
@@ -145,9 +146,9 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
   );
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+function Block({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <p className="caps mb-1 text-[10px] text-txt-3">{title}</p>
       {children}
     </div>
@@ -181,10 +182,11 @@ function Opp({ m, map, go, lang }: { m: MatchupRow; map: TencentMap; go: (r: str
     <button
       type="button"
       onClick={() => go(`hero-${m.heroId}`)}
-      className="flex w-full items-center gap-2 rounded-md px-1 py-1 text-left hover:bg-txt/[0.06]"
+      title={nm}
+      className="flex w-full min-w-0 max-w-[14rem] items-center gap-1.5 rounded-md px-1 py-1 text-left hover:bg-txt/[0.06]"
     >
       <ChampAvatar id={h?.en ?? ""} size={26} />
-      <span className="min-w-0 flex-1 truncate text-sm">{nm}</span>
+      <span className="min-w-0 flex-1 truncate text-[13px]">{nm}</span>
       <WrPr wr={m.wr} pr={m.pr} lang={lang} />
     </button>
   );
