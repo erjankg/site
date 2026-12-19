@@ -1,0 +1,1378 @@
+{
+ "about": "Словарь переводов описаний Wild Rift: китайский абзац (Tencent) → ru/en. Ключ — точный текст абзаца; изменился текст в патче → абзац попадёт в texts-todo.json на перевод.",
+ "count": 343,
+ "dict": {
+  "该装备为辅助英雄专用，携带时小兵和野怪的击败赏金会减少。队伍中多个同类装备无法同时生效。": {
+   "ru": "Предмет только для поддержки: с ним вы получаете меньше золота за убийство миньонов и монстров. Несколько таких предметов в одной команде не работают одновременно.",
+   "en": "Support-only item: while holding it, you earn less gold from killing minions and monsters. Multiple items of this type on one team do not work at the same time."
+  },
+  "贡品：每30秒获得1个环绕的能量球（最多储存3个）。当身边有队友时，以下三种情况会触发贡品效果，自动消耗1个能量球获得65金币，并回复20~80生命值：": {
+   "ru": "Дань: каждые 30 с появляется вращающийся заряд (до 3). Рядом с союзником Дань срабатывает в трёх случаях: тратит 1 заряд, даёт 65 золота и восстанавливает 20–80 здоровья:",
+   "en": "Tribute: every 30s you gain an orbiting charge (up to 3). While near an ally, Tribute triggers in three cases, consuming 1 charge to grant 65 gold and restore 20–80 health:"
+  },
+  "1.用技能或普攻对敌方英雄或建筑造成伤害，会触发贡品效果。": {
+   "ru": "1. Урон умением или автоатакой по вражескому чемпиону или строению.",
+   "en": "1. Damaging an enemy champion or structure with an ability or basic attack."
+  },
+  "2.攻击生命值低于65%的小兵，会触发贡品效果，并处决该小兵，给最近的队友提供全额赏金。": {
+   "ru": "2. Атака по миньону, у которого меньше 65% здоровья: миньон добивается, а ближайший союзник получает всю награду.",
+   "en": "2. Attacking a minion below 65% health executes it and gives the nearest ally the full gold."
+  },
+  "3.当存满3个能量球，且附近有一个小兵被击败，会触发贡品效果。": {
+   "ru": "3. Все 3 заряда накоплены, и рядом погиб миньон.",
+   "en": "3. When all 3 charges are stored and a nearby minion dies."
+  },
+  "触发贡品效果时，距离最近的队友会累计贡品层数。": {
+   "ru": "При срабатывании Дани ближайший союзник получает заряд Дани.",
+   "en": "When Tribute triggers, the nearest ally gains a Tribute stack."
+  },
+  "哨兵：对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加1。": {
+   "ru": "Страж: +1 урон по вардам-разведчикам, раскрытым Линзой оракула, контрольным вардом или Цветком видения.",
+   "en": "Sentinel: +1 damage to Scout Wards revealed by Oracle Lens, Control Wards or Scryer's Bloom."
+  },
+  "克制：自己不参与小兵赏金分配，可单独获得50%赏金，并会将自己击败小兵的赏金全额提供给最近的队友。击败野怪获得的赏金减少50%。": {
+   "ru": "Сдержанность: вы не делите золото за миньонов — получаете 50% награды сами, а золото за своих миньонов целиком отдаёте ближайшему союзнику. Золото за монстров уменьшено на 50%.",
+   "en": "Restraint: you don't share minion gold — you get 50% of the bounty yourself and give the full gold for minions you kill to the nearest ally. Gold from monsters is reduced by 50%."
+  },
+  "任务：此物品获取750金币后转换为山脉壁垒，并将贡品层数最高的队友绑定为最佳拍档。": {
+   "ru": "Задание: заработав этим предметом 750 золота, он превращается в Оплот горы, а союзник с наибольшим числом зарядов Дани становится вашим напарником.",
+   "en": "Quest: after earning 750 gold with this item, it transforms into Bulwark of the Mountain and the ally with the most Tribute stacks becomes your Partner."
+  },
+  "适应之力：获得10攻击力或20法术强度（自适应）": {
+   "ru": "Адаптивная сила: +10 силы атаки или +20 силы умений (адаптивно).",
+   "en": "Adaptive Force: +10 Attack Damage or +20 Ability Power (adaptive)."
+  },
+  "任务：使用此物品赚取750金币，可将其转换为黑雾巨镰，并将贡品层数最高的队友绑定为最佳拍档。": {
+   "ru": "Задание: заработав этим предметом 750 золота, он превращается в Косу черного тумана, а союзник с наибольшим числом зарядов Дани становится вашим напарником.",
+   "en": "Quest: after earning 750 gold with this item, it transforms into Black Mist Scythe and the ally with the most Tribute stacks becomes your Partner."
+  },
+  "+50% 基础法力回复": {
+   "ru": "+50% базовой регенерации маны",
+   "en": "+50% base mana regeneration"
+  },
+  "和谐：获得0.25%最大法力值的额外治疗护盾强度，当你释放技能时返还25%法力消耗。": {
+   "ru": "Гармония: сила лечения и щитов увеличивается на 0,25% от макс. маны; применение умения возвращает 25% затраченной маны.",
+   "en": "Harmony: gain heal and shield power equal to 0.25% of max mana; casting an ability refunds 25% of its mana cost."
+  },
+  "法力积攒：每次消耗法力增加14最大法力值，最多增加700最大法力值，每10秒最多触发3次。此时该装备将自动升级为歌之权冠。": {
+   "ru": "Накопление маны: каждая трата маны даёт +14 к макс. мане (до +700), не чаще 3 раз за 10 с. После этого предмет превращается в Диадему песен.",
+   "en": "Mana Charge: each time you spend mana, gain +14 max mana (up to +700), up to 3 times per 10s. Then the item transforms into Diadem of Songs."
+  },
+  "权冠：如果你或最近3秒内你所治疗或提供护盾的友军任意一方，处于与敌方英雄战斗状态中，则每秒治疗附近（800距离）血量最低的友军，治疗量等于你0.8%最大法力值。": {
+   "ru": "Диадема: если вы или союзник, которого вы лечили или защищали щитом за последние 3 с, сражаетесь с вражеским чемпионом, каждую секунду лечит союзника с наименьшим здоровьем поблизости (800 ед.) на 0,8% вашей макс. маны.",
+   "en": "Diadem: if you or an ally you healed or shielded in the last 3s is in combat with an enemy champion, every second heal the lowest-health nearby ally (800 range) for 0.8% of your max mana."
+  },
+  "+25% 基础法力回复": {
+   "ru": "+25% базовой регенерации маны",
+   "en": "+25% base mana regeneration"
+  },
+  "敬畏：返还10%法力消耗。": {
+   "ru": "Благоговение: возвращает 10% затраченной маны.",
+   "en": "Awe: refunds 10% of mana spent."
+  },
+  "法力积攒：每次消耗法力时，增加5最大法力值，最多增加700最大法力值。每10秒最多可触发3次效果。限持一件女神之泪系列装备。": {
+   "ru": "Накопление маны: каждая трата маны даёт +5 к макс. мане (до +700), не чаще 3 раз за 10 с. Можно иметь только один предмет линейки Слезы богини.",
+   "en": "Mana Charge: each time you spend mana, gain +5 max mana (up to +700), up to 3 times per 10s. Limited to one Tear of the Goddess item."
+  },
+  "咒刃：施放技能后，10秒内再次发起普攻，将造成相当于100%攻击力基础攻击力的额外物理伤害。（1.5秒冷却时间）": {
+   "ru": "Заклинательный клинок: после применения умения следующая автоатака в течение 10 с наносит дополнительный физический урон, равный 100% базовой силы атаки (перезарядка 1,5 с).",
+   "en": "Spellblade: after using an ability, your next basic attack within 10s deals bonus physical damage equal to 100% base Attack Damage (1.5s cooldown)."
+  },
+  "对建筑伤害降低。": {
+   "ru": "Урон по строениям уменьшен.",
+   "en": "Reduced damage to structures."
+  },
+  "癫狂：在与敌方英雄作战时，每过1秒，就会造成2%额外伤害，至多至6%。": {
+   "ru": "Безумие: в бою с вражескими чемпионами каждую секунду урон растёт на 2%, до 6%.",
+   "en": "Madness: while in combat with enemy champions, deal 2% more damage each second, up to 6%."
+  },
+  "永恒：承受来自英雄的伤害时，返还相当于15%伤害值的法力。消耗法力时，返还相当于20%法力消耗的生命值。每次施法，最多可返还15生命值。": {
+   "ru": "Вечность: получая урон от чемпионов, вы восстанавливаете ману в размере 15% от урона. Тратя ману, восстанавливаете здоровье в размере 20% затраченной маны — до 15 здоровья за применение.",
+   "en": "Eternity: taking damage from champions restores mana equal to 15% of the damage. Spending mana restores health equal to 20% of the mana spent, up to 15 health per cast."
+  },
+  "启蒙：当你升级后，在3秒里持续回复共20%最大法力值。": {
+   "ru": "Просветление: при повышении уровня восстанавливает 20% макс. маны за 3 с.",
+   "en": "Enlightenment: on level up, restore 20% of max mana over 3s."
+  },
+  "凝滞（主动）：使用后2.5秒内对伤害免疫且无法被选定，但无法移动、发起普攻、施放技能或再使用装备。（150秒冷却时间）": {
+   "ru": "Стазис (активно): на 2,5 с вы неуязвимы и не можете быть целью, но не можете двигаться, атаковать, применять умения и предметы (перезарядка 150 с).",
+   "en": "Stasis (Active): become invulnerable and untargetable for 2.5s, but you can't move, attack, cast abilities or use items (150s cooldown)."
+  },
+  "转速加快：使用伤害技能或强化普攻攻击敌方英雄时，造成额外25-60魔法伤害。（20秒冷却时间）": {
+   "ru": "Раскрутка: урон умением или усиленной автоатакой по вражескому чемпиону наносит дополнительно 25–60 магического урона (перезарядка 20 с).",
+   "en": "Rev Up: damaging an enemy champion with an ability or empowered basic attack deals 25–60 bonus magic damage (20s cooldown)."
+  },
+  "激燃：伤害型技能对敌人在3秒里持续造成5额外魔法伤害。": {
+   "ru": "Возгорание: умения, наносящие урон, поджигают врага — 5 доп. магического урона за 3 с.",
+   "en": "Ignite: damaging abilities burn enemies for 5 bonus magic damage over 3s."
+  },
+  "对野怪造成额外的3魔法伤害。": {
+   "ru": "+3 магического урона по монстрам.",
+   "en": "Deals 3 bonus magic damage to monsters."
+  },
+  "废除：提供一个可以阻挡下一个敌方技能的法术护盾。（65秒冷却时间）": {
+   "ru": "Отмена: даёт магический щит, который блокирует следующее вражеское умение (перезарядка 65 с).",
+   "en": "Annul: grants a spell shield that blocks the next enemy ability (65s cooldown)."
+  },
+  "折磨：伤害型技能或强化普攻会灼烧敌人，每秒造成2%敌人最大生命值的魔法伤害，持续3秒。": {
+   "ru": "Мучение: умения, наносящие урон, и усиленные автоатаки поджигают врага — каждую секунду магический урон в размере 2% его макс. здоровья в течение 3 с.",
+   "en": "Torment: damaging abilities and empowered basic attacks burn enemies for magic damage equal to 2% of their max health per second for 3s."
+  },
+  "疯狂：与英雄对战时，每秒造成的伤害增加2%。3秒后，造成伤害最高可增至6%。": {
+   "ru": "Безумие: в бою с чемпионами урон растёт на 2% в секунду; через 3 с — до 6%.",
+   "en": "Madness: in combat with champions, damage increases by 2% each second, up to 6% after 3s."
+  },
+  "敬畏：增加相当于1%最大法力值的法术强度，并返还25%总法力消耗。": {
+   "ru": "Благоговение: даёт силу умений в размере 1% от макс. маны и возвращает 25% затраченной маны.",
+   "en": "Awe: gain Ability Power equal to 1% of max mana and refund 25% of mana spent."
+  },
+  "法力积攒：每次消耗法力时，增加14最大法力值。最多增加700最大法力值，此时该装备会自动升级为炽天使之拥。每10秒最多可触发3次效果。限持一件女神之泪系列的装备。": {
+   "ru": "Накопление маны: каждая трата маны даёт +14 к макс. мане (до +700), не чаще 3 раз за 10 с. После этого предмет превращается в Объятья серафима. Можно иметь только один предмет линейки Слезы богини.",
+   "en": "Mana Charge: each time you spend mana, gain +14 max mana (up to +700), up to 3 times per 10s. Then the item transforms into Seraph's Embrace. Limited to one Tear of the Goddess item."
+  },
+  "咒刃：施放技能后，10秒内再次发起普攻，将造成相当于75%基础攻击力+50%法术强度的额外魔法伤害。（1.5秒冷却时间）": {
+   "ru": "Заклинательный клинок: после применения умения следующая автоатака в течение 10 с наносит дополнительный магический урон: 75% базовой силы атаки + 50% силы умений (перезарядка 1,5 с).",
+   "en": "Spellblade: after using an ability, your next basic attack within 10s deals bonus magic damage equal to 75% base AD + 50% AP (1.5s cooldown)."
+  },
+  "灭世：法术强度增加30%。": {
+   "ru": "Апокалипсис: сила умений увеличивается на 30%.",
+   "en": "Apocalypse: increases Ability Power by 30%."
+  },
+  "降霜：伤害型技能与强化攻击可降低敌人30%的移动速度，持续0.75秒。": {
+   "ru": "Иней: умения, наносящие урон, и усиленные атаки замедляют врага на 30% на 0,75 с.",
+   "en": "Rimefrost: damaging abilities and empowered attacks slow enemies by 30% for 0.75s."
+  },
+  "永恒：承受来自英雄的伤害时，返还相当于20%伤害值的法力。消耗法力时，返还相当于20%法力消耗的生命值。每次施法，最多可返还25生命值。": {
+   "ru": "Вечность: получая урон от чемпионов, вы восстанавливаете ману в размере 20% от урона. Тратя ману, восстанавливаете здоровье в размере 20% затраченной маны — до 25 здоровья за применение.",
+   "en": "Eternity: taking damage from champions restores mana equal to 20% of the damage. Spending mana restores health equal to 20% of the mana spent, up to 25 health per cast."
+  },
+  "历劫：每层效果提供20生命值、40法力值和4法术强度，叠加速度为每35秒1层。效果上限为10层，最高可提供200生命值、400法力值和40法术强度。": {
+   "ru": "Испытание: каждый заряд даёт 20 здоровья, 40 маны и 4 силы умений; заряд копится раз в 35 с, максимум 10 — до 200 здоровья, 400 маны и 40 силы умений.",
+   "en": "Trial: each stack grants 20 health, 40 mana and 4 Ability Power; gain 1 stack every 35s, up to 10 stacks — up to 200 health, 400 mana and 40 Ability Power."
+  },
+  "回声：你的下一个伤害技能或强化攻击会对主目标和附近最多4个敌人造成80+9%法术强度魔法伤害。（9秒冷却时间）": {
+   "ru": "Эхо: следующее умение, наносящее урон, или усиленная атака наносит основной цели и до 4 врагам рядом 80 (+9% силы умений) магического урона (перезарядка 9 с).",
+   "en": "Echo: your next damaging ability or empowered attack deals 80 (+9% AP) magic damage to the primary target and up to 4 nearby enemies (9s cooldown)."
+  },
+  "回声每少命中一个次目标，主目标所受伤害增加22.5+1.4%法术强度。": {
+   "ru": "За каждую недостающую второстепенную цель урон по основной цели растёт на 22,5 (+1,4% силы умений).",
+   "en": "For each secondary target not hit, damage to the primary target increases by 22.5 (+1.4% AP)."
+  },
+  "厄念：对敌方英雄造成的魔法伤害会使其受到50%重伤效果，持续3秒。": {
+   "ru": "Злой рок: магический урон по вражеским чемпионам накладывает тяжёлые раны 50% на 3 с.",
+   "en": "Malice: magic damage to enemy champions applies 50% Grievous Wounds for 3s."
+  },
+  "咒刃：施放技能后，10秒内再次发起普攻，会对范围内所有敌人额外造成相当于(100%基础攻击力+25%额外armour_ratio)的物理伤害，并制造一个持续2秒的冰冷地带，使地带内敌人的移动速度降低30%。冰冷地带的大小会因护甲而提升。（1.5秒冷却时间）": {
+   "ru": "Заклинательный клинок: после применения умения следующая автоатака в течение 10 с наносит всем врагам в области физический урон (100% базовой силы атаки + 25% бонусной брони) и создаёт на 2 с ледяную зону, замедляющую врагов на 30%. Размер зоны растёт от брони (перезарядка 1,5 с).",
+   "en": "Spellblade: after using an ability, your next basic attack within 10s deals physical damage (100% base AD + 25% bonus Armor) to all enemies in an area and creates a 2s frost field that slows enemies by 30%. The field grows with Armor (1.5s cooldown)."
+  },
+  "啃噬：普攻造成（15+20%额外 法术强度）的魔法伤害攻击特效。": {
+   "ru": "Укус: автоатаки наносят 15 (+20% бонусной силы умений) магического урона как эффект при попадании.",
+   "en": "Bite: basic attacks deal 15 (+20% bonus AP) magic damage on-hit."
+  },
+  "重伤：对敌方英雄造成的魔法伤害会使其受到40%重伤效果，持续3秒。": {
+   "ru": "Тяжёлые раны: магический урон по вражеским чемпионам накладывает тяжёлые раны 40% на 3 с.",
+   "en": "Grievous Wounds: magic damage to enemy champions applies 40% Grievous Wounds for 3s."
+  },
+  "敬畏：增加相当于2%最大法力值的法术强度，并返还25%总法力消耗。": {
+   "ru": "Благоговение: даёт силу умений в размере 2% от макс. маны и возвращает 25% затраченной маны.",
+   "en": "Awe: gain Ability Power equal to 2% of max mana and refund 25% of mana spent."
+  },
+  "救主灵刃：当生命值在承受下一次伤害后可能低于35%时，获得一个自身16%最大的护盾，持续2秒。限持一件女神之泪系列装备。（70秒冷却时间）": {
+   "ru": "Спасительный клинок: если следующий урон опустит ваше здоровье ниже 35%, вы получаете щит на 16% макс. здоровья на 2 с. Можно иметь только один предмет линейки Слезы богини (перезарядка 70 с).",
+   "en": "Lifeline: if the next damage would drop you below 35% health, gain a shield equal to 16% max health for 2s. Limited to one Tear of the Goddess item (70s cooldown)."
+  },
+  "和声：为队友施加治疗或护盾时，会连接800范围内最近和血量百分比最低的队友，给予30%的本次治疗或35%的本次护盾效果。": {
+   "ru": "Созвучие: когда вы лечите союзника или даёте ему щит, эффект передаётся ближайшему союзнику с наименьшим % здоровья в радиусе 800 — 30% лечения или 35% щита.",
+   "en": "Harmony: when you heal or shield an ally, link to the nearest lowest-health-percent ally within 800 range, giving them 30% of the heal or 35% of the shield."
+  },
+  "如果范围内没有其他友军英雄，则给予该目标一样的治疗或护盾值。": {
+   "ru": "Если рядом нет других союзных чемпионов, эта цель получает лечение или щит в том же объёме.",
+   "en": "If no other allied champion is in range, that target receives the same heal or shield amount."
+  },
+  "大限：技能与强化攻击会对生命值低于40%的敌人施加暴击，造成20%额外伤害。": {
+   "ru": "Конец пути: умения и усиленные атаки по врагам с менее чем 40% здоровья наносят критический удар с +20% урона.",
+   "en": "Final Hour: abilities and empowered attacks critically strike enemies below 40% health, dealing 20% bonus damage."
+  },
+  "湍流：为一名队友提供治疗或护盾会让你及该队友获得15技能急速以及40 法术强度法术强度，持续6秒。": {
+   "ru": "Поток: лечение или щит на союзнике даёт вам и ему +15 ускорения умений и +40 силы умений на 6 с.",
+   "en": "Flow: healing or shielding an ally grants you and them 15 Ability Haste and 40 Ability Power for 6s."
+  },
+  "废除：提供一个可以阻挡下一个敌方技能的法术护盾。（35秒冷却时间）": {
+   "ru": "Отмена: даёт магический щит, который блокирует следующее вражеское умение (перезарядка 35 с).",
+   "en": "Annul: grants a spell shield that blocks the next enemy ability (35s cooldown)."
+  },
+  "控制：控制型技能获得{0}技能急速。": {
+   "ru": "Контроль: умения контроля получают {0} ускорения умений.",
+   "en": "Control: crowd-control abilities gain {0} Ability Haste."
+  },
+  "命令：控制敌方英雄时将其标记{0}秒，期间敌方受到的伤害增加{1}%。": {
+   "ru": "Приказ: контролируя вражеского чемпиона, вы помечаете его на {0} с — он получает на {1}% больше урона.",
+   "en": "Command: crowd-controlling an enemy champion marks them for {0}s, increasing the damage they take by {1}%."
+  },
+  "适应之力：获得14攻击力或28法术强度（自适应）": {
+   "ru": "Адаптивная сила: +14 силы атаки или +28 силы умений (адаптивно).",
+   "en": "Adaptive Force: +14 Attack Damage or +28 Ability Power (adaptive)."
+  },
+  "铸魂：每60秒获得60金币、25生命值，以及2攻击力或4法术强度（自适应），最多获得250生命值以及20攻击力或40法术强度（自适应）。": {
+   "ru": "Закалка души: каждые 60 с даёт 60 золота, 25 здоровья и 2 силы атаки или 4 силы умений (адаптивно) — максимум 250 здоровья и 20 силы атаки или 40 силы умений.",
+   "en": "Soulforge: every 60s gain 60 gold, 25 health and 2 AD or 4 AP (adaptive), up to 250 health and 20 AD or 40 AP."
+  },
+  "对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加2。": {
+   "ru": "+2 урона по вардам-разведчикам, раскрытым Линзой оракула, контрольным вардом или Цветком видения.",
+   "en": "+2 damage to Scout Wards revealed by Oracle Lens, Control Wards or Scryer's Bloom."
+  },
+  "脱离战斗状态下，朝向最佳拍档移动获得10%移速加成，与最佳拍档的距离大于2500时，此加成提高到30%。": {
+   "ru": "Вне боя при движении к напарнику +10% скорости передвижения; если он дальше 2500 ед. — +30%.",
+   "en": "Out of combat, gain 10% movement speed while moving toward your Partner, increased to 30% if they are more than 2500 units away."
+  },
+  "咒舞：在对一名敌方英雄造成魔法伤害或真实伤害时会提供30额外移动速度，持续4秒。": {
+   "ru": "Танец заклинаний: магический или чистый урон по вражескому чемпиону даёт +30 скорости передвижения на 4 с.",
+   "en": "Spelldance: dealing magic or true damage to an enemy champion grants 30 bonus movement speed for 4s."
+  },
+  "虚空腐蚀：在与敌方英雄作战时，每过1秒，就会造成2%额外伤害，至多至8%。在最大强度时，获得全能吸血（近战10%，远程6%）。": {
+   "ru": "Порча Бездны: в бою с вражескими чемпионами каждую секунду урон растёт на 2%, до 8%. На максимуме вы получаете универсальный вампиризм (10% в ближнем бою, 6% в дальнем).",
+   "en": "Void Corruption: in combat with enemy champions, deal 2% more damage each second, up to 8%. At max strength, gain Omnivamp (10% melee, 6% ranged)."
+  },
+  "虚空灌注：获得相当于你2%额外生命值的法术强度。": {
+   "ru": "Наполнение Бездной: +сила умений в размере 2% бонусного здоровья.",
+   "en": "Void Infusion: gain Ability Power equal to 2% of bonus health."
+  },
+  "强戈：使用技能对一名敌方英雄造成伤害时，会使其获得的任何护盾降低，持续3秒。群体技能会降低(5%法术强度法术强度+25)%的护盾值，上限为45%；单体技能会降低(5%法术强度法术强度+40)%的护盾值，上限为60%，当你对一名未被强戈影响的敌人造成伤害时，会使其身上的所有护盾降低相同数值。": {
+   "ru": "Разрыв: урон умением по вражескому чемпиону ослабляет его щиты на 3 с. Умения по области — на (25 + 5% силы умений)%, максимум 45%; умения по одной цели — на (40 + 5% силы умений)%, максимум 60%. При уроне по врагу без этого эффекта все его щиты сразу уменьшаются на столько же.",
+   "en": "Shield Rend: damaging an enemy champion with an ability reduces their shields for 3s. Area abilities reduce by (25 + 5% AP)%, up to 45%; single-target abilities by (40 + 5% AP)%, up to 60%. Damaging an enemy not yet affected instantly reduces all their shields by the same amount."
+  },
+  "荣耀：在参与击败敌方英雄时获得荣耀层数，最多获得30层；被击败时会损失10层荣耀。近战英雄每次击败获得3层，助攻获得2层|远程英雄每次击败获得4层，助攻获得2层。": {
+   "ru": "Слава: участие в убийстве вражеского чемпиона даёт заряды Славы (до 30), смерть отнимает 10. Ближний бой: 3 за убийство, 2 за помощь; дальний бой: 4 за убийство, 2 за помощь.",
+   "en": "Glory: takedowns on enemy champions grant Glory stacks (up to 30); dying loses 10. Melee: 3 per kill, 2 per assist; ranged: 4 per kill, 2 per assist."
+  },
+  "畏惧：每层荣耀提供5法术强度。荣耀层数达到10及以上时，提供额外10%移动速度。": {
+   "ru": "Страх: каждый заряд Славы даёт 5 силы умений. С 10 зарядов — +10% скорости передвижения.",
+   "en": "Dread: each Glory stack grants 5 Ability Power. At 10+ stacks, gain 10% movement speed."
+  },
+  "亢奋射击：使用技能击中相距600范围之外的敌方英雄时，将其显形8秒，并提升10%对其造成的伤害。": {
+   "ru": "Азартный выстрел: попадание умением по вражескому чемпиону дальше 600 ед. раскрывает его на 8 с и увеличивает ваш урон по нему на 10%.",
+   "en": "Thrill Shot: hitting an enemy champion with an ability from more than 600 units away reveals them for 8s and increases your damage to them by 10%."
+  },
+  "专注：在亢奋射击触发时，显形目标1200码内的所有其它敌方英雄3秒。（冷却时间12秒）": {
+   "ru": "Фокус: когда срабатывает Азартный выстрел, все остальные вражеские чемпионы в радиусе 1200 ед. от цели раскрываются на 3 с (перезарядка 12 с).",
+   "en": "Focus: when Thrill Shot triggers, reveal all other enemy champions within 1200 units of the target for 3s (12s cooldown)."
+  },
+  "救赎：每8秒为身边350范围内的所有我方英雄提供治疗（40+7%额外）。若身边无我方英雄，则不触发该效果。": {
+   "ru": "Искупление: каждые 8 с лечит всех союзных чемпионов в радиусе 350 ед. на 40 (+7% бонусного здоровья). Если рядом нет союзников, не срабатывает.",
+   "en": "Redemption: every 8s, heal all allied champions within 350 units for 40 (+7% bonus health). Does not trigger with no allies nearby."
+  },
+  "蔑视：增加20终极技能急速。": {
+   "ru": "Презрение: +20 ускорения суперспособности.",
+   "en": "Contempt: +20 Ultimate Haste."
+  },
+  "憎恶之雾：使用终极技能对一个英雄造成伤害时，灼烧其脚下的地面3秒，每秒造成魔法伤害（60+5%法术强度），并削减其10魔法抗性。灼烧半径会基于伤害提升，在800伤害时达到最大值。": {
+   "ru": "Мерзкая мгла: урон суперспособностью по чемпиону поджигает землю под ним на 3 с — каждую секунду 60 (+5% силы умений) магического урона и −10 сопротивления магии. Радиус растёт с уроном, максимум — при 800 урона.",
+   "en": "Miasma: damaging a champion with your ultimate burns the ground beneath them for 3s, dealing 60 (+5% AP) magic damage per second and reducing their Magic Resist by 10. The radius scales with damage, maxing at 800 damage."
+  },
+  "献祭：进入战斗状态后，每秒对附近敌人造成（20-30+1%额外）魔法伤害，持续5秒。对野怪造成125%伤害， 对小兵造成200%伤害。": {
+   "ru": "Жертвоприношение: в бою каждую секунду наносит врагам рядом 20–30 (+1% бонусного здоровья) магического урона в течение 5 с. По монстрам — 125% урона, по миньонам — 200%.",
+   "en": "Immolate: in combat, deal 20–30 (+1% bonus health) magic damage per second to nearby enemies for 5s. Deals 125% damage to monsters and 200% to minions."
+  },
+  "荒弃：击败一名中立或敌方单位时，会在其周围造成一次（30+2%额外）魔法伤害。": {
+   "ru": "Опустошение: убийство нейтрального или вражеского юнита наносит врагам вокруг него 30 (+2% бонусного здоровья) магического урона.",
+   "en": "Desolation: killing a neutral or enemy unit deals 30 (+2% bonus health) magic damage around it."
+  },
+  "咒刃：施放技能后，你的下一次攻击会造成（75%基础 攻击力+10%法术强度）额外魔法伤害并恢复自身3%额外 +10%法术强度的生命值，短暂时间后对目标施加额外的一次攻击特效。（1.5秒冷却时间）": {
+   "ru": "Заклинательный клинок: после применения умения следующая атака наносит дополнительно 75% базовой силы атаки (+10% силы умений) магического урона и восстанавливает 3% бонусного здоровья (+10% силы умений); вскоре по цели срабатывает ещё один эффект при попадании (перезарядка 1,5 с).",
+   "en": "Spellblade: after using an ability, your next attack deals bonus magic damage equal to 75% base AD (+10% AP) and heals you for 3% bonus health (+10% AP); shortly after, it applies on-hit effects to the target again (1.5s cooldown)."
+  },
+  "废除：提供一个可以阻挡下一个敌方技能的法术护盾。（30秒冷却时间）": {
+   "ru": "Отмена: даёт магический щит, который блокирует следующее вражеское умение (перезарядка 30 с).",
+   "en": "Annul: grants a spell shield that blocks the next enemy ability (30s cooldown)."
+  },
+  "死中焕生：每当一个敌方英雄在被你造成伤害后的3秒内阵亡时，在其所在位置生成一个新星，来为友军们治疗100+20%法术强度生命值。（60秒冷却时间）": {
+   "ru": "Возрождение из смерти: если вражеский чемпион погибает в течение 3 с после вашего урона, на его месте появляется звезда, которая лечит союзников на 100 (+20% силы умений) (перезарядка 60 с).",
+   "en": "Rebirth: when an enemy champion dies within 3s of taking damage from you, a star appears at their location that heals allies for 100 (+20% AP) (60s cooldown)."
+  },
+  "灵魂虹吸：对敌方英雄造成折前伤害的30%会储存为灵魂碎片，数额至多80~250（随等级成长），当你为队友治疗或施加护盾时，会消耗全部的灵魂碎片来治疗对应的血量。": {
+   "ru": "Вытягивание души: 30% урона (до снижения) по вражеским чемпионам копится как осколки души, до 80–250 (растёт с уровнем). Когда вы лечите союзника или даёте ему щит, все осколки тратятся и лечат его на эту величину.",
+   "en": "Soul Siphon: 30% of pre-mitigation damage dealt to enemy champions is stored as soul fragments, up to 80–250 (scales with level). When you heal or shield an ally, all fragments are consumed to heal them for that amount."
+  },
+  "镶钢：普通攻击命中时，对目标造成额外15物理伤害。": {
+   "ru": "Сталь: автоатаки наносят дополнительно 15 физического урона.",
+   "en": "Steel: basic attacks deal 15 bonus physical damage."
+  },
+  "狂暴：每次普攻命中单位可获得20移动速度，持续2秒。移速加成不可叠加，且远程英雄所获得的加成效果减半。": {
+   "ru": "Ярость: каждая автоатака по юниту даёт +20 скорости передвижения на 2 с. Не суммируется; у чемпионов дальнего боя эффект вдвое слабее.",
+   "en": "Rage: each basic attack on a unit grants 20 movement speed for 2s. Does not stack; halved for ranged champions."
+  },
+  "重创：对敌方英雄造成的物理伤害会使其受到40%重伤效果，持续3秒。": {
+   "ru": "Тяжёлые раны: физический урон по вражеским чемпионам накладывает тяжёлые раны 40% на 3 с.",
+   "en": "Grievous Wounds: physical damage to enemy champions applies 40% Grievous Wounds for 3s."
+  },
+  "震荡：对一名敌方英雄造成伤害时会造成40额外魔法伤害。（冷却时间25秒） 攻击可使这个冷却时间缩减1秒。": {
+   "ru": "Сотрясение: урон по вражескому чемпиону наносит дополнительно 40 магического урона (перезарядка 25 с). Каждая атака сокращает перезарядку на 1 с.",
+   "en": "Shock: damaging an enemy champion deals 40 bonus magic damage (25s cooldown). Each attack reduces this cooldown by 1s."
+  },
+  "高倍望远镜：攻击造成0~10%额外伤害，基于敌人离自身的距离（在550距离时达到最大伤害）。": {
+   "ru": "Подзорная труба: атаки наносят 0–10% доп. урона в зависимости от расстояния до врага (максимум на 550 ед.).",
+   "en": "Spyglass: attacks deal 0–10% bonus damage based on distance to the enemy (max at 550 units)."
+  },
+  "奥术瞄准：当一名你在3秒内造成过伤害的英雄阵亡时，获得持续8秒的100额外攻击距离。": {
+   "ru": "Тайный прицел: когда погибает чемпион, которому вы нанесли урон за последние 3 с, вы получаете +100 дальности атаки на 8 с.",
+   "en": "Arcane Aim: when a champion you damaged in the last 3s dies, gain 100 bonus attack range for 8s."
+  },
+  "熟能生巧：普攻时永久获得暴击率，每次普攻获得近战0.4%/远程0.2%暴击率，上限为25%。": {
+   "ru": "Мастерство: автоатаки навсегда повышают шанс крита — +0,4% в ближнем бою / +0,2% в дальнем за атаку, максимум 25%.",
+   "en": "Practice Makes Perfect: basic attacks permanently grant critical strike chance — 0.4% melee / 0.2% ranged per attack, up to 25%."
+  },
+  "疾风骤雨：普攻命中一名敌方英雄时，获得持续6秒的35%攻击速度（25秒冷却时间）。每次普攻可使冷却时间缩短1秒，该缩减值在暴击时提升至2秒。": {
+   "ru": "Ураган: автоатака по вражескому чемпиону даёт +35% скорости атаки на 6 с (перезарядка 25 с). Каждая автоатака сокращает перезарядку на 1 с, критический удар — на 2 с.",
+   "en": "Gale: basic attacking an enemy champion grants 35% attack speed for 6s (25s cooldown). Each basic attack reduces the cooldown by 1s, or 2s on a critical strike."
+  },
+  "守夜：获得20终极技能急速。": {
+   "ru": "Бдение: +20 ускорения суперспособности.",
+   "en": "Vigil: +20 Ultimate Haste."
+  },
+  "开战弹幕：在施放你的终极技能后，你的下3次普攻获得50%攻击速度并且必定产生暴击，造成你的85%常规暴击伤害，持续8秒。如果一次普攻本应暴击，则此攻击转而造成17.5%额外真实伤害。（45秒冷却时间）": {
+   "ru": "Заградительный огонь: после применения суперспособности следующие 3 автоатаки в течение 8 с получают +50% скорости атаки и всегда наносят критический удар с 85% обычного критического урона. Если атака и так была бы критической, она вместо этого наносит дополнительно 17,5% чистого урона (перезарядка 45 с).",
+   "en": "Opening Barrage: after casting your ultimate, your next 3 basic attacks within 8s gain 50% attack speed and always critically strike for 85% of your normal critical damage. If an attack would have critically struck anyway, it instead deals 17.5% bonus true damage (45s cooldown)."
+  },
+  "电疗：普通攻击提供7点额外盈能层数。": {
+   "ru": "Электротерапия: автоатаки дают 7 дополнительных зарядов Энергии.",
+   "en": "Electrotherapy: basic attacks grant 7 bonus Energize stacks."
+  },
+  "电火花：移动和普攻会生成一次盈能攻击，会发射连锁闪电，对4~7（随等级成长）个目标造成60魔法伤害，攻击小兵和野怪时提升至90魔法伤害。附带攻击特效至次级弹射目标们。": {
+   "ru": "Искры: движение и автоатаки заряжают атаку. Заряженная атака выпускает цепную молнию, которая наносит 4–7 целям (растёт с уровнем) 60 магического урона, по миньонам и монстрам — 90. Эффекты при попадании срабатывают и на дополнительных целях.",
+   "en": "Sparks: moving and basic attacking builds an Energized attack. It fires chain lightning that deals 60 magic damage to 4–7 targets (scales with level), increased to 90 against minions and monsters. Applies on-hit effects to secondary targets."
+  },
+  "破败打击：普攻命中时，会造成相当于目标当前生命值6%的额外物理伤害（近战攻击则为8%）。最少造成15伤害，对野怪最大伤害为100。": {
+   "ru": "Удар разрушенного короля: автоатаки наносят дополнительный физический урон в размере 6% текущего здоровья цели (8% в ближнем бою). Минимум 15 урона, по монстрам — не больше 100.",
+   "en": "Ruined Strike: basic attacks deal bonus physical damage equal to 6% of the target's current health (8% for melee). Minimum 15 damage, max 100 against monsters."
+  },
+  "汲取：普攻或技能3次命中同一位敌方英雄时，会对其造成30%的减速效果，持续1.5秒。（30秒冷却时间）": {
+   "ru": "Вытягивание: 3 попадания автоатаками или умениями по одному вражескому чемпиону замедляют его на 30% на 1,5 с (перезарядка 30 с).",
+   "en": "Siphon: hitting the same enemy champion 3 times with basic attacks or abilities slows them by 30% for 1.5s (30s cooldown)."
+  },
+  "灵液护盾：将来自你的生命偷取溢出的治疗效果转化为护盾值，最高165~345（随等级成长）。": {
+   "ru": "Щит из эликсира: избыточное лечение от вампиризма превращается в щит — до 165–345 (растёт с уровнем).",
+   "en": "Ichorshield: excess healing from Life Steal is converted into a shield, up to 165–345 (scales with level)."
+  },
+  "英勇：每次普攻命中单位获得20移动速度，效果持续2秒。移速加成不可叠加，且远程英雄所获得的加成效果减半。": {
+   "ru": "Доблесть: каждая автоатака по юниту даёт +20 скорости передвижения на 2 с. Не суммируется; у чемпионов дальнего боя эффект вдвое слабее.",
+   "en": "Valor: each basic attack on a unit grants 20 movement speed for 2s. Does not stack; halved for ranged champions."
+  },
+  "咒刃：施放技能后，10秒内再次发起普攻，会造成相当于200%基础攻击力的额外物理伤害。（1.5秒冷却时间）对建筑伤害降低。": {
+   "ru": "Заклинательный клинок: после применения умения следующая автоатака в течение 10 с наносит дополнительный физический урон, равный 200% базовой силы атаки (перезарядка 1,5 с). Урон по строениям уменьшен.",
+   "en": "Spellblade: after using an ability, your next basic attack within 10s deals bonus physical damage equal to 200% base AD (1.5s cooldown). Reduced damage to structures."
+  },
+  "无尽：暴击伤害从200%提升到230%。": {
+   "ru": "Бесконечность: критический урон растёт с 200% до 230%.",
+   "en": "Infinity: critical strike damage increases from 200% to 230%."
+  },
+  "救主灵刃：当即将受到使你的生命值跌至35%以下的魔法伤害时，提供持续到战斗结束的10%全能吸血和持续3秒的魔法护盾（最多可吸收220~530魔法伤害）。（70秒冷却时间）": {
+   "ru": "Спасительный клинок: если магический урон должен опустить ваше здоровье ниже 35%, вы получаете 10% универсального вампиризма до конца боя и магический щит на 3 с (поглощает до 220–530 магического урона) (перезарядка 70 с).",
+   "en": "Lifeline: if magic damage would drop you below 35% health, gain 10% Omnivamp until the end of combat and a magic shield for 3s that absorbs up to 220–530 magic damage (70s cooldown)."
+  },
+  "判决：对敌方英雄造成的物理伤害会使其受到50%重伤效果，持续3秒。": {
+   "ru": "Приговор: физический урон по вражеским чемпионам накладывает тяжёлые раны 50% на 3 с.",
+   "en": "Verdict: physical damage to enemy champions applies 50% Grievous Wounds for 3s."
+  },
+  "神射手：移动和普攻会生成一次盈能攻击，获得35%额外攻击距离（攻击距离至多150）并造成80额外魔法伤害。": {
+   "ru": "Снайпер: движение и автоатаки заряжают атаку. Заряженная атака получает +35% дальности атаки (максимум +150) и наносит дополнительно 80 магического урона.",
+   "en": "Sharpshooter: moving and basic attacking builds an Energized attack. It gains 35% bonus attack range (up to 150) and deals 80 bonus magic damage."
+  },
+  "风怒：普攻命中时，会朝2个附近的目标发射微型弩箭，每支弩箭造成55%攻击力物理伤害。这些弩箭能够产生暴击，并对目标施加普攻特效。": {
+   "ru": "Порыв ветра: автоатака выпускает по 2 ближайшим целям по маленькому болту, каждый наносит 55% силы атаки физического урона. Болты могут быть критическими и применяют эффекты при попадании.",
+   "en": "Windfury: basic attacks fire a mini bolt at 2 nearby targets, each dealing 55% AD physical damage. Bolts can critically strike and apply on-hit effects."
+  },
+  "劈削：对敌方英雄造成物理伤害会施加50%的重伤效果，持续3秒。": {
+   "ru": "Рассечение: физический урон по вражеским чемпионам накладывает тяжёлые раны 50% на 3 с.",
+   "en": "Rend: physical damage to enemy champions applies 50% Grievous Wounds for 3s."
+  },
+  "无畏：与敌方英雄的战斗状态结束的3秒后，获得30（远程为20）的额外移动速度。": {
+   "ru": "Бесстрашие: через 3 с после окончания боя с вражескими чемпионами вы получаете +30 скорости передвижения (+20 в дальнем бою).",
+   "en": "Fearless: 3s after leaving combat with enemy champions, gain 30 bonus movement speed (20 for ranged)."
+  },
+  "夜袭者：首次普攻对目标造成60-160的额外物理伤害，并使目标移动速度降低99%，持续0.35秒。（10秒冷却时间）": {
+   "ru": "Ночной охотник: первая автоатака по цели наносит дополнительно 60–160 физического урона и замедляет её на 99% на 0,35 с (перезарядка 10 с).",
+   "en": "Nightstalker: your first basic attack on a target deals 60–160 bonus physical damage and slows them by 99% for 0.35s (10s cooldown)."
+  },
+  "参与击败敌方英雄刷新冷却时间。": {
+   "ru": "Участие в убийстве вражеского чемпиона сбрасывает перезарядку.",
+   "en": "Takedowns on enemy champions reset the cooldown."
+  },
+  "无视痛苦：存储30%（远程使用者为12%）所受的物理伤害和魔法伤害，存储的伤害会在3秒内以真实伤害的形式持续扣除。": {
+   "ru": "Игнорировать боль: 30% получаемого физического и магического урона (12% в дальнем бою) откладывается и наносится вам постепенно за 3 с как чистый урон.",
+   "en": "Ignore Pain: 30% (12% for ranged) of physical and magic damage taken is stored and dealt to you as true damage over 3s."
+  },
+  "违抗：若一名在过去3秒内曾被你造成过伤害的英雄阵亡，可净化无视痛苦的剩余存储伤害，并在2秒内为你恢复相当于90%额外 攻击力的生命值。": {
+   "ru": "Неповиновение: если погибает чемпион, которому вы нанесли урон за последние 3 с, оставшийся отложенный урон снимается, а за 2 с вы восстанавливаете здоровье в размере 90% бонусной силы атаки.",
+   "en": "Defy: when a champion you damaged in the last 3s dies, cleanse the remaining stored Ignore Pain damage and restore health equal to 90% bonus AD over 2s."
+  },
+  "挽救恩赐： 受到致命伤害时，凝滞4秒，然后回复50%基础生命值和100%最大法力值。（180秒冷却时间）": {
+   "ru": "Спасительный дар: при смертельном уроне вы входите в стазис на 4 с, затем восстанавливаете 50% базового здоровья и 100% макс. маны (перезарядка 180 с).",
+   "en": "Saving Grace: upon taking lethal damage, enter stasis for 4s, then restore 50% base health and 100% max mana (180s cooldown)."
+  },
+  "幽影华尔兹：普通攻击命中英雄后获得6%攻击速度和1%额外移动速度，持续6秒，最多可叠加至5层。": {
+   "ru": "Теневой вальс: попадание автоатакой по чемпиону даёт +6% скорости атаки и +1% скорости передвижения на 6 с, до 5 зарядов.",
+   "en": "Shadow Waltz: basic attacks on champions grant 6% attack speed and 1% bonus movement speed for 6s, stacking up to 5 times."
+  },
+  "敬畏：增加相当于2%最大法力值的攻击力，并返还15%总法力消耗。": {
+   "ru": "Благоговение: даёт силу атаки в размере 2% от макс. маны и возвращает 15% затраченной маны.",
+   "en": "Awe: gain Attack Damage equal to 2% of max mana and refund 15% of mana spent."
+  },
+  "法力积攒：每次发起普攻或消耗法力时，增加14最大法力值。最多增加700最大法力值，此时该装备会自动升级为魔切。每10秒最多可触发3次效果。限持一件女神之泪系列装备。": {
+   "ru": "Накопление маны: каждая автоатака или трата маны даёт +14 к макс. мане (до +700), не чаще 3 раз за 10 с. После этого предмет превращается в Мураману. Можно иметь только один предмет линейки Слезы богини.",
+   "en": "Mana Charge: each basic attack or mana spent grants +14 max mana (up to +700), up to 3 times per 10s. Then the item transforms into Muramana. Limited to one Tear of the Goddess item."
+  },
+  "冲击：普攻命中敌方英雄时，将造成1.5%最大法力值的额外物理伤害。对敌方英雄造成技能伤害时，额外造成3.5%最大法力值（远程3%）的额外物理伤害。": {
+   "ru": "Удар: автоатаки по вражеским чемпионам наносят дополнительно 1,5% макс. маны физического урона. Урон умениями по вражеским чемпионам — дополнительно 3,5% макс. маны (3% в дальнем бою) физического урона.",
+   "en": "Shock: basic attacks on enemy champions deal bonus physical damage equal to 1.5% of max mana. Ability damage to enemy champions deals bonus physical damage equal to 3.5% of max mana (3% ranged)."
+  },
+  "单个普攻或技能对同一个英雄仅触发一次此效果。": {
+   "ru": "Одна автоатака или одно умение срабатывает по одному чемпиону только один раз.",
+   "en": "Each basic attack or ability triggers this only once per champion."
+  },
+  "智慧之末：普攻命中造成额外40魔法伤害。": {
+   "ru": "Конец разума: автоатаки наносят дополнительно 40 магического урона.",
+   "en": "Wit's End: basic attacks deal 40 bonus magic damage."
+  },
+  "咒刃：施放技能后，10秒内你的下一次普攻会造成135%基础攻击力+0~80（每1%暴击率提高0.8）的额外物理伤害并回复50%上述伤害值的法力值。（1.5秒冷却时间）": {
+   "ru": "Заклинательный клинок: после применения умения следующая автоатака в течение 10 с наносит дополнительно 135% базовой силы атаки + 0–80 (+0,8 за каждый 1% шанса крита) физического урона и восстанавливает ману в размере 50% этого урона (перезарядка 1,5 с).",
+   "en": "Spellblade: after using an ability, your next basic attack within 10s deals bonus physical damage equal to 135% base AD + 0–80 (+0.8 per 1% crit chance) and restores mana equal to 50% of that damage (1.5s cooldown)."
+  },
+  "严寒：伤害性主动技能与强化攻击可降低当前生命值低于60%的敌人30%移动速度，持续1秒。": {
+   "ru": "Стужа: активные умения, наносящие урон, и усиленные атаки замедляют врагов с менее чем 60% здоровья на 30% на 1 с.",
+   "en": "Rimefrost: damaging active abilities and empowered attacks slow enemies below 60% health by 30% for 1s."
+  },
+  "灵巧打击：你的普攻会让非终极技能的剩余冷却时间缩短15%。": {
+   "ru": "Ловкий удар: автоатаки сокращают оставшуюся перезарядку умений (кроме суперспособности) на 15%.",
+   "en": "Nimble Strike: basic attacks reduce the remaining cooldown of your non-ultimate abilities by 15%."
+  },
+  "咒刃：使用一个技能后，你在10秒内的下一次普攻将造成相当于目标10%最大生命值的额外物理伤害（若为远程攻击，则比例变为7%）。如果目标为英雄，则为自己进行相当于目标6%最大生命值的治疗（若为远程攻击，则比例变为2.5%）。（1.5秒冷却时间）": {
+   "ru": "Заклинательный клинок: после применения умения следующая автоатака в течение 10 с наносит дополнительный физический урон в размере 10% макс. здоровья цели (7% в дальнем бою). Если цель — чемпион, вы лечитесь на 6% её макс. здоровья (2,5% в дальнем бою) (перезарядка 1,5 с).",
+   "en": "Spellblade: after using an ability, your next basic attack within 10s deals bonus physical damage equal to 10% of the target's max health (7% ranged). Against champions, heal for 6% of their max health (2.5% ranged) (1.5s cooldown)."
+  },
+  "掠盾者：对一名英雄造成伤害时，会使其获得的任何护盾降低，持续3秒。近战携带者会降低目标(10%额外攻击力攻击力+40)%的护盾值，上限为60%；远程携带者会降低目标(10%额外攻击力攻击力+25)%的护盾值，上限为45%。当你对一名未被掠盾者影响的敌人造成伤害时，会使其身上的所有护盾降低相同数值。": {
+   "ru": "Разрушитель щитов: урон по чемпиону ослабляет его щиты на 3 с. Ближний бой — на (40 + 10% бонусной силы атаки)%, максимум 60%; дальний бой — на (25 + 10% бонусной силы атаки)%, максимум 45%. При уроне по врагу без этого эффекта все его щиты сразу уменьшаются на столько же.",
+   "en": "Shield Breaker: damaging a champion reduces their shields for 3s. Melee: by (40 + 10% bonus AD)%, up to 60%; ranged: by (25 + 10% bonus AD)%, up to 45%. Damaging an enemy not yet affected instantly reduces all their shields by the same amount."
+  },
+  "巨人杀手：基于敌方英雄的额外生命值造成额外伤害。敌方英雄拥有1200额外生命值时，该伤害最高达到12%。": {
+   "ru": "Убийца великанов: дополнительный урон в зависимости от бонусного здоровья вражеского чемпиона — до 12% при 1200 бонусного здоровья.",
+   "en": "Giant Slayer: deal bonus damage based on the enemy champion's bonus health, up to 12% at 1200 bonus health."
+  },
+  "救主灵刃：在受到将使你的生命值跌到35%以下的伤害时，提供持续3秒的护盾值，近战350~650/远程300~550（随等级成长）。（70秒冷却时间）": {
+   "ru": "Спасительный клинок: если урон должен опустить ваше здоровье ниже 35%, вы получаете щит на 3 с — 350–650 в ближнем бою / 300–550 в дальнем (растёт с уровнем) (перезарядка 70 с).",
+   "en": "Lifeline: if damage would drop you below 35% health, gain a shield for 3s — 350–650 melee / 300–550 ranged (scales with level) (70s cooldown)."
+  },
+  "死与税：若对敌方英雄造成伤害后其生命值低于最大生命值的5%，则直接处决目标且永久提升0.1%处决的最大生命值百分比，并额外提供25金币。": {
+   "ru": "Смерть и налоги: если после вашего урона у вражеского чемпиона остаётся меньше 5% макс. здоровья, он мгновенно добивается; порог добивания навсегда растёт на 0,1%, и вы получаете 25 золота.",
+   "en": "Death and Taxes: if an enemy champion drops below 5% max health after your damage, they are executed; the execute threshold permanently increases by 0.1%, and you gain 25 gold."
+  },
+  "龙之力量：获得20基础技能急速。": {
+   "ru": "Сила дракона: +20 базового ускорения умений.",
+   "en": "Dragonforce: +20 base Ability Haste."
+  },
+  "专注意志：使用技能对野怪或敌方单位造成伤害后，使你的英雄技能和被动伤害提高{0}%，持续{1}秒。（叠加{2}次）": {
+   "ru": "Сосредоточенная воля: урон умением по монстру или врагу увеличивает урон ваших умений и пассивки на {0}% на {1} с (до {2} раз).",
+   "en": "Focused Will: damaging a monster or enemy with an ability increases your ability and passive damage by {0}% for {1}s (stacks {2} times)."
+  },
+  "专注意志的叠层在每段技能施放都有{3}秒停摆时间。": {
+   "ru": "Заряд Сосредоточенной воли от одного применения умения можно получить не чаще раза в {3} с.",
+   "en": "Each ability cast can grant a Focused Will stack only once every {3}s."
+  },
+  "晦影：普通攻击命中时，对目标造成额外30魔法伤害。": {
+   "ru": "Сумрак: автоатаки наносят дополнительно 30 магического урона.",
+   "en": "Gloom: basic attacks deal 30 bonus magic damage."
+  },
+  "交相：每次普攻在光明特效和黑暗特效之间轮换，附带光明特效的普攻命中时提供持续5秒的5-8护甲和魔法抗性（随等级成长），附带黑暗特效的普攻命中时提供持续5秒的10%护甲穿透护甲穿透和10%增加法术穿透 法术穿透，两种攻击特效均最多叠加3层。": {
+   "ru": "Чередование: автоатаки по очереди получают эффект Света и Тьмы. Атака Света даёт 5–8 брони и сопротивления магии на 5 с (растёт с уровнем), атака Тьмы — 10% пробивания брони и 10% магического пробивания на 5 с. Каждый эффект складывается до 3 раз.",
+   "en": "Alternate: basic attacks alternate between Light and Dark. Light hits grant 5–8 Armor and Magic Resist for 5s (scales with level); Dark hits grant 10% Armor Penetration and 10% Magic Penetration for 5s. Each stacks up to 3 times."
+  },
+  "持有此装备时，由装备提供的护甲穿透率护甲穿透和 法术穿透率增加法术穿透的上限为5%。": {
+   "ru": "Пока у вас этот предмет, процентное пробивание брони и магическое пробивание от предметов ограничено 5%.",
+   "en": "While you hold this item, percent Armor Penetration and Magic Penetration from items are capped at 5%."
+  },
+  "永升之月：1.8秒内使用2次独立的普攻或技能命中同一名敌方英雄时，造成目标7%最大生命值的额外物理伤害（远程则为3.5%），并为自身提供150+40%额外攻击力的护盾（远程则为70+18%额外攻击力），持续2秒。（6秒冷却时间）": {
+   "ru": "Восходящая луна: 2 разных попадания автоатаками или умениями по одному вражескому чемпиону за 1,8 с наносят дополнительно 7% его макс. здоровья физического урона (3,5% в дальнем бою) и дают вам щит на 150 (+40% бонусной силы атаки) (в дальнем бою 70 (+18% бонусной силы атаки)) на 2 с (перезарядка 6 с).",
+   "en": "Crescent Moon: hitting the same enemy champion with 2 separate basic attacks or abilities within 1.8s deals bonus physical damage equal to 7% of their max health (3.5% ranged) and grants you a 150 (+40% bonus AD) shield (70 (+18% bonus AD) ranged) for 2s (6s cooldown)."
+  },
+  "光盾打击：对敌方英雄的第一次普通攻击将必定暴击，造成160%伤害（每个目标6秒冷却时间），同时治疗自身（125%基础攻击力+6%已损失生命值）。": {
+   "ru": "Удар сияющего щита: первая автоатака по вражескому чемпиону всегда критическая и наносит 160% урона (перезарядка 6 с на каждую цель), а вы лечитесь на 125% базовой силы атаки + 6% недостающего здоровья.",
+   "en": "Lightshield Strike: your first basic attack on an enemy champion always critically strikes for 160% damage (6s cooldown per target) and heals you for 125% base AD + 6% missing health."
+  },
+  "弩箭：移动和普攻会生成一次盈能攻击，附带100额外魔法伤害并提供持续1.5秒的35%移动速度。": {
+   "ru": "Болт: движение и автоатаки заряжают атаку. Заряженная атака наносит дополнительно 100 магического урона и даёт +35% скорости передвижения на 1,5 с.",
+   "en": "Bolt: moving and basic attacking builds an Energized attack that deals 100 bonus magic damage and grants 35% movement speed for 1.5s."
+  },
+  "斩断：对敌方英雄造成物理伤害的同时，还会对目标施加斩断效果，减少其6%护甲，持续6秒。斩断效果最多叠加5次，最高减少30%护甲。": {
+   "ru": "Раскол: физический урон по вражескому чемпиону снижает его броню на 6% на 6 с, до 5 раз — максимум −30% брони.",
+   "en": "Carve: physical damage to an enemy champion reduces their Armor by 6% for 6s, stacking up to 5 times for up to 30%."
+  },
+  "追击：造成物理伤害可获得20移动速度。在向拥有5层斩断效果的敌方英雄移动时可获得40移动速度。远程英雄所获得的加成效果减半。": {
+   "ru": "Преследование: физический урон даёт +20 скорости передвижения; при движении к чемпиону с 5 зарядами Раскола — +40. У чемпионов дальнего боя эффект вдвое слабее.",
+   "en": "Chase: dealing physical damage grants 20 movement speed; moving toward an enemy champion with 5 Carve stacks grants 40 instead. Halved for ranged champions."
+  },
+  "怨怒：普攻附带额外30魔法伤害。": {
+   "ru": "Гнев: автоатаки наносят дополнительно 30 магического урона.",
+   "en": "Wrath: basic attacks deal 30 bonus magic damage."
+  },
+  "沸腾打击：普攻会提供8%攻击速度，至多可叠加4层（32%攻击速度）。在满层状态下，每第3次普攻会额外触发1次普攻特效。": {
+   "ru": "Кипящий удар: автоатаки дают +8% скорости атаки, до 4 зарядов (+32%). При полных зарядах каждая 3-я автоатака дополнительно ещё раз применяет эффекты при попадании.",
+   "en": "Seething Strike: basic attacks grant 8% attack speed, stacking up to 4 times (32%). At max stacks, every 3rd basic attack applies on-hit effects an additional time."
+  },
+  "放倒它：每第三次攻击造成150-210（远程英雄120-168）额外物理伤害，这个伤害会基于目标的已损失生命值获得提升，目标每损失1%生命值伤害提升0.75%，最多提升75%。": {
+   "ru": "Свалить с ног: каждая 3-я атака наносит дополнительно 150–210 физического урона (120–168 в дальнем бою). Урон растёт на 0,75% за каждый 1% недостающего здоровья цели, максимум +75%.",
+   "en": "Topple: every third attack deals 150–210 (120–168 ranged) bonus physical damage, increased by 0.75% per 1% of the target's missing health, up to 75%."
+  },
+  "破阵冲击波（主动）：主动使用后，向前方位移一小段距离并且对周围造成100%攻击力物理伤害，命中后使敌方减速40%，持续3秒。（冷却时间25秒）": {
+   "ru": "Ударная волна (активно): рывок вперёд на небольшое расстояние, наносит врагам вокруг 100% силы атаки физического урона и замедляет их на 40% на 3 с (перезарядка 25 с).",
+   "en": "Shockwave (Active): dash a short distance forward, dealing 100% AD physical damage around you and slowing enemies hit by 40% for 3s (25s cooldown)."
+  },
+  "挺进（被动）：造成物理伤害可获得持续100秒的40移动速度。": {
+   "ru": "Натиск (пассивно): физический урон даёт +40 скорости передвижения.",
+   "en": "Advance (Passive): dealing physical damage grants 40 movement speed."
+  },
+  "渴血（被动）：获得8%全能吸血。": {
+   "ru": "Жажда крови (пассивно): +8% универсального вампиризма.",
+   "en": "Bloodthirst (Passive): +8% Omnivamp."
+  },
+  "饥渴斩击（主动）：对附近的敌人造成175%基础攻击力物理伤害。每命中—个敌方英雄回复（20%攻击力+10%已损失）。（12秒冷却时间）": {
+   "ru": "Жаждущий удар (активно): наносит врагам рядом 175% базовой силы атаки физического урона. За каждого задетого вражеского чемпиона восстанавливает здоровье (20% силы атаки + 10% недостающего здоровья) (перезарядка 12 с).",
+   "en": "Hungering Strike (Active): deal 175% base AD physical damage to nearby enemies. Heal for (20% AD + 10% missing health) for each enemy champion hit (12s cooldown)."
+  },
+  "流珠（主动）：移除英雄身上的所有控制效果，并免疫所有控制效果，持续0.25秒。": {
+   "ru": "Ртуть (активно): снимает с чемпиона все эффекты контроля и даёт невосприимчивость к ним на 0,25 с.",
+   "en": "Quicksilver (Active): remove all crowd control from your champion and become immune to it for 0.25s."
+  },
+  "坚韧（被动）：在流珠效果结束后，获得30%韧性和30%减速抗性，持续1.5秒。（60秒冷却时间）": {
+   "ru": "Стойкость (пассивно): после окончания Ртути вы получаете 30% стойкости и 30% сопротивления замедлению на 1,5 с (перезарядка 60 с).",
+   "en": "Resilience (Passive): after Quicksilver ends, gain 30% Tenacity and 30% slow resistance for 1.5s (60s cooldown)."
+  },
+  "受到击飞或击退期间无法使用。": {
+   "ru": "Нельзя использовать, пока вы подброшены или отброшены.",
+   "en": "Cannot be used while airborne or knocked back."
+  },
+  "暴雨（主动）：向指定方向位移一段距离并对终点附近生命值最低的敌方单位发射3个弹体，优先选择英雄，共造成40-125（随等级成长） +35%额外攻击力的物理伤害。（60秒冷却时间）": {
+   "ru": "Ливень (активно): рывок в выбранном направлении и 3 снаряда по врагу с наименьшим здоровьем рядом с точкой приземления (приоритет — чемпионы); суммарно 40–125 (растёт с уровнем) (+35% бонусной силы атаки) физического урона (перезарядка 60 с).",
+   "en": "Barrage (Active): dash in a direction and fire 3 projectiles at the lowest-health enemy near your landing point (champions first), dealing a total of 40–125 (scales with level) (+35% bonus AD) physical damage (60s cooldown)."
+  },
+  "余烬：每秒对附近敌人造成10-20魔法伤害。对小兵和野怪造成115%伤害。": {
+   "ru": "Угли: каждую секунду наносит врагам рядом 10–20 магического урона. По миньонам и монстрам — 115% урона.",
+   "en": "Embers: deal 10–20 magic damage per second to nearby enemies. Deals 115% damage to minions and monsters."
+  },
+  "寒铁：被敌方英雄的普攻命中时，会使敌人攻击速度降低15% ，持续1.5秒。": {
+   "ru": "Хладное железо: когда вас бьёт автоатакой вражеский чемпион, его скорость атаки снижается на 15% на 1,5 с.",
+   "en": "Cold Steel: when hit by an enemy champion's basic attack, reduce their attack speed by 15% for 1.5s."
+  },
+  "幽魂探访：受到来自敌方英雄的伤害后，为携带者提供150%生命回复，持续10秒。": {
+   "ru": "Призрачный визит: после урона от вражеского чемпиона ваша регенерация здоровья растёт на 150% на 10 с.",
+   "en": "Spectral Visit: after taking damage from an enemy champion, gain 150% health regeneration for 10s."
+  },
+  "荆棘：被普攻命中时，会回敬给攻击者4+6%额外armour_ratio加成的魔法伤害。": {
+   "ru": "Шипы: когда вас бьют автоатакой, атакующий получает 4 (+6% бонусной брони) магического урона.",
+   "en": "Thorns: when hit by a basic attack, deal 4 (+6% bonus Armor) magic damage to the attacker."
+  },
+  "缠绕：受到普攻或对敌方英雄造成伤害，对其造成40%重伤效果，持续3秒。": {
+   "ru": "Опутывание: получая урон от автоатаки или нанося урон вражескому чемпиону, накладываете на него тяжёлые раны 40% на 3 с.",
+   "en": "Entangle: when hit by a basic attack or when you damage an enemy champion, apply 40% Grievous Wounds to them for 3s."
+  },
+  "献祭：进入战斗状态后，每秒对附近敌人造成20+1.5%额外加成的魔法伤害。": {
+   "ru": "Жертвоприношение: в бою каждую секунду наносит врагам рядом 20 (+1,5% бонусного здоровья) магического урона.",
+   "en": "Immolate: in combat, deal 20 (+1.5% bonus health) magic damage per second to nearby enemies."
+  },
+  "献祭可对野怪造成130%伤害，对小兵造成175~250%（随等级成长）伤害。": {
+   "ru": "Жертвоприношение наносит монстрам 130% урона, миньонам — 175–250% (растёт с уровнем).",
+   "en": "Immolate deals 130% damage to monsters and 175–250% to minions (scales with level)."
+  },
+  "+100% 基础生命回复": {
+   "ru": "+100% базовой регенерации здоровья",
+   "en": "+100% base health regeneration"
+  },
+  "祝福：自身所受的全部治疗和护盾效果提升30%。": {
+   "ru": "Благословение: все получаемые лечение и щиты усиливаются на 30%.",
+   "en": "Blessing: all healing and shields you receive are increased by 30%."
+  },
+  "狂徒之心：若在5秒内未受到任何伤害且至少拥有1250额外生命值，则每秒可回复3.5%最大生命值。": {
+   "ru": "Сердце Вармога: если 5 с вы не получали урона и у вас не меньше 1250 бонусного здоровья, каждую секунду восстанавливаете 3,5% макс. здоровья.",
+   "en": "Warmog's Heart: if you haven't taken damage for 5s and have at least 1250 bonus health, restore 3.5% max health per second."
+  },
+  "逆流：每次受到物理暴击伤害时，都会获得1层逆流，每层逆流提供5%移动速度和5%减速抗性，至多叠加4层。": {
+   "ru": "Встречное течение: каждый полученный критический физический удар даёт заряд — +5% скорости передвижения и +5% сопротивления замедлению, до 4 зарядов.",
+   "en": "Undertow: each critical physical hit you take grants a stack of 5% movement speed and 5% slow resistance, up to 4 stacks."
+  },
+  "复原力：自身受到的物理暴击伤害降低30%。": {
+   "ru": "Стойкость: получаемый критический физический урон снижен на 30%.",
+   "en": "Resilience: critical physical damage taken is reduced by 30%."
+  },
+  "无畏：在移动时积攒气势，气势叠加至100层时，最多可提供40移动速度。普攻会消耗所有气势层数。移动受损时，气势层数会衰减。": {
+   "ru": "Бесстрашие: при движении копится Напор, на 100 зарядах — до +40 скорости передвижения. Автоатака тратит весь Напор. Замедления и ограничения движения уменьшают Напор.",
+   "en": "Fearless: build Momentum while moving, granting up to 40 movement speed at 100 stacks. Basic attacks consume all Momentum. Movement impairments decay it."
+  },
+  "粉碎打击：根据消耗的气势层数，最多造成100额外魔法伤害。在气势层数叠满时发动近战普攻，可令目标移动速度降低75%，持续1秒。": {
+   "ru": "Сокрушающий удар: наносит до 100 дополнительного магического урона в зависимости от потраченного Напора. Автоатака в ближнем бою на полном Напоре замедляет цель на 75% на 1 с.",
+   "en": "Crushing Blow: deal up to 100 bonus magic damage based on Momentum consumed. A melee basic attack at full Momentum slows the target by 75% for 1s."
+  },
+  "荆棘：被普攻命中时，会回敬给攻击者20+6%额外armour_ratio+1%额外加成的魔法伤害。": {
+   "ru": "Шипы: когда вас бьют автоатакой, атакующий получает 20 (+6% бонусной брони) (+1% бонусного здоровья) магического урона.",
+   "en": "Thorns: when hit by a basic attack, deal 20 (+6% bonus Armor) (+1% bonus health) magic damage to the attacker."
+  },
+  "缠绕：受到普攻或对敌方英雄造成伤害，对其造成50%重伤效果，持续3秒。": {
+   "ru": "Опутывание: получая урон от автоатаки или нанося урон вражескому чемпиону, накладываете на него тяжёлые раны 50% на 3 с.",
+   "en": "Entangle: when hit by a basic attack or when you damage an enemy champion, apply 50% Grievous Wounds to them for 3s."
+  },
+  "重手：获得相当于50%基础攻击力的额外攻击力。": {
+   "ru": "Тяжёлая рука: +сила атаки в размере 50% базовой силы атаки.",
+   "en": "Heavy Hands: gain bonus Attack Damage equal to 50% of base AD."
+  },
+  "救主灵刃：当承受下一次伤害后的生命值可能低于35%时，此物品会提前生成一个护盾，护盾数值为75%额外，护盾效果会在5秒内持续衰减。（70秒冷却时间）": {
+   "ru": "Спасительный клинок: если следующий урон может опустить ваше здоровье ниже 35%, предмет заранее даёт щит на 75% бонусного здоровья, который ослабевает за 5 с (перезарядка 70 с).",
+   "en": "Lifeline: if the next damage could drop you below 35% health, the item preemptively grants a shield equal to 75% bonus health that decays over 5s (70s cooldown)."
+  },
+  "斯特拉克之怒：当救主灵刃被触发时，体型和力量将获得增长，持续8秒。": {
+   "ru": "Ярость Стерака: при срабатывании Спасительного клинка вы увеличиваетесь в размере и становитесь сильнее на 8 с.",
+   "en": "Sterak's Fury: when Lifeline triggers, grow in size and strength for 8s."
+  },
+  "香炉：每当你为一名除自身外的我方英雄回复生命或提供护盾时，强化自身和该英雄6秒，获得30%攻击速度，并且普攻附带25的额外魔法伤害。": {
+   "ru": "Курильница: когда вы лечите другого союзного чемпиона или даёте ему щит, вы оба на 6 с получаете +30% скорости атаки, а автоатаки наносят дополнительно 25 магического урона.",
+   "en": "Censer: when you heal or shield another allied champion, you both gain 30% attack speed for 6s and basic attacks deal 25 bonus magic damage."
+  },
+  "敬畏：增加相当于15%最大法力值的额外生命值，并返还15%总法力消耗。": {
+   "ru": "Благоговение: даёт бонусное здоровье в размере 15% макс. маны и возвращает 15% затраченной маны.",
+   "en": "Awe: gain bonus health equal to 15% of max mana and refund 15% of mana spent."
+  },
+  "法力积攒：每次发起普攻、消耗法力或受到英雄、建筑和史诗野怪伤害时，增加14最大法力值。最多可增加700最大法力值，此时该装备将自动升级为芬布尔之冬。每10秒最多可触发3次效果。限持一件女神之泪系列装备。": {
+   "ru": "Накопление маны: каждая автоатака, трата маны или урон от чемпионов, строений и эпических монстров даёт +14 к макс. мане (до +700), не чаще 3 раз за 10 с. После этого предмет превращается в Великанскую зиму. Можно иметь только один предмет линейки Слезы богини.",
+   "en": "Mana Charge: each basic attack, mana spent, or damage taken from champions, structures or epic monsters grants +14 max mana (up to +700), up to 3 times per 10s. Then the item transforms into Fimbulwinter. Limited to one Tear of the Goddess item."
+  },
+  "冰霜巨人：每当使敌方英雄移动受损时，获得一道持续3秒的护盾，护盾可吸收120+4.5%最大法力值的伤害。如果附近的敌方英雄超过1名，则护盾值提升80%。（8秒冷却时间）": {
+   "ru": "Ледяной великан: когда вы ограничиваете движение вражеского чемпиона, вы получаете щит на 3 с, поглощающий 120 (+4,5% макс. маны) урона. Если рядом больше одного вражеского чемпиона, щит сильнее на 80% (перезарядка 8 с).",
+   "en": "Frost Giant: immobilizing or slowing an enemy champion grants a shield for 3s that absorbs 120 (+4.5% max mana) damage. If more than one enemy champion is nearby, the shield is 80% stronger (8s cooldown)."
+  },
+  "远程英雄的护盾效能为50%。": {
+   "ru": "У чемпионов дальнего боя щит работает на 50%.",
+   "en": "Shield effectiveness is 50% for ranged champions."
+  },
+  "凛冬之抚：自身650范围内的敌方英雄减少25%攻击速度。": {
+   "ru": "Касание зимы: вражеские чемпионы в радиусе 650 ед. от вас атакуют на 25% медленнее.",
+   "en": "Winter's Touch: enemy champions within 650 units of you have 25% reduced attack speed."
+  },
+  "吸收：受到来自敌方英雄的魔法伤害后会为自己提供1层坚定效果（最多叠加4层），持续7秒。对敌方英雄造成伤害会刷新效果持续时间。满层时，移动速度提升6%，并获得70额外魔抗。": {
+   "ru": "Поглощение: магический урон от вражеских чемпионов даёт заряд Стойкости на 7 с (до 4). Урон по вражеским чемпионам обновляет длительность. На 4 зарядах: +6% скорости передвижения и +70 сопротивления магии.",
+   "en": "Absorb: taking magic damage from enemy champions grants a Steadfast stack for 7s (up to 4). Damaging enemy champions refreshes the duration. At 4 stacks, gain 6% movement speed and 70 bonus Magic Resist."
+  },
+  "破晓：定身敌方英雄或被定身时，若周围400范围内有敌方英雄，显露附近所有敌方英雄3秒，造成40+2.5%额外的魔法伤害，同时提升自身20%护甲和魔抗。（3秒冷却时间）": {
+   "ru": "Рассвет: когда вы обездвиживаете вражеского чемпиона или обездвижены сами и рядом (400 ед.) есть вражеский чемпион, все враги рядом раскрываются на 3 с и получают 40 (+2,5% бонусного здоровья) магического урона, а ваши броня и сопротивление магии растут на 20% (перезарядка 3 с).",
+   "en": "Daybreak: when you immobilize an enemy champion or are immobilized with an enemy champion within 400 units, reveal all nearby enemies for 3s, deal 40 (+2.5% bonus health) magic damage, and gain 20% Armor and Magic Resist (3s cooldown)."
+  },
+  "守护：与敌方英雄战斗时，每1秒获得1层守护效果，最多叠加5层。满层时获得20%体型增大、20%韧性，并提高30%额外 护甲和30%额外 魔法抗性，直至脱离战斗。": {
+   "ru": "Защита: в бою с вражескими чемпионами каждую секунду копится заряд, до 5. На 5 зарядах до конца боя: +20% к размеру, +20% стойкости, +30% бонусной брони и +30% бонусного сопротивления магии.",
+   "en": "Guard: in combat with enemy champions, gain a stack every second, up to 5. At 5 stacks, until combat ends: 20% bigger size, 20% Tenacity, +30% bonus Armor and +30% bonus Magic Resist."
+  },
+  "救主灵刃：受到可令自己生命值降至30%以下的伤害时，5秒内获得200~300额外生命值的最大生命值加成，并获得10%体型增大、10%额外移速和20%韧性，持续5秒，期间获得治疗量为200~400（随等级成长）+120%额外 armour_ratio": {
+   "ru": "Спасительный клинок: если урон должен опустить ваше здоровье ниже 30%, вы получаете 200–300 к макс. здоровью на 5 с, +10% к размеру, +10% скорости передвижения и 20% стойкости на 5 с и лечитесь на 200–400 (растёт с уровнем) (+120% бонусной брони",
+   "en": "Lifeline: if damage would drop you below 30% health, gain 200–300 max health for 5s, 10% bigger size, 10% bonus movement speed and 20% Tenacity for 5s, and heal for 200–400 (scales with level) (+120% bonus Armor"
+  },
+  "+120%额外 魔法抗性加成+15%额外 。（70秒冷却时间）": {
+   "ru": "+120% бонусного сопротивления магии + 15% бонусного здоровья) (перезарядка 70 с).",
+   "en": "+120% bonus Magic Resist + 15% bonus health) (70s cooldown)."
+  },
+  "+150% 基础生命回复": {
+   "ru": "+150% базовой регенерации здоровья",
+   "en": "+150% base health regeneration"
+  },
+  "庞然吞食：对700范围内的敌方英雄进行持续2.5秒的强力攻击充能。充能完成后，对其发动的第一次攻击可造成140+3.5%自身最大生命值的额外物理伤害，并为自身提供相当于15%该伤害的最大生命值。对每个目标的充能有20秒冷却时间。": {
+   "ru": "Колоссальное поглощение: заряжает сильную атаку по вражескому чемпиону в радиусе 700 ед. за 2,5 с. Первая атака по нему после зарядки наносит дополнительно 140 (+3,5% вашего макс. здоровья) физического урона и навсегда даёт вам макс. здоровье в размере 15% этого урона. Перезарядка 20 с на каждую цель.",
+   "en": "Colossal Consumption: charge up a powerful attack against an enemy champion within 700 units over 2.5s. Your first attack on them afterward deals 140 (+3.5% of your max health) bonus physical damage and grants max health equal to 15% of that damage. 20s cooldown per target."
+  },
+  "顺劈：每过1.75秒，下一次攻击造成额外 25+3%额外的物理伤害（该伤害可作用于防御塔），并形成一道冲击波来对目标身后的敌人造成 80+10%额外的物理伤害。（远程英雄造成75%伤害）": {
+   "ru": "Раскалывание: каждые 1,75 с следующая атака наносит дополнительно 25 (+3% бонусного здоровья) физического урона (действует и по башням) и выпускает ударную волну, которая наносит врагам за целью 80 (+10% бонусного здоровья) физического урона (у чемпионов дальнего боя — 75% урона).",
+   "en": "Cleave: every 1.75s, your next attack deals 25 (+3% bonus health) bonus physical damage (also works on turrets) and sends a shockwave that deals 80 (+10% bonus health) physical damage to enemies behind the target (75% damage for ranged champions)."
+  },
+  "聚合：获得10终极技能急速。": {
+   "ru": "Схождение: +10 ускорения суперспособности.",
+   "en": "Convergence: +10 Ultimate Haste."
+  },
+  "霜火风暴：释放终极技能时，会召唤风暴环绕于你5秒。这个风暴对350距离内的敌方英雄总共造成150魔法伤害和30%减速。如果释放大招时没有敌方英雄在范围内，则会延迟释放最多至5秒后或敌方英雄进入范围。（30秒冷却时间）": {
+   "ru": "Морозно-огненный шторм: применение суперспособности вызывает вокруг вас шторм на 5 с. Он наносит вражеским чемпионам в радиусе 350 ед. суммарно 150 магического урона и замедляет на 30%. Если рядом нет вражеских чемпионов, шторм ждёт до 5 с, пока кто-то не войдёт в зону (перезарядка 30 с).",
+   "en": "Frostfire Tempest: casting your ultimate summons a storm around you for 5s, dealing a total of 150 magic damage and a 30% slow to enemy champions within 350 units. If no enemy champion is nearby, it waits up to 5s for one to enter range (30s cooldown)."
+  },
+  "法师之祸：若12秒内未受到魔法伤害，获得魔法护盾（50~150+14%最大)。": {
+   "ru": "Гибель магов: если 12 с вы не получали магического урона, вы получаете магический щит (50–150 + 14% макс. здоровья).",
+   "en": "Magebane: if you haven't taken magic damage for 12s, gain a magic shield (50–150 + 14% max health)."
+  },
+  "捕手：减速或定身敌方英雄会强化自己8秒（远程4秒），获得20点移速。当被强化时，自己和周围队友获得30%攻击速度（远程20%）": {
+   "ru": "Ловец: замедление или обездвиживание вражеского чемпиона усиливает вас на 8 с (4 с в дальнем бою): +20 скорости передвижения, а вы и союзники рядом получаете +30% скорости атаки (+20% в дальнем бою).",
+   "en": "Catcher: slowing or immobilizing an enemy champion empowers you for 8s (4s ranged): gain 20 movement speed, and you and nearby allies gain 30% attack speed (20% ranged)."
+  },
+  "如果你或队友在强化状态下击杀了敌方英雄，你获得额外20金币。": {
+   "ru": "Если вы или союзник убиваете вражеского чемпиона во время усиления, вы получаете 20 золота.",
+   "en": "If you or an ally kill an enemy champion while empowered, gain 20 bonus gold."
+  },
+  "船长：对英雄和史诗级野怪的每第4次攻击造成160%基础攻击力+5%额外物理伤害（远程英雄造成40%伤害），对建筑提升至240%基础攻击力+9%额外物理伤害（远程英雄造成40%伤害）。": {
+   "ru": "Капитан: каждая 4-я атака по чемпионам и эпическим монстрам наносит 160% базовой силы атаки + 5% бонусного здоровья физического урона (у чемпионов дальнего боя — 40% урона), по строениям — 240% базовой силы атаки + 9% бонусного здоровья (у чемпионов дальнего боя — 40% урона).",
+   "en": "Captain: every 4th attack against champions and epic monsters deals 160% base AD + 5% bonus health physical damage (40% for ranged), increased to 240% base AD + 9% bonus health against structures (40% for ranged)."
+  },
+  "登舰小组：附近的友军炮车和超级兵获得20-130的护甲（远程英雄为25%）和10-120魔法抗性（远程英雄为25%）（随等级成长）。": {
+   "ru": "Абордажная команда: союзные осадные и суперминьоны рядом получают 20–130 брони и 10–120 сопротивления магии (растёт с уровнем; у чемпионов дальнего боя — 25%).",
+   "en": "Boarding Party: nearby allied siege and super minions gain 20–130 Armor and 10–120 Magic Resist (scales with level; 25% for ranged champions)."
+  },
+  "指引之光：释放终极技能时进入超凡入圣状态，自身获得10%最大生命值提升，持续6秒。在超凡入圣状态下，每秒为你和你周围1200范围内的所有友方英雄提供相当于你2.5%最大生命值的治疗效果。（60秒冷却时间）": {
+   "ru": "Путеводный свет: применение суперспособности переводит вас в состояние Вознесения на 6 с: +10% к макс. здоровью и каждую секунду лечение вас и всех союзных чемпионов в радиусе 1200 ед. на 2,5% вашего макс. здоровья (перезарядка 60 с).",
+   "en": "Guiding Light: casting your ultimate grants Transcendence for 6s: +10% max health, and every second heal you and all allied champions within 1200 units for 2.5% of your max health (60s cooldown)."
+  },
+  "远程英雄使用时回复量减少50%。": {
+   "ru": "У чемпионов дальнего боя лечение на 50% слабее.",
+   "en": "Healing is reduced by 50% for ranged champions."
+  },
+  "专横：获得相当于你2.5%额外生命值的攻击力。": {
+   "ru": "Тиран: +сила атаки в размере 2,5% бонусного здоровья.",
+   "en": "Tyranny: gain Attack Damage equal to 2.5% of bonus health."
+  },
+  "报复：获得至多9%攻击力提升，基于你的百分比已损失生命值。": {
+   "ru": "Возмездие: до +9% силы атаки в зависимости от % недостающего здоровья.",
+   "en": "Retribution: gain up to 9% Attack Damage based on your missing health percentage."
+  },
+  "报复的最大加成会在低于30%生命值时达到。": {
+   "ru": "Максимум Возмездия — при здоровье ниже 30%.",
+   "en": "Retribution reaches its maximum below 30% health."
+  },
+  "牺牲：当你的誓约者在附近时，将其所受的12%伤害转移到你身上，并为你提供相当于其对英雄的10%已造成伤害值的治疗效果。": {
+   "ru": "Жертва: пока ваш подопечный рядом, 12% получаемого им урона переходит на вас, а вы лечитесь на 10% урона, который он нанёс чемпионам.",
+   "en": "Sacrifice: while your Oathbound ally is nearby, 12% of the damage they take is redirected to you, and you heal for 10% of the damage they deal to champions."
+  },
+  "立誓：购买或再次购买此装备时指定一名友方英雄作为你的誓约者。": {
+   "ru": "Клятва: при покупке (или повторной покупке) выберите союзного чемпиона — он станет вашим подопечным.",
+   "en": "Oath: when purchased (or repurchased), choose an allied champion to become your Oathbound."
+  },
+  "贯日（主动）：为自己和附近的队友提供一道可吸收250-370伤害的护盾，持续2.5秒。（60秒冷却时间）": {
+   "ru": "Солнечный щит (активно): даёт вам и союзникам рядом щит, поглощающий 250–370 урона на 2,5 с (перезарядка 60 с).",
+   "en": "Solar Shield (Active): grant you and nearby allies a shield that absorbs 250–370 damage for 2.5s (60s cooldown)."
+  },
+  "若该目标在过去20秒内受到过另一道贯日的影响，此效果将减半。": {
+   "ru": "Если цель за последние 20 с уже получала другой такой щит, эффект вдвое слабее.",
+   "en": "If the target was affected by another Solar Shield in the last 20s, the effect is halved."
+  },
+  "鼓舞演讲（主动）：为附近友军们提供持续4秒的30%移动速度。（60秒冷却时间）": {
+   "ru": "Воодушевляющая речь (активно): союзники рядом получают +30% скорости передвижения на 4 с (перезарядка 60 с).",
+   "en": "Rallying Speech (Active): nearby allies gain 30% movement speed for 4s (60s cooldown)."
+  },
+  "石板甲（主动）：获得（100+90%额外）的护盾和体型增大，在2.5秒内不断衰减。（60秒冷却时间）": {
+   "ru": "Каменная броня (активно): даёт щит на 100 (+90% бонусного здоровья) и увеличивает размер; щит ослабевает за 2,5 с (перезарядка 60 с).",
+   "en": "Stoneplate (Active): gain a 100 (+90% bonus health) shield and increased size, decaying over 2.5s (60s cooldown)."
+  },
+  "火箭弹（主动）：向前冲刺并释放呈锥形的火焰弹，造成110+15%法术强度的魔法伤害。（30秒冷却时间）": {
+   "ru": "Ракеты (активно): рывок вперёд и конус огненных снарядов, наносящих 110 (+15% силы умений) магического урона (перезарядка 30 с).",
+   "en": "Rockets (Active): dash forward and fire a cone of fire missiles dealing 110 (+15% AP) magic damage (30s cooldown)."
+  },
+  "若英雄或野怪被一枚以上的导弹命中，后续导弹仅会造成10%伤害。": {
+   "ru": "Если по чемпиону или монстру попадает больше одной ракеты, каждая следующая наносит лишь 10% урона.",
+   "en": "If a champion or monster is hit by more than one missile, each additional missile deals only 10% damage."
+  },
+  "凝滞（主动）：使用后2.5秒内对伤害免疫且无法被选定，但无法移动、发起普攻、施放技能或再使用装备。（90秒冷却时间）": {
+   "ru": "Стазис (активно): на 2,5 с вы неуязвимы и не можете быть целью, но не можете двигаться, атаковать, применять умения и предметы (перезарядка 90 с).",
+   "en": "Stasis (Active): become invulnerable and untargetable for 2.5s, but you can't move, attack, cast abilities or use items (90s cooldown)."
+  },
+  "净除（主动）：移除一名友方英雄身上所有的控制效果（除击飞和压制以外），并免疫所有控制效果，持续0.2秒，还会治疗目标150~250生命值。（75秒冷却时间）": {
+   "ru": "Очищение (активно): снимает с союзного чемпиона все эффекты контроля (кроме подбрасывания и подавления), даёт невосприимчивость к ним на 0,2 с и лечит его на 150–250 (перезарядка 75 с).",
+   "en": "Cleanse (Active): remove all crowd control from an allied champion (except airborne and suppression), grant immunity to it for 0.2s, and heal them for 150–250 (75s cooldown)."
+  },
+  "锋愈：每次普攻命中为自身回复10点生命值。": {
+   "ru": "Лезвие исцеления: каждая автоатака восстанавливает 10 здоровья.",
+   "en": "Bladed Heal: each basic attack restores 10 health."
+  },
+  "格挡：减免10%来自英雄的普攻伤害。": {
+   "ru": "Блок: урон от автоатак чемпионов снижен на 10%.",
+   "en": "Block: reduces damage from champion basic attacks by 10%."
+  },
+  "召唤：召唤师技能冷却时间减少15%。": {
+   "ru": "Призыв: перезарядка заклинаний призывателя снижена на 15%.",
+   "en": "Summon: reduces Summoner Spell cooldowns by 15%."
+  },
+  "均势：获得{0}攻击力或{1}法术强度（自适应）。": {
+   "ru": "Равновесие: +{0} силы атаки или +{1} силы умений (адаптивно).",
+   "en": "Balance: +{0} Attack Damage or +{1} Ability Power (adaptive)."
+  },
+  "转化：获得{0}%全能吸血，每次参与击杀敌方英雄额外获得{1}%全能吸血，最多额外获得{2}%。": {
+   "ru": "Преобразование: +{0}% универсального вампиризма, +{1}% за каждое участие в убийстве вражеского чемпиона, максимум ещё +{2}%.",
+   "en": "Transform: gain {0}% Omnivamp, plus {1}% per takedown on enemy champions, up to {2}% more."
+  },
+  "+75% 基础法力回复": {
+   "ru": "+75% базовой регенерации маны",
+   "en": "+75% base mana regeneration"
+  },
+  "互衡：无法力值英雄可获得50%基础生命回复。": {
+   "ru": "Баланс: чемпионы без маны получают +50% базовой регенерации здоровья.",
+   "en": "Balance: champions without mana gain 50% base health regeneration."
+  },
+  "恃强凌弱：普攻和主动技能对小兵造成额外18真实伤害。": {
+   "ru": "Задира: автоатаки и активные умения наносят миньонам дополнительно 18 чистого урона.",
+   "en": "Bully: basic attacks and active abilities deal 18 bonus true damage to minions."
+  },
+  "诺克萨斯的步法：普攻命中英雄时获得10%（近战）/7%（远程）移速，2秒内持续衰减。": {
+   "ru": "Ноксианский шаг: автоатака по чемпиону даёт +10% (ближний бой) / +7% (дальний бой) скорости передвижения, которая спадает за 2 с.",
+   "en": "Noxian Footwork: basic attacks on champions grant 10% (melee) / 7% (ranged) movement speed that decays over 2s."
+  },
+  "锋愈：每次普攻命中为自身回复点生命值。": {
+   "ru": "Лезвие исцеления: каждая автоатака восстанавливает здоровье.",
+   "en": "Bladed Heal: each basic attack restores health."
+  },
+  "诺克萨斯的不懈：受到来自英雄的魔法伤害时获得20~140+5%最大的魔法护盾，持续5秒。（12秒冷却）": {
+   "ru": "Ноксианская несгибаемость: при магическом уроне от чемпионов вы получаете магический щит на 20–140 (+5% макс. здоровья) на 5 с (перезарядка 12 с).",
+   "en": "Noxian Tenacity: taking magic damage from champions grants a magic shield of 20–140 (+5% max health) for 5s (12s cooldown)."
+  },
+  "格挡：减免{0}%来自英雄的普攻伤害。": {
+   "ru": "Блок: урон от автоатак чемпионов снижен на {0}%.",
+   "en": "Block: reduces damage from champion basic attacks by {0}%."
+  },
+  "诺克萨斯的耐久：受到来自英雄的物理伤害时获得{0}~{1}+{2}%最大的物理护盾，持续{3}秒。（{4}秒冷却）": {
+   "ru": "Ноксианская выносливость: при физическом уроне от чемпионов вы получаете физический щит на {0}–{1} (+{2}% макс. здоровья) на {3} с (перезарядка {4} с).",
+   "en": "Noxian Endurance: taking physical damage from champions grants a physical shield of {0}–{1} (+{2}% max health) for {3}s ({4}s cooldown)."
+  },
+  "召唤：召唤师技能冷却时间减少20%。": {
+   "ru": "Призыв: перезарядка заклинаний призывателя снижена на 20%.",
+   "en": "Summon: reduces Summoner Spell cooldowns by 20%."
+  },
+  "诺克萨斯的急速：当你为队友提供治疗、护盾、自身使用召唤师技能或使用技能对敌人造成伤害时，自身获得10%（近战）/8%（远程）的移速，持续4秒。": {
+   "ru": "Ноксианская спешка: когда вы лечите союзника или даёте ему щит, применяете заклинание призывателя или наносите урон врагу умением, вы получаете +10% (ближний бой) / +8% (дальний бой) скорости передвижения на 4 с.",
+   "en": "Noxian Haste: healing or shielding an ally, using a Summoner Spell, or damaging an enemy with an ability grants 10% (melee) / 8% (ranged) movement speed for 4s."
+  },
+  "同一技能10秒内只会触发一次。": {
+   "ru": "Одно и то же умение срабатывает не чаще раза в 10 с.",
+   "en": "The same ability can trigger this only once every 10s."
+  },
+  "现在到永远：生命值高于50%时，获得5%额外伤害，低于50%时，自身获得12%的治疗提升和护盾强化。": {
+   "ru": "Сейчас и навсегда: при здоровье выше 50% вы наносите на 5% больше урона, ниже 50% — получаете +12% к лечению и щитам.",
+   "en": "Now and Forever: above 50% health, deal 5% more damage; below 50%, gain 12% increased healing and shields."
+  },
+  "+100% 基础法力回复": {
+   "ru": "+100% базовой регенерации маны",
+   "en": "+100% base mana regeneration"
+  },
+  "步云踪：获得20点脱战移速。": {
+   "ru": "Облачная поступь: +20 скорости передвижения вне боя.",
+   "en": "Cloudstride: +20 out-of-combat movement speed."
+  },
+  "干涉（主动）：可选择一块较大区域作为目标。在2.5秒后，为友方单位治疗150~350（基于友方等级）生命值，并对敌方英雄们造成10%最大的真实伤害。（60秒冷却时间）": {
+   "ru": "Вмешательство (активно): выберите большую область. Через 2,5 с союзники в ней лечатся на 150–350 (зависит от уровня союзника), а вражеские чемпионы получают чистый урон в размере 10% макс. здоровья (перезарядка 60 с).",
+   "en": "Intervention (Active): target a large area. After 2.5s, allies in it heal for 150–350 (based on ally level) and enemy champions take true damage equal to 10% of their max health (60s cooldown)."
+  },
+  "该技能可以在等待复活期间施放。": {
+   "ru": "Можно применять, пока вы ждёте возрождения.",
+   "en": "Can be used while waiting to respawn."
+  },
+  "风暴掠袭：在2.5秒内对一个英雄造成相当于其25%最大生命值的伤害时，对其施加风啸，并为自身提供持续2.5秒的25%移动速度加成。（25秒冷却时间）": {
+   "ru": "Штормовой налёт: если за 2,5 с вы наносите чемпиону урон, равный 25% его макс. здоровья, на него накладывается Вой ветра, а вы получаете +25% скорости передвижения на 2,5 с (перезарядка 25 с).",
+   "en": "Stormraider: dealing damage equal to 25% of a champion's max health within 2.5s applies Squall and grants you 25% movement speed for 2.5s (25s cooldown)."
+  },
+  "风啸：在2秒后，打击该目标，从而对其造成魔法伤害（125+10%法术强度）。如果敌人在打击前被击败，那么它会立刻引爆，造成大范围爆炸并提供25金币。": {
+   "ru": "Вой ветра: через 2 с бьёт цель и наносит ей 125 (+10% силы умений) магического урона. Если враг погибает раньше, вой сразу взрывается по большой области и даёт 25 золота.",
+   "en": "Squall: after 2s, strikes the target for 125 (+10% AP) magic damage. If the enemy dies first, it detonates immediately in a large area and grants 25 gold."
+  },
+  "损毁：自身650范围内，敌方英雄承受的魔法伤害提升12%。": {
+   "ru": "Разрушение: вражеские чемпионы в радиусе 650 ед. от вас получают на 12% больше магического урона.",
+   "en": "Ruin: enemy champions within 650 units of you take 12% more magic damage."
+  },
+  "（损毁效果不可叠加）": {
+   "ru": "(эффекты Разрушения не суммируются)",
+   "en": "(Ruin effects do not stack)"
+  },
+  "苦楚：在与英雄的战斗状态下，每隔4秒对附近英雄造成3%自身最大生命值的魔法伤害，并治疗自身相当于250%已造成伤害的生命值。苦楚不受装备技能急速影响。": {
+   "ru": "Мучения: в бою с чемпионами каждые 4 с наносит чемпионам рядом магический урон в размере 3% вашего макс. здоровья и лечит вас на 250% нанесённого урона. Ускорение умений от предметов на это не влияет.",
+   "en": "Agony: in combat with champions, every 4s deal magic damage equal to 3% of your max health to nearby champions and heal for 250% of the damage dealt. Not affected by Ability Haste from items."
+  },
+  "邪焰：技能伤害使人们灼烧。每秒造成20+2%法术强度的魔法伤害，持续3秒。": {
+   "ru": "Злое пламя: урон умениями поджигает врагов — 20 (+2% силы умений) магического урона в секунду в течение 3 с.",
+   "en": "Blackfire: ability damage burns enemies for 20 (+2% AP) magic damage per second for 3s."
+  },
+  "对野怪会造成每秒0.5+20%法术强度魔法伤害。": {
+   "ru": "По монстрам — 0,5 (+20% силы умений) магического урона в секунду.",
+   "en": "Against monsters: 0.5 (+20% AP) magic damage per second."
+  },
+  "黯炎：被你的邪焰影响的每个敌方英雄和野怪都会为你提供4%法术强度。": {
+   "ru": "Чёрное пламя: каждый вражеский чемпион и монстр под Злым пламенем даёт вам +4% силы умений.",
+   "en": "Dark Flame: each enemy champion and monster affected by your Blackfire grants you 4% Ability Power."
+  },
+  "海克斯充能：获得20终极技能急速。": {
+   "ru": "Хекс-заряд: +20 ускорения суперспособности.",
+   "en": "Hex Charge: +20 Ultimate Haste."
+  },
+  "过载：释放终极技能后，获得持续8秒的40%攻击速度和20%移动速度。（30秒冷却时间）": {
+   "ru": "Перегрузка: после применения суперспособности вы получаете +40% скорости атаки и +20% скорости передвижения на 8 с (перезарядка 30 с).",
+   "en": "Overload: after casting your ultimate, gain 40% attack speed and 20% movement speed for 8s (30s cooldown)."
+  },
+  "进入3秒隐身，可以使用3次。": {
+   "ru": "Невидимость на 3 с, 3 использования.",
+   "en": "Become invisible for 3s; 3 uses."
+  },
+  "强化附近小兵，使其体型增大，攻击力提升并且受到伤害减少。": {
+   "ru": "Усиливает миньонов рядом: они становятся больше, бьют сильнее и получают меньше урона.",
+   "en": "Empowers nearby minions: they grow larger, deal more damage and take less damage."
+  },
+  "5秒内解除并免疫控制。": {
+   "ru": "Снимает контроль и даёт невосприимчивость к нему на 5 с.",
+   "en": "Removes crowd control and grants immunity to it for 5s."
+  },
+  "使用后进行闪现。": {
+   "ru": "При использовании — мгновенное перемещение (Скачок).",
+   "en": "On use, blink a short distance (Flash)."
+  },
+  "无法主动使用，阵亡3秒后在泉水直接复活。": {
+   "ru": "Нельзя применить вручную: через 3 с после смерти вы сразу возрождаетесь у фонтана.",
+   "en": "Cannot be activated: 3s after death, you instantly respawn at the fountain."
+  },
+  "击退周围敌人，并治疗己方英雄15%的最大生命值。": {
+   "ru": "Отбрасывает врагов вокруг и лечит союзных чемпионов на 15% макс. здоровья.",
+   "en": "Knocks back nearby enemies and heals allied champions for 15% of max health."
+  },
+  "获得10秒巨龙威势效果。": {
+   "ru": "Даёт эффект Мощи дракона на 10 с.",
+   "en": "Grants Dragon's Might for 10s."
+  },
+  "10秒内会不断发送表情。": {
+   "ru": "10 с подряд показывает эмоции.",
+   "en": "Spams emotes for 10s."
+  },
+  "恶劣衰朽：用技能或被动对英雄造成魔法伤害时，会对其造成持续6秒的7.5%魔法抗性削减，至多可叠加至30%。": {
+   "ru": "Злостное разложение: магический урон умением или пассивкой по чемпиону снижает его сопротивление магии на 7,5% на 6 с, до 30%.",
+   "en": "Vile Decay: dealing magic damage to a champion with an ability or passive reduces their Magic Resist by 7.5% for 6s, stacking up to 30%."
+  },
+  "战斗中每隔一段时间，对一名英雄发起普攻，将会造成额外的魔法伤害、治疗自己并提升自身最大生命值。": {
+   "ru": "Время от времени в бою автоатака по чемпиону наносит дополнительный магический урон, лечит вас и увеличивает макс. здоровье.",
+   "en": "Periodically in combat, a basic attack on a champion deals bonus magic damage, heals you and increases your max health."
+  },
+  "战斗中每隔3秒，强化下一次针对英雄的普通攻击。 额外魔法伤害：3% 回复：1.3% 自己的生命值永久提升8 远程英雄使用时，效果降低60%": {
+   "ru": "В бою каждые 3 с следующая автоатака по чемпиону усиливается. Доп. магический урон: 3% (вашего макс. здоровья). Лечение: 1,3%. Макс. здоровье навсегда +8. У чемпионов дальнего боя эффект слабее на 60%.",
+   "en": "Every 3s in combat, your next basic attack on a champion is empowered. Bonus magic damage: 3% (of your max health). Heal: 1.3%. Permanently gain 8 max health. Reduced by 60% for ranged champions."
+  },
+  "每次使用独立的普攻或技能命中敌方英雄时，都会获得攻击力或法术强度，最多可叠加6层。满层时，获得额外的全能吸血效果。（自适应）": {
+   "ru": "Каждое отдельное попадание автоатакой или умением по вражескому чемпиону даёт силу атаки или силу умений, до 6 зарядов. На максимуме — дополнительный универсальный вампиризм (адаптивно).",
+   "en": "Each separate basic attack or ability hit on an enemy champion grants Attack Damage or Ability Power, stacking up to 6 times. At max stacks, gain bonus Omnivamp (adaptive)."
+  },
+  "每次使用独立的普攻或技能命中一名英雄时，都会获得一层适应之力，最高可叠加6层。满层时，获得额外的全能吸血效果。 每层：增加3-5额外攻击力或5-8法术强度，持续6秒 满层加成：近战9%|远程5%额外全能吸血。": {
+   "ru": "Каждое отдельное попадание автоатакой или умением по чемпиону даёт заряд адаптивной силы, до 6. За заряд: +3–5 силы атаки или +5–8 силы умений на 6 с. На максимуме: +9% универсального вампиризма (ближний бой) / +5% (дальний бой).",
+   "en": "Each separate basic attack or ability hit on a champion grants a stack of Adaptive Force, up to 6. Per stack: +3–5 bonus AD or +5–8 AP for 6s. At max stacks: +9% (melee) / +5% (ranged) bonus Omnivamp."
+  },
+  "当多次普攻或技能命中同一位英雄时，会对其造成额外的自适应伤害。": {
+   "ru": "Несколько попаданий автоатаками или умениями по одному чемпиону наносят ему дополнительный адаптивный урон.",
+   "en": "Hitting the same champion multiple times with basic attacks or abilities deals bonus adaptive damage."
+  },
+  "3秒内，使用3次普攻或技能命中同一位敌方英雄，即可对目标造成额外的自适应伤害。 伤害值：60-210（随等级成长）+10%额外攻击力+5%法术强度 冷却时间：20-13秒（随等级成长）": {
+   "ru": "3 попадания автоатаками или умениями по одному вражескому чемпиону за 3 с наносят дополнительный адаптивный урон. Урон: 60–210 (растёт с уровнем) + 10% бонусной силы атаки + 5% силы умений. Перезарядка: 20–13 с (растёт с уровнем).",
+   "en": "Hitting the same enemy champion with 3 basic attacks or abilities within 3s deals bonus adaptive damage. Damage: 60–210 (scales with level) + 10% bonus AD + 5% AP. Cooldown: 20–13s (scales with level)."
+  },
+  "使用普攻和技能时，会派出艾黎，对敌方英雄造成伤害或为我方英雄套上护盾。": {
+   "ru": "Автоатаки и умения посылают Пушинку: она наносит урон вражеским чемпионам или даёт щит союзным.",
+   "en": "Basic attacks and abilities send Aery to damage enemy champions or shield allied champions."
+  },
+  "使用普攻和技能时，会派出艾黎，对敌方英雄造成自适应伤害或为我方英雄套上护盾。 伤害值：15-70（随等级成长）+10%额外攻击力+5%法术强度 护盾值：20-100（随等级成长）+10%额外攻击力+5%法术强度 在艾黎返回前，无法再次派遣她。": {
+   "ru": "Автоатаки и умения посылают Пушинку: она наносит вражеским чемпионам адаптивный урон или даёт союзным щит. Урон: 15–70 (растёт с уровнем) + 10% бонусной силы атаки + 5% силы умений. Щит: 20–100 (растёт с уровнем) + 10% бонусной силы атаки + 5% силы умений. Пока Пушинка не вернулась, послать её снова нельзя.",
+   "en": "Basic attacks and abilities send Aery to deal adaptive damage to enemy champions or shield allied champions. Damage: 15–70 (scales with level) + 10% bonus AD + 5% AP. Shield: 20–100 (scales with level) + 10% bonus AD + 5% AP. Aery can't be sent again until she returns."
+  },
+  "使用普攻或技能多次命中敌方英雄可获得移速和技能急速加成。": {
+   "ru": "Несколько попаданий автоатаками или умениями по вражескому чемпиону дают скорость передвижения и ускорение умений.",
+   "en": "Hitting an enemy champion several times with basic attacks or abilities grants movement speed and Ability Haste."
+  },
+  "4秒内，使用普攻或技能命中3次敌方英雄，会提供移速加成和基础技能的技能急速，并使其剩余冷却时间缩减20%。 加成持续时间：3秒 移动速度加成：近战：40% - 60% （随等级成长） |远程：20% - 35%（随等级成长） 基础技能技能急速：10 冷却时间：21~7秒（随等级成长）": {
+   "ru": "3 попадания автоатаками или умениями по вражескому чемпиону за 4 с дают скорость передвижения и ускорение базовых умений, а их оставшаяся перезарядка сокращается на 20%. Длительность: 3 с. Скорость: ближний бой 40–60% / дальний 20–35% (растёт с уровнем). Ускорение базовых умений: 10. Перезарядка: 21–7 с (растёт с уровнем).",
+   "en": "Hitting an enemy champion 3 times with basic attacks or abilities within 4s grants movement speed and basic Ability Haste, and reduces their remaining cooldowns by 20%. Duration: 3s. Movement speed: melee 40–60% / ranged 20–35% (scales with level). Basic Ability Haste: 10. Cooldown: 21–7s (scales with level)."
+  },
+  "移动、普通攻击和释放技能都会积攒能量层数。满层后的下一次普攻会治疗自身并提供移动速度加成。": {
+   "ru": "Движение, автоатаки и умения копят энергию. Следующая автоатака на полной энергии лечит вас и даёт скорость передвижения.",
+   "en": "Moving, basic attacking and casting abilities builds energy. Your next basic attack at full energy heals you and grants movement speed."
+  },
+  "移动、普通攻击和施放技能都会积攒能量。能量达到100层时，下一次普攻享受额外攻击速度加成，且该次普攻将回复生命值和提高自身移动速度，如果目标为英雄，则会额外回复法力或能量。 攻速加成：40% 治疗：15~110（随等级成长）+15%额外攻击力+10%法术强度 移速加成：20%，持续1秒 目标为英雄时，回复8%已损失法力值或8%已损失能量。 治疗量：攻击小兵或野怪时，近战英雄回复原治疗量35%的生命值，远程英雄回复原治疗量15%的生命值。": {
+   "ru": "Движение, автоатаки и умения копят энергию. На 100 зарядах следующая автоатака получает бонус к скорости атаки, лечит вас и ускоряет; если цель — чемпион, восстанавливает ещё ману или энергию. Скорость атаки: +40%. Лечение: 15–110 (растёт с уровнем) + 15% бонусной силы атаки + 10% силы умений. Скорость передвижения: +20% на 1 с. По чемпиону: восстанавливает 8% недостающей маны или энергии. По миньонам и монстрам лечение: 35% у ближнего боя, 15% у дальнего.",
+   "en": "Moving, basic attacking and casting abilities builds energy. At 100 stacks, your next basic attack gains bonus attack speed, heals you and grants movement speed; against champions it also restores mana or energy. Attack speed: +40%. Heal: 15–110 (scales with level) + 15% bonus AD + 10% AP. Movement speed: +20% for 1s. Against champions: restore 8% missing mana or energy. Against minions and monsters, healing is 35% for melee and 15% for ranged."
+  },
+  "攻击敌方英雄获得治疗。": {
+   "ru": "Атаки по вражеским чемпионам лечат.",
+   "en": "Attacking enemy champions heals."
+  },
+  "普攻或技能命中敌方英雄时可为你和你附近生命值最低的友方英雄恢复生命值。  队友治疗：1.5%符文佩戴者的最大+5%符文佩戴者的法术强度 自身治疗：1%符文佩戴者的最大+5%符文佩戴者的法术强度 冷却时间：20秒 近战英雄使用时获得130%的效果。（符文佩戴者满血/附近友方满血/附近无友方不可触发）": {
+   "ru": "Попадание автоатакой или умением по вражескому чемпиону лечит вас и союзника с наименьшим здоровьем рядом. Лечение союзника: 1,5% макс. здоровья владельца руны + 5% его силы умений. Лечение себя: 1% макс. здоровья + 5% силы умений. Перезарядка: 20 с. У чемпионов ближнего боя эффект 130%. (Не срабатывает, если у владельца или у союзников рядом полное здоровье или рядом нет союзников.)",
+   "en": "Hitting an enemy champion with a basic attack or ability heals you and the lowest-health nearby ally. Ally heal: 1.5% of the rune holder's max health + 5% of their AP. Self heal: 1% max health + 5% AP. Cooldown: 20s. Melee champions get 130% effect. (Doesn't trigger if the holder or nearby allies are at full health or no allies are nearby.)"
+  },
+  "连续攻击叠层以提升攻击速度，满层获得额外攻速和普攻造成额外伤害效果。": {
+   "ru": "Атакуйте подряд, чтобы копить скорость атаки; на максимуме — ещё больше скорости атаки и дополнительный урон с автоатак.",
+   "en": "Attack repeatedly to stack attack speed; at max stacks, gain extra attack speed and bonus damage on basic attacks."
+  },
+  "普攻命中敌方英雄时获得可叠加的攻击速度加成，最多叠加6层。达到最大层数时，获得普攻命中造成额外伤害效果。 每层：提升6%攻击速度（远程4.8%），持续6秒。 满层加成：普攻命中敌人（除防御塔外）时发射一枚子弹造成自适应伤害（近战9~30/远程6~20），每1%额外攻击速度增加（近战0.5%/远程0.33%）伤害。": {
+   "ru": "Автоатаки по вражеским чемпионам дают скорость атаки, до 6 зарядов. За заряд: +6% (дальний бой 4,8%) на 6 с. На максимуме автоатаки по врагам (кроме башен) выпускают снаряд с адаптивным уроном (ближний бой 9–30 / дальний 6–20); урон растёт на 0,5% (ближний) / 0,33% (дальний) за каждый 1% бонусной скорости атаки.",
+   "en": "Basic attacks on enemy champions grant stacking attack speed, up to 6 stacks. Per stack: +6% (4.8% ranged) for 6s. At max stacks, basic attacks on enemies (except turrets) fire a bolt dealing adaptive damage (melee 9–30 / ranged 6–20), increased by 0.5% (melee) / 0.33% (ranged) per 1% bonus attack speed."
+  },
+  "先手造成伤害能获得金币与额外伤害。": {
+   "ru": "Первым нанесите урон — получите золото и дополнительный урон.",
+   "en": "Strike first to gain gold and bonus damage."
+  },
+  "若你率先发起与敌方英雄的战斗，或在战斗开始后0.25秒内对其造成伤害，将获得10金币和持续3秒的先攻效果，使你对敌方英雄造成额外7%真实伤害。效果结束后，基于持续时间内造成的额外伤害获得额外金币。 若未能在战斗开始后0.25秒内对敌方英雄造成伤害，则先攻进入10秒冷却。 额外金币数量： 近战为额外伤害的60% 远程为额外伤害的45%   冷却时间：20~13秒（随等级成长）": {
+   "ru": "Если вы начали бой с вражеским чемпионом или нанесли ему урон в первые 0,25 с боя, вы получаете 10 золота и эффект Опережения на 3 с: +7% урона по вражеским чемпионам чистым уроном. После окончания эффекта — дополнительное золото от нанесённого доп. урона: 60% у ближнего боя, 45% у дальнего. Если не успели нанести урон за 0,25 с, перезарядка 10 с. Перезарядка: 20–13 с (растёт с уровнем).",
+   "en": "If you start combat with an enemy champion or damage them within 0.25s of combat starting, gain 10 gold and First Strike for 3s: deal 7% bonus true damage to enemy champions. When it ends, gain bonus gold based on the extra damage dealt: 60% for melee, 45% for ranged. If you fail to deal damage within 0.25s, First Strike goes on a 10s cooldown. Cooldown: 20–13s (scales with level)."
+  },
+  "对敌方进行三次连续的普攻后，获得伤害增幅。": {
+   "ru": "Три автоатаки подряд по врагу усиливают ваш урон.",
+   "en": "Three consecutive basic attacks on an enemy increase your damage."
+  },
+  "使用3次连续的普攻命中同一位敌方英雄时，可造成额外自适应伤害，并使你的伤害增幅8%，持续到你离开与英雄的战斗状态为止。 自适应伤害值：40~165（随等级成长） 冷却时间：4秒": {
+   "ru": "3 автоатаки подряд по одному вражескому чемпиону наносят дополнительный адаптивный урон и увеличивают ваш урон на 8% до конца боя с чемпионами. Адаптивный урон: 40–165 (растёт с уровнем). Перезарядка: 4 с.",
+   "en": "Hitting the same enemy champion with 3 consecutive basic attacks deals bonus adaptive damage and increases your damage by 8% until you leave combat with champions. Adaptive damage: 40–165 (scales with level). Cooldown: 4s."
+  },
+  "用技能对敌方英雄造成伤害时，在其位置处召唤彗星，每颗彗星命中敌方英雄会使下一颗彗星伤害更高。": {
+   "ru": "Урон умением по вражескому чемпиону вызывает в его точку комету; каждое попадание кометой по чемпиону усиливает следующую.",
+   "en": "Damaging an enemy champion with an ability calls a comet to their location; each comet that hits a champion makes the next one stronger."
+  },
+  "用一个技能对一名敌方英雄造成伤害时，会在其位置处召唤一颗彗星，对该位置处的敌方造成自适应伤害。每颗彗星命中敌方英雄都会增幅下一颗彗星的伤害。 伤害值：15-100+2×命中敌方英雄次数+10%额外攻击力+5%法术强度 冷却：16-8秒（随等级成长）": {
+   "ru": "Урон умением по вражескому чемпиону вызывает в его точку комету, которая наносит врагам там адаптивный урон. Каждое попадание кометой по чемпиону усиливает следующую. Урон: 15–100 + 2 × число попаданий по чемпионам + 10% бонусной силы атаки + 5% силы умений. Перезарядка: 16–8 с (растёт с уровнем).",
+   "en": "Damaging an enemy champion with an ability calls a comet to their location, dealing adaptive damage to enemies there. Each comet that hits a champion empowers the next. Damage: 15–100 + 2 × champion hits + 10% bonus AD + 5% AP. Cooldown: 16–8s (scales with level)."
+  },
+  "攻击低生命值英雄时会造成自适应伤害并从该英雄身上收割灵魂。": {
+   "ru": "Атаки по чемпионам с низким здоровьем наносят адаптивный урон и собирают их души.",
+   "en": "Attacking low-health champions deals adaptive damage and harvests their soul."
+  },
+  "伤害一名生命值低于50%的英雄时会造成自适应伤害并收割该英雄的灵魂，并将黑暗收割的伤害永久提升11。 黑暗收割伤害：35+11×灵魂数+10%额外攻击力+5%法术强度 冷却时间20秒，参与击杀时重置到1秒。": {
+   "ru": "Урон по чемпиону с менее чем 50% здоровья наносит адаптивный урон и собирает его душу — урон Тёмной жатвы навсегда растёт на 11. Урон: 35 + 11 × души + 10% бонусной силы атаки + 5% силы умений. Перезарядка 20 с, при участии в убийстве сбрасывается до 1 с.",
+   "en": "Damaging a champion below 50% health deals adaptive damage and harvests their soul, permanently increasing Dark Harvest damage by 11. Damage: 35 + 11 × souls + 10% bonus AD + 5% AP. Cooldown 20s, reset to 1s on takedown."
+  },
+  "定身一名敌方英雄时，发射射线，减少其移动速度。同时提高自身防御属性，且稍后对周围造成爆发性的魔法伤害。": {
+   "ru": "Обездвиживание вражеского чемпиона выпускает лучи, замедляющие врагов. Вы получаете защиту, а вскоре вокруг вас взрывается магический урон.",
+   "en": "Immobilizing an enemy champion fires rays that slow enemies. You gain defenses, and shortly after you deal burst magic damage around you."
+  },
+  "定身一名敌方英雄时，会以其中心散发三道射线，并形成3秒的冰冻区，冰冻区内的敌人移动速度降低，脱离冰冻区后减速效果仍会持续1.5秒。同时为自己凝聚一层冰霜护甲，提高自身防御属性，且稍后冰甲对自身周围造成爆发性的魔法伤害。 移动速度降低：（携带者额外生命值的1%+15）% 防御属性：35+75%额外双抗，持续2.5秒。 魔法伤害：15~100（随等级成长）+5%额外 冷却时间：20秒": {
+   "ru": "Обездвиживание вражеского чемпиона выпускает от него три луча и создаёт ледяную зону на 3 с: враги в ней замедлены, и замедление держится ещё 1,5 с после выхода. Вы получаете ледяную броню, а вскоре она взрывается, нанося магический урон вокруг. Замедление: (15 + 1% бонусного здоровья владельца)%. Защита: 35 + 75% бонусных брони и сопротивления магии на 2,5 с. Магический урон: 15–100 (растёт с уровнем) + 5% бонусного здоровья. Перезарядка: 20 с.",
+   "en": "Immobilizing an enemy champion fires three rays from them and creates a frost zone for 3s: enemies in it are slowed, and the slow lasts 1.5s after leaving. You gain frost armor that shortly after explodes, dealing magic damage around you. Slow: (15 + 1% of the holder's bonus health)%. Defenses: 35 + 75% bonus Armor and Magic Resist for 2.5s. Magic damage: 15–100 (scales with level) + 5% bonus health. Cooldown: 20s."
+  },
+  "为自身以及周围的队友提供短暂的护盾。": {
+   "ru": "Даёт вам и союзникам рядом короткий щит.",
+   "en": "Grants you and nearby allies a brief shield."
+  },
+  "守护距离你350码内的友军，以及被你选为技能目标的友军2.5秒。在守护期间，如果你或该友军承受的伤害超过一定数额，那么你们两个都会获得一层持续1.5秒的护盾。 冷却时间：55~25（随等级成长）秒 护盾值：40~165（随等级成长）+6%额外+15%法术强度 触发阈值：70~240（随等级成长）承受伤害": {
+   "ru": "Охраняет союзников в радиусе 350 ед. и союзников, на которых вы применили умение, 2,5 с. Если за это время вы или союзник получите урон выше порога, вы оба получаете щит на 1,5 с. Перезарядка: 55–25 с (растёт с уровнем). Щит: 40–165 (растёт с уровнем) + 6% бонусного здоровья + 15% силы умений. Порог: 70–240 полученного урона (растёт с уровнем).",
+   "en": "Guard allies within 350 units and allies you target with abilities for 2.5s. If you or the ally take damage above a threshold during that time, you both gain a shield for 1.5s. Cooldown: 55–25s (scales with level). Shield: 40–165 (scales with level) + 6% bonus health + 15% AP. Threshold: 70–240 damage taken (scales with level)."
+  },
+  "普攻对敌方英雄造成额外伤害。": {
+   "ru": "Автоатаки наносят вражеским чемпионам дополнительный урон.",
+   "en": "Basic attacks deal bonus damage to enemy champions."
+  },
+  "普通攻击命中时，对敌方英雄造成额外5+6%额外 攻击力+3% 法术强度的自适应伤害。": {
+   "ru": "Автоатаки наносят вражеским чемпионам дополнительно 5 (+6% бонусной силы атаки) (+3% силы умений) адаптивного урона.",
+   "en": "Basic attacks deal 5 (+6% bonus AD) (+3% AP) bonus adaptive damage to enemy champions."
+  },
+  "当敌方英雄剩余较高生命值时，你的攻击对其造成额外伤害。": {
+   "ru": "Ваши атаки наносят больше урона вражеским чемпионам с высоким здоровьем.",
+   "en": "Your attacks deal more damage to enemy champions with high health."
+  },
+  "当敌方英雄生命值高于60%时，你的攻击对其造成额外6.5%伤害。": {
+   "ru": "Атаки по вражеским чемпионам с более чем 60% здоровья наносят на 6,5% больше урона.",
+   "en": "Attacks deal 6.5% bonus damage to enemy champions above 60% health."
+  },
+  "技能命中英雄时造成额外伤害。": {
+   "ru": "Умения наносят чемпионам дополнительный урон.",
+   "en": "Abilities deal bonus damage to champions."
+  },
+  "使用技能攻击敌方英雄会对其造成灼烧，1秒后造成21-49额外魔法伤害（基于等级）。（8秒冷却时间）": {
+   "ru": "Попадание умением по вражескому чемпиону поджигает его: через 1 с — дополнительно 21–49 магического урона (зависит от уровня) (перезарядка 8 с).",
+   "en": "Hitting an enemy champion with an ability burns them, dealing 21–49 bonus magic damage after 1s (based on level) (8s cooldown)."
+  },
+  "时间越久，输出能力越高。": {
+   "ru": "Чем дольше идёт игра, тем сильнее ваш урон.",
+   "en": "Your damage grows the longer the game goes."
+  },
+  "进入游戏6分钟起，获得自适应2攻击力或4法术强度。 每3分钟，逐步累计至5、9、14，以此类推或10、18、28，以此类推。": {
+   "ru": "С 6-й минуты: +2 силы атаки или +4 силы умений (адаптивно). Каждые 3 минуты бонус растёт: 5, 9, 14 и т. д. силы атаки или 10, 18, 28 и т. д. силы умений.",
+   "en": "From minute 6: +2 AD or +4 AP (adaptive). Every 3 minutes it grows: 5, 9, 14 and so on AD, or 10, 18, 28 and so on AP."
+  },
+  "位移或结束隐身/潜行后的下一次伤害将附带真实伤害，并在一定等级获得额外效果。": {
+   "ru": "После рывка или выхода из невидимости следующий урон наносит дополнительный чистый урон; на некоторых уровнях эффект усиливается.",
+   "en": "After a dash or leaving stealth, your next damage deals bonus true damage; it gets stronger at certain levels."
+  },
+  "在离开潜行状态或使用一次突进、跃击、闪现或传送效果后的4秒内，你下一次对敌方英雄造成伤害时，会额外造成10-65真实伤害（15秒冷却时间）。并在以下等级时获得加成： 5级时，额外增加5的真实伤害， 9级时，额外增加5的真实伤害，并在触发伤害后获得持续1.5秒的10%加速效果。": {
+   "ru": "В течение 4 с после выхода из невидимости или после рывка, прыжка, скачка или телепорта следующий урон по вражескому чемпиону наносит дополнительно 10–65 чистого урона (перезарядка 15 с). На 5 уровне: ещё +5 чистого урона. На 9 уровне: ещё +5 чистого урона и +10% скорости передвижения на 1,5 с после срабатывания.",
+   "en": "Within 4s of leaving stealth or using a dash, leap, blink or teleport, your next damage to an enemy champion deals 10–65 bonus true damage (15s cooldown). At level 5: +5 more true damage. At level 9: +5 more true damage and 10% movement speed for 1.5s after it triggers."
+  },
+  "自身生命越低，对敌方英雄造成伤害越高。": {
+   "ru": "Чем меньше у вас здоровья, тем больше урона вы наносите вражеским чемпионам.",
+   "en": "The lower your health, the more damage you deal to enemy champions."
+  },
+  "当生命值低于60%时，对敌方英雄发起的攻击会造成额外5%~11%伤害。 生命值低于30%时提供最大额外伤害。": {
+   "ru": "При здоровье ниже 60% атаки по вражеским чемпионам наносят на 5–11% больше урона. Максимум — при здоровье ниже 30%.",
+   "en": "Below 60% health, attacks on enemy champions deal 5–11% bonus damage, maxing out below 30% health."
+  },
+  "提供攻速。": {
+   "ru": "Даёт скорость атаки.",
+   "en": "Grants attack speed."
+  },
+  "获得3%攻击速度，参与击败野怪、敌方英雄或小兵可获得额外加成。总共可获得18%攻击速度。": {
+   "ru": "+3% скорости атаки; участие в убийстве монстров, вражеских чемпионов и миньонов даёт ещё. Всего до +18% скорости атаки.",
+   "en": "+3% attack speed; takedowns on monsters, enemy champions and minions grant more. Up to 18% attack speed in total."
+  },
+  "提供全能吸血。": {
+   "ru": "Даёт универсальный вампиризм.",
+   "en": "Grants Omnivamp."
+  },
+  "获得1%全能吸血，参与击败野怪、敌方英雄或小兵可获得额外加成。总共可获得7%全能吸血。": {
+   "ru": "+1% универсального вампиризма; участие в убийстве монстров, вражеских чемпионов и миньонов даёт ещё. Всего до +7%.",
+   "en": "+1% Omnivamp; takedowns on monsters, enemy champions and minions grant more. Up to 7% in total."
+  },
+  "对低生命值敌方英雄的伤害提升。": {
+   "ru": "Больше урона по вражеским чемпионам с низким здоровьем.",
+   "en": "Deal more damage to low-health enemy champions."
+  },
+  "当敌方英雄生命值低于40%时，对其造成额外8%伤害。": {
+   "ru": "+8% урона по вражеским чемпионам с менее чем 40% здоровья.",
+   "en": "Deal 8% bonus damage to enemy champions below 40% health."
+  },
+  "与敌方英雄战斗时，对敌方英雄的基础技能伤害获得增幅。": {
+   "ru": "В бою с вражескими чемпионами урон базовых умений по ним растёт.",
+   "en": "In combat with enemy champions, your basic ability damage against them increases."
+  },
+  "与敌方英雄战斗时，每1秒获得一层基础技能伤害增幅1.4%效果，该效果仅针对敌方英雄且最多累计至3层。": {
+   "ru": "В бою с вражескими чемпионами каждую секунду урон базовых умений по ним растёт на 1,4%, до 3 зарядов.",
+   "en": "In combat with enemy champions, gain 1.4% basic ability damage against them every second, up to 3 stacks."
+  },
+  "提供技能急速。": {
+   "ru": "Даёт ускорение умений.",
+   "en": "Grants Ability Haste."
+  },
+  "开局获得0点技能急速。参与击败野怪、敌方英雄或小兵可获得额外加成。总共可获得15点技能急速。": {
+   "ru": "В начале игры 0 ускорения умений; участие в убийстве монстров, вражеских чемпионов и миньонов даёт ещё. Всего до 15 ускорения умений.",
+   "en": "Start with 0 Ability Haste; takedowns on monsters, enemy champions and minions grant more. Up to 15 Ability Haste in total."
+  },
+  "获得额外的最大生命值。当生命值低于50%时，根据最近受到的伤害类型获得护甲或魔抗。": {
+   "ru": "Дополнительное макс. здоровье. При здоровье ниже 50% даёт броню или сопротивление магии в зависимости от недавнего урона.",
+   "en": "Bonus max health. Below 50% health, gain Armor or Magic Resist based on recent damage taken."
+  },
+  "获得50生命值。当生命值低于50%时，基于过去60秒内受到较多伤害的伤害类型，获得16护甲或16魔抗。（受到物理伤害较多可获得护甲 | 受到魔法伤害较多可获得魔抗）": {
+   "ru": "+50 здоровья. При здоровье ниже 50% даёт +16 брони или +16 сопротивления магии — смотря какого урона вы получили больше за последние 60 с (больше физического — броня, больше магического — сопротивление магии).",
+   "en": "+50 health. Below 50% health, gain 16 Armor or 16 Magic Resist based on which damage type you took more of in the last 60s (more physical — Armor, more magic — Magic Resist)."
+  },
+  "减少即将受到的伤害。": {
+   "ru": "Снижает получаемый урон.",
+   "en": "Reduces incoming damage."
+  },
+  "承受来自敌方英雄的伤害时，当前和接下来的1.5秒内的3个敌方英雄技能或攻击对你造成的伤害将减少30-60（随等级成长）。（40秒冷却时间）": {
+   "ru": "При уроне от вражеского чемпиона урон от этого и следующих 3 умений или атак чемпионов в течение 1,5 с снижается на 30–60 (растёт с уровнем) (перезарядка 40 с).",
+   "en": "When taking damage from an enemy champion, the damage from it and the next 3 champion abilities or attacks within 1.5s is reduced by 30–60 (scales with level) (40s cooldown)."
+  },
+  "定期获得额外护甲和魔抗。": {
+   "ru": "Со временем даёт дополнительные броню и сопротивление магии.",
+   "en": "Periodically grants bonus Armor and Magic Resist."
+  },
+  "游戏开始3分钟后，获得5额外护甲和魔抗。之后，每2分钟获得2额外护甲和魔抗。": {
+   "ru": "Через 3 минуты после начала игры: +5 брони и сопротивления магии. Затем каждые 2 минуты ещё +2.",
+   "en": "After 3 minutes: +5 Armor and Magic Resist. Then +2 more every 2 minutes."
+  },
+  "获得韧性，被定身时获得护甲与魔抗。": {
+   "ru": "Даёт стойкость; при обездвиживании — броню и сопротивление магии.",
+   "en": "Grants Tenacity; gain Armor and Magic Resist when immobilized."
+  },
+  "获得10%韧性。受到控制时，获得10-15护甲与魔法抗性（随等级成长），持续1.5秒。连续受到控制时刷新持续时间。": {
+   "ru": "+10% стойкости. Под контролем вы получаете 10–15 брони и сопротивления магии (растёт с уровнем) на 1,5 с; новый контроль обновляет длительность.",
+   "en": "+10% Tenacity. When crowd-controlled, gain 10–15 Armor and Magic Resist (scales with level) for 1.5s; refreshed by consecutive crowd control."
+  },
+  "受到伤害后回复生命值。": {
+   "ru": "После получения урона восстанавливает здоровье.",
+   "en": "Restores health after taking damage."
+  },
+  "每5秒恢复5生命值。 承受来自敌方英雄的伤害后，5秒间回复3+（你已损失生命值的1.5%） 。此回复效果对于近战英雄加倍。": {
+   "ru": "Каждые 5 с восстанавливает 5 здоровья. После урона от вражеского чемпиона за 5 с восстанавливает 3 + 1,5% недостающего здоровья. У чемпионов ближнего боя — вдвое больше.",
+   "en": "Restore 5 health every 5s. After taking damage from an enemy champion, restore 3 + 1.5% missing health over 5s. Doubled for melee champions."
+  },
+  "施放终极技能时获得护盾。": {
+   "ru": "Применение суперспособности даёт щит.",
+   "en": "Casting your ultimate grants a shield."
+  },
+  "施放终极技能后获得护盾，持续3秒。护盾值为75+等级*15。（45秒冷却时间）": {
+   "ru": "После применения суперспособности — щит на 3 с, прочность 75 + уровень × 15 (перезарядка 45 с).",
+   "en": "After casting your ultimate, gain a shield for 3s equal to 75 + level × 15 (45s cooldown)."
+  },
+  "生命值较低时获得护盾。": {
+   "ru": "При низком здоровье даёт щит.",
+   "en": "Grants a shield at low health."
+  },
+  "当来自敌方英雄的伤害会使得生命值低于35%时，将提供一个持续4秒可吸收60-180（随等级成长）伤害的护盾。（60秒冷却时间）": {
+   "ru": "Если урон от вражеского чемпиона опустит ваше здоровье ниже 35%, вы получаете щит на 4 с, поглощающий 60–180 урона (растёт с уровнем) (перезарядка 60 с).",
+   "en": "If damage from an enemy champion would drop you below 35% health, gain a shield for 4s absorbing 60–180 damage (scales with level) (60s cooldown)."
+  },
+  "强化治疗和护盾效果。": {
+   "ru": "Усиливает лечение и щиты.",
+   "en": "Strengthens your heals and shields."
+  },
+  "提供治疗和护盾时获得5%提升效果。若目标生命值低于40%，可额外获得10%提升效果。": {
+   "ru": "Ваши лечение и щиты сильнее на 5%; по цели с менее чем 40% здоровья — ещё на 10%.",
+   "en": "Your heals and shields are 5% stronger, plus 10% more on targets below 40% health."
+  },
+  "定身敌方英雄后自己获得护盾。": {
+   "ru": "Обездвиживание вражеского чемпиона даёт вам щит.",
+   "en": "Immobilizing an enemy champion grants you a shield."
+  },
+  "定身敌方英雄时，获得一个可吸收25-45（随等级成长）+1%最大生命值伤害的护盾，持续3秒。（18秒冷却时间）": {
+   "ru": "Обездвиживание вражеского чемпиона даёт щит на 25–45 (растёт с уровнем) + 1% макс. здоровья на 3 с (перезарядка 18 с).",
+   "en": "Immobilizing an enemy champion grants a shield of 25–45 (scales with level) + 1% max health for 3s (18s cooldown)."
+  },
+  "获得可成长的额外最大生命值。": {
+   "ru": "Даёт растущее дополнительное макс. здоровье.",
+   "en": "Grants growing bonus max health."
+  },
+  "附近每有3个敌方小兵或3个野怪被消灭，获得永久的3点最大生命值，可无限增长。累计30层后额外获得3%最大生命值。": {
+   "ru": "За каждых 3 вражеских миньонов или 3 монстров, погибших рядом, навсегда +3 к макс. здоровью без предела. На 30 зарядах — ещё +3% макс. здоровья.",
+   "en": "For every 3 enemy minions or 3 monsters that die nearby, permanently gain 3 max health, without limit. At 30 stacks, gain an additional 3% max health."
+  },
+  "自身获得额外护甲和魔抗加成，满层提供减速抗性。": {
+   "ru": "Дополнительные броня и сопротивление магии; на максимуме — сопротивление замедлению.",
+   "en": "Bonus Armor and Magic Resist; at max, gain slow resistance."
+  },
+  "获得3%护甲和魔抗。附近每有1个敌方英雄，护甲和魔抗额外提升2%。当达到上限3名时，获得20%减速抗性。": {
+   "ru": "+3% брони и сопротивления магии, ещё +2% за каждого вражеского чемпиона рядом. При 3 чемпионах рядом — +20% сопротивления замедлению.",
+   "en": "+3% Armor and Magic Resist, plus 2% more for each nearby enemy champion. With 3 nearby, gain 20% slow resistance."
+  },
+  "技能命中敌方英雄，增加最大法力值。": {
+   "ru": "Попадание умением по вражескому чемпиону увеличивает макс. ману.",
+   "en": "Hitting an enemy champion with an ability increases max mana."
+  },
+  "使用技能或强化普通攻击命中一名敌方英雄时，可以增加30最大法力值（本局内有效），最多增加300法力值。": {
+   "ru": "Попадание умением или усиленной автоатакой по вражескому чемпиону даёт +30 к макс. мане до конца игры, максимум +300.",
+   "en": "Hitting an enemy champion with an ability or empowered basic attack grants 30 max mana for the rest of the game, up to 300."
+  },
+  "参与击败敌方英雄时，回复自身状态并获得短时间的移速加成。": {
+   "ru": "Участие в убийстве вражеского чемпиона восстанавливает ресурсы и ненадолго ускоряет.",
+   "en": "Takedowns on enemy champions restore your resources and briefly grant movement speed."
+  },
+  "参与击败敌方英雄后，回复10%已损失的生命值，10%最大法力值和能量值，同时获得35移动速度，持续2秒。": {
+   "ru": "После участия в убийстве вражеского чемпиона восстанавливает 10% недостающего здоровья и 10% макс. маны или энергии и даёт +35 скорости передвижения на 2 с.",
+   "en": "After a takedown on an enemy champion, restore 10% missing health and 10% max mana or energy, and gain 35 movement speed for 2s."
+  },
+  "你对防御塔的第三次普通攻击造成额外伤害。": {
+   "ru": "Каждая третья автоатака по башне наносит дополнительный урон.",
+   "en": "Every third basic attack on a turret deals bonus damage."
+  },
+  "你对防御塔的第三次普攻造成额外的（近战85+28%最大/远程50+20%最大）物理伤害。（30秒冷却时间）": {
+   "ru": "Третья автоатака по башне наносит дополнительный физический урон: ближний бой 85 + 28% макс. здоровья / дальний 50 + 20% макс. здоровья (перезарядка 30 с).",
+   "en": "Your third basic attack on a turret deals bonus physical damage: melee 85 + 28% max health / ranged 50 + 20% max health (30s cooldown)."
+  },
+  "击毁任意植物获得金币，并强化其功能效果。": {
+   "ru": "Разрушение любого растения даёт золото и усиливает его эффект.",
+   "en": "Destroying any plant grants gold and strengthens its effect."
+  },
+  "每当你击碎任意植物时，立即获得10金币并强化其功能效果。 蜜糖果实：食用时获得20%的额外治疗量。 占卜花朵：击碎后触发的视野残留时长增加20%。 喷射球果：受到喷射影响后，获得持续2.5秒的40%加速效果。": {
+   "ru": "Разрушив любое растение, вы сразу получаете 10 золота, а его эффект усиливается. Медовый фрукт: лечит на 20% больше. Цветок видения: обзор после разрушения держится на 20% дольше. Взрывной цветок: после отбрасывания +40% скорости передвижения на 2,5 с.",
+   "en": "When you destroy any plant, gain 10 gold instantly and empower its effect. Honeyfruit: heals 20% more. Scryer's Bloom: vision after destroying lasts 20% longer. Blast Cone: after being launched, gain 40% movement speed for 2.5s."
+  },
+  "施放召唤师技能后获得短暂移速加成，跑得更快。": {
+   "ru": "После заклинания призывателя вы ненадолго бегаете быстрее.",
+   "en": "After using a Summoner Spell, you briefly move faster."
+  },
+  "施放召唤师技能（闪现、引燃等）后，获得10-40%移速加成，持续3秒。加速效果强度取决于技能的冷却时间。": {
+   "ru": "После применения заклинания призывателя (Скачок, Воспламенение и др.) +10–40% скорости передвижения на 3 с. Сила ускорения зависит от перезарядки заклинания.",
+   "en": "After using a Summoner Spell (Flash, Ignite, etc.), gain 10–40% movement speed for 3s. The bonus depends on the spell's cooldown."
+  },
+  "等级越高，提供越多技能急速，还能返还技能冷却时间。": {
+   "ru": "Чем выше уровень, тем больше ускорения умений; позже — возврат перезарядки умений.",
+   "en": "Grants more Ability Haste as you level up, and later refunds ability cooldowns."
+  },
+  "在达到以下等级时获得加成： 1级时，获得5技能急速； 5级时，额外获得5技能急速； 9级时，主动释放的基础技能命中目标后，减少该技能8%冷却时间。（8秒冷却时间）": {
+   "ru": "Бонусы на уровнях: 1 — +5 ускорения умений; 5 — ещё +5; 9 — попадание активным базовым умением сокращает его перезарядку на 8% (перезарядка 8 с).",
+   "en": "Bonuses at levels: 1 — +5 Ability Haste; 5 — +5 more; 9 — hitting with an active basic ability reduces its cooldown by 8% (8s cooldown)."
+  },
+  "闪现后还可以多次位移。": {
+   "ru": "После Скачка можно перемещаться ещё несколько раз.",
+   "en": "Lets you reposition again after Flash."
+  },
+  "闪现尚未冷却完毕时，此技能将被替换为海克斯闪现。根据2秒内蓄力时长进行位移。（18秒冷却时间） 在与英雄的战斗状态下会进入6秒冷却。": {
+   "ru": "Пока Скачок на перезарядке, он заменяется Хекстековым скачком: перемещение на расстояние, зависящее от времени зарядки до 2 с (перезарядка 18 с). В бою с чемпионами уходит на перезарядку 6 с.",
+   "en": "While Flash is on cooldown, it is replaced by Hextech Flashtraption: blink a distance based on charge time, up to 2s (18s cooldown). Goes on a 6s cooldown while in combat with champions."
+  },
+  "你的终极技能的伤害、治疗和护盾获得提升。参与击败一名敌方英雄，会使终极技能的当前冷却时间缩短。": {
+   "ru": "Урон, лечение и щиты вашей суперспособности сильнее. Участие в убийстве вражеского чемпиона сокращает её текущую перезарядку.",
+   "en": "Your ultimate's damage, healing and shields are stronger. Takedowns on enemy champions reduce its current cooldown."
+  },
+  "你的终极技能的伤害、治疗和护盾提升10%（群体伤害的提升幅度会降低至5%）。 参与击败一名敌方英雄，会使你的终极技能的当前剩余冷却时间缩短7%。": {
+   "ru": "Урон, лечение и щиты суперспособности +10% (урон по области +5%). Участие в убийстве вражеского чемпиона сокращает оставшуюся перезарядку суперспособности на 7%.",
+   "en": "Your ultimate's damage, healing and shields are increased by 10% (5% for area damage). Takedowns on enemy champions reduce its remaining cooldown by 7%."
+  },
+  "获得移速加成，且身上所有移速加成的效能提升。": {
+   "ru": "Даёт скорость передвижения и усиливает все бонусы к ней.",
+   "en": "Grants movement speed and makes all movement speed bonuses stronger."
+  },
+  "你获得的所有移动速度加成提升7%，同时获得2%移动速度加成。": {
+   "ru": "Все бонусы к скорости передвижения сильнее на 7%, плюс +2% скорости передвижения.",
+   "en": "All movement speed bonuses are 7% stronger, and gain 2% movement speed."
+  },
+  "自身高于一定生命值时，获得自适应加成。": {
+   "ru": "При высоком здоровье даёт адаптивный бонус.",
+   "en": "Grants an adaptive bonus while at high health."
+  },
+  "自身高于65%生命值时，获得一个自适应加成，2~20（随等级成长）攻击力或4~40（随等级成长）法术强度。": {
+   "ru": "При здоровье выше 65%: +2–20 силы атаки или +4–40 силы умений (адаптивно, растёт с уровнем).",
+   "en": "Above 65% health: +2–20 AD or +4–40 AP (adaptive, scales with level)."
+  },
+  "强化下一次普攻造成额外伤害。": {
+   "ru": "Следующая автоатака усилена и наносит дополнительный урон.",
+   "en": "Your next basic attack is empowered to deal bonus damage."
+  },
+  "每8秒下一次普攻将获得强化，对敌方英雄造成额外20~60（随等级成长）自适应伤害。": {
+   "ru": "Каждые 8 с следующая автоатака усилена и наносит вражескому чемпиону дополнительно 20–60 (растёт с уровнем) адаптивного урона.",
+   "en": "Every 8s, your next basic attack is empowered to deal 20–60 (scales with level) bonus adaptive damage to an enemy champion."
+  },
+  "使敌方英雄移动受损时附带真实伤害。": {
+   "ru": "Ограничение движения вражеского чемпиона наносит чистый урон.",
+   "en": "Impairing an enemy champion's movement deals true damage."
+  },
+  "对移动受损的敌人造成10-45额外真实伤害。（5秒冷却时间）": {
+   "ru": "Урон по врагам с ограниченным движением — дополнительно 10–45 чистого урона (перезарядка 5 с).",
+   "en": "Deal 10–45 bonus true damage to movement-impaired enemies (5s cooldown)."
+  },
+  "参与击败英雄或史诗野怪获得自适应之力。": {
+   "ru": "Участие в убийстве чемпионов и эпических монстров даёт адаптивную силу.",
+   "en": "Takedowns on champions and epic monsters grant Adaptive Force."
+  },
+  "参与击败敌方英雄或史诗野怪，可获得1.5攻击力或3法术强度，最多叠加8次。": {
+   "ru": "Участие в убийстве вражеского чемпиона или эпического монстра: +1,5 силы атаки или +3 силы умений, до 8 раз.",
+   "en": "Takedowns on enemy champions or epic monsters grant 1.5 AD or 3 AP, stacking up to 8 times."
+  },
+  "参与清除敌方眼位后生成僵尸守卫获取视野和自适应之力。": {
+   "ru": "Уничтоженный вражеский вард превращается в вард-зомби, который даёт обзор и адаптивную силу.",
+   "en": "Clearing an enemy ward spawns a Zombie Ward that grants vision and Adaptive Force."
+  },
+  "参与排除敌方眼位后，在原地生成一个僵尸守卫获取周围视野，持续120秒。同时获得3攻击力或6法术强度，至多叠加5次。（助攻击杀敌方眼位也可获得叠层并生成僵尸守卫）": {
+   "ru": "После участия в уничтожении вражеского варда на его месте появляется вард-зомби с обзором на 120 с. Вы получаете +3 силы атаки или +6 силы умений, до 5 раз (помощь в уничтожении варда тоже считается).",
+   "en": "After helping destroy an enemy ward, a Zombie Ward spawns in its place, granting vision for 120s. Gain 3 AD or 6 AP, stacking up to 5 times (assists on ward kills count too)."
+  },
+  "攻击植物会掉落种子，拾取种子后可栽种植物。": {
+   "ru": "Разрушенные растения роняют семена — подберите и посадите новое растение.",
+   "en": "Destroyed plants drop seeds you can pick up and plant."
+  },
+  "当你击碎植物后，立即获得一颗种子并代替你的饰品60秒。在目标位置播种后，种子会在短时间内成熟后自动碎裂。（队友击碎植物会掉落一颗种子，需符文佩戴者主动拾取） 开局2分钟后可以获取种子。 冷却时间：30秒（每种植物单独计算）": {
+   "ru": "Разрушив растение, вы сразу получаете семя, которое на 60 с заменяет ваш тринкет. Посаженное семя быстро созревает и само раскрывается. (Растения, разрушенные союзниками, роняют семя — его нужно подобрать.) Семена доступны с 2-й минуты. Перезарядка: 30 с (отдельно для каждого вида растений).",
+   "en": "When you destroy a plant, you instantly gain a seed that replaces your trinket for 60s. A planted seed quickly matures and bursts on its own. (Plants destroyed by allies drop a seed you must pick up.) Seeds are available after 2 minutes. Cooldown: 30s (separate per plant type)."
+  },
+  "技能命中英雄后，后续攻击造成额外自适应伤害。": {
+   "ru": "После попадания умением по чемпиону следующие атаки наносят дополнительный адаптивный урон.",
+   "en": "After hitting a champion with an ability, your follow-up attacks deal bonus adaptive damage."
+  },
+  "使用主动技能对敌方英雄造成伤害后，会标记目标，接下来的2次普攻或主动技能附带12-38（随等级成长）+3%额外 攻击力+1.5%法术强度额外自适应伤害。（冷却15秒）": {
+   "ru": "Урон активным умением по вражескому чемпиону помечает его: следующие 2 автоатаки или активных умения наносят дополнительно 12–38 (растёт с уровнем) (+3% бонусной силы атаки) (+1,5% силы умений) адаптивного урона (перезарядка 15 с).",
+   "en": "Damaging an enemy champion with an active ability marks them: your next 2 basic attacks or active abilities deal 12–38 (scales with level) (+3% bonus AD) (+1.5% AP) bonus adaptive damage (15s cooldown)."
+  },
+  "对低血量敌人造成额外自适应伤害。": {
+   "ru": "Дополнительный адаптивный урон по врагам с низким здоровьем.",
+   "en": "Deal bonus adaptive damage to low-health enemies."
+  },
+  "攻击低于50%血量的敌方英雄时，造成20-70（随等级成长）+6%额外 攻击力+3%法术强度额外自适应伤害。（冷却10秒）": {
+   "ru": "Атака по вражескому чемпиону с менее чем 50% здоровья наносит дополнительно 20–70 (растёт с уровнем) (+6% бонусной силы атаки) (+3% силы умений) адаптивного урона (перезарядка 10 с).",
+   "en": "Attacking an enemy champion below 50% health deals 20–70 (scales with level) (+6% bonus AD) (+3% AP) bonus adaptive damage (10s cooldown)."
+  },
+  "参与击败英雄或史诗野怪获得永久的脱战移速加成。": {
+   "ru": "Участие в убийстве чемпионов и эпических монстров навсегда увеличивает скорость передвижения вне боя.",
+   "en": "Takedowns on champions and epic monsters permanently increase your out-of-combat movement speed."
+  },
+  "获得10点脱战状态下的移速。参与击败敌方英雄或史诗野怪，额外获得2点脱战状态下的移速，至多叠加5次。": {
+   "ru": "+10 скорости передвижения вне боя. Участие в убийстве вражеского чемпиона или эпического монстра — ещё +2, до 5 раз.",
+   "en": "+10 out-of-combat movement speed. Takedowns on enemy champions or epic monsters grant 2 more, stacking up to 5 times."
+  },
+  "特定时间内击败英雄获得一定时间的适应之力。": {
+   "ru": "Убийства чемпионов на время дают адаптивную силу.",
+   "en": "Killing champions grants Adaptive Force for a while."
+  },
+  "当一名在过去3秒内被你造成过伤害的英雄阵亡时，可获得持续30秒的5+1×已击杀英雄数的适应之力。": {
+   "ru": "Когда погибает чемпион, которому вы нанесли урон за последние 3 с, вы получаете на 30 с адаптивную силу: 5 + 1 × число убитых вами чемпионов.",
+   "en": "When a champion you damaged in the last 3s dies, gain Adaptive Force equal to 5 + 1 × your champion kills for 30s."
+  }
+ }
+}
