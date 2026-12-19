@@ -384,7 +384,7 @@ function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
             )}
           >
             <SkillIcon src={det ? ABILITY_ICONS[`${det.key}_${sl}`] : undefined} letter={SLOT_KEY[sl]} />
-            <span className="hidden max-w-[10rem] truncate text-sm font-semibold sm:inline">{nameOf(sl) ?? SLOT_KEY[sl]}</span>
+            <span className="hidden max-w-[10rem] truncate text-sm font-semibold lg:inline">{nameOf(sl) ?? SLOT_KEY[sl]}</span>
           </button>
         ))}
       </div>

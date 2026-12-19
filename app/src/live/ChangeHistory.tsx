@@ -10,6 +10,16 @@ import { championDetails } from "@/data/championDetails";
 import { loadNotes, loadPatches, useLoad, type NoteRow, type PatchNoteRef } from "./patchLive";
 import { useSpellTexts } from "./spellTexts";
 import { useLang } from "@/i18n";
+import { ABILITY_ICONS } from "@/data/abilityIcons";
+import { resolveImg } from "@/lib/resolveImg";
+
+// Иконка умения; если картинки нет (у Tencent у пары чемпионов битые ссылки) — буква P/Q/W/E/R.
+function SkillImg({ src, letter }: { src?: string; letter: string }) {
+  const [bad, setBad] = useState(false);
+  const url = src ? resolveImg(src) : "";
+  if (!url || url === "data:," || bad) return <span className="truncate">{letter}</span>;
+  return <img src={url} alt={letter} width={26} height={26} onError={() => setBad(true)} className="size-[26px] shrink-0 rounded-md object-cover" />;
+}
 
 export type ChangeKind = "champion" | "item" | "rune";
 type Found = { patch: string; date: string; rows: NoteRow[] };
@@ -32,7 +42,7 @@ function lev(a: string, b: string): number {
   }
   return d[b.length];
 }
-const detailsByNorm = new Map(Object.entries(championDetails).map(([k, v]) => [norm(k), v]));
+const detailsByNorm = new Map(Object.entries(championDetails).map(([k, v]) => [norm(k), { key: k, v }]));
 
 // ── разница «было → стало»: по первой группе чисел («57/90/123» → «60/95/130» = «+3/+5/+7») ──
 const GROUP_RE = /-?\d+(?:[.,]\d+)?(?:\s*\/\s*-?\d+(?:[.,]\d+)?)*/;
@@ -191,7 +201,7 @@ const SLOT_KEY: Record<string, string> = { passive: "P", q: "Q", w: "W", e: "E",
 function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn: string; rows: NoteRow[]; ru: boolean }) {
   const texts = useSpellTexts(heroId);
   const det = detailsByNorm.get(norm(nameEn));
-  const abil = (det?.abilities ?? []) as { slot: string; nameEn?: string; nameRu?: string }[];
+  const abil = (det?.v.abilities ?? []) as { slot: string; nameEn?: string; nameRu?: string }[];
   const slotOfPart = (part?: string, partRu?: string): string => {
     if (!part) return "other";
     const p = norm(part);
@@ -234,7 +244,11 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
               tab === t ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
-            <span className="truncate">{t === "stats" ? (ru ? "Статы" : "Stats") : SLOT_KEY[t]}</span>
+            {t === "stats" || t === "other" ? (
+              <span className="truncate">{t === "stats" ? (ru ? "Статы" : "Stats") : SLOT_KEY[t]}</span>
+            ) : (
+              <SkillImg src={det ? ABILITY_ICONS[`${det.key}_${t}`] : undefined} letter={SLOT_KEY[t]} />
+            )}
             {t !== "stats" && t !== "other" && nameOf(t) && <span className="ml-1.5 hidden min-w-0 truncate text-xs font-semibold lg:inline">{nameOf(t)}</span>}
             {bySlot.has(t) && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-gold" aria-label="есть изменения" />}
           </button>
