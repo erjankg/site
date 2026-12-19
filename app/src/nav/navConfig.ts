@@ -1,4 +1,5 @@
 // Конфиг нижней мобильной навигации и листа «Ещё».
+import { Settings as SettingsIcon } from "lucide-react";
 import { type LucideIcon } from "lucide-react";
 // Иконки — минифицированные имена из сборки (точные lucide-имена по этому диапазону не определить):
 import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon, Coins as GoldIcon } from "lucide-react"; // min: yt, Wp, Vg, Yg, Jp, Jg, Up, Yp, Og, Ni, Ka, pl, Kg, cd, z2, Wg
@@ -54,6 +55,7 @@ const ALL_MORE_GROUPS: { title: string; items: NavItem[] }[] = [
 export const MORE_GROUPS = ALL_MORE_GROUPS.map((g) => ({ ...g, items: visible(g.items, (i) => i[0]) })).filter((g) => g.items.length);
 // min: q9 — служебные ссылки внизу листа
 const ALL_MORE_FOOTER: [string, string, LucideIcon][] = [
+  ["settings", "Настройки", SettingsIcon],
   ["drafts", "Черновики", DraftsIcon],
   ["sitemap", "Карта сайта", SitemapIcon],
 ];

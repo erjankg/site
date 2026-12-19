@@ -1,7 +1,7 @@
 // Экран рейтинга на реальных данных Tencent (ratings.json). Мобайл-фёрст, десктоп адаптируется.
 // См. DATA-BRIEF.md раздел 8.
-import { useMemo, useState } from "react";
-import { Search, ArrowUp, ArrowDown } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
@@ -13,6 +13,20 @@ import { useRatings, useIndex } from "./hooks";
 import { LANES, RANKS, LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
+import { ChampCard } from "./ChampCard";
+
+// ПК от 1200px (lg): справа карточка выбранного чемпиона, клик по строке выбирает его, а не уходит на страницу.
+function useWide() {
+  const q = "(min-width: 1200px)";
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
 
 type SortKey = "wr" | "pr" | "br";
 // Ключи словаря для рангов (значения TRank → rank.*)
@@ -30,9 +44,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   const index = useIndex();
   const [lane, setLane] = useState<TRole>("Baron");
   const [rank, setRank] = useState<TRank>("diamond_plus");
-  const [q, setQ] = useState("");
+  const q = ""; // поиск на этой странице убран по просьбе владельца
   const [sort, setSort] = useState<SortKey>("wr");
   const [asc, setAsc] = useState(false);
+  const wide = useWide();
+  const [sel, setSel] = useState<string | null>(null);
 
   const byId = useMemo(() => {
     const m: Record<string, IndexChampion> = {};
@@ -75,6 +91,10 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
     return { up, down };
   }, [ratings.data, lane, rank]);
 
+  // Выбранный в карточке: если его нет в видимом списке — первый в списке.
+  const selRow = visible.find((r) => r.heroId === sel) ?? visible[0];
+  const pick = (id: string) => (wide ? setSel(id) : go(`hero-${id}`));
+
   const onSort = (k: SortKey) => {
     if (k === sort) setAsc((v) => !v);
     else {
@@ -89,7 +109,6 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
   return (
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
-      <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>
 
       {/* Весь контент — блоки для редактора раскладки: линии, ранги+поиск, таблица, движения.
           Включи «Раскладку» — двигай/меняй размер/скрывай любой. По умолчанию — обычный вид. */}
@@ -133,15 +152,6 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 </button>
               ))}
             </div>
-            <label className="glass-ctl flex h-9 shrink-0 items-center gap-2 rounded-md px-2.5 sm:ml-auto sm:w-52">
-              <Search className="size-4 shrink-0 text-txt-3" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={t("common.search")}
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3"
-              />
-            </label>
           </div>
         );
         const listNode = (
@@ -169,7 +179,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 ) : (
                   <ol>
                     {visible.map((x) => (
-                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} go={go} lang={lang} />
+                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
                     ))}
                   </ol>
                 )}
@@ -183,7 +193,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           </div>
         );
         const moversNode = <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />;
-        return (
+        const title = <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>;
+        const layout = (
           <FreeLayout
             pageKey="winrate"
             blocks={[
@@ -192,17 +203,27 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
               { id: "list", title: "Таблица", node: listNode, w: 560, h: 560 },
               { id: "movers", title: "Движения за сутки", node: moversNode, w: 300, h: 420 },
             ]}
-            normal={
-              <div className="flex flex-col gap-3">
-                {lanesNode}
-                {ranksNode}
-                <div className="md:grid md:grid-cols-[minmax(0,520px)_240px] md:items-start md:justify-center md:gap-5 lg:grid-cols-[minmax(0,560px)_300px]">
-                  {listNode}
-                  {moversNode}
-                </div>
-              </div>
-            }
           />
+        );
+        // ПК (lg+): всё слева, карточка выбранного чемпиона справа — с самого верха страницы.
+        // Липнет к той же высоте, на которой стоит изначально, поэтому при прокрутке вообще не сдвигается.
+        return wide ? (
+          <div className="grid grid-cols-[minmax(0,600px)_minmax(320px,1fr)] items-start gap-5">
+            <div className="flex min-w-0 flex-col gap-3">
+              {title}
+              {layout}
+            </div>
+            <div className="sticky top-2">
+              {selRow && (
+                <ChampCard x={selRow} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} lang={lang} />
+              )}
+            </div>
+          </div>
+        ) : (
+          <>
+            {title}
+            {layout}
+          </>
         );
       })()}
     </section>
@@ -272,7 +293,7 @@ function Trend({ t }: { t: number }) {
   );
 }
 
-function Row({ x, place, c, cols, showTrend, go, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; go: (r: string) => void; lang: import("@/i18n").Lang }) {
+function Row({ x, place, c, cols, showTrend, pick, active, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang }) {
   const num = (n: number | null) => pct(n, lang);
   const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || c?.nameRU || x.heroId;
   const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
@@ -280,8 +301,9 @@ function Row({ x, place, c, cols, showTrend, go, lang }: { x: RatingRow; place: 
     <li>
       <button
         type="button"
-        onClick={() => go(`hero-${x.heroId}`)}
-        className={cn("grid w-full items-center gap-1 border-b border-line/40 px-2.5 py-1.5 text-left transition-colors hover:bg-txt/[0.06]", cols)}
+        onClick={() => pick(x.heroId)}
+        aria-pressed={active || undefined}
+        className={cn("grid w-full items-center gap-1 border-b border-line/40 px-2.5 py-1.5 text-left transition-colors hover:bg-txt/[0.06]", active && "bg-txt/[0.09]", cols)}
       >
         {/* место + тир под ним */}
         <span className="flex flex-col items-center gap-0.5 leading-none">

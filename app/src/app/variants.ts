@@ -13,6 +13,7 @@ export type Variants = {
   haptic: "on" | "off" | string;
   ripple: "hold" | string;
   ads: "none" | "top" | "feed" | "side" | "sticky" | string;
+  bgVideo: string; // "" — обычный сплеш (Треш); иначе id из BG_VIDEOS
 };
 
 // min: $m
@@ -27,6 +28,7 @@ export const VARIANT_DEFAULTS: Variants = {
   haptic: "on",
   ripple: "hold",
   ads: "none",
+  bgVideo: "",
 };
 
 // min: MS
@@ -70,4 +72,14 @@ export function useVariants(): Variants {
     };
   }, []);
   return variants;
+}
+
+// Изменить один вариант (сохраняется в localStorage и сразу применяется везде).
+export function setVariant<K extends keyof Variants>(key: K, value: Variants[K]) {
+  variants = { ...variants, [key]: value };
+  try {
+    localStorage.setItem(VARIANTS_KEY, JSON.stringify(variants));
+  } catch {}
+  applyVariantsToRoot();
+  variantListeners.forEach((l) => l());
 }

@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import { SPLASH_ART, SPLASH_FALLBACK } from "@/data/splashArt"; // min: Zl
 import { resolveImg } from "@/lib/resolveImg";
+import { cn } from "@/lib/utils";
 import { useVariants } from "./variants";
+import { BG_VIDEOS } from "@/data/bgVideos";
 
 // min: CS — высота окна, которая НЕ прыгает при скрытии адресной строки на телефоне:
 // при смене ширины берём текущую высоту, иначе только растём.
@@ -23,6 +25,8 @@ function useStableViewportHeight() {
 export function BackgroundArt({ champ }: { champ?: string | null }) {
   const v = useVariants();
   const height = useStableViewportHeight();
+  // Анимированный фон (выбирается в «Настройках»); на странице чемпиона — его собственный сплеш, без видео.
+  const video = v.bgVideo ? BG_VIDEOS.find((x) => x.id === v.bgVideo) : undefined;
   if (v.bg === "plain") return null;
   const champSrc = champ && v.champArt === "on" ? SPLASH_ART[champ] : undefined;
   const src = champSrc ?? SPLASH_ART[v.splash] ?? SPLASH_ART.Thresh;
@@ -31,7 +35,14 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
   const dim = Math.min(Number(v.dim) / 100 + (champSrc ? 0.14 : 0), 0.96);
   return (
     <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 w-full" style={{ height }}>
-      <img src={resolveImg(src)} alt="" className="size-full object-cover" onError={(e) => { const i = e.currentTarget; if (i.src !== new URL(SPLASH_FALLBACK, location.href).href) i.src = SPLASH_FALLBACK; }} />
+      <img
+        src={resolveImg(src)}
+        alt=""
+        className="size-full object-cover"
+        onError={(e) => { const i = e.currentTarget; if (i.src !== new URL(SPLASH_FALLBACK, location.href).href) i.src = SPLASH_FALLBACK; }}
+      />
+      {!champSrc && video?.poster && <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />}
+      {!champSrc && video && <BgVideoLayer key={video.id} src={video.src} />}
       <div
         className="absolute inset-0"
         style={{
@@ -39,5 +50,45 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
         }}
       />
     </div>
+  );
+}
+
+// Видео-фон: грузится только ПОСЛЕ загрузки страницы, без звука, на паузе в свёрнутой вкладке;
+// при «уменьшить движение» или экономии трафика не грузится вовсе — остаётся картинка.
+function BgVideoLayer({ src }: { src: string }) {
+  const [ready, setReady] = useState(false);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduce || saveData) return;
+    const go = () => setReady(true);
+    if (document.readyState === "complete") setTimeout(go, 300);
+    else window.addEventListener("load", go, { once: true });
+    return () => window.removeEventListener("load", go);
+  }, []);
+  useEffect(() => {
+    const onVis = () => {
+      const el = document.getElementById("bg-video") as HTMLVideoElement | null;
+      if (!el) return;
+      if (document.hidden) el.pause();
+      else void el.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+  if (!ready) return null;
+  return (
+    <video
+      id="bg-video"
+      src={src}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      onPlaying={() => setShown(true)}
+      className={cn("absolute inset-0 size-full object-cover transition-opacity duration-700", shown ? "opacity-100" : "opacity-0")}
+    />
   );
 }

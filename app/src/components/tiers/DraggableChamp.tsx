@@ -4,32 +4,38 @@ import type { PointerEvent } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { CHAMPION_BY_ID as championsById } from "@/data/champions"; // min: Se
+import { GameIcon } from "@/components/GameIcon";
+import { itemsById, runesById } from "@/data/catalog";
 
 export const DraggableChamp = memo(function DraggableChamp({
   id: a,
   start: n,
   ghost: t,
+  kind = "champs",
 }: {
   id: string;
   start: (id: string) => (e: PointerEvent) => void;
   ghost: boolean;
+  kind?: "champs" | "items" | "runes";
 }) {
+  const ent = kind === "items" ? itemsById[a] : kind === "runes" ? runesById[a] : null;
+  const label = ent ? ent.ru : championsById[a]?.ru;
   return (
     <button
       type="button"
       onPointerDown={n(a)}
       onContextMenu={(i) => i.preventDefault()}
-      title={championsById[a]?.ru}
+      title={label}
       className={cn(
         "flex w-11 cursor-grab touch-pan-y select-none flex-col items-center gap-0.5 [-webkit-touch-callout:none] active:cursor-grabbing sm:w-14",
         t && "opacity-30",
       )}
     >
       <span className="pointer-events-none block overflow-hidden rounded-md">
-        <ChampIcon id={a} size={40} />
+        {ent ? <GameIcon kind={kind as "items" | "runes"} name={ent.en} size={40} round={kind === "runes"} /> : <ChampIcon id={a} size={40} />}
       </span>
       <span className="pointer-events-none w-full truncate text-center text-[10px] text-txt-3">
-        {championsById[a]?.ru}
+        {label}
       </span>
     </button>
   );

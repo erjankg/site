@@ -18,16 +18,27 @@ import { loadMyTiers, MY_TIER_KEY, type MyTierBoard, type MyTierBoards } from "@
 import { useDragToTier } from "@/hooks/useDragToTier"; // min: cx
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { DraggableChamp } from "./DraggableChamp"; // min: Sm
+import { GameIcon } from "@/components/GameIcon";
+import { itemsById, runesById } from "@/data/catalog";
+import { entriesOf, filtersOf } from "@/data/tierFilters";
+import { FilterPills } from "./FilterPills";
 
-export function MyTierList() {
+// kind: champs — доски по ролям; items/runes — доски по фильтру (вид предметов / мейн-доп рун).
+// Ключ доски: роль для чемпов ("top"), "items:AD", "runes:main" и т.п. для остальных.
+export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "runes" }) {
   const [boards, setBoards] = useState<MyTierBoards>(loadMyTiers);
   const [role, setRole] = useState<string>(() => {
     try {
       const g = new URLSearchParams(location.hash.split("?")[1] ?? "").get("t");
-      if (g) return JSON.parse(decodeURIComponent(atob(g))).r ?? "top";
+      if (g) {
+        const r: string = JSON.parse(decodeURIComponent(atob(g))).r ?? "";
+        const pre = kind === "champs" ? "" : kind + ":";
+        if (kind === "champs" ? !r.includes(":") : r.startsWith(pre)) return r;
+      }
     } catch {}
-    return "top";
+    return kind === "champs" ? "top" : kind + ":all";
   });
+  const filter = kind === "champs" ? "" : role.slice(kind.length + 1);
   const board: MyTierBoard = boards[role] ?? {};
   const setBoard = (g: MyTierBoard | ((b: MyTierBoard) => MyTierBoard)) =>
     setBoards((k) => ({ ...k, [role]: typeof g == "function" ? g(k[role] ?? {}) : g }));
@@ -55,10 +66,17 @@ export function MyTierList() {
   const onTap = useMemo(() => () => {}, []);
   const { drag, over, start } = useDragToTier(place, onTap);
 
+  const all = useMemo(
+    () =>
+      kind === "champs"
+        ? champions.filter((k) => k.roles.includes(role)).map((k) => k.id)
+        : entriesOf(kind, filter).map((k) => k.id),
+    [kind, role, filter],
+  );
   const pool = useMemo(() => {
-    const g = normalizeSearch("");
-    return champions.filter((k) => k.roles.includes(role) && !board[k.id] && (!g || k.search.includes(g)));
-  }, [board, role]);
+    void normalizeSearch;
+    return all.filter((id) => !board[id]);
+  }, [all, board]);
 
   const share = async () => {
     const g = btoa(encodeURIComponent(JSON.stringify({ r: role, b: board }))),
@@ -72,15 +90,24 @@ export function MyTierList() {
 
   return (
     <>
-      <div className="surface rounded-lg p-1 shadow-raised">
-        <Segmented
-          fullWidth
-          label="Роль"
-          value={role}
-          onChange={(g) => setRole(g)}
-          options={ROLES.map((g) => ({ value: g.key, label: <RoleIcon role={g.key} />, ariaLabel: g.label }))}
+      {kind === "champs" ? (
+        <div className="surface rounded-lg p-1 shadow-raised">
+          <Segmented
+            fullWidth
+            label="Роль"
+            value={role}
+            onChange={(g) => setRole(g)}
+            options={ROLES.map((g) => ({ value: g.key, label: <RoleIcon role={g.key} />, ariaLabel: g.label }))}
+          />
+        </div>
+      ) : (
+        <FilterPills
+          label={kind === "items" ? "Вид предметов" : "Тип рун"}
+          options={filtersOf(kind)}
+          value={filter}
+          onChange={(f) => setRole(`${kind}:${f}`)}
         />
-      </div>
+      )}
       <div className="flex items-center gap-1.5">
         <Button variant="secondary" size="icon-sm" aria-label="Поделиться" title="Поделиться" onClick={share}>
           <Share2 />
@@ -89,7 +116,7 @@ export function MyTierList() {
           <Trash2 />
         </Button>
         <span className="tnum text-xs text-txt-3">
-          {Object.keys(board).length}/{champions.filter((g) => g.roles.includes(role)).length}
+          {Object.keys(board).length}/{all.length}
         </span>
       </div>
       <Card>
@@ -100,7 +127,7 @@ export function MyTierList() {
               <div key={g} data-drop={g}>
                 <TierRow tier={g} count={k.length} dropOn={over === g}>
                   {k.length ? (
-                    k.map((y) => <DraggableChamp key={y} id={y} start={start} ghost={drag?.id === y} />)
+                    k.map((y) => <DraggableChamp key={y} id={y} kind={kind} start={start} ghost={drag?.id === y} />)
                   ) : (
                     <span className="py-4 text-sm text-txt-3">перетащи сюда</span>
                   )}
@@ -119,7 +146,7 @@ export function MyTierList() {
           )}
         >
           {pool.map((g) => (
-            <DraggableChamp key={g.id} id={g.id} start={start} ghost={drag?.id === g.id} />
+            <DraggableChamp key={g} id={g} kind={kind} start={start} ghost={drag?.id === g} />
           ))}
         </div>
       </Card>
@@ -133,7 +160,16 @@ export function MyTierList() {
             style={{ left: drag.x, top: drag.y }}
           >
             <span className="block rounded-md ring-2 ring-txt">
-              <ChampIcon id={drag.id} size={56} />
+              {kind === "champs" ? (
+                <ChampIcon id={drag.id} size={56} />
+              ) : (
+                <GameIcon
+                  kind={kind}
+                  name={(kind === "items" ? itemsById[drag.id] : runesById[drag.id])?.en ?? ""}
+                  size={56}
+                  round={kind === "runes"}
+                />
+              )}
             </span>
           </div>,
           document.body,

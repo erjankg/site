@@ -36,6 +36,7 @@ import { useHashRoute } from "./useHashRoute";
 import { useRailMode } from "./useRailMode";
 import { useFavs } from "./favorites";
 import { useVariants } from "./variants";
+import { SettingsPage } from "./SettingsPage";
 import { ChampionsPage } from "./ChampionsPage";
 import { StatsPage } from "./StatsPage";
 import { WinRatePage } from "@/live/WinRatePage";
@@ -170,6 +171,8 @@ export function Shell() {
                   <ComparePage />
                 ) : active === "gold" ? (
                   <GoldPage go={go} />
+                ) : active === "settings" ? (
+                  <SettingsPage />
                 ) : active === "tournaments" ? (
                   <Placeholder
                     title="Турниры"

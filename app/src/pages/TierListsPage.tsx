@@ -12,16 +12,27 @@ type View = "meta" | "mine";
 type Sub = "champs" | "items" | "runes";
 
 export function TierListsPage({ go }: { go: (route: string) => void }) {
-  const [view, setView] = useState<View>("meta");
-  const [sub, setSub] = useState<Sub>("champs");
+  // Ссылка «поделиться» (#tiers?t=…) открывает «Свой» на нужном разделе.
+  const shared = (() => {
+    try {
+      const g = new URLSearchParams(location.hash.split("?")[1] ?? "").get("t");
+      if (!g) return null;
+      const r: string = JSON.parse(decodeURIComponent(atob(g))).r ?? "";
+      return (r.startsWith("items:") ? "items" : r.startsWith("runes:") ? "runes" : "champs") as Sub;
+    } catch {
+      return null;
+    }
+  })();
+  const [view, setView] = useState<View>(shared ? "mine" : "meta");
+  const [sub, setSub] = useState<Sub>(shared ?? "champs");
 
   const subtitle =
     view === "meta"
       ? sub === "champs"
         ? "Готовый мета-тир чемпов (ИИ + правки модеров), по ролям. Клик по чемпу — его страница."
         : sub === "items"
-          ? `Мета-тир предметов по тому, как часто предмет стоит в ${BUILDS_TOTAL} сборках. Фильтр по роли.`
-          : `Мета-тир рун (мейн + доп) по тому, как часто руна стоит в ${BUILDS_TOTAL} сборках.`
+          ? `Мета-тир предметов по тому, как часто предмет стоит в ${BUILDS_TOTAL} сборках. Фильтр по виду предметов.`
+          : `Мета-тир рун по тому, как часто руна стоит в ${BUILDS_TOTAL} сборках. Фильтр: мейн или доп.`
       : "Твой тир-лист: пусто, строишь сам перетаскиванием. Сохраняется в браузере, ссылкой можно поделиться.";
 
   return (
@@ -62,13 +73,7 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
       {view === "meta" && sub === "items" && <CatalogTierList kind="items" go={go} />}
       {view === "meta" && sub === "runes" && <CatalogTierList kind="runes" go={go} />}
 
-      {view === "mine" && sub === "champs" && <MyTierList />}
-      {view === "mine" && (sub === "items" || sub === "runes") && (
-        <div className="surface rounded-xl px-4 py-10 text-center text-sm text-txt-3">
-          Пустой редактор {sub === "items" ? "предметов" : "рун (мейн + доп)"} — соберём следующим шагом.
-          Пока свой тир можно строить по чемпам (вкладка «Чемпы»).
-        </div>
-      )}
+      {view === "mine" && <MyTierList key={sub} kind={sub} />}
     </>
   );
 }

@@ -1,6 +1,6 @@
 // Страница чемпиона на реальных данных Tencent. Собрана заново: только нужное, по образцу приложения.
 // Вкладки: Матчапы · Дуэты · Предметы · Ботинки · Руны · Заклинания + рекомендуемая сборка. См. DATA-BRIEF.md.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/BackLink";
 import { ChampAvatar } from "@/components/ChampAvatar";
@@ -22,6 +22,7 @@ const RANK_TKEY: Record<TRank, string> = {
   all: "all",
 };
 const dataDate = (iso: string | undefined) => fmtDateISO(iso, getLang());
+import { HeroStatsTab } from "./HeroStatsTab";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 
 const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
@@ -59,6 +60,8 @@ export function HeroPage({
   const [laneSel, setLaneSel] = useState<TRole | null>(null);
   const [rank, setRank] = useState<TRank>("diamond_plus");
   const [tab, setTab] = useState<Tab>("core");
+  // Три главные вкладки страницы чемпиона: Обзор (умения + популярная сборка) · Винрейты · Статы.
+  const [main, setMain] = useState<"overview" | "wr" | "stats">("overview");
   const lane = laneSel ?? defLane;
   const roleObj = roles.find((r) => r.role === lane);
   const rankKeys = roleObj ? (Object.keys(roleObj.ranks) as TRank[]) : [];
@@ -117,7 +120,33 @@ export function HeroPage({
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">{t("hero.notInRating")}</p>
       )}
 
-      {/* Линия + ранг — один ряд с прокруткой (без переноса на 2-ю строку) */}
+      {/* Главные вкладки */}
+      <div role="tablist" aria-label="Разделы чемпиона" className="surface grid grid-cols-3 gap-1 rounded-lg p-1 shadow-raised">
+        {(
+          [
+            ["overview", "Обзор"],
+            ["wr", "Винрейты"],
+            ["stats", "Статы"],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={main === k}
+            onClick={() => setMain(k)}
+            className={cn(
+              "press flex h-10 min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold coarse:h-11",
+              main === k ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {/* Линия + ранг — один ряд с прокруткой (без переноса на 2-ю строку); для «Статов» не нужен */}
+      {main !== "stats" && (
       <div className="scroll-thin -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
         {roles.map((r) => (
           <button
@@ -151,13 +180,18 @@ export function HeroPage({
         ))}
       </div>
 
+      )}
+
+      {main === "overview" && map.data && <Overview rk={rk} map={map.data} go={go} date={dataDate(src.core)} />}
+      {main === "stats" && <HeroStatsTab id={d.nameEN} role={lane ? LANE_ROLE[lane] : undefined} />}
+
       {/* Блок «Рекомендуемая сборка» временно скрыт (мешает) — вернём позже, флаг ниже. */}
       {SHOW_RECOMMENDED && rk?.recommended && map.data && (
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
       {/* Свободная раскладка: глобальная кнопка «Раскладка» внизу справа. По умолчанию — аккуратная сетка. */}
-      {map.data &&
+      {main === "wr" && map.data &&
         (() => {
           const heroBlocks = [
             { id: "matchups", title: t("tab.matchups"), node: <TabBody tab="matchups" rk={rk} hero={d} map={map.data!} go={go} src={src} /> },
@@ -166,43 +200,154 @@ export function HeroPage({
               id: "items",
               title: t("tab.items"),
               node: (
-                <div className="flex min-w-0 flex-col gap-3">
-                  <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1">
+                <div className="surface flex min-w-0 flex-col gap-2 rounded-xl p-2">
+                  {/* Подвкладки — внутри той же карточки, что и таблица: верх ровно с соседними таблицами. */}
+                  <div className="scroll-thin flex gap-1 overflow-x-auto">
                     {TABS.map((tb) => (
                       <button
                         key={tb.key}
                         type="button"
                         onClick={() => setTab(tb.key)}
+                        aria-pressed={tab === tb.key}
                         className={cn(
-                          "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
-                          tab === tb.key ? "bg-txt/12 text-txt ring-1 ring-txt" : "glass-ctl text-txt-2",
+                          "press h-8 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                          tab === tb.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                         )}
                       >
                         {t("tab." + tb.key)}
                       </button>
                     ))}
                   </div>
-                  <TabBody tab={tab} rk={rk} hero={d} map={map.data!} go={go} src={src} />
+                  <TabBody tab={tab} rk={rk} hero={d} map={map.data!} go={go} src={src} bare />
                 </div>
               ),
             },
           ];
           return (
             <FreeLayout
-              pageKey="hero"
-              blocks={heroBlocks}
-              normal={
-                <div className="grid gap-3 md:grid-cols-2 md:items-start lg:grid-cols-3">
-                  {heroBlocks.map((b) => (
-                    <div key={b.id} className="min-w-0">
-                      {b.node}
-                    </div>
-                  ))}
-                </div>
-              }
+              pageKey="hero2"
+              blocks={[{ id: "tables", title: "Матчапы · Дуэты · Предметы", node: <AdaptiveTables blocks={heroBlocks} /> }]}
             />
           );
         })()}
+    </div>
+  );
+}
+
+// Три таблицы (матчапы, дуэты, предметы): если места хватает — три колонки рядом,
+// иначе вкладки сверху и одна таблица под ними. Решаем по ширине самого блока, а не экрана.
+function AdaptiveTables({ blocks }: { blocks: { id: string; title: string; node: React.ReactNode }[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  const [cur, setCur] = useState(blocks[0]?.id);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setWide(el.clientWidth >= 960));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="min-w-0">
+      {wide ? (
+        <div className="grid grid-cols-3 items-start gap-3">
+          {blocks.map((b) => (
+            <div key={b.id} className="min-w-0">
+              {b.node}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <div role="tablist" className="surface grid gap-1 rounded-lg p-1 shadow-raised" style={{ gridTemplateColumns: `repeat(${blocks.length}, minmax(0, 1fr))` }}>
+            {blocks.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                role="tab"
+                aria-selected={cur === b.id}
+                onClick={() => setCur(b.id)}
+                className={cn(
+                  "press flex h-9 min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold coarse:h-11",
+                  cur === b.id ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+                )}
+              >
+                <span className="truncate">{b.title}</span>
+              </button>
+            ))}
+          </div>
+          {blocks.map((b) => (
+            <div key={b.id} className={cn("min-w-0 max-w-[36rem]", cur !== b.id && "hidden")}>
+              {b.node}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Вкладка «Обзор»: умения + самая популярная сборка на выбранной линии и ранге.
+function Overview({ rk, map, go, date }: { rk: HeroRankData | undefined; map: TencentMap; go: (r: string) => void; date: string }) {
+  const top = <T extends { pr: number }>(rows: T[] | undefined) => [...(rows ?? [])].sort((a, b) => b.pr - a.pr)[0];
+  const core = top(rk?.core);
+  const boots = top(rk?.boots);
+  const runes = top(rk?.runes);
+  const spells = top(rk?.spells);
+  const Line = ({ title, children, wr, pr }: { title: string; children: React.ReactNode; wr: number; pr: number }) => (
+    <div className="flex items-center gap-3 border-t border-line/60 py-2 first:border-t-0">
+      <span className="w-24 shrink-0 text-xs text-txt-3">{title}</span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">{children}</span>
+      <WrPr wr={wr} pr={pr} />
+    </div>
+  );
+  return (
+    <div className="grid items-start gap-3 lg:grid-cols-2">
+      <div className="surface rounded-xl p-3">
+        <h2 className="mb-2 font-display text-base font-bold">Умения</h2>
+        <p className="rounded-lg border border-dashed border-line-strong px-3 py-6 text-center text-sm text-txt-3">
+          Описания умений появятся, когда будут переводы: сейчас в данных они только на китайском.
+        </p>
+      </div>
+      <div className="surface rounded-xl p-3">
+        <div className="mb-1 flex items-center justify-between gap-2">
+          <h2 className="font-display text-base font-bold">Самая популярная сборка</h2>
+          {date && <span className="text-[11px] text-txt-3">данные {date}</span>}
+        </div>
+        {!rk || (!core && !boots && !runes && !spells) ? (
+          <Empty />
+        ) : (
+          <div className="max-w-[34rem]">
+            {core && (
+              <Line title="Предметы" wr={core.wr} pr={core.pr}>
+                {core.items.map((i, k) => (
+                  <IdIcon key={k} kind="items" id={i} map={map} size={34} go={go} />
+                ))}
+              </Line>
+            )}
+            {boots && (
+              <Line title="Ботинки" wr={boots.wr} pr={boots.pr}>
+                <IdIcon kind="items" id={boots.item} map={map} size={34} go={go} />
+              </Line>
+            )}
+            {runes && (
+              <Line title="Руны" wr={runes.wr} pr={runes.pr}>
+                {runes.runes.map((i, k) => (
+                  <IdIcon key={k} kind="runes" id={i} map={map} size={28} go={go} />
+                ))}
+              </Line>
+            )}
+            {spells && (
+              <Line title="Заклинания" wr={spells.wr} pr={spells.pr}>
+                {spells.spells.map((i, k) => (
+                  <IdIcon key={k} kind="spells" id={i} map={map} size={28} go={go} />
+                ))}
+              </Line>
+            )}
+            <p className="mt-1 text-[11px] text-txt-3">Самая частая у игроков на этой линии и ранге (по пикрейту).</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -338,6 +483,7 @@ function TabBody({
   map,
   go,
   src,
+  bare,
 }: {
   tab: Tab;
   rk: HeroRankData | undefined;
@@ -345,6 +491,7 @@ function TabBody({
   map: TencentMap | null;
   go: (r: string) => void;
   src: Record<string, string>;
+  bare?: boolean;
 }) {
   const [asc, setAsc] = useState(false);
   const [by, setBy] = useState<"wr" | "pr">("wr");
@@ -374,7 +521,7 @@ function TabBody({
   if (tab === "partners") {
     const rows = sortRows((hero.partners ?? []).filter((p) => (p.pr ?? 0) >= 1));
     return (
-      <div className="surface rounded-xl p-2">
+      <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("hero.partnersSub")} date={dataDate(src.partners)} />
         <CappedRows rows={rows} map={map} go={go} />
       </div>
@@ -387,7 +534,7 @@ function TabBody({
     const rows = sortRows(rk.matchups ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div className="surface rounded-xl p-2">
+      <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("hero.matchupsSub")} date={dataDate(src.matchups)} />
         <CappedRows rows={rows} map={map} go={go} />
       </div>
@@ -398,7 +545,7 @@ function TabBody({
     const rows = sortRows(rk.core ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div className="surface rounded-xl p-2">
+      <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("tab.items")} date={dataDate(src.core)} />
         {rows.map((r: CoreRow, i) => (
           <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
@@ -418,7 +565,7 @@ function TabBody({
     const rows = sortRows(rk.boots ?? []);
     if (!rows.length) return <Empty note="Tencent не обновлял ботинки с июля — данных сейчас нет." />;
     return (
-      <div className="surface rounded-xl p-2">
+      <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("tab.boots")} date={dataDate(src.boots)} />
         {rows.map((r: BootRow, i) => (
           <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
@@ -437,7 +584,7 @@ function TabBody({
     const rows = sortRows(rk.runes ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div className="surface rounded-xl p-2">
+      <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("tab.runes")} date={dataDate(src.runes)} />
         {rows.map((r: RuneRow, i) => (
           <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
@@ -456,7 +603,7 @@ function TabBody({
   const rows = sortRows(rk.spells ?? []);
   if (!rows.length) return <Empty />;
   return (
-    <div className="surface rounded-xl p-2">
+    <div className={bare ? "" : "surface rounded-xl p-2"}>
       <Header label="Пары заклинаний" date={dataDate(src.spells)} />
       {rows.map((r: SpellRow, i) => (
         <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">

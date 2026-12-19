@@ -16,22 +16,6 @@ const ChampTile = ({ id }: { id: string }) => <ChampPortrait id={id} className="
 
 export function ChampionsPage() {
   const [role, setRole] = useState<string>("top");
-  const [cols, setColsRaw] = useState<number>(() => {
-    try {
-      return Number(localStorage.getItem("wr-champ-cols")) || 0;
-    } catch {
-      return 0;
-    }
-  });
-  const setCols = (n: number) => {
-    setColsRaw(n);
-    try {
-      localStorage.setItem("wr-champ-cols", String(n));
-    } catch {
-      /* не критично */
-    }
-  };
-
   // Список и роли — из живого index.json; ключ чемпа = nameEN (иконка и ссылка #champion-<nameEN>).
   const index = useIndex();
   const live = useLiveTierRows("diamond_plus");
@@ -84,28 +68,8 @@ export function ChampionsPage() {
             {index.error ? "Не удалось загрузить список чемпионов. Обнови страницу чуть позже." : "Загружаю чемпионов…"}
           </p>
         )}
-        <div className="mb-2 hidden items-center justify-end gap-1 sm:flex" role="radiogroup" aria-label="Сколько в строке">
-          <span className="mr-1 text-xs text-txt-3">В строке</span>
-          {[0, 6, 7, 8, 10].map((n) => (
-            <button
-              key={n}
-              type="button"
-              role="radio"
-              aria-checked={cols === n}
-              onClick={() => setCols(n)}
-              className={cn("press h-8 min-w-9 rounded-md px-2 text-sm", cols === n ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-            >
-              {n === 0 ? "авто" : n}
-            </button>
-          ))}
-        </div>
-        <div
-          className={cn(
-            "grid grid-cols-5 gap-1.5 sm:gap-2",
-            cols ? "sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]" : "sm:grid-cols-[repeat(auto-fill,minmax(84px,1fr))]",
-          )}
-          style={cols ? ({ "--cols": cols } as React.CSSProperties) : undefined}
-        >
+        {/* Сетка сама подстраивается под ширину: чем шире экран, тем больше чемпов в строке. */}
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(72px,1fr))] sm:gap-2 lg:grid-cols-[repeat(auto-fill,minmax(84px,1fr))]">
           {list.map((c) => (
             <a
               key={c.id}
