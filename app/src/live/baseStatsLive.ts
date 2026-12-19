@@ -42,6 +42,8 @@ export interface LiveStats {
   byId: Record<string, ChampBaseStats>;
   at: (c: ChampBaseStats, key: BaseStatKey, lvl: number) => number;
   approx: Set<BaseStatKey>;
+  /** Крит. урон чемпиона, %, и его доля от обычного (Ясуо 95, Джин 85…); 100 — как у всех */
+  crit: (id: string) => { dmg: number; mult: number };
   patch: string;
   loading: boolean;
   error: string | null;
@@ -63,7 +65,7 @@ export function useLiveStats(): LiveStats {
   }, []);
 
   return useMemo<LiveStats>(() => {
-    const empty = { champs: [], byId: {}, approx: new Set<BaseStatKey>(), patch: "" };
+    const empty = { crit: () => ({ dmg: 200, mult: 100 }), champs: [], byId: {}, approx: new Set<BaseStatKey>(), patch: "" };
     if (!st || !index.data)
       return { ...empty, at: () => NaN, loading: !error && !index.error, error: error || index.error };
     const { file, calc } = st;
@@ -123,6 +125,7 @@ export function useLiveStats(): LiveStats {
       }
     };
     const approx = new Set<BaseStatKey>((file.fromPcLol ?? []).map((f) => PC_FIELD_TO_KEY[f]).filter(Boolean));
-    return { champs, byId, at, approx, patch: file.patch, loading: false, error: null };
+    const crit = (id: string) => ({ dmg: n(raw[id]?.CritDmg) || 200, mult: n(raw[id]?.CritMult) || 100 });
+    return { champs, byId, at, approx, crit, patch: file.patch, loading: false, error: null };
   }, [st, index.data, index.error, error]);
 }

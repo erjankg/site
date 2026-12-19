@@ -23,7 +23,7 @@ const ROWS: { key: BaseStatKey; label: string }[] = [
 
 // Порядок и подписи — как на экране статов в самой игре (19 строк, 4 колонки на ПК).
 // Число = стат самого чемпиона; строка = то, что дают только предметы/руны, без них одинаково у всех.
-// Крит. урон 200% — база с патча 7.3 (было 175%).
+// Крит. урон — свой у чемпиона (stats.json: CritDmg): база 200%, у Ясуо, Йонэ, Сенны, Джина меньше.
 const GAME_SHEET: { label: string; stat?: BaseStatKey; fixed?: string }[] = [
   { label: "Сила атаки", stat: "ad" },
   { label: "Сила умений", fixed: "0" },
@@ -34,7 +34,7 @@ const GAME_SHEET: { label: string; stat?: BaseStatKey; fixed?: string }[] = [
   { label: "Ск. атаки", stat: "as" },
   { label: "Ускорение умений", fixed: "0" },
   { label: "Шанс крит. удара", fixed: "0%" },
-  { label: "Крит. урон", fixed: "200%" },
+  { label: "Крит. урон", stat: "crit" },
   { label: "Восст. ОЗ", stat: "hpregen" },
   { label: "Восст. маны", stat: "mpregen" },
   { label: "Проб. брони/% проб. брони", fixed: "0/0%" },
@@ -58,6 +58,7 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
         </p>
       </Card>
     );
+  const crit = live.crit(id);
   const peers = live.champs.filter((c) => role && c.roles.includes(role));
   return (
     <>
@@ -67,9 +68,9 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
       <Card title="Как в игре" subtitle={`Уровень ${level}, без предметов и рун.`}>
         <dl className="mt-2 grid grid-cols-2 gap-x-4 md:grid-cols-4">
           {GAME_SHEET.map((r) => {
-            const v = r.stat ? live.at(champ, r.stat, level) : NaN;
+            const v = r.stat === "crit" ? crit.dmg : r.stat ? live.at(champ, r.stat, level) : NaN;
             const text =
-              r.fixed ?? (!Number.isFinite(v) ? "—" : `${live.approx.has(r.stat!) ? "≈ " : ""}${r.stat === "as" ? v.toFixed(2) : Math.round(v)}`);
+              r.fixed ?? (!Number.isFinite(v) ? "—" : `${live.approx.has(r.stat!) ? "≈ " : ""}${r.stat === "as" ? v.toFixed(2) : Math.round(v)}${r.stat === "crit" ? "%" : ""}`);
             return (
               <div key={r.label} className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-line/40 py-1.5">
                 <dt className="text-right text-xs leading-tight text-txt-2">{r.label}</dt>
@@ -78,6 +79,7 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
             );
           })}
         </dl>
+        {crit.mult !== 100 && <p className="mt-2 text-xs text-txt-3">Криты этого чемпиона — {crit.mult}% от обычных: у большинства чемпионов крит. урон {Math.round((crit.dmg / crit.mult) * 100)}%.</p>}
       </Card>
       <Card
         title={`Статы · патч ${live.patch}`}

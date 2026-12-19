@@ -119,6 +119,29 @@ export const loadSnapChampions = (patch: string) =>
 export const loadSnapItems = (patch: string) =>
   loadPatchFile<unknown>(`patches/${patch}/items.json`).then((f) => unwrap<SnapItem>(f, "items"));
 
+export interface SnapRune {
+  id: string;
+  names?: Partial<Record<string, string>>;
+  nameCN?: string;
+  selectable?: boolean;
+  icon?: string;
+}
+export const loadSnapRunes = (patch: string) =>
+  loadPatchFile<unknown>(`patches/${patch}/runes.json`).then((f) => unwrap<SnapRune>(f, "runes"));
+
+// ── history.json: цифры всех патчей с 7.0 (data-pipeline/build-history.mjs) ──
+type HistoryKind = "champion" | "item" | "rune";
+export interface HistoryFile {
+  from: string;
+  to: string;
+  patches: { patch: string; date?: string }[]; // от нового к старому
+  undo: Record<HistoryKind, Record<string, { p: string; k: string; v: unknown; approx?: boolean }[]>>;
+  text: Record<HistoryKind, Record<string, { p: string; part?: string; partRu?: string | null; line: string; lineRu?: string | null; inCalc: boolean }[]>>;
+  born: { item: Record<string, string> };
+  varLabels: Record<string, string>;
+}
+export const loadHistory = (current: string) => loadPatchFile<HistoryFile>(`patches/${current}/history.json`);
+
 // Простой хук над промисом (повторно не грузит: файлы кэшируются в loadPatchFile).
 export interface Loaded<T> {
   data: T | null;
