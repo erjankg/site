@@ -13,6 +13,9 @@ const OWN = new Set(Object.entries(localIcons as Record<string, string[]>).flatM
 // Имя файла по адресу — та же формула, что в scripts/fetch-icons.mjs
 function ownIcon(url: string): string | null {
   if (!/^https?:\/\//.test(url)) return null;
+  // Арты чемпионов на боевом идут через свой домен (сервер сайта берёт их у Riot и хранит у себя): VITE_OWN_SPLASH=1 ставит выкладка
+  const splash = import.meta.env.VITE_OWN_SPLASH === "1" && url.match(/^https:\/\/ddragon\.leagueoflegends\.com\/cdn\/img\/champion\/splash\/(\w+_\d+\.jpg)$/);
+  if (splash) return `/splash/${splash[1]}`;
   const name = url.replace(/[?#].*$/, "").split("/").slice(-2).join("-").replace(/\.(png|jpe?g|webp)$/i, "").replace(/[^\w.-]/g, "_");
   return OWN.has(name) ? `${LOCAL ? "./" : import.meta.env.BASE_URL}ic/${name}.webp` : null;
 }
