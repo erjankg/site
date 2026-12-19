@@ -2,12 +2,13 @@
 // (последняя секунда плавно перетекает в первую).
 // Файлы лежат в public/bg/ (на сайте — /bg/…). poster — первый кадр, виден, пока видео грузится.
 export type BgVideo = { id: string; label: string; src: string; poster: string };
-const v = (id: string, label: string): BgVideo => ({ id, label, src: `bg/${id}.mp4`, poster: `bg/${id}.jpg` });
+// file — имя файла, если отличается от id (rec1–rec4 переименованы в *-hq, чтобы браузеры не держали старые мыльные копии из кэша)
+const v = (id: string, label: string, file = id): BgVideo => ({ id, label, src: `bg/${file}.mp4`, poster: `bg/${file}.jpg` });
 export const BG_VIDEOS: BgVideo[] = [
-  v("rec2", "Треш (зелёный)"),
-  v("rec4", "Треш «Полдень»"),
-  v("rec3", "Багровый"),
-  v("rec1", "Изумрудный"),
+  v("rec2", "Треш (зелёный)", "rec2-hq"),
+  v("rec4", "Треш «Полдень»", "rec4-hq"),
+  v("rec3", "Багровый", "rec3-hq"),
+  v("rec1", "Изумрудный", "rec1-hq"),
   v("rec5", "Таверна"),
   v("rec6", "Зелёный жнец"),
   v("rec7", "Тёмно-синий"),
