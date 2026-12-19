@@ -618,7 +618,7 @@ function ObjectPanel({
       );
     } else {
       const h = u.tier === "inner" ? "inner" : u.tier === "outer" ? "outer" : "base";
-      const w = turretInfo(h);
+      const w = turretInfo(h, a);
       s = TIER_RU[h];
       o = `${u.lane ? LANE_RU[u.lane] : ""} · ${TEAM_RU[u.team]}`;
       const f = w.plates;
@@ -629,8 +629,19 @@ function ObjectPanel({
           <ValRow l="Броня" x={w.armor} />
           <ValRow l="Сопр. магии" x={w.mr} />
           <ValRow l="Урон сейчас" x={w.ad(a)} />
-          <ValRow l="Золото: добившему" x={w.goldLocal} />
-          <ValRow l="Золото: каждому в команде" x={w.goldGlobal} />
+          {w.rules73 ? (
+            <>
+              <ValRow l="Золото за пластину" x={w.plateGold} />
+              <ValRow l="Каждому в команде" x={w.teamGold} />
+              {w.firstTurretBonus && <ValRow l="Бонус за первую башню" x={w.firstTurretBonus} />}
+              <Row l="За саму башню" v="нет" hint="С 7.3 золото дают только пластины" />
+            </>
+          ) : (
+            <>
+              <ValRow l="Золото: добившему" x={w.plateGold} />
+              <ValRow l="Золото: каждому в команде" x={w.teamGold} />
+            </>
+          )}
           {f && (
             <Row
               l="Пластины"
@@ -767,7 +778,7 @@ function ObjectPanel({
 // min: i9
 function NowOnMap({ t: e, k: a }: { t: number; k: (id: string) => number | null }) {
   const n = ["dragon", "baron"].map((l) => ({ p: l, s: pitState(l, e, a(`pit_${l}`)) }));
-  const t = turretInfo("outer").plates;
+  const t = turretInfo("outer", e).plates;
   const s = MAP.structures.filter((l: any) => l.tier === "outer" && a(l.id) == null).length;
   const o = MAP.camps.reduce(
     (l: number, d: any) => l + (campState(d, e, a(d.id)).alive ? campInfo(d.type).gold(e / 60).v ?? 0 : 0),
@@ -784,13 +795,13 @@ function NowOnMap({ t: e, k: a }: { t: number; k: (id: string) => number | null 
         v={t && e < t.fallOff ? `${s * t.count} × ${t.goldEach.v}` : "спали"}
         unit={t && e < t.fallOff ? "золота" : undefined}
       />
-      <Row l="Живые кэмпы, золото" v={o} demo hint="Сумма по кэмпам с известным золотом (Камнееды без чисел)" />
+      <Row l="Живые кэмпы, золото" v={o} demo hint="Сумма по лагерям с известным золотом (у Хищников сумма не подтверждена)" />
       <Row l="Волн вышло" v={i.length} demo={WAVES.firstDemo} hint="Первая волна — время не подтверждено для WR" />
       <Row
         l="Пассивное золото"
         v={PASSIVE_GOLD.v != null ? Math.round(PASSIVE_GOLD.v * e) : "—"}
         unit={`(${PASSIVE_GOLD.v ?? "—"}/с)`}
-        hint="3 золота в секунду (патч 4.2), с какой секунды идёт — не уточнено"
+        hint="3 золота в секунду (Riot, патч 4.2), с какой секунды идёт — не уточнено"
       />
     </Card>
   );

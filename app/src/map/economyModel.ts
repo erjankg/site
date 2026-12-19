@@ -1,4 +1,7 @@
-// Economy/timing model for the Map page: merges verified data/structures.json with demo data/map-economy.json.
+// Economy/timing model for the Map page.
+// data/map-economy.json = data-pipeline/jungle-economy.json из main (патч 7.3h) — ГЛАВНЫЙ источник:
+// лагеря, эпики, таймер смерти, пассивное золото, башни по правилам 7.3. data/structures.json (7.3f) —
+// только то, чего в новом файле нет (урон башен, ингибитор, нексус, исчезновение дракона).
 // Source: index.html lines 1727–1732.
 import economyDemo from "@/data/map-economy.json"; // min: O8 (inlined object; exact filename unknown)
 
@@ -32,7 +35,7 @@ const CAMP_KEYS: Record<string, string | null> = {
   wolves: "murkWolves",
   raptors: "raptors",
   scuttle: "scuttleCrab",
-  krugs: null,
+  krugs: "krugs",
 };
 // min: Nd
 export const CAMP_RU: Record<string, string> = {
@@ -95,11 +98,11 @@ export function epicInfo(e: string): any {
       c = n.dragon ?? {};
     return {
       ru: "Стихийный дракон",
-      spawn: t(c.firstSpawn_s, p.spawn_s) ?? 360,
-      respawn: t(c.respawn_s, p.respawn_s),
+      spawn: t(p.spawn_s, c.firstSpawn_s) ?? 360,
+      respawn: t(p.respawn_s, c.respawn_s),
       despawn: num(c.despawn_s),
-      goldLocal: c.gold ? { v: c.gold.kill, demo: false } : val(p.gold, "individual"),
-      goldTeam: c.gold ? { v: c.gold.team, demo: false } : { v: null, demo: true },
+      goldLocal: p.gold ? val(p.gold, "individual") : c.gold ? { v: c.gold.kill, demo: false } : { v: null, demo: true },
+      goldTeam: p.gold?.team != null ? val(p.gold, "team") : c.gold ? { v: c.gold.team, demo: false } : { v: null, demo: true },
       buff: "Стихийный бафф навсегда · с 2-го дракона — «Убийца драконов» усиливает все",
       note: p.spawn_verified?.quote ? `«${p.spawn_verified.quote}» — сверка в игре` : undefined,
     };
@@ -109,8 +112,8 @@ export function epicInfo(e: string): any {
       c = n.elder ?? {};
     return {
       ru: "Старший дракон",
-      spawn: t(c.spawn_s, p.spawn_s) ?? 1140,
-      respawn: t(c.respawn_s, p.respawn_s),
+      spawn: t(p.spawn_s, c.spawn_s) ?? 1140,
+      respawn: t(p.respawn_s, c.respawn_s),
       goldLocal: val(p.gold),
       goldTeam: { v: null, demo: true },
       buff: p.buff,
@@ -122,7 +125,7 @@ export function epicInfo(e: string): any {
       c = n.herald ?? {};
     return {
       ru: "Герольд",
-      spawn: t(c.spawn_s, p.spawn_s) ?? 360,
+      spawn: t(p.spawn_s, c.spawn_s) ?? 360,
       respawn: null,
       despawn: num(c.despawn_s),
       once: true,
@@ -136,18 +139,64 @@ export function epicInfo(e: string): any {
     o = n.baron ?? {};
   return {
     ru: "Барон Нашор",
-    spawn: t(o.spawn_s, s.spawn_s) ?? 720,
-    respawn: t(o.respawn_s, s.respawn_s),
+    spawn: t(s.spawn_s, o.spawn_s) ?? 660,
+    respawn: t(s.respawn_s, o.respawn_s),
     goldLocal: val(s.gold, "individual"),
     goldTeam: val(s.gold, "team"),
     buff: s.buff?.effect,
     hp: o.hp ? { base: o.hp.base, perLvl: o.hp.perLvl } : undefined,
-    note: o.note ? "11:00 — офиц. патчноут 6.2; респаун 3:30 не подтверждён" : s.spawn_verified?.note,
+    note: s.spawn_verified?.note ?? (o.note ? "11:00 — офиц. патчноут 6.2" : undefined),
   };
 }
 
-// min: yc — turret info by tier "outer" | "inner" | "base"
-export function turretInfo(e: string) {
+// Башни по правилам 7.3 (map-economy.json → turrets): золото только за пластины (5 штук, пороги HP),
+// награды за саму башню нет. Внешние с 5:00 каждые 30 с (4 шага) дешевеют на 10 (мин. 100) и теряют 15 брони/сопр.
+const ET: any = ECON.turrets ?? {};
+const ET_TIER: Record<string, string> = { outer: "outer", inner: "inner", base: "inhibitor" };
+function outerDecaySteps(sec: number): number {
+  const d = ET.outerDecay;
+  if (!d || sec < d.from_s) return 0;
+  return Math.min(d.steps, Math.floor((sec - d.from_s) / d.every_s) + 1);
+}
+// min: yc — turret info by tier "outer" | "inner" | "base"; sec — время игры (для снижения у внешних)
+export function turretInfo(e: string, sec = 0) {
+  const a = STRUCT.turrets?.[e] ?? {};
+  const t = a.ad ?? {};
+  const et = ET[ET_TIER[e]] ?? null;
+  const steps = e === "outer" ? outerDecaySteps(sec) : 0;
+  const d = ET.outerDecay ?? {};
+  const resist = ET.armorMr != null ? Math.max(d.armorMrMin ?? 0, ET.armorMr + (d.armorMr ?? 0) * steps) : null;
+  const plateGold = et ? Math.max(steps ? (d.goldMin ?? 0) : 0, et.goldPerPlate + (d.goldPerPlate ?? 0) * steps) : null;
+  const decayNote = e === "outer" && ET.outerDecay ? "с 5:00 каждые 30 с: −10 золота за пластину (мин. 100) и −15 брони/сопр., 4 раза" : undefined;
+  if (et)
+    return {
+      hp: { v: et.hp, demo: false } as Val,
+      armor: { v: resist, demo: false, note: decayNote } as Val,
+      mr: { v: resist, demo: false, note: decayNote } as Val,
+      ad: (o: number): Val => {
+        if (t.base == null) return { v: null, demo: true };
+        if (t.max != null && t.maxAt_s)
+          return { v: Math.round(t.base + (t.max - t.base) * Math.min(1, o / t.maxAt_s)), demo: t.verified === false, note: t.ramp };
+        return { v: t.base, demo: t.verified === false };
+      },
+      plateGold: { v: plateGold, demo: false, note: decayNote } as Val,
+      teamGold: { v: et.teamGoldEach ?? null, demo: false } as Val,
+      firstTurretBonus: e === "outer" && ET.firstTurretBonus != null ? ({ v: ET.firstTurretBonus, demo: false } as Val) : null,
+      plates: {
+        count: (ET.plateThresholdsPct ?? []).length || 5,
+        goldEach: { v: plateGold, demo: false },
+        fallOff: Infinity,
+        bonus: a.plates?.afterPlateBonusResist
+          ? `+${a.plates.afterPlateBonusResist.value} брони и сопр. магии на ${a.plates.afterPlateBonusResist.duration_s} с после потери пластины`
+          : undefined,
+      },
+      label: a.label,
+      rules73: true as const,
+    };
+  return turretInfoOld(e);
+}
+// Старый вариант (structures.json) — если в новом файле башни нет.
+function turretInfoOld(e: string) {
   const a = STRUCT.turrets?.[e] ?? {};
   const n = a.plates;
   const t = a.ad ?? {};
@@ -171,8 +220,9 @@ export function turretInfo(e: string) {
       }
       return { v: t.base, demo: t.verified === false };
     },
-    goldLocal: val(a.goldLocal),
-    goldGlobal: val(a.goldGlobal),
+    plateGold: val(a.goldLocal),
+    teamGold: val(a.goldGlobal),
+    firstTurretBonus: null as Val | null,
     plates: n
       ? {
           count: num(n.count) ?? 5,
@@ -184,6 +234,7 @@ export function turretInfo(e: string) {
         }
       : null,
     label: a.label,
+    rules73: false as const,
   };
 }
 
@@ -213,8 +264,9 @@ export function nexusInfo(e: number) {
 }
 
 // min: q8 — death timer at second e (linear inside bracket)
+const DEATH = ECON.scaling?.deathTimer?.table ? { table: ECON.scaling.deathTimer.table, verified: !!ECON.scaling.deathTimer.tableSourced } : STRUCT.deathTimer;
 export function deathTimer(e: number) {
-  const a = STRUCT.deathTimer;
+  const a = DEATH;
   if (a && Array.isArray(a.table)) {
     const n = a.table.find((o: any) => o.to_s == null || e < o.to_s) ?? a.table[a.table.length - 1];
     const t = n.to_s == null ? 1 : n.to_s - n.from_s;
@@ -225,7 +277,7 @@ export function deathTimer(e: number) {
 }
 
 // min: Dm
-export const DEATH_TABLE: { from: number; to: number | null; min: number; max: number }[] = (STRUCT.deathTimer?.table ?? []).map(
+export const DEATH_TABLE: { from: number; to: number | null; min: number; max: number }[] = (DEATH?.table ?? []).map(
   (e: any) => ({ from: e.from_s, to: e.to_s, min: e.min_s, max: e.max_s }),
 );
 
@@ -275,15 +327,18 @@ export function waveGold(e: boolean) {
 }
 
 // min: Es — passive gold per second
-export const PASSIVE_GOLD: Val | { v: null } = realMinions.passiveGoldPerSec
-  ? { v: num(realMinions.passiveGoldPerSec), demo: realMinions.passiveGoldPerSec.verified === false }
-  : { v: null };
+const PG = ECON.scaling?.goldOverTime?.passiveGoldPerSec;
+export const PASSIVE_GOLD: Val | { v: null } = PG
+  ? { v: num(PG), demo: !!PG.demo }
+  : realMinions.passiveGoldPerSec
+    ? { v: num(realMinions.passiveGoldPerSec), demo: realMinions.passiveGoldPerSec.verified === false }
+    : { v: null };
 
 // Present in build as a dead expression statement: `$e(ln.startingGold);`
 val(realMinions.startingGold);
 
 // min: $8
-export const DATA_PATCH: string = STRUCT.patch ?? "—";
+export const DATA_PATCH: string = ECON._meta?.patch ?? STRUCT.patch ?? "—";
 
 // min: Nm — timeline marks
 export const TIME_MARKS = [
