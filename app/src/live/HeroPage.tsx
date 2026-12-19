@@ -23,6 +23,10 @@ const RANK_TKEY: Record<TRank, string> = {
 };
 const dataDate = (iso: string | undefined) => fmtDateISO(iso, getLang());
 import { HeroStatsTab } from "./HeroStatsTab";
+import { useSpellTexts } from "./spellTexts";
+import { championDetails } from "@/data/championDetails";
+import { ABILITY_ICONS } from "@/data/abilityIcons";
+import { resolveImg } from "@/lib/resolveImg";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 
 const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
@@ -182,7 +186,7 @@ export function HeroPage({
 
       )}
 
-      {main === "overview" && map.data && <Overview rk={rk} map={map.data} go={go} date={dataDate(src.core)} />}
+      {main === "overview" && map.data && <Overview rk={rk} map={map.data} go={go} date={dataDate(src.core)} heroId={id} champKey={d.nameEN} />}
       {main === "stats" && <HeroStatsTab id={d.nameEN} role={lane ? LANE_ROLE[lane] : undefined} />}
 
       {/* Блок «Рекомендуемая сборка» временно скрыт (мешает) — вернём позже, флаг ниже. */}
@@ -288,7 +292,7 @@ function AdaptiveTables({ blocks }: { blocks: { id: string; title: string; node:
 }
 
 // Вкладка «Обзор»: умения + самая популярная сборка на выбранной линии и ранге.
-function Overview({ rk, map, go, date }: { rk: HeroRankData | undefined; map: TencentMap; go: (r: string) => void; date: string }) {
+function Overview({ rk, map, go, date, heroId, champKey }: { rk: HeroRankData | undefined; map: TencentMap; go: (r: string) => void; date: string; heroId: string; champKey: string }) {
   const top = <T extends { pr: number }>(rows: T[] | undefined) => [...(rows ?? [])].sort((a, b) => b.pr - a.pr)[0];
   const core = top(rk?.core);
   const boots = top(rk?.boots);
@@ -305,9 +309,7 @@ function Overview({ rk, map, go, date }: { rk: HeroRankData | undefined; map: Te
     <div className="grid items-start gap-3 lg:grid-cols-2">
       <div className="surface rounded-xl p-3">
         <h2 className="mb-2 font-display text-base font-bold">Умения</h2>
-        <p className="rounded-lg border border-dashed border-line-strong px-3 py-6 text-center text-sm text-txt-3">
-          Описания умений появятся, когда будут переводы: сейчас в данных они только на китайском.
-        </p>
+        <Abilities heroId={heroId} champKey={champKey} />
       </div>
       <div className="surface rounded-xl p-3">
         <div className="mb-1 flex items-center justify-between gap-2">
@@ -378,6 +380,63 @@ function WrPr({ wr, pr }: { wr: number; pr: number }) {
     <span className="flex shrink-0 items-center gap-2">
       <span className="tnum w-14 text-right text-sm font-bold">{pct(wr)}</span>
       <span className="tnum w-12 text-right text-xs text-txt-3">{pct(pr)}</span>
+    </span>
+  );
+}
+
+// Умения: иконка, название и описание (ru/en) из texts.json; порядок — пассивка, Q, W, E, R.
+const SLOTS = ["passive", "q", "w", "e", "r"] as const;
+const SLOT_KEY: Record<string, string> = { passive: "P", q: "Q", w: "W", e: "E", r: "R" };
+const normKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+const detailsByNorm = new Map(Object.entries(championDetails).map(([k, v]) => [normKey(k), { key: k, v }]));
+function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
+  const texts = useSpellTexts(heroId);
+  const lang = useLang();
+  const det = detailsByNorm.get(normKey(champKey));
+  const named = new Map<string, { nameRu?: string; nameEn?: string }>((det?.v.abilities ?? []).map((a: any) => [a.slot, a]));
+  if (!texts)
+    return (
+      <p className="rounded-lg border border-dashed border-line-strong px-3 py-6 text-center text-sm text-txt-3">Загружаю описания…</p>
+    );
+  return (
+    <div>
+      {SLOTS.filter((s) => texts[s]?.ru || texts[s]?.en).map((s) => {
+        const tx = texts[s];
+        const nm = named.get(s);
+        const title = (lang === "ru" ? nm?.nameRu : nm?.nameEn) || nm?.nameEn || nm?.nameRu;
+        const icon = det ? ABILITY_ICONS[`${det.key}_${s}`] : undefined;
+        return (
+          <div key={s} className="flex gap-3 border-t border-line/60 py-2 first:border-t-0">
+            <SkillIcon src={icon} letter={SLOT_KEY[s]} />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium">
+                <span className="text-xs text-txt-3">{SLOT_KEY[s]}</span>
+                {title ? ` · ${title}` : ""}
+              </p>
+              <p className="text-sm text-txt-2">{lang === "ru" ? tx.ru : tx.en ?? tx.ru}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// Иконка умения; если картинка не открылась (у Tencent часть ссылок битая) — буква P/Q/W/E/R.
+function SkillIcon({ src, letter }: { src?: string; letter: string }) {
+  const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const i = ref.current;
+    if (i && i.complete && !i.naturalWidth) setFailed(true);
+  }, [src]);
+  return (
+    <span className="relative size-8 shrink-0">
+      {src && !failed ? (
+        <img ref={ref} src={resolveImg(src)} alt="" width={32} height={32} loading="lazy" onError={() => setFailed(true)} className="size-8 rounded-md border border-line object-cover" />
+      ) : (
+        <span className="grid size-8 place-items-center rounded-md glass-ctl text-xs font-bold">{letter}</span>
+      )}
     </span>
   );
 }
