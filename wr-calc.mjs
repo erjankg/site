@@ -117,6 +117,8 @@ export function evalComponent(c, stats, target = null) {
     if (sv == null) return { value: null, why: `нет стата ${r.stat}` };
     v += (r.pct / 100) * sv;
   }
+  // урон растёт от крита (Тристана E, Шая E, Сивир Q…): эффективность c.crit %
+  if (c.crit && v) v *= 1 + (c.crit / 100) * Math.min(1, (stats.critPct || 0) / 100) * (c.critNoDmg ? 1 : (stats.critDmg || 200) / 100 - 1);
   const onlyShares = shares.length > 0 && !v;
   return { value: onlyShares ? null : v, ...(shares.length ? { shares } : {}), ...(onlyShares ? { why: 'зависит от цели' } : {}) };
 }
@@ -157,6 +159,7 @@ export function spellTable(champ, { level = MAX_LEVEL, items = [], target = null
           const name = own || [c.of === 'slow' ? 'замедление' : c.of === 'ms' ? 'ускорение' : c.of === 'as' ? 'скорость атаки' : c.of === 'dr' ? 'снижение урона' : KIND_RU[c.kind], DTYPE_RU[c.dtype], c.variant === 'min' ? '(мин.)' : c.variant === 'max' && !c.range ? '(макс.)' : ''].filter(Boolean).join(' ') + (c.label ? `: ${c.label}` : '');
           const extra = [
             ...(shares || []).map((x, k) => ({ key: `${j}s${k}`, label: /%/.test(name) ? name : `${name}, % ${OF_RU[x.of]}`, kind: c.kind, value: x.pct, unit: '%', why: null, afterResist: null, formula: c.text })),
+            ...(c.crit ? [{ key: `${j}c`, label: `${name}: рост от крита, %`, kind: 'value', value: c.crit, unit: '%', why: null, afterResist: null, formula: c.text }] : []),
             ...(c.perStack || []).map((x, k) => ({ key: `${j}z${k}`, label: `${name}: за 1 заряд${x.pct ? ', %' : ''}`, kind: c.kind, value: x.v, unit: x.pct ? '%' : undefined, why: null, afterResist: null, formula: c.text })),
           ];
           // всё, что есть у компонента, — доля здоровья цели или прибавка за заряд: пустую строку «0» не показываем
