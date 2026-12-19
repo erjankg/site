@@ -22,11 +22,26 @@ function useStableViewportHeight() {
 }
 
 // min: DS
+// Телефон вертикально — берём версию для телефона (если она есть у фона).
+function usePortraitPhone() {
+  const q = "(orientation: portrait) and (max-width: 900px)";
+  const [on, setOn] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const l = () => setOn(m.matches);
+    m.addEventListener("change", l);
+    return () => m.removeEventListener("change", l);
+  }, []);
+  return on;
+}
+
 export function BackgroundArt({ champ }: { champ?: string | null }) {
   const v = useVariants();
+  const portrait = usePortraitPhone();
   const height = useStableViewportHeight();
   // Анимированный фон (выбирается в «Настройках»); на странице чемпиона — его собственный сплеш, без видео.
-  const video = v.bgVideo ? BG_VIDEOS.find((x) => x.id === v.bgVideo) : undefined;
+  const found = v.bgVideo ? BG_VIDEOS.find((x) => x.id === v.bgVideo) : undefined;
+  const video = found && portrait && found.phone ? { ...found, ...found.phone } : found;
   if (v.bg === "plain") return null;
   const champSrc = champ && v.champArt === "on" ? SPLASH_ART[champ] : undefined;
   const src = champSrc ?? SPLASH_ART[v.splash] ?? SPLASH_ART.Thresh;
@@ -42,7 +57,7 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
         onError={(e) => { const i = e.currentTarget; if (i.src !== new URL(SPLASH_FALLBACK, location.href).href) i.src = SPLASH_FALLBACK; }}
       />
       {!champSrc && video?.poster && <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />}
-      {!champSrc && video && <BgVideoLayer key={video.id} src={video.src} />}
+      {!champSrc && video && <BgVideoLayer key={video.src} src={video.src} />}
       <div
         className="absolute inset-0"
         style={{

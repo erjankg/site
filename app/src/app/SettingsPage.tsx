@@ -10,7 +10,7 @@ export function SettingsPage() {
   const v = useVariants();
   const [peek, setPeek] = useState(false);
   const closePeek = useCallback(() => setPeek(false), []);
-  const opts = [{ id: "", label: "Треш (обычный, по умолчанию)", poster: SPLASH_FALLBACK }, ...BG_VIDEOS];
+  const opts = [...BG_VIDEOS.slice(0, 1), { id: "still", label: "Треш (картинка, без видео)", poster: SPLASH_FALLBACK }, ...BG_VIDEOS.slice(1)];
   return (
     <section className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
       <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Настройки</h1>
@@ -27,7 +27,7 @@ export function SettingsPage() {
             const on = v.bgVideo === o.id;
             return (
               <button
-                key={o.id || "default"}
+                key={o.id}
                 type="button"
                 aria-pressed={on}
                 onClick={() => setVariant("bgVideo", o.id)}
