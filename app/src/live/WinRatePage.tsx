@@ -168,9 +168,10 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                   <span className="text-center">#</span>
                   <span>{t("col.champion")}</span>
                   {(["wr", "pr", "br"] as SortKey[]).map((k) => (
-                    <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("flex items-center justify-end gap-0.5 uppercase", wide && "-my-1 rounded-sm py-1 transition-colors hover:bg-txt/[0.06] hover:text-txt", sort === k && "text-txt")}>
-                      {k}
-                      {sort === k && (asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
+                    <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("-my-2 flex items-center justify-end self-stretch py-2 uppercase transition-colors hover:text-txt", wide && "hover:bg-txt/[0.06]", sort === k && "bg-txt/[0.05] text-txt")}>
+                      {/* место под стрелку есть у каждой колонки всегда (у несортированных она невидима) — подписи не дёргаются */}
+                      {sort === k && asc ? <ArrowUp className="mr-0.5 size-3 shrink-0" /> : <ArrowDown className={cn("mr-0.5 size-3 shrink-0", sort !== k && "invisible")} />}
+                      <span className="pr-0.5">{k}</span>
                     </button>
                   ))}
                 </div>
@@ -179,7 +180,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 ) : (
                   <ol>
                     {visible.map((x) => (
-                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
+                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
                     ))}
                   </ol>
                 )}
@@ -294,7 +295,7 @@ function Trend({ t }: { t: number }) {
   );
 }
 
-function Row({ x, place, c, cols, showTrend, pick, active, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang }) {
+function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; sortKey: SortKey; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang }) {
   const num = (n: number | null) => pct(n, lang);
   const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || c?.nameRU || x.heroId;
   const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
@@ -317,12 +318,12 @@ function Row({ x, place, c, cols, showTrend, pick, active, lang }: { x: RatingRo
             {roles && <span className="block truncate text-[11px] text-txt-3">{roles}</span>}
           </span>
         </span>
-        <span className="flex items-center justify-end gap-0.5">
+        <span className={cn("-my-1.5 flex items-center justify-end gap-0.5 self-stretch py-1.5 pr-0.5", sortKey === "wr" && "bg-txt/[0.05]")}>
           <span className="tnum text-[12px] font-semibold sm:text-sm">{num(x.wr)}</span>
           {showTrend && <Trend t={x.wrTrend} />}
         </span>
-        <span className="tnum text-right text-[11px] text-txt-2 sm:text-[13px]">{num(x.pr)}</span>
-        <span className="tnum text-right text-[11px] text-txt-2 sm:text-[13px]">{num(x.br)}</span>
+        <span className={cn("tnum -my-1.5 flex items-center justify-end self-stretch py-1.5 pr-0.5 text-[11px] text-txt-2 sm:text-[13px]", sortKey === "pr" && "bg-txt/[0.05] text-txt")}>{num(x.pr)}</span>
+        <span className={cn("tnum -my-1.5 flex items-center justify-end self-stretch py-1.5 pr-0.5 text-[11px] text-txt-2 sm:text-[13px]", sortKey === "br" && "bg-txt/[0.05] text-txt")}>{num(x.br)}</span>
       </button>
     </li>
   );
