@@ -245,10 +245,18 @@ function applySpell(sp, r) {
       return S.ratios.every((q) => c.ratios.filter((x) => x.stat === q.stat && eq(x.pct, at(q.pct, i))).length === 1);
     });
     const find = (S) => Array.from({ length: width }, (_, j) => j).filter((j) => hit(S, j));
-    const now = find(A), was = find(B);
-    if (was.length === 1 && !now.length) {
-      sp.formulas.forEach((f, i) => {
-        const c = f[was[0]];
+    let now = find(A), was = find(B);
+    // Tencent иногда пишет одну и ту же формулу дважды (E Зои): все копии одинаковы — меняем все
+    const twins = (l) => l.length > 1 && sp.formulas.every((f) => l.every((j) => JSON.stringify({ ...f[j], text: 0, shown: 0 }) === JSON.stringify({ ...f[l[0]], text: 0, shown: 0 })));
+    // «2% + 0.015% силы умений»: крошечную долю Tencent хранит умноженной на 100 (1.5)
+    if (!was.length && !now.length && [...B.ratios, ...A.ratios].some((x) => x.pct.some((v) => v < 1))) {
+      const x100 = (S) => ({ ...S, ratios: S.ratios.map((x) => ({ ...x, pct: x.pct.map((v) => (v < 1 ? +(v * 100).toFixed(4) : v)) })) });
+      const B2 = x100(B), A2 = x100(A);
+      if (find(B2).length || find(A2).length) { Object.assign(B, B2); Object.assign(A, A2); now = find(A); was = find(B); }
+    }
+    if ((was.length === 1 || twins(was)) && !now.length) {
+      for (const j of was) sp.formulas.forEach((f, i) => {
+        const c = f[j];
         if (A.base) c.base = at(A.base, i);
         if (samePlan) A.ratios.forEach((q) => { c.ratios.find((x) => x.stat === q.stat).pct = at(q.pct, i); });
         else c.ratios = A.ratios.map((q) => ({ stat: q.stat, pct: at(q.pct, i) }));
@@ -261,7 +269,7 @@ function applySpell(sp, r) {
       }
       return 'applied';
     }
-    if (now.length === 1 && !was.length) return 'already';
+    if ((now.length === 1 || twins(now)) && !was.length) return 'already';
     return 'textOnly';
   }
 

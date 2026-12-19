@@ -193,6 +193,8 @@ for (const p of order) {
       if (it && k && /new/i.test(kind) && it.stats[k] === +v) { delete it.stats[k]; ok = true; }
       else if (it && k && /removed/i.test(kind) && it.stats[k] == null) { it.stats[k] = +v; ok = true; }
     }
+    // скорость атаки и дальность чемпиона ведёт своя таблица (attack/range ниже) — строка учтена в цифрах
+    if (r.kind === 'champion' && /^base/i.test(r.part || '') && /^(attack speed ratio|base attack speed|base bonus attack speed|attack speed per level|(base |basic )?attack range)$/i.test(r.label || '') && (attack[r.id] || range[r.id])) ok = true;
     if (/^Standard Critical Strike Damage$/i.test(r.label || '') || /normal critical strike damage/i.test(r.line)) ok = ok || !!critMult[r.id];
     if (st) stat[ok ? 'ok' : 'text']++;
     if (!ok && r.kind === 'item') (loose[r.id] ||= new Map()).set(p, (loose[r.id].get(p) || 0) + 1);
