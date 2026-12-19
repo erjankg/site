@@ -13,7 +13,7 @@ export type Variants = {
   haptic: "on" | "off" | string;
   ripple: "hold" | string;
   ads: "none" | "top" | "feed" | "side" | "sticky" | string;
-  bgVideo: string; // "still" — обычный сплеш (Треш, картинка); иначе id из BG_VIDEOS
+  bgVideo: string; // устарело: фон один у всех (Гекарим, BG_VIDEO), выбора нет
 };
 
 // min: $m
@@ -28,7 +28,7 @@ export const VARIANT_DEFAULTS: Variants = {
   haptic: "on",
   ripple: "hold",
   ads: "none",
-  bgVideo: "rec2", // по умолчанию у всех — живой «Треш (зелёный)»
+  bgVideo: "rec6",
 };
 
 // min: MS
@@ -41,7 +41,7 @@ export let variants: Variants = (() => {
   try {
     const v = { ...VARIANT_DEFAULTS, ...JSON.parse(localStorage.getItem(VARIANTS_KEY) || "{}") };
     PRESS_KINDS.includes(v.press) || (v.press = "glow");
-    v.bgVideo || (v.bgVideo = VARIANT_DEFAULTS.bgVideo); // старое "" (до живого фона по умолчанию) → новый фон
+    v.bgVideo = VARIANT_DEFAULTS.bgVideo; // выбора фона больше нет: любое старое сохранение → Гекарим
     return v;
   } catch {
     return VARIANT_DEFAULTS;

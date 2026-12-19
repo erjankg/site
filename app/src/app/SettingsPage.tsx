@@ -1,7 +1,4 @@
-// Настройки: фон сайта (обычный сплеш Треша или анимированная запись) и затемнение фона.
-import { cn } from "@/lib/utils";
-import { BG_VIDEOS } from "@/data/bgVideos";
-import { SPLASH_FALLBACK } from "@/data/splashArt";
+// Настройки: посмотреть фон (он один у всех — живой Гекарим) и затемнение фона.
 import { useCallback, useState } from "react";
 import { setVariant, useVariants } from "./variants";
 import { BgPeek } from "./BgPeek";
@@ -10,7 +7,6 @@ export function SettingsPage() {
   const v = useVariants();
   const [peek, setPeek] = useState(false);
   const closePeek = useCallback(() => setPeek(false), []);
-  const opts = [...BG_VIDEOS.slice(0, 1), { id: "still", label: "Треш (картинка, без видео)", poster: SPLASH_FALLBACK }, ...BG_VIDEOS.slice(1)];
   return (
     <section className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
       <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Настройки</h1>
@@ -21,28 +17,6 @@ export function SettingsPage() {
           <button type="button" onClick={() => setPeek(true)} className="press glass-ctl h-9 rounded-md px-3 text-sm font-semibold text-txt">
             Посмотреть фон
           </button>
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {opts.map((o) => {
-            const on = v.bgVideo === o.id;
-            return (
-              <button
-                key={o.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setVariant("bgVideo", o.id)}
-                className={cn(
-                  "press flex flex-col overflow-hidden rounded-lg border text-left",
-                  on ? "border-txt" : "border-line-strong",
-                )}
-              >
-                <span className="block aspect-[20/9] w-full overflow-hidden bg-surface-3">
-                  {o.poster && <img src={o.poster} alt="" className="size-full object-cover" loading="lazy" />}
-                </span>
-                <span className={cn("px-2 py-1.5 text-sm font-semibold", on ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}>{o.label}</span>
-              </button>
-            );
-          })}
         </div>
         <p className="text-xs text-txt-3">
           Анимированный фон грузится после загрузки страницы и встаёт на паузу в свёрнутой вкладке. При «уменьшить движение» или экономии

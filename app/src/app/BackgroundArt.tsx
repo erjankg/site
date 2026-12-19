@@ -4,7 +4,7 @@ import { SPLASH_ART, SPLASH_FALLBACK } from "@/data/splashArt"; // min: Zl
 import { resolveImg } from "@/lib/resolveImg";
 import { cn } from "@/lib/utils";
 import { useVariants } from "./variants";
-import { BG_VIDEOS } from "@/data/bgVideos";
+import { BG_VIDEO } from "@/data/bgVideos";
 
 // min: CS — высота окна, которая НЕ прыгает при скрытии адресной строки на телефоне:
 // при смене ширины берём текущую высоту, иначе только растём.
@@ -22,42 +22,44 @@ function useStableViewportHeight() {
 }
 
 // min: DS
-// Телефон вертикально — берём версию для телефона (если она есть у фона).
-function usePortraitPhone() {
-  const q = "(orientation: portrait) and (max-width: 900px)";
-  const [on, setOn] = useState(() => window.matchMedia(q).matches);
+// Какая версия фона нужна экрану: телефон вертикально (до 600 px) / планшет вертикально / всё горизонтальное (ПК).
+const PHONE_Q = "(orientation: portrait) and (max-width: 600px)";
+const PORTRAIT_Q = "(orientation: portrait)";
+type Form = "phone" | "tablet" | "wide";
+const readForm = (): Form => (matchMedia(PHONE_Q).matches ? "phone" : matchMedia(PORTRAIT_Q).matches ? "tablet" : "wide");
+function useScreenForm() {
+  const [form, setForm] = useState(readForm);
   useEffect(() => {
-    const m = window.matchMedia(q);
-    const l = () => setOn(m.matches);
-    m.addEventListener("change", l);
-    return () => m.removeEventListener("change", l);
+    const ms = [PHONE_Q, PORTRAIT_Q].map((q) => window.matchMedia(q));
+    const l = () => setForm(readForm());
+    ms.forEach((m) => m.addEventListener("change", l));
+    return () => ms.forEach((m) => m.removeEventListener("change", l));
   }, []);
-  return on;
+  return form;
 }
 
 export function BackgroundArt({ champ }: { champ?: string | null }) {
   const v = useVariants();
-  const portrait = usePortraitPhone();
+  const form = useScreenForm();
   const height = useStableViewportHeight();
-  // Анимированный фон (выбирается в «Настройках»); на странице чемпиона — его собственный сплеш, без видео.
-  const found = v.bgVideo ? BG_VIDEOS.find((x) => x.id === v.bgVideo) : undefined;
-  const video = found && portrait && found.phone ? { ...found, ...found.phone } : found;
+  // Фон один у всех — живой Гекарим, своя версия под экран. На странице чемпиона — его собственный сплеш, без видео.
+  const video = form === "wide" ? BG_VIDEO : BG_VIDEO[form];
   if (v.bg === "plain") return null;
   const champSrc = champ && v.champArt === "on" ? SPLASH_ART[champ] : undefined;
-  const src = champSrc ?? SPLASH_ART[v.splash] ?? SPLASH_ART.Thresh;
+  // Под видео — его заставка (пока видео грузится или если не играет).
+  const src = champSrc ?? video.poster;
   if (!src) return null;
   // Арты чемпионов ярче общего фона — притемняем их сильнее, чтобы текст и блоки читались.
   const dim = Math.min(Number(v.dim) / 100 + (champSrc ? 0.14 : 0), 0.96);
   return (
     <div aria-hidden="true" data-bg-art="" className="pointer-events-none fixed left-0 top-0 z-0 w-full" style={{ height }}>
       <img
-        src={resolveImg(src)}
+        src={champSrc ? resolveImg(src) : src}
         alt=""
         className="size-full object-cover"
         onError={(e) => { const i = e.currentTarget; if (i.src !== new URL(SPLASH_FALLBACK, location.href).href) i.src = SPLASH_FALLBACK; }}
       />
-      {!champSrc && video?.poster && <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />}
-      {!champSrc && video && <BgVideoLayer key={video.src} src={video.src} />}
+      {!champSrc && <BgVideoLayer key={video.src} src={video.src} />}
       <div
         className="absolute inset-0"
         style={{
