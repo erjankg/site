@@ -123,6 +123,15 @@ export function ComparePage() {
   }, [mode, champId, itemId, extra, level, champsA.data, champsB.data, itemsA.data, itemsB.data, from]);
 
   const result = useMemo(() => (calc && sides ? calc(sides.a, sides.b) : null), [calc, sides]);
+  // В режиме «Предмет» цена тоже меняется в патчах — счётчик её не считает, добавляем строкой (дешевле = лучше).
+  const priceRow = useMemo((): CmpRow | null => {
+    if (mode !== "item" || !itemId) return null;
+    const pa = itemsA.data?.[itemId]?.price ?? null;
+    const pb = itemsB.data?.[itemId]?.price ?? null;
+    if (pa == null && pb == null) return null;
+    const diff = pa != null && pb != null ? pb - pa : null;
+    return { key: "price", label: "Цена, золото", a: pa, b: pb, diff, verdict: !diff ? "same" : diff < 0 ? "better" : "worse" };
+  }, [mode, itemId, itemsA.data, itemsB.data]);
 
   const focusEntry: ChangeEntry | undefined =
     mode === "champ" ? champEntries.find((e) => e.id === champId) : itemEntries.find((e) => e.id === itemId);
@@ -253,7 +262,7 @@ export function ComparePage() {
             <span className="text-sm font-semibold">{champName}</span>
             <span className="text-xs text-txt-3">· уровень {level}</span>
           </div>
-          <Board title="Показатели" left={leftLabel} right={rightLabel} rows={result.stats} />
+          <Board title="Показатели" left={leftLabel} right={rightLabel} rows={priceRow ? [priceRow, ...result.stats] : result.stats} />
           {result.notModeled.length > 0 && (
             <p className="px-1 text-xs text-gold">Пассивка не посчитана: {result.notModeled.join(", ")}.</p>
           )}
