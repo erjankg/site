@@ -16,10 +16,10 @@ import { StatText } from "@/components/StatText";
 import { StatIcon } from "@/components/StatIcon";
 import { ItemStat } from "@/components/items/ItemStat";
 import { itemsById, runesById } from "@/data/catalog";
-import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories";
 import { STAT_FORMATTERS } from "@/data/statFormatters";
 import { RUNE_TREES } from "@/data/runeTrees";
 import { DescText } from "@/components/DescText";
+import { ChangeHistory } from "@/live/ChangeHistory";
 
 function useEsc(on: boolean, close: () => void) {
   useEffect(() => {
@@ -101,10 +101,6 @@ export function CompareHost() {
   });
 
   if (quick) {
-    const go = (route: string) => {
-      setQuick(null);
-      window.location.hash = route;
-    };
     if (quick.kind === "items") {
       const it = itemsById[quick.id];
       if (it)
@@ -125,9 +121,6 @@ export function CompareHost() {
                   {it.price}
                 </span>
               ) : null}
-              <span className="inline-flex h-8 items-center rounded-sm border border-line px-2.5 text-sm text-txt-2">
-                {ITEM_CATEGORY_LABEL[it.cat]}
-              </span>
             </div>
             {it.stats && Object.keys(it.stats).length ? (
               <div className="flex flex-col gap-2">
@@ -148,21 +141,10 @@ export function CompareHost() {
                 </p>
               </div>
             )}
-            <div className="flex flex-wrap gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => openCompare({ kind: "items", key: it.en }, "other")}
-                className="press h-10 flex-1 basis-40 rounded-md bg-txt px-3 text-sm font-semibold text-txt-inv"
-              >
-                Сравнить
-              </button>
-              <button
-                type="button"
-                onClick={() => go(`item-${it.id}`)}
-                className="press glass-ctl h-10 flex-1 basis-40 rounded-md px-3 text-sm font-semibold"
-              >
-                Открыть страницу
-              </button>
+            {/* Внутри сайта страница предмета не открывается (она только для поиска Google) — всё в этом окне, вместе с изменениями */}
+            <div className="border-t border-line pt-3">
+              <p className="caps mb-2 text-txt-3">Изменения</p>
+              <ChangeHistory kind="item" id={it.id} nameEn={it.en} />
             </div>
           </Shell>
         );
@@ -181,24 +163,12 @@ export function CompareHost() {
             }
           >
             <p className={cn("text-sm", tree?.color ?? "text-txt-3")}>
-              {tree ? tree.ru : "ветка не подтверждена"} · {r.key ? "ключевая руна" : "обычная руна"}
+              {tree ? `${tree.ru} · ` : ""}{r.key ? "ключевая руна" : "обычная руна"}
             </p>
             <DescText desc={r.desc} small />
-            <div className="flex flex-wrap gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => openCompare({ kind: "runes", key: r.en }, "other")}
-                className="press h-10 flex-1 basis-40 rounded-md bg-txt px-3 text-sm font-semibold text-txt-inv"
-              >
-                Сравнить
-              </button>
-              <button
-                type="button"
-                onClick={() => go(`rune-${r.id}`)}
-                className="press glass-ctl h-10 flex-1 basis-40 rounded-md px-3 text-sm font-semibold"
-              >
-                Открыть страницу
-              </button>
+            <div className="border-t border-line pt-3">
+              <p className="caps mb-2 text-txt-3">Изменения</p>
+              <ChangeHistory kind="rune" id={r.id} nameEn={r.en} />
             </div>
           </Shell>
         );

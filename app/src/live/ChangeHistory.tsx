@@ -45,7 +45,10 @@ function delta(before: string, after: string): string | null {
   const a = nums(before);
   const b = nums(after);
   if (!a || !b) return null;
-  if (a.length === b.length) return a.map((x, i) => fmt(b[i] - x)).join("/");
+  if (a.length === b.length) {
+    if (a.every((x, i) => x === b[i])) return null; // числа те же (поменялось что-то другое) — разницу не пишем
+    return a.map((x, i) => fmt(b[i] - x)).join("/");
+  }
   if (a.length === 1 || b.length === 1) return null;
   return null;
 }

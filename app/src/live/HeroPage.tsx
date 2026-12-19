@@ -27,6 +27,8 @@ import { HeroStatsTab } from "./HeroStatsTab";
 import { useSpellTexts } from "./spellTexts";
 import { championDetails } from "@/data/championDetails";
 import { ABILITY_ICONS } from "@/data/abilityIcons";
+import { itemsById, runesById } from "@/data/catalog";
+import { openQuick } from "@/lib/compareBus";
 import { resolveImg } from "@/lib/resolveImg";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 
@@ -423,11 +425,13 @@ function IdIcon({ kind, id, map, size = 32, go }: { kind: "items" | "runes" | "s
   const e = kind === "items" ? map.items[id] : kind === "runes" ? map.runes[id] : map.spells[id];
   const en = e?.en ?? "";
   const slug = e?.slug;
-  const clickable = go && slug && (kind === "items" || kind === "runes") && e?.inCatalog !== false;
+  // предмет/руна из каталога — по нажатию окно с описанием (страницы внутри сайта не открываем)
+  const clickable = (kind === "items" ? !!itemsById[id] : kind === "runes" ? !!runesById[id] : false);
+  void go; void slug;
   const el = <GameIcon kind={kind} name={en} size={size} round={kind !== "items"} fallbackSrc={iconOf(e)} />;
   if (clickable)
     return (
-      <button type="button" title={nameOf(e)} onClick={() => go!(`${kind === "items" ? "item" : "rune"}-${slug}`)} className="press shrink-0">
+      <button type="button" title={nameOf(e)} onClick={() => openQuick({ kind: kind as "items" | "runes", id })} className="press shrink-0">
         {el}
       </button>
     );

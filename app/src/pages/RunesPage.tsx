@@ -1,15 +1,15 @@
 // min: yx — runes catalog page (hash route #runes). Keystones on top, then minor runes per tree.
-// Нажатие на руну: на ПК — всплывающее окно, на телефоне — страница руны (поле «выбранная руна» убрано).
+// Нажатие на руну открывает окно с описанием и изменениями (и на ПК, и на телефоне).
 import { cn } from "@/lib/utils"; // min: E
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { runes, type CatalogRune } from "@/data/catalog"; // min: on
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
-import { openQuick, isDesktop } from "@/lib/compareBus";
+import { openQuick } from "@/lib/compareBus";
 
 // Build signature is `function yx(e)` — props received but unused.
-export function RunesPage({ go }: { go?: (route: string) => void }) {
+export function RunesPage(_props: { go?: (route: string) => void }) {
   const trees = RUNE_TREES.map((p) => ({
     ...p,
     minor: runes.filter((c) => c.tree === p.key && !c.key).sort((a, b) => a.order - b.order),
@@ -22,8 +22,8 @@ export function RunesPage({ go }: { go?: (route: string) => void }) {
       key={p.id}
       type="button"
       title={p.ru}
-      // поле «выбранная руна» убрано: на ПК — окно, на телефоне — сразу страница руны
-      onClick={() => (isDesktop() ? openQuick({ kind: "runes", id: p.id }) : go?.(`rune-${p.id}`))}
+      // окно с описанием и изменениями — и на ПК, и на телефоне (страница руны — только для Google)
+      onClick={() => openQuick({ kind: "runes", id: p.id })}
       className="press grid place-items-center rounded-pill p-0.5"
     >
       <GameIcon kind="runes" name={p.en} size={c} round patch />

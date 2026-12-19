@@ -2,14 +2,14 @@
 import { memo } from "react";
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { type CatalogItem } from "@/data/catalog";
-import { openQuick, isDesktop } from "@/lib/compareBus";
+import { openQuick } from "@/lib/compareBus";
 
-export const ItemCell = memo(function ItemCell({ it: a, go: n }: { it: CatalogItem; go: (route: string) => void }) {
+export const ItemCell = memo(function ItemCell({ it: a }: { it: CatalogItem; go?: (route: string) => void }) {
   return (
     <button
       type="button"
       data-item={a.id}
-      onClick={() => (isDesktop() ? openQuick({ kind: "items", id: a.id }) : n(`item-${a.id}`))}
+      onClick={() => openQuick({ kind: "items", id: a.id })} // окно и на ПК, и на телефоне; страница — только для Google
       className="group flex min-w-0 flex-col items-center gap-1.5 rounded-md p-1 text-center"
     >
       <span className="block overflow-hidden rounded-md" data-zoom="">
