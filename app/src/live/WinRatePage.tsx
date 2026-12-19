@@ -163,12 +163,13 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 {t("common.loadErr")}: {ratings.error}
               </p>
             ) : (
-              <div className="surface overflow-hidden rounded-xl">
-                <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:text-xs", COLS)}>
+              <div className={cn("surface rounded-xl", wide ? "overflow-clip" : "overflow-hidden")}>
+                {/* ПК: шапка колонок липнет к верху при прокрутке (как в Stats), сортировка подсвечивается при наведении */}
+                <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:text-xs", wide && "sticky top-[var(--sticky-top)] z-[5] bg-[#0b0e12]/90 backdrop-blur", COLS)}>
                   <span className="text-center">#</span>
                   <span>{t("col.champion")}</span>
                   {(["wr", "pr", "br"] as SortKey[]).map((k) => (
-                    <button key={k} type="button" onClick={() => onSort(k)} className="flex items-center justify-end gap-0.5 uppercase">
+                    <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("flex items-center justify-end gap-0.5 uppercase", wide && "-my-1 rounded-sm py-1 transition-colors hover:bg-txt/[0.06] hover:text-txt", sort === k && "text-txt")}>
                       {k}
                       {sort === k && (asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
                     </button>
