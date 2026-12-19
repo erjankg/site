@@ -12,6 +12,8 @@
 //   patches/<версия>/changes.json      — что изменилось относительно ПРЕДЫДУЩЕГО патча
 //   patches/<версия>/hotfixes.json     — правки внутри патча (с датой), если Tencent менял цифры
 //   patches/<версия>/official.json     — официальные патч-ноты Riot с буквами (7.3a…h), ru + en
+//   patches/<версия>/notes.json        — все строки официальных патч-нотов этого патча (patch-notes-archive.mjs)
+//   patches/<текущая>/mechanics.json   — вся история механики карты: таймеры, золото, монстры, башни
 //   patches/<версия>/ratings.json      — винрейты Tencent на последний день патча
 //
 // ХОТФИКСЫ С БУКВОЙ. Справочник Tencent отстаёт от игры, поэтому на него накладываются
@@ -107,7 +109,9 @@ if (BACKFILL) { publish(raw); published = BASE; } else {
     if (notes.length) hot = applyHotfixes(raw, notes, names);
     // у Riot «пропала» буква, которую мы уже публиковали, — это сбой страницы, а не откат игры
     if (known && cmpPatch(hot?.latest || BASE, known) < 0) failed = `на сайте Riot нет ${known}, который у нас уже есть`;
-    else if (hot) {
+    else if (known && index.list.find((e) => e.patch === known)?.includesUpTo && cmpPatch(hot?.baseline || BASE, index.list.find((e) => e.patch === known).includesUpTo) < 0) {
+      failed = `исходные файлы старее прежних (${hot?.baseline || BASE} вместо ${index.list.find((e) => e.patch === known).includesUpTo})`; // устаревшие статы/умения дали бы лишние поправки
+    } else if (hot) {
       // Список букв взят из карты сайта; строк не нашли вообще ни в одной → Riot сменил вёрстку.
       if (!hot.official.rows.length) failed = 'страницы патч-нотов открылись, но строк не нашлось (сменилась вёрстка?)';
     }

@@ -15,13 +15,13 @@
    "hp": "здоровье: [на минимальном уровне, на максимальном]; лагеря — уровни 1–15"
   },
   "unresolved": [
-   "Точное золото/опыт per-type миньонов для 7.x (Fandom Gold(Wild Rift) недоступен боту).",
-   "Точное золото Raptors и Scuttle XP.",
-   "Формула дез-таймера чемпиона в WR (Riot не публикует; max lvl = 15, отличается от ПК lvl 18).",
-   "Cloud Dragon бафф-число (в офиц. Elemental Rift Overview не расписан)."
+   "Опыт миньонов и золото дальнего миньона (Riot писал только о ближнем 60 и пушке 80, патч 4.2).",
+   "Сколько малых остроклювов в лагере сейчас.",
+   "Первое появление лагерей (0:20–0:22) и первой волны.",
+   "Точное число баффа Облачного дракона."
   ],
   "patchVerified": null,
-  "verifiedNote": "2026-12-19: сверено с архивом официальных патч-нотов Riot. Патч последней записи каждой цифры — в _meta.official (новее записей нет). Не подтверждены: золото/опыт миньонов 7.x, дез-таймер, первое появление лагерей.",
+  "verifiedNote": "2026-12-19: сверено с ПОЛНЫМ архивом патч-нотов Riot (152 патча, data-patches → mechanics.json). Патч последней записи каждой цифры — в _meta.official. Чего Riot не писал — в unresolved.",
   "official": {
    "jungleCamps.blueSentinel.gold": "3.5",
    "jungleCamps.blueSentinel.hp": "7.3",
@@ -57,7 +57,24 @@
    "epicMonsters.baronNashor.buff.duration": "6.2",
    "epicMonsters.baronNashor.hp": "7.3",
    "epicMonsters.baronNashor.hp.levels": "9–15",
-   "scaling.goldOverTime.buffCamps": "3.5"
+   "scaling.goldOverTime.buffCamps": "3.5",
+   "jungleCamps.blueSentinel.xp": "3.5",
+   "jungleCamps.redBrambleback.xp": "3.5",
+   "jungleCamps.gromp.xp": "3.5",
+   "jungleCamps.scuttleCrab.xp": "3.5",
+   "jungleCamps.scuttleCrab.respawn": "1.1",
+   "jungleCamps.murkWolves.units.xp": "3.5",
+   "jungleCamps.raptors.units.xp": "3.5",
+   "jungleCamps.krugs.units.xp": "3.5",
+   "epicMonsters.baronNashor.spawn": "6.2",
+   "epicMonsters.baronNashor.respawn": "5.2",
+   "epicMonsters.riftHerald.spawn": "7.0",
+   "epicMonsters.riftHerald.summonedChargeGold": "7.3",
+   "epicMonsters.elementalDragons.spawn": "6.2",
+   "minions.wave.intervalMidgame": "4.2",
+   "scaling.goldOverTime.passiveGoldPerSec": "4.2",
+   "scaling.deathTimer.table": "4.2",
+   "turrets": "7.3"
   }
  },
  "jungleCamps": {
@@ -81,9 +98,14 @@
     }
    },
    "xp": {
-    "value": null,
-    "demo": true,
-    "note": "точное XP не подтверждено"
+    "value": 1800,
+    "perLevel": 72,
+    "sourced": true,
+    "note": "1800 + 72 за уровень монстра (Riot, 3.5); новее записей нет",
+    "evolved": {
+     "value": 2240,
+     "perLevel": 90
+    }
    },
    "spawn_s": 20,
    "respawn_s": 150,
@@ -114,8 +136,14 @@
     }
    },
    "xp": {
-    "value": null,
-    "demo": true
+    "value": 1800,
+    "perLevel": 72,
+    "sourced": true,
+    "note": "1800 + 72 за уровень монстра (Riot, 3.5); новее записей нет",
+    "evolved": {
+     "value": 2240,
+     "perLevel": 90
+    }
    },
    "spawn_s": 20,
    "respawn_s": 150,
@@ -137,8 +165,10 @@
     "note": "100 + 4 за уровень монстра; новее записей Riot нет"
    },
    "xp": {
-    "value": null,
-    "demo": true
+    "value": 1800,
+    "perLevel": 72,
+    "sourced": true,
+    "note": "1800 + 72 за уровень монстра (Riot, 3.5); новее записей нет"
    },
    "hp": [
     1800,
@@ -158,7 +188,11 @@
      "hp": [
       1200,
       3230
-     ]
+     ],
+     "xp": {
+      "value": 800,
+      "perLevel": 32
+     }
     },
     {
      "name": "Murk Wolf (малый)",
@@ -166,7 +200,11 @@
      "hp": [
       600,
       1510
-     ]
+     ],
+     "xp": {
+      "value": 450,
+      "perLevel": 18
+     }
     },
     {
      "name": "Murk Wolf (малый)",
@@ -174,7 +212,11 @@
      "hp": [
       600,
       1510
-     ]
+     ],
+     "xp": {
+      "value": 450,
+      "perLevel": 18
+     }
     }
    ],
    "gold": {
@@ -184,7 +226,8 @@
    },
    "xp": {
     "value": null,
-    "demo": true
+    "sourced": true,
+    "note": "опыт у каждого монстра свой — в units (Riot, 3.5)"
    },
    "spawn_s": 22,
    "respawn_s": 110,
@@ -204,7 +247,11 @@
      "hp": [
       1100,
       2850
-     ]
+     ],
+     "xp": {
+      "value": 800,
+      "perLevel": 32
+     }
     },
     {
      "name": "Raptor (малый)",
@@ -213,7 +260,11 @@
       550,
       1460
      ],
-     "note": "сколько малых в лагере сейчас — не подтверждено"
+     "note": "сколько малых в лагере сейчас — не подтверждено",
+     "xp": {
+      "value": 300,
+      "perLevel": 12
+     }
     }
    ],
    "gold": {
@@ -223,7 +274,8 @@
    },
    "xp": {
     "value": null,
-    "demo": true
+    "sourced": true,
+    "note": "опыт у каждого монстра свой — в units (Riot, 3.5)"
    },
    "spawn_s": 22,
    "respawn_s": 110,
@@ -246,12 +298,14 @@
     "note": "85 + 3 за уровень монстра; новее записей Riot нет"
    },
    "xp": {
-    "value": null,
-    "demo": true
+    "value": 1000,
+    "perLevel": 40,
+    "sourced": true,
+    "note": "1000 + 40 за уровень монстра (Riot, 3.5); новее записей нет"
    },
    "location": "река",
    "spawn_s": 90,
-   "respawn_s": 120,
+   "respawn_s": 150,
    "sourced": true,
    "hp": [
     1500,
@@ -268,7 +322,11 @@
      "hp": [
       1300,
       3050
-     ]
+     ],
+     "xp": {
+      "value": 700,
+      "perLevel": 28
+     }
     },
     {
      "name": "Mini Krug (малый)",
@@ -276,7 +334,11 @@
      "hp": [
       550,
       1560
-     ]
+     ],
+     "xp": {
+      "value": 340,
+      "perLevel": 14
+     }
     }
    ],
    "gold": {
@@ -286,7 +348,8 @@
    },
    "xp": {
     "value": null,
-    "demo": true
+    "sourced": true,
+    "note": "опыт у каждого монстра свой — в units (Riot, 3.5)"
    },
    "hp": [
     1300,
@@ -311,7 +374,14 @@
     "siege": 0
    },
    "sourced": false,
-   "demo": true
+   "demo": true,
+   "intervalMidgame": {
+    "from_s": 240,
+    "to_s": 600,
+    "interval_s": 25,
+    "sourced": true,
+    "note": "с 4:00 до 10:00 волны каждые 25 с (Riot, 4.2)"
+   }
   },
   "types": {
    "melee": {
@@ -473,7 +543,7 @@
     "value": null,
     "demo": true
    },
-   "effect": "после убийства призывается на стороне команды, таранит башни/структуры; в 6.0 можно убить дважды",
+   "effect": "после убийства призывается на стороне команды и таранит башни; после первого удачного тарана слабеет и дальше только бьёт (7.0)",
    "sourced": true,
    "spawn_s": 360,
    "spawn_verified": {
@@ -484,14 +554,15 @@
    "hp": [
     7100,
     11100
-   ]
+   ],
+   "chargeGold": 50
   },
   "baronNashor": {
    "ru": "Барон Нашор",
    "respawn_s_byPatch": {
     "older": 180,
-    "p6": 210,
-    "note": "3:00 (старые) → 3.5:00 (6.0)"
+    "p1_1": 210,
+    "note": "3:00 → 3:30 в патче 1.1; 3:30 подтверждено в 5.2"
    },
    "gold": {
     "individual": 200,
@@ -543,15 +614,15 @@
     "note": "осадный миньон дорожает с минутой; точные ступени для WR не подтверждены"
    },
    "passiveGoldPerSec": {
-    "value": null,
-    "demo": true,
-    "note": "пассивный доход золота/сек в WR не подтверждён"
+    "value": 3,
+    "sourced": true,
+    "note": "3,5 → 3 золота в секунду (Riot, 4.2); новее записей нет"
    }
   },
   "deathTimer": {
    "demo": true,
    "maxLevel": 15,
-   "note": "Riot НЕ публикует формулу дез-таймера WR (max lvl 15, отличается от ПК lvl 18). Таблица ниже — ДЕМО-приближение, обязательно свериться в игре/патче перед показом как факт.",
+   "note": "table — официальная: время возрождения зависит от МИНУТЫ игры (Riot, 4.2; новее записей нет). approxTableDemo — старая прикидка по уровням, не использовать.",
    "approxTableDemo": [
     {
      "level": 1,
@@ -586,7 +657,63 @@
      "baseRespawn_s": 50
     }
    ],
-   "timeIncreaseNote": "В ПК-LoL к базовому таймеру добавляется множитель, растущий с минутой игры (поздняя игра = дольше лежишь). WR-коэффициенты не подтверждены — demo."
+   "table": [
+    {
+     "from_s": 0,
+     "to_s": 180,
+     "min_s": 4,
+     "max_s": 15
+    },
+    {
+     "from_s": 180,
+     "to_s": 300,
+     "min_s": 15,
+     "max_s": 20
+    },
+    {
+     "from_s": 300,
+     "to_s": 420,
+     "min_s": 20,
+     "max_s": 24
+    },
+    {
+     "from_s": 420,
+     "to_s": 540,
+     "min_s": 24,
+     "max_s": 28
+    },
+    {
+     "from_s": 540,
+     "to_s": 660,
+     "min_s": 28,
+     "max_s": 33
+    },
+    {
+     "from_s": 660,
+     "to_s": 780,
+     "min_s": 33,
+     "max_s": 40
+    },
+    {
+     "from_s": 780,
+     "to_s": 900,
+     "min_s": 40,
+     "max_s": 46
+    },
+    {
+     "from_s": 900,
+     "to_s": 1020,
+     "min_s": 46,
+     "max_s": 52
+    },
+    {
+     "from_s": 1020,
+     "to_s": null,
+     "min_s": 52,
+     "max_s": 52
+    }
+   ],
+   "tableSourced": true
   }
  },
  "sources": [
@@ -626,9 +753,49 @@
    "used": "max level = 15, механика опыта (без точных чисел)"
   },
   {
-   "name": "Патч-ноты Riot 3.3, 3.5, 4.2, 6.2, 7.3, 7.3b",
+   "name": "Патч-ноты Riot 1.1, 3.3, 3.5, 4.2, 5.2, 6.2, 7.0, 7.3, 7.3b",
    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
    "used": "лагеря (золото, здоровье, возрождение), краги, краб, драконы, Герольд, Барон — сверка 2026-12-19"
   }
- ]
+ ],
+ "turrets": {
+  "_notes": "Правила 7.3: золото дают пластины, отдельной награды за саму башню больше нет.",
+  "sourced": true,
+  "plateThresholdsPct": [
+   90,
+   75,
+   55,
+   30,
+   0
+  ],
+  "outer": {
+   "hp": 7000,
+   "goldPerPlate": 140,
+   "goldTotal": 700,
+   "teamGoldEach": 50
+  },
+  "inner": {
+   "hp": 4500,
+   "goldPerPlate": 120,
+   "goldTotal": 600,
+   "teamGoldEach": 25
+  },
+  "inhibitor": {
+   "hp": 4250,
+   "goldPerPlate": 120,
+   "goldTotal": 600,
+   "teamGoldEach": 25
+  },
+  "firstTurretBonus": 150,
+  "armorMr": 60,
+  "outerDecay": {
+   "from_s": 300,
+   "every_s": 30,
+   "steps": 4,
+   "goldPerPlate": -10,
+   "goldMin": 100,
+   "armorMr": -15,
+   "armorMrMin": 0
+  }
+ }
 }
