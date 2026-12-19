@@ -30,7 +30,7 @@ export const STAT_LABEL = {
   maxHp: 'Здоровье', ad: 'Сила атаки', bonusAd: 'Доп. сила атаки', ap: 'Сила умений', armor: 'Броня', mr: 'Сопр. магии',
   maxMana: 'Мана', haste: 'Ускорение умений', critPct: 'Шанс крита, %', armorPen: 'Пробивание брони', armorPenPct: 'Пробивание брони, %',
   magicPen: 'Магическое пробивание', magicPenPct: 'Магическое пробивание, %', ms: 'Скорость передвижения',
-  critDmg: 'Крит. урон, %', hpRegen: 'Восст. здоровья', mpRegen: 'Восст. маны',
+  attackSpeed: 'Скорость атаки', range: 'Дальность атаки', critDmg: 'Крит. урон, %', hpRegen: 'Восст. здоровья', mpRegen: 'Восст. маны',
   attackSpeedPct: 'Доп. скорость атаки, %', lifestealPct: 'Вампиризм, %', spellVampPct: 'Вампиризм умений, %', tenacityPct: 'Стойкость, %',
 };
 // у этих статов меньше — лучше (для подсветки зелёным/красным)
@@ -63,8 +63,12 @@ export function statsAt(champ, level = 1, items = []) {
   bonus.ad += share('ad', { maxMana, baseAd, bonusHp: bonus.hp });
   bonus.ap += share('ap', { maxMana, baseAd, bonusHp: bonus.hp });
   bonus.armorPen += flat('armorPen');
+  // официальная формула 7.3: база + коэффициент × (стартовый бонус + прирост × кривая + предметы); s.AS = [коэфф., база, бонус, прирост]
+  const asPct = (s.AS ? (s.AS[2] + s.AS[3] * g) * 100 : 0) + bonus.attackSpeedPct;
   return {
     level,
+    attackSpeed: s.AS ? s.AS[1] + (s.AS[0] * asPct) / 100 : null,
+    range: s.Range ?? s.Range_Base ?? null,
     maxHp: baseHp + bonus.hp, bonusHp: bonus.hp, baseHp, baseAd,
     ad: baseAd + bonus.ad, bonusAd: bonus.ad,
     ap: bonus.ap * (1 + amp / 100),
@@ -74,7 +78,7 @@ export function statsAt(champ, level = 1, items = []) {
     critDmg: (s.CritDmg || 200) + flat('critDmg'),
     hpRegen: lin('HPRegen_Base', 'HPRegen_Growth') * (1 + regen('hpRegenPct') / 100),
     mpRegen: lin('MPRegen_Base', 'MPRegen_Growth') * (1 + regen('manaRegenPct') / 100),
-    bonusAsPct: bonus.attackSpeedPct, asPct: bonus.attackSpeedPct,
+    bonusAsPct: asPct, asPct,
     haste: bonus.haste, critPct: Math.min(100, bonus.critPct),
     armorPen: bonus.armorPen, armorPenPct: bonus.armorPenPct, magicPen: bonus.magicPen, magicPenPct: bonus.magicPenPct,
     ms: (baseMs + bonus.moveSpeed) * (1 + bonus.moveSpeedPct / 100), bonusMs: bonus.moveSpeed,
@@ -95,10 +99,11 @@ const byLevel = (range, level) => range[0] + ((range[1] - range[0]) * (Math.max(
 // Один компонент формулы → число (или null, если честно посчитать нельзя).
 // shares — доли здоровья цели, которые без самой цели в одно число не складываются: [{ of, pct }].
 export function evalComponent(c, stats, target = null) {
+  if (c.hide) return { value: null, why: 'скрыто' };
   if (c.unknown || c.basePct != null) return { value: null, why: c.unknown ? 'непонятная часть формулы' : 'процент от величины из текста' };
   const level = stats.level || 1;
   if (c.lvl1 && level > 1) return { value: null, why: 'растёт с уровнем, в данных есть только 1 уровень' };
-  let v = c.range ? byLevel(c.range, level) : c.base || 0;
+  let v = c.steps ? c.steps.filter(([l]) => l <= level).at(-1)[1] : c.range ? byLevel(c.range, level) : c.base || 0;
   if (c.perLevel) v += c.perLevel.v * (level - c.perLevel.from);
   const shares = [];
   for (const r of c.ratios || []) {
@@ -145,17 +150,20 @@ export function spellTable(champ, { level = MAX_LEVEL, items = [], target = null
         cost: mp && at(mp) != null ? parseFloat(at(mp)) : sp.cost || null,
         vars: Object.fromEntries((sp.vars || []).filter((v) => v.type !== 'cd' && v.type !== 'MP').map((v) => [v.type, at(v) ?? null])),
         rows: comps.flatMap((c, j) => {
+          if (c.hide) return [];
           const { value, why, shares } = evalComponent(c, stats, target);
-          const name = [c.of === 'slow' ? 'замедление' : c.of === 'ms' ? 'ускорение' : c.of === 'as' ? 'скорость атаки' : c.of === 'dr' ? 'снижение урона' : KIND_RU[c.kind], DTYPE_RU[c.dtype], c.variant === 'min' ? '(мин.)' : c.variant === 'max' ? '(макс.)' : ''].filter(Boolean).join(' ');
+          // подпись из ability-labels.txt: для «значения» заменяет вид целиком, для урона/лечения/щита уточняет его
+          const own = c.label && (c.kind === 'value' ? c.label : null);
+          const name = own || [c.of === 'slow' ? 'замедление' : c.of === 'ms' ? 'ускорение' : c.of === 'as' ? 'скорость атаки' : c.of === 'dr' ? 'снижение урона' : KIND_RU[c.kind], DTYPE_RU[c.dtype], c.variant === 'min' ? '(мин.)' : c.variant === 'max' && !c.range ? '(макс.)' : ''].filter(Boolean).join(' ') + (c.label ? `: ${c.label}` : '');
           const extra = [
-            ...(shares || []).map((x, k) => ({ key: `${j}s${k}`, label: `${name}, % ${OF_RU[x.of]}`, kind: c.kind, value: x.pct, unit: '%', why: null, afterResist: null, formula: c.text })),
+            ...(shares || []).map((x, k) => ({ key: `${j}s${k}`, label: /%/.test(name) ? name : `${name}, % ${OF_RU[x.of]}`, kind: c.kind, value: x.pct, unit: '%', why: null, afterResist: null, formula: c.text })),
             ...(c.perStack || []).map((x, k) => ({ key: `${j}z${k}`, label: `${name}: за 1 заряд${x.pct ? ', %' : ''}`, kind: c.kind, value: x.v, unit: x.pct ? '%' : undefined, why: null, afterResist: null, formula: c.text })),
           ];
           // всё, что есть у компонента, — доля здоровья цели или прибавка за заряд: пустую строку «0» не показываем
           if (extra.length && (value == null ? why === 'зависит от цели' : !value)) return extra;
           return [{
             key: `${j}`,
-            label: name + (c.unit === '%' ? `, %${OF_RU[c.of] ? ` ${OF_RU[c.of]}` : ''}` : '') + (c.perStack ? ' (без зарядов)' : ''),
+            label: name + (c.unit === '%' && !/%/.test(name) ? `, %${OF_RU[c.of] ? ` ${OF_RU[c.of]}` : ''}` : '') + (c.perStack ? ' (без зарядов)' : ''),
             unit: c.unit,
             kind: c.kind, dtype: c.dtype,
             value, why: why || null,
@@ -174,6 +182,7 @@ const better = (key, a, b) => {
   return (LOWER_BETTER.has(key) ? !up : up) ? 'better' : 'worse';
 };
 const round1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+const roundStat = (k, v) => (k === 'attackSpeed' && v != null ? Math.round(v * 100) / 100 : round1(v));
 
 // ── старый патч ─────────────────────────────────────────────────────────────
 export const patchOrder = (v) => { const m = String(v).match(/^(\d+)\.(\d+)([a-z]?)/); return m ? +m[1] * 1e4 + +m[2] * 100 + (m[3] ? m[3].charCodeAt(0) - 96 : 0) : -1; };
@@ -196,7 +205,27 @@ export function entityAt(history, kind, entity, patch) {
   if (!entity) return entity;
   const crit = kind === 'champion' ? history.crit.base * (history.crit.mult[entity.id] ?? 100) / 100 : null;
   const base = crit ? { ...entity, stats: { ...entity.stats, CritDmg: crit } } : entity;
-  return rewind(base, history.undo[kind]?.[entity.id], patch, history.effects[kind]?.[entity.id]);
+  const e = rewind(base, history.undo[kind]?.[entity.id], patch, history.effects[kind]?.[entity.id]);
+  if (kind !== 'champion') return e;
+  const on = (line) => line?.find(([p]) => patchOrder(p) <= patchOrder(patch))?.[1]; // значение, действующее на этом патче
+  const AS = on(history.attack?.[e.id]), Range = on(history.range?.[e.id]);
+  if (AS) e.stats.AS = AS; else delete e.stats.AS;
+  if (Range) e.stats.Range = Range;
+  const lab = history.labels?.[e.id], lev = history.levels?.[e.id];
+  if (lab || lev) e.spells = e.spells.map((s) => {
+    const L = lab?.[s.slot], V = lev?.[s.slot];
+    if (!L && !V) return s;
+    return { ...s, formulas: s.formulas.map((row) => {
+      const out = L && L.length === row.length ? row.map((c, i) => (L[i] ? { ...c, label: L[i] } : c)) : row.map((c) => ({ ...c }));
+      for (const { i, was, hide, ...fix } of V || []) {
+        if (was != null && out[i]?.base !== was) continue; // на старом патче число было другим — рост с уровнем неизвестен
+        if (out[i] && Object.keys(fix).length) { const { lvl1, unknown, ...c } = out[i]; out[i] = { ...c, ...fix }; }
+        for (const h of hide || []) if (out[h]) out[h] = { ...out[h], hide: true };
+      }
+      return out;
+    }) };
+  });
+  return e;
 }
 
 // ── пассивки предметов и руны ───────────────────────────────────────────────
@@ -251,7 +280,7 @@ export function compare(a, b) {
   // a.items / b.items — предметы (с effects, если нужны пассивки); a.runes / b.runes — руны с effects
   const sa = statsAt(a.champ, a.level ?? MAX_LEVEL, a.items || []);
   const sb = statsAt(b.champ, b.level ?? MAX_LEVEL, b.items || []);
-  const stats = Object.keys(STAT_LABEL).map((k) => ({ key: k, label: STAT_LABEL[k], a: round1(sa[k]), b: round1(sb[k]), diff: round1((sb[k] ?? 0) - (sa[k] ?? 0)), verdict: better(k, sa[k], sb[k]) }))
+  const stats = Object.keys(STAT_LABEL).map((k) => ({ key: k, label: STAT_LABEL[k], a: roundStat(k, sa[k]), b: roundStat(k, sb[k]), diff: sa[k] == null || sb[k] == null ? null : roundStat(k, sb[k] - sa[k]), verdict: better(k, sa[k], sb[k]) }))
     .filter((r) => r.a || r.b);
   const ta = spellTable(a.champ, { level: a.level ?? MAX_LEVEL, items: a.items || [], target: a.target || null });
   const tb = spellTable(b.champ, { level: b.level ?? MAX_LEVEL, items: b.items || [], target: b.target || null });
