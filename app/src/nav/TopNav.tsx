@@ -187,7 +187,7 @@ export function TopNav({ active, go, two }: { active: string; go: (r: string) =>
       </div>
       {two && (
         <div className="wr-topnav-row wr-topnav-row2">
-          <nav aria-label="Инструменты" className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
+          <nav aria-label="Инструменты" className="flex min-w-0 flex-wrap items-center gap-0.5">
             {TWO_TOOLS.map((s) => (
               <a
                 key={s.key}

@@ -89,25 +89,48 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
 
   return (
     <>
-      {/* Перемотка: новые слева */}
-      <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
-        {newestFirst.map((p) => (
+      {/* Без горизонтальной прокрутки: последние патчи кнопками (телефон — 3, планшет — 5, ПК — 8),
+          остальные — в списке «Все патчи». Выбранный старый патч тоже показывается кнопкой. */}
+      <div className="flex items-stretch gap-1.5">
+        {newestFirst.map((p, i) => (
           <button
             key={p.patch}
             type="button"
             onClick={() => setSel(p.patch)}
             className={cn(
-              "press flex h-11 shrink-0 flex-col items-center justify-center rounded-lg px-3.5 leading-tight",
+              "press min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1.5 leading-tight sm:flex-none sm:px-3.5",
+              p.patch === sel ? "flex" : i < 3 ? "flex" : i < 5 ? "hidden sm:flex" : i < 8 ? "hidden lg:flex" : "hidden",
               sel === p.patch ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+              "h-11",
             )}
           >
             <span className="flex items-center gap-1 text-sm font-semibold">
               {p.patch}
-              {p.patch === current && <span className="rounded-sm bg-good/20 px-1 text-[9px] font-bold text-good">ТЕКУЩИЙ</span>}
+              {p.patch === current && (
+                <>
+                  <span className="hidden rounded-sm bg-good/20 px-1 text-[9px] font-bold text-good sm:inline">ТЕКУЩИЙ</span>
+                  <span title="Текущий" className="size-1.5 rounded-full bg-good sm:hidden" />
+                </>
+              )}
             </span>
             <span className="text-[10px] opacity-70">{fmtDateISO(p.date)}</span>
           </button>
         ))}
+        <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
+          <span className="pointer-events-none">Все патчи ▾</span>
+          <select
+            aria-label="Все патчи"
+            value={sel}
+            onChange={(e) => setSel(e.target.value)}
+            className="absolute inset-0 cursor-pointer opacity-0"
+          >
+            {newestFirst.map((p) => (
+              <option key={p.patch} value={p.patch}>
+                {p.patch} · {fmtDateISO(p.date)}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       {ref && (

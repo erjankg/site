@@ -17,7 +17,7 @@ export const RANKS: { key: TRank; label: string }[] = [
   { key: "diamond_plus", label: "Алмаз+" },
   { key: "master_plus", label: "Мастер+" },
   { key: "challenger", label: "Претендент+" },
-  { key: "apex", label: "Лег. очередь" },
+  { key: "apex", label: "Leg Q" },
   { key: "all", label: "Все ранги" },
 ];
 export const RANK_LABEL: Record<TRank, string> = Object.fromEntries(RANKS.map((r) => [r.key, r.label])) as Record<TRank, string>;

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
+import { legQClass } from "@/components/rankOption";
 import { FreeLayout } from "@/components/FreeLayout";
 import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
@@ -113,7 +114,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           Включи «Раскладку» — двигай/меняй размер/скрывай любой. По умолчанию — обычный вид. */}
       {(() => {
         const lanesNode = (
-          <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+          // Правило: без горизонтальной прокрутки. Телефон — 5 равных кнопок (иконка над подписью), с 600 px — как было.
+          <div className="flex flex-wrap gap-1.5">
             {LANES.map((l) => (
               <button
                 key={l.key}
@@ -121,32 +123,35 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 onClick={() => setLane(l.key)}
                 aria-pressed={lane === l.key}
                 className={cn(
-                  "press flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
                   lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                 )}
               >
-                <RoleIcon role={l.role} className="size-4" />
-                {t("role." + l.role)}
+                <RoleIcon role={l.role} className="size-4 shrink-0" />
+                <span className="max-w-full truncate">{t("role." + l.role)}</span>
               </button>
             ))}
           </div>
         );
         const ranksNode = (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="scroll-thin -mx-1 flex min-w-0 gap-1.5 overflow-x-auto px-1 pb-1">
+            {/* без горизонтальной прокрутки; телефон — только иконки рангов («Все» — текстом) */}
+            <div className="flex min-w-0 flex-wrap gap-1.5">
               {RANKS.map((r) => (
                 <button
                   key={r.key}
                   type="button"
                   onClick={() => setRank(r.key)}
+                  title={t("rank." + RANK_TKEY[r.key])}
+                  aria-label={t("rank." + RANK_TKEY[r.key])}
                   className={cn(
-                    "press h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+                    "press h-9 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:flex-none sm:px-3",
                     rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                   )}
                 >
-                  <span className="flex items-center gap-1">
-                    <RankIcon rank={r.key as RankKey} size={14} />
-                    {t("rank." + RANK_TKEY[r.key])}
+                  <span className="flex items-center justify-center gap-1">
+                    {r.key !== "all" && <RankIcon rank={r.key as RankKey} size={16} />}
+                    <span className={cn(r.key === "all" ? "text-xs sm:text-sm" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
                   </span>
                 </button>
               ))}

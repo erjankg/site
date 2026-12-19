@@ -8,7 +8,7 @@ export const RANKS: { key: RankKey; label: string }[] = [
   { key: "diamond_plus", label: "Алмаз+" },
   { key: "master_plus", label: "Мастер+" },
   { key: "challenger", label: "Претендент" },
-  { key: "apex", label: "Апекс" },
+  { key: "apex", label: "Leg Q" },
   { key: "all", label: "Все" },
 ];
 

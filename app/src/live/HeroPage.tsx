@@ -7,6 +7,7 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
+import { legQClass } from "@/components/rankOption";
 import { FreeLayout } from "@/components/FreeLayout";
 import { TierBadge } from "@/components/TierBadge";
 import type { RankKey } from "@/data/tierStats";
@@ -149,9 +150,9 @@ export function HeroPage({
         ))}
       </div>
 
-      {/* Линия + ранг — один ряд с прокруткой (без переноса на 2-ю строку); для «Статов» не нужен */}
+      {/* Линия + ранг — один ряд, без горизонтальной прокрутки (если не влезет — перенос). Телефон: у рангов только иконки. Для «Статов» не нужен */}
       {main !== "stats" && (
-      <div className="scroll-thin -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="flex flex-wrap items-center gap-1.5">
         {roles.map((r) => (
           <button
             key={r.role}
@@ -171,14 +172,16 @@ export function HeroPage({
             key={r.key}
             type="button"
             onClick={() => setRank(r.key)}
+            title={t("rank." + RANK_TKEY[r.key])}
+            aria-label={t("rank." + RANK_TKEY[r.key])}
             className={cn(
-              "press h-8 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold",
+              "press h-8 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-semibold sm:px-2.5",
               rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
             <span className="flex items-center gap-1">
-              <RankIcon rank={r.key as RankKey} size={14} />
-              {t("rank." + RANK_TKEY[r.key])}
+              <RankIcon rank={r.key as RankKey} size={16} />
+              <span className={cn("hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
             </span>
           </button>
         ))}
@@ -299,9 +302,10 @@ function Overview({ rk, map, go, date, heroId, champKey }: { rk: HeroRankData | 
   const runes = top(rk?.runes);
   const spells = top(rk?.spells);
   const Line = ({ title, children, wr, pr }: { title: string; children: React.ReactNode; wr: number; pr: number }) => (
-    <div className="flex items-center gap-3 border-t border-line/60 py-2 first:border-t-0">
-      <span className="w-24 shrink-0 text-xs text-txt-3">{title}</span>
-      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">{children}</span>
+    // Телефон: подпись строкой выше, иконки — в один ряд (не переносятся). С 600 px — подпись слева, как было.
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line/60 py-2 first:border-t-0 sm:flex-nowrap">
+      <span className="w-full shrink-0 text-xs text-txt-3 sm:w-24">{title}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-1.5">{children}</span>
       <WrPr wr={wr} pr={pr} />
     </div>
   );

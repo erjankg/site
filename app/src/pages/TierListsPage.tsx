@@ -41,7 +41,8 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
         title="Тир-листы"
         subtitle={subtitle}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          // «Чемпы / Предметы / Руны» — справа от «Мета / Свой» в один ряд на любой ширине (без переноса и прокрутки)
+          <div className="flex w-full min-w-0 flex-nowrap items-center gap-2 sm:w-auto">
             <Segmented<View>
               label="Вид"
               tabs
@@ -55,6 +56,8 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
             />
             <Segmented<Sub>
               label="Раздел"
+              className="min-w-0 flex-1 sm:w-max sm:flex-none"
+              fullWidth
               tabs
               size="sm"
               value={sub}

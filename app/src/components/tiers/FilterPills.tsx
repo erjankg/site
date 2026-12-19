@@ -1,4 +1,4 @@
-// Ряд фильтров-пилюль (как кнопки линий и рангов на «Винрейте»); на телефоне листается вбок.
+// Ряд фильтров-пилюль (как кнопки линий и рангов на «Винрейте»). Без горизонтальной прокрутки: не влезает — перенос строки.
 import { cn } from "@/lib/utils";
 
 export function FilterPills({
@@ -13,7 +13,7 @@ export function FilterPills({
   label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
       {options.map((o) => (
         <button
           key={o.key}
