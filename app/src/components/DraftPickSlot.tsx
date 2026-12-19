@@ -14,10 +14,12 @@ interface DraftPickSlotProps {
   team: "blue" | "red";
   index: number;
   mirror?: boolean;
+  /** Линия, на которую встаёт чемпион (по умолчанию — его основная роль). */
+  role?: string;
 }
 
 // min: Yu
-export function DraftPickSlot({ id, state, team, index, mirror }: DraftPickSlotProps) {
+export function DraftPickSlot({ id, state, team, index, mirror, role }: DraftPickSlotProps) {
   const champ = id ? CHAMPION_BY_ID[id] : undefined;
   return (
     <div
@@ -56,8 +58,8 @@ export function DraftPickSlot({ id, state, team, index, mirror }: DraftPickSlotP
           <>
             <div className="truncate font-display text-md font-bold leading-tight">{champ.name}</div>
             <div className={cn("mt-1 flex items-center gap-1.5 text-sm text-txt-2", mirror && "flex-row-reverse")}>
-              <RoleIcon role={champ.roles[0]} className="size-3.5" />
-              {ROLE_LABEL[champ.roles[0]]}
+              <RoleIcon role={role ?? champ.roles[0]} className="size-3.5" />
+              {ROLE_LABEL[role ?? champ.roles[0]]}
             </div>
           </>
         ) : champ && state === "preview" ? (
