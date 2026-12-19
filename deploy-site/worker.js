@@ -47,8 +47,10 @@ export default {
         if (!isPatch && (!/^[a-z0-9_\-/]+\.json$/i.test(file) || file.includes('..'))) return new Response('Not found', { status: 404 });
         const type = file.endsWith('.mjs') ? 'text/javascript; charset=utf-8' : 'application/json; charset=utf-8';
         const branch = isPatch ? 'data-patches' : 'data-hero-tech';
-        const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/${branch}/${file}`, { cf: { cacheTtl: 3600, cacheEverything: true } });
-        return new Response(r.body, { status: r.status, headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=900' } });
+        // Списки — 5 минут: иначе новая версия сайта до часа получает старый список без новых полей. Ошибки не храним.
+        const ttl = ['patches.json', 'index.json', 'ratings.json', 'builds.json', 'wr-calc.mjs'].includes(file) ? 300 : 3600;
+        const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/${branch}/${file}`, { cf: { cacheTtlByStatus: { '200-299': ttl, '300-599': 0 }, cacheEverything: true } });
+        return new Response(r.body, { status: r.status, headers: { 'Content-Type': type, 'Cache-Control': r.ok ? `public, max-age=${Math.min(ttl, 900)}` : 'no-store' } });
       }
       if (p === '/robots.txt') return new Response(ROBOTS, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       if (p === '/sitemap.xml') return new Response(await sitemap(), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
