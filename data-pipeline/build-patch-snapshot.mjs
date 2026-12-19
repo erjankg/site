@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSpellFormulas } from './ability-formulas.mjs';
+import { fixFormulas } from './effects.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = process.argv[2] || join(HERE, 'patch-snapshot');
@@ -160,6 +161,7 @@ async function main() {
       spells: a ? asList(a.spells).map((sp) => withFormulas(spellOut(sp))) : [],
       avatar: h.avatar || null,
     };
+    fixFormulas(champions[id]); // обрывы Tencent: «65+20%额外» → 20% доп. здоровья
   }
 
   const items = {};

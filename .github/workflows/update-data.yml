@@ -112,6 +112,8 @@ jobs:
           node data-pipeline/publish-patches.mjs "$DIR" --ratings "$RUNNER_TEMP/data-hero-tech/ratings.json"
           # изменения КАЖДОГО патча из официальных патч-нотов (таймеры, золото, механика — в своём патче)
           node data-pipeline/patch-notes-archive.mjs "$DIR" || echo "::warning::архив патч-нотов не обновился — остался вчерашний"
+          # цифры всех патчей с 7.0: отмотка назад по патч-нотам (сравнение «до/после») → history.json
+          node data-pipeline/build-history.mjs "$DIR" || echo "::warning::history.json не собрался — сравнение покажет вчерашнее"
           # описания предметов/рун/умений ru+en (словарь data-pipeline/texts/dict.json); новые абзацы → texts-todo.json
           CUR=$(node -p "require('$DIR/patches.json').current")
           node data-pipeline/texts/build-texts.mjs "$DIR/patches/$CUR" || echo "::warning::описания (texts.json) не собрались"

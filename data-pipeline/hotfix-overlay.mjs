@@ -135,7 +135,7 @@ function nums(t) {
 }
 // «55/95/135 + 30% bonus Attack Damage» → { base:[…], ratios:[{stat, pct:[…]}] }; null — непонятно
 function side(t) {
-  let s = clean(t).replace(/[。.]$/, '').replace(/\s+at all levels$/i, '');
+  let s = clean(t).replace(/\s*[×*]\s*(?=(target|bonus|base|max|attack|ability|armor|magic)\b)/gi, ' ').replace(/[。.]$/, '').replace(/\s+at all levels$/i, '');
   if (!s || /based on|~|–|×|reach|\d\s*-\s*\d/i.test(s)) return null;
   const out = { base: null, ratios: [], pct: /^[\d.\s/%]+$/.test(s) && /%/.test(s) };
   for (const term of s.split('+')) {
@@ -234,7 +234,7 @@ function applySpell(sp, r) {
   if (ratioLabel || (/damage|heal|shield/i.test(label) && !b.pct)) {
     const samePlan = B.ratios.length === A.ratios.length && B.ratios.every((x, i) => x.stat === A.ratios[i].stat) && !B.base === !A.base;
     const lists = [B.base, A.base, ...B.ratios.map((x) => x.pct), ...A.ratios.map((x) => x.pct)].filter(Boolean);
-    if (!samePlan || lists.some((l) => !fits(l, n))) return 'textOnly';
+    if (lists.some((l) => !fits(l, n)) || (!samePlan && (!B.base || !A.base || B.base.length !== n || n < 2))) return 'textOnly';
     const width = Math.max(0, ...sp.formulas.map((f) => f.length));
     const hit = (S, j) => sp.formulas.every((f, i) => {
       const c = f[j];
@@ -250,7 +250,8 @@ function applySpell(sp, r) {
       sp.formulas.forEach((f, i) => {
         const c = f[was[0]];
         if (A.base) c.base = at(A.base, i);
-        A.ratios.forEach((q) => { c.ratios.find((x) => x.stat === q.stat).pct = at(q.pct, i); });
+        if (samePlan) A.ratios.forEach((q) => { c.ratios.find((x) => x.stat === q.stat).pct = at(q.pct, i); });
+        else c.ratios = A.ratios.map((q) => ({ stat: q.stat, pct: at(q.pct, i) }));
         delete c.shown; // число Tencent посчитано по старой формуле
         c.text = `${r.after} (Riot ${r.patch})`;
       });
@@ -281,7 +282,7 @@ function applySpell(sp, r) {
   }
 
   // Прочие числа умения (замедление, скорость атаки…): ровно одна переменная с такими значениями
-  if (!b.base || !a.base || b.ratios.length || a.ratios.length || b.base.length === 1) return 'textOnly';
+  if (!b.base || !a.base || b.ratios.length || a.ratios.length || (b.base.length === 1 && a.base.length !== n) || n < 2 || (b.base.length === 1 && a.base.length === 1)) return 'textOnly';
   const opts = (sp.vars || []).filter((v) => v.type !== 'cd' && v.type !== 'MP').map((v) => [v, applyVar(v, n, b.base, a.base, b.pct)]).filter(([v, x]) => x && x.verdict !== 'conflict' && /%/.test(v.ranks[0]) === b.pct);
   if (opts.length !== 1) return 'textOnly';
   if (opts[0][1].verdict === 'applied') opts[0][1].set();
@@ -289,11 +290,15 @@ function applySpell(sp, r) {
 }
 
 // ── предмет ─────────────────────────────────────────────────────────────────
-const ITEM_STATS = [
+export const ITEM_STATS = [
   [/^attack damage$/i, 'ad'], [/^ability power$/i, 'ap'], [/^(max(imum)? )?health$/i, 'hp'], [/^armor$/i, 'armor'],
   [/^magic resist(ance)?$/i, 'mr'], [/^(max(imum)? )?mana$/i, 'mana'], [/^ability haste$/i, 'haste'],
-  [/^attack speed$/i, 'attackSpeedPct'], [/^crit(ical)? (strike )?(chance|rate)$/i, 'critPct'], [/^armor penetration$/i, 'armorPen'],
+  [/^attack speed$/i, 'attackSpeedPct'], [/^crit(ical)? (strike )?(chance|rate)$/i, 'critPct'], [/^armor penetration$/i, 'armorPen', 'armorPenPct'],
+  [/^magic penetration$/i, 'magicPen', 'magicPenPct'], [/^movement speed$/i, 'moveSpeed', 'moveSpeedPct'], [/^tenacity$/i, 'tenacityPct'], [/^(life ?steal|physical vamp)$/i, 'lifestealPct'],
+  [/^omnivamp$/i, 'omnivampPct'], [/^(base )?mana regen(eration)?$/i, 'manaRegenPct'], [/^(base )?health regen(eration)?$/i, 'hpRegenPct'], [/^heal(ing)? and shield(ing)? power$/i, 'healPowerPct'],
 ];
+// число с процентом и без — разные поля: «Armor Penetration: 30%» и «Armor Penetration: 18»
+export const itemStatKey = (label, text) => { const d = ITEM_STATS.find(([re]) => re.test(String(label).trim())); return d ? (/%/.test(text) && d[2]) || d[1] : null; };
 function applyItem(it, r) {
   const b = nums(r.before), a = nums(r.after);
   if (!b || !a || b.length !== 1 || a.length !== 1) return 'textOnly';
@@ -304,15 +309,21 @@ function applyItem(it, r) {
   }
   // статы предмета — только из раздела Base Stats: у пассивки тоже бывает «Attack Speed: 30% → 25%»
   if (r.part && !/^(base )?stats?$/i.test(r.part)) return 'textOnly';
-  const def = ITEM_STATS.find(([re]) => re.test(r.label));
-  if (!def || it.stats?.[def[1]] == null) return 'textOnly';
-  const v = verdict([it.stats[def[1]]], b, a);
-  if (v === 'applied') it.stats[def[1]] = a[0];
+  const k = itemStatKey(r.label, r.after);
+  if (!k || it.stats?.[k] == null) return 'textOnly';
+  const v = verdict([it.stats[k]], b, a);
+  if (v === 'applied') it.stats[k] = a[0];
   return v;
 }
 
 // Название умения → слот. Riot сам пишет то Judgment, то Judgement — допускаем одну букву разницы.
 function slotOf(names, title) {
+  // «(2) Twisted Timeflow» — номер кнопки в игре
+  const no = String(title).match(/^\s*\(([1-4])\)/);
+  if (no) return 'qwer'[no[1] - 1];
+  // «Sonic Wave / Resonating Strike», «Subject: Torment - Crushing Maw» — любая из частей
+  const parts = String(title).split(/\s*\/\s*|\s+-\s+/);
+  if (parts.length > 1) { const s = new Set(parts.map((p) => slotOf(names, p)).filter(Boolean)); return s.size === 1 ? [...s][0] : null; }
   const t = key(title);
   const near = (n) => { const k = key(n); if (k === t) return true; if (Math.abs(k.length - t.length) !== 1 || t.length < 7) return false;
     const [a, b] = k.length < t.length ? [k, t] : [t, k]; let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i) === b.slice(i + 1); };
@@ -358,7 +369,7 @@ export function applyHotfixes(snapshot, notes, abilityNames) {
   return { ...res, before, official, baseline: baseline >= 0 ? notes[baseline].patch : null, latest: notes.at(-1)?.patch ?? null, probe: probe.report.summary };
 }
 
-function run(snapshot, notes, abil) {
+export function run(snapshot, notes, abil) {
   const snap = structuredClone(snapshot);
   const champByName = new Map(), itemByName = new Map(), runeByName = new Map();
   for (const c of Object.values(snap.champions || {})) for (const n of [c.nameEN, c.names?.en]) if (n) champByName.set(key(n), c);
@@ -377,6 +388,11 @@ function run(snapshot, notes, abil) {
         slot = slotOf(names, r.part);
         const sp = slot && ent.spells.find((s) => s.slot === slot);
         if (sp) status = applySpell(sp, r);
+        else if (r.part && !/aram|arena/i.test(r.part)) {
+          // имя умения не узнали: годится, только если числа сошлись ровно у ОДНОГО умения и их несколько
+          const fit = (side(r.before)?.base?.length || 0) > 1 ? ent.spells.filter((s) => applySpell(structuredClone(s), r) === 'applied') : [];
+          if (fit.length === 1) { slot = fit[0].slot; status = applySpell(fit[0], r); }
+        }
       }
     } else if (r.before != null && r.kind === 'item') status = applyItem(ent, r);
     const row = { patch: r.patch, date: r.date, part: r.part, partRu: r.partRu, slot, label: r.label, before: r.before, after: r.after, line: r.line, lineRu: r.lineRu, status, inCalc: status === 'applied' || status === 'already' };
