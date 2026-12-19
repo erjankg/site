@@ -23,6 +23,7 @@ import { RunesPage } from "@/pages/RunesPage"; // min: yx
 import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: H9
 import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage";
+import { PageErrorBoundary } from "./PageErrorBoundary";
 import { ComparePage } from "@/live/ComparePage";
 import { GoldPage } from "@/pages/GoldPage";
 import { CompareHost } from "@/components/compare/CompareHost";
@@ -128,6 +129,7 @@ export function Shell() {
             >
               <main className="flex min-w-0 flex-col gap-6">
                 {v.ads === "top" && <AdSlot kind="top" />}
+                <PageErrorBoundary key={active}>
                 {active === "sitemap" ? (
                   <Sitemap go={go} />
                 ) : active === "drafts" ? (
@@ -179,6 +181,7 @@ export function Shell() {
                     text="Вход через Google, главная роль, макс. ранг, соцсети, избранные чемпы, мои тир-листы и серии драфта."
                   />
                 )}
+                </PageErrorBoundary>
               </main>
               {v.ads === "side" && (
                 <aside className="hidden xl:block">

@@ -77,7 +77,7 @@ export function ComparePage() {
     );
   }, []);
 
-  const entries = changes.data?.entries ?? [];
+  const entries = Array.isArray(changes.data?.entries) ? changes.data!.entries : [];
   const champEntries = entries.filter((e) => e.kind === "champion");
   const itemEntries = entries.filter((e) => e.kind === "item");
 

@@ -40,6 +40,8 @@ export function PatchPage({ go }: { go?: (r: string) => void }) {
   const [tab, setTab] = useState<Tab>("notes");
   const patches = useLoad("patches", loadPatches);
   const current = patches.data?.current ?? "";
+  // Старая копия patches.json из кэша может прийти без notes — не падаем.
+  const notesList = Array.isArray(patches.data?.notes) ? patches.data!.notes : [];
 
   return (
     <section className="mx-auto flex w-full max-w-[860px] flex-col gap-3">
@@ -63,7 +65,14 @@ export function PatchPage({ go }: { go?: (r: string) => void }) {
       </div>
       {patches.error && <p className="text-sm text-bad">Не удалось загрузить список патчей. Обнови страницу чуть позже.</p>}
       {patches.loading && !patches.data && <p className="text-sm text-txt-3">Загружаю патчи…</p>}
-      {patches.data && (tab === "notes" ? <NotesTab list={patches.data.notes} current={current} go={go} /> : <HistoryTab current={current} />)}
+      {patches.data &&
+        (tab === "history" ? (
+          <HistoryTab current={current} />
+        ) : notesList.length ? (
+          <NotesTab list={notesList} current={current} go={go} />
+        ) : (
+          <p className="py-10 text-center text-sm text-txt-3">Список патчей обновляется, зайди через несколько минут.</p>
+        ))}
     </section>
   );
 }
@@ -152,14 +161,15 @@ const groupRows = (rows: NoteRow[]): Group[] => {
 function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
   const [kind, setKind] = useState<NoteKind | "all">("all");
   const [q, setQ] = useState("");
-  const main = useMemo(() => file.rows.filter((r) => !r.mode), [file]);
-  const modes = useMemo(() => file.rows.filter((r) => r.mode), [file]);
+  const all = useMemo(() => (Array.isArray(file.rows) ? file.rows : []), [file]);
+  const main = useMemo(() => all.filter((r) => !r.mode), [all]);
+  const modes = useMemo(() => all.filter((r) => r.mode), [all]);
   const counts = useMemo(() => {
     const c: Partial<Record<NoteKind, number>> = {};
     for (const g of groupRows(main)) c[g.kind] = (c[g.kind] ?? 0) + 1;
     return c;
   }, [main]);
-  const big = file.rows.length > COLLAPSE_OVER;
+  const big = all.length > COLLAPSE_OVER;
 
   const query = q.trim().toLowerCase();
   const match = (g: Group) => !query || g.title.toLowerCase().includes(query) || g.name.toLowerCase().includes(query);
@@ -171,7 +181,7 @@ function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
     .map((m) => ({ m, groups: groupRows(modes.filter((r) => r.mode === m)).filter(match) }))
     .filter((s) => s.groups.length && kind === "all");
 
-  if (file.rows.length === 0) return <p className="py-10 text-center text-sm text-txt-3">В этом патче изменений нет.</p>;
+  if (all.length === 0) return <p className="py-10 text-center text-sm text-txt-3">В этом патче изменений нет.</p>;
 
   return (
     <>
@@ -340,13 +350,13 @@ function HistoryTab({ current }: { current: string }) {
   const mech = useLoad(current ? `mech:${current}` : null, () => loadMechanics(current));
   const counts = useMemo(() => {
     const c: Partial<Record<NoteTag, number>> = {};
-    for (const r of mech.data?.rows ?? []) for (const t of r.tags ?? []) c[t] = (c[t] ?? 0) + 1;
+    for (const r of Array.isArray(mech.data?.rows) ? mech.data!.rows : []) for (const t of r.tags ?? []) c[t] = (c[t] ?? 0) + 1;
     return c;
   }, [mech.data]);
   // Новые патчи сверху, внутри патча — порядок файла.
   const byPatch = useMemo(() => {
     const m = new Map<string, { patch: string; date?: string; rows: NoteRow[] }>();
-    for (const r of mech.data?.rows ?? []) {
+    for (const r of Array.isArray(mech.data?.rows) ? mech.data!.rows : []) {
       if (!r.tags?.includes(tag)) continue;
       const k = r.patch ?? "?";
       if (!m.has(k)) m.set(k, { patch: k, date: r.date, rows: [] });
