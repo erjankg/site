@@ -57,6 +57,8 @@ export function MetaTierList({ view: e }: { view: string }) {
         />
         <Segmented fullWidth label="Ранг" value={rank} onChange={(v) => setRank(v as TRank)} options={RANKS.map(rankOption)} />
       </div>
+      {/* Полоса выбранного чемпа — только когда чемп выбран (пустое поле-подсказку убрали по просьбе владельца) */}
+      {d && (
       <div className="sticky top-[var(--sticky-top)] z-[6]">
         <div className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">
           {d ? (
@@ -79,13 +81,11 @@ export function MetaTierList({ view: e }: { view: string }) {
               <BuildPreview build={buildOf(d)} map={tmap.data} />
             </>
           ) : (
-            <span className="text-sm leading-snug text-txt-3">
-              Нажми на чемпа — тут его цифры и сборка.
-              <span className="block text-xs">Тир учитывает винрейт, пик и бан.</span>
-            </span>
+            null
           )}
         </div>
       </div>
+      )}
       <Card>
         {(live.loading || live.error) && (
           <p className={cn("mb-2 text-sm", live.error ? "text-bad" : "text-txt-3")}>
