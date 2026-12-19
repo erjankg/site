@@ -1,0 +1,4740 @@
+{
+ "built": "2026-12-19T09:27:30.550Z",
+ "dataDragon": "16.24.1",
+ "patch": "7.3",
+ "locales": {
+  "en": "en_US",
+  "es": "es_MX",
+  "tr": "tr_TR",
+  "pt": "pt_BR",
+  "ru": "ru_RU"
+ },
+ "heroes": {
+  "10001": {
+   "nameEN": "Garen",
+   "slug": "garen",
+   "names": {
+    "en": "Garen",
+    "es": "Garen",
+    "tr": "Garen",
+    "pt": "Garen",
+    "ru": "Гарен"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10001.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Garen_0.jpg"
+  },
+  "10002": {
+   "nameEN": "Aatrox",
+   "slug": "aatrox",
+   "names": {
+    "en": "Aatrox",
+    "es": "Aatrox",
+    "tr": "Aatrox",
+    "pt": "Aatrox",
+    "ru": "Аатрокс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10002.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Aatrox_0.jpg"
+  },
+  "10003": {
+   "nameEN": "Lux",
+   "slug": "lux",
+   "names": {
+    "en": "Lux",
+    "es": "Lux",
+    "tr": "Lux",
+    "pt": "Lux",
+    "ru": "Люкс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10003.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lux_0.jpg"
+  },
+  "10004": {
+   "nameEN": "Amumu",
+   "slug": "amumu",
+   "names": {
+    "en": "Amumu",
+    "es": "Amumu",
+    "tr": "Amumu",
+    "pt": "Amumu",
+    "ru": "Амуму"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10004.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Amumu_0.jpg"
+  },
+  "10005": {
+   "nameEN": "Kayn",
+   "slug": "kayn",
+   "names": {
+    "en": "Kayn",
+    "es": "Kayn",
+    "tr": "Kayn",
+    "pt": "Kayn",
+    "ru": "Кейн"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10005.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kayn_0.jpg"
+  },
+  "10006": {
+   "nameEN": "Rengar",
+   "slug": "rengar",
+   "names": {
+    "en": "Rengar",
+    "es": "Rengar",
+    "tr": "Rengar",
+    "pt": "Rengar",
+    "ru": "Ренгар"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10006.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rengar_0.jpg"
+  },
+  "10007": {
+   "nameEN": "Karma",
+   "slug": "karma",
+   "names": {
+    "en": "Karma",
+    "es": "Karma",
+    "tr": "Karma",
+    "pt": "Karma",
+    "ru": "Карма"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10007.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Karma_0.jpg"
+  },
+  "10008": {
+   "nameEN": "Nunu",
+   "slug": "nunu",
+   "names": {
+    "en": "Nunu & Willump",
+    "es": "Nunu y Willump",
+    "tr": "Nunu ve Willump",
+    "pt": "Nunu e Willump",
+    "ru": "Нуну"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10008.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nunu_0.jpg"
+  },
+  "10009": {
+   "nameEN": "MonkeyKing",
+   "slug": "wukong",
+   "names": {
+    "en": "Wukong",
+    "es": "Wukong",
+    "tr": "Wukong",
+    "pt": "Wukong",
+    "ru": "Вуконг"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10009.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/MonkeyKing_0.jpg"
+  },
+  "10010": {
+   "nameEN": "Vayne",
+   "slug": "vayne",
+   "names": {
+    "en": "Vayne",
+    "es": "Vayne",
+    "tr": "Vayne",
+    "pt": "Vayne",
+    "ru": "Вейн"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10010.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vayne_0.jpg"
+  },
+  "10011": {
+   "nameEN": "Ekko",
+   "slug": "ekko",
+   "names": {
+    "en": "Ekko",
+    "es": "Ekko",
+    "tr": "Ekko",
+    "pt": "Ekko",
+    "ru": "Экко"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10011.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ekko_0.jpg"
+  },
+  "10012": {
+   "nameEN": "Orianna",
+   "slug": "orianna",
+   "names": {
+    "en": "Orianna",
+    "es": "Orianna",
+    "tr": "Orianna",
+    "pt": "Orianna",
+    "ru": "Орианна"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10012.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Orianna_0.jpg"
+  },
+  "10013": {
+   "nameEN": "Diana",
+   "slug": "diana",
+   "names": {
+    "en": "Diana",
+    "es": "Diana",
+    "tr": "Diana",
+    "pt": "Diana",
+    "ru": "Диана"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10013.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Diana_0.jpg"
+  },
+  "10014": {
+   "nameEN": "Zoe",
+   "slug": "zoe",
+   "names": {
+    "en": "Zoe",
+    "es": "Zoe",
+    "tr": "Zoe",
+    "pt": "Zoe",
+    "ru": "Зои"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10014.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zoe_0.jpg"
+  },
+  "10015": {
+   "nameEN": "Tryndamere",
+   "slug": "tryndamere",
+   "names": {
+    "en": "Tryndamere",
+    "es": "Tryndamere",
+    "tr": "Tryndamere",
+    "pt": "Tryndamere",
+    "ru": "Триндамир"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10015.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Tryndamere_0.jpg"
+  },
+  "10016": {
+   "nameEN": "XinZhao",
+   "slug": "xin-zhao",
+   "names": {
+    "en": "Xin Zhao",
+    "es": "Xin Zhao",
+    "tr": "Xin Zhao",
+    "pt": "Xin Zhao",
+    "ru": "Син Жао"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10016.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/XinZhao_0.jpg"
+  },
+  "10017": {
+   "nameEN": "Khazix",
+   "slug": "khazix",
+   "names": {
+    "en": "Kha'Zix",
+    "es": "Kha'Zix",
+    "tr": "Kha'Zix",
+    "pt": "Kha'Zix",
+    "ru": "Каазикс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10017.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Khazix_0.jpg"
+  },
+  "10018": {
+   "nameEN": "Jinx",
+   "slug": "jinx",
+   "names": {
+    "en": "Jinx",
+    "es": "Jinx",
+    "tr": "Jinx",
+    "pt": "Jinx",
+    "ru": "Джинкс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10018.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jinx_0.jpg"
+  },
+  "10019": {
+   "nameEN": "Hecarim",
+   "slug": "hecarim",
+   "names": {
+    "en": "Hecarim",
+    "es": "Hecarim",
+    "tr": "Hecarim",
+    "pt": "Hecarim",
+    "ru": "Гекарим"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10019.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Hecarim_0.jpg"
+  },
+  "10020": {
+   "nameEN": "Yuumi",
+   "slug": "yuumi",
+   "names": {
+    "en": "Yuumi",
+    "es": "Yuumi",
+    "tr": "Yuumi",
+    "pt": "Yuumi",
+    "ru": "Юми"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10020.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yuumi_0.jpg"
+  },
+  "10021": {
+   "nameEN": "Braum",
+   "slug": "braum",
+   "names": {
+    "en": "Braum",
+    "es": "Braum",
+    "tr": "Braum",
+    "pt": "Braum",
+    "ru": "Браум"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10021.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Braum_0.jpg"
+  },
+  "10022": {
+   "nameEN": "Jhin",
+   "slug": "jhin",
+   "names": {
+    "en": "Jhin",
+    "es": "Jhin",
+    "tr": "Jhin",
+    "pt": "Jhin",
+    "ru": "Джин"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10022.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jhin_0.jpg"
+  },
+  "10023": {
+   "nameEN": "AurelionSol",
+   "slug": "aurelion-sol",
+   "names": {
+    "en": "Aurelion Sol",
+    "es": "Aurelion Sol",
+    "tr": "Aurelion Sol",
+    "pt": "Aurelion Sol",
+    "ru": "Аурелион Сол"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10023.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/AurelionSol_0.jpg"
+  },
+  "10024": {
+   "nameEN": "Syndra",
+   "slug": "syndra",
+   "names": {
+    "en": "Syndra",
+    "es": "Syndra",
+    "tr": "Syndra",
+    "pt": "Syndra",
+    "ru": "Синдра"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10024.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Syndra_0.jpg"
+  },
+  "10025": {
+   "nameEN": "TwistedFate",
+   "slug": "twisted-fate",
+   "names": {
+    "en": "Twisted Fate",
+    "es": "Twisted Fate",
+    "tr": "Twisted Fate",
+    "pt": "Twisted Fate",
+    "ru": "Твистед Фейт"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10025.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/TwistedFate_0.jpg"
+  },
+  "10026": {
+   "nameEN": "Kaisa",
+   "slug": "kaisa",
+   "names": {
+    "en": "Kai'Sa",
+    "es": "Kai'Sa",
+    "tr": "Kai'Sa",
+    "pt": "Kai'Sa",
+    "ru": "Каиса"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10026.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kaisa_0.jpg"
+  },
+  "10027": {
+   "nameEN": "Nilah",
+   "slug": "nilah",
+   "names": {
+    "en": "Nilah",
+    "es": "Nilah",
+    "tr": "Nilah",
+    "pt": "Nilah",
+    "ru": "Nilah"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10027.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nilah_0.jpg"
+  },
+  "10028": {
+   "nameEN": "Morgana",
+   "slug": "morgana",
+   "names": {
+    "en": "Morgana",
+    "es": "Morgana",
+    "tr": "Morgana",
+    "pt": "Morgana",
+    "ru": "Моргана"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10028.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Morgana_0.jpg"
+  },
+  "10029": {
+   "nameEN": "Evelynn",
+   "slug": "evelynn",
+   "names": {
+    "en": "Evelynn",
+    "es": "Evelynn",
+    "tr": "Evelynn",
+    "pt": "Evelynn",
+    "ru": "Эвелинн"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10029.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Evelynn_0.jpg"
+  },
+  "10030": {
+   "nameEN": "Pantheon",
+   "slug": "pantheon",
+   "names": {
+    "en": "Pantheon",
+    "es": "Pantheon",
+    "tr": "Pantheon",
+    "pt": "Pantheon",
+    "ru": "Пантеон"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10030.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Pantheon_0.jpg"
+  },
+  "10031": {
+   "nameEN": "Akali",
+   "slug": "akali",
+   "names": {
+    "en": "Akali",
+    "es": "Akali",
+    "tr": "Akali",
+    "pt": "Akali",
+    "ru": "Акали"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10031.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Akali_0.jpg"
+  },
+  "10032": {
+   "nameEN": "Fiora",
+   "slug": "fiora",
+   "names": {
+    "en": "Fiora",
+    "es": "Fiora",
+    "tr": "Fiora",
+    "pt": "Fiora",
+    "ru": "Фиора"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10032.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Fiora_0.jpg"
+  },
+  "10033": {
+   "nameEN": "Blitzcrank",
+   "slug": "blitzcrank",
+   "names": {
+    "en": "Blitzcrank",
+    "es": "Blitzcrank",
+    "tr": "Blitzcrank",
+    "pt": "Blitzcrank",
+    "ru": "Блицкранк"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10033.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Blitzcrank_0.jpg"
+  },
+  "10034": {
+   "nameEN": "Seraphine",
+   "slug": "seraphine",
+   "names": {
+    "en": "Seraphine",
+    "es": "Seraphine",
+    "tr": "Seraphine",
+    "pt": "Seraphine",
+    "ru": "Серафина"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10034.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Seraphine_0.jpg"
+  },
+  "10035": {
+   "nameEN": "Mordekaiser",
+   "slug": "mordekaiser",
+   "names": {
+    "en": "Mordekaiser",
+    "es": "Mordekaiser",
+    "tr": "Mordekaiser",
+    "pt": "Mordekaiser",
+    "ru": "Мордекайзер"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10035.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Mordekaiser_0.jpg"
+  },
+  "10036": {
+   "nameEN": "Annie",
+   "slug": "annie",
+   "names": {
+    "en": "Annie",
+    "es": "Annie",
+    "tr": "Annie",
+    "pt": "Annie",
+    "ru": "Энни"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10036.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Annie_0.jpg"
+  },
+  "10037": {
+   "nameEN": "Yasuo",
+   "slug": "yasuo",
+   "names": {
+    "en": "Yasuo",
+    "es": "Yasuo",
+    "tr": "Yasuo",
+    "pt": "Yasuo",
+    "ru": "Ясуо"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10037.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yasuo_0.jpg"
+  },
+  "10038": {
+   "nameEN": "Ahri",
+   "slug": "ahri",
+   "names": {
+    "en": "Ahri",
+    "es": "Ahri",
+    "tr": "Ahri",
+    "pt": "Ahri",
+    "ru": "Ари"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10038.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ahri_0.jpg"
+  },
+  "10039": {
+   "nameEN": "Zed",
+   "slug": "zed",
+   "names": {
+    "en": "Zed",
+    "es": "Zed",
+    "tr": "Zed",
+    "pt": "Zed",
+    "ru": "Зед"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10039.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zed_0.jpg"
+  },
+  "10040": {
+   "nameEN": "Jax",
+   "slug": "jax",
+   "names": {
+    "en": "Jax",
+    "es": "Jax",
+    "tr": "Jax",
+    "pt": "Jax",
+    "ru": "Джакс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10040.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jax_0.jpg"
+  },
+  "10041": {
+   "nameEN": "Kayle",
+   "slug": "kayle",
+   "names": {
+    "en": "Kayle",
+    "es": "Kayle",
+    "tr": "Kayle",
+    "pt": "Kayle",
+    "ru": "Кайл"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10041.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kayle_0.jpg"
+  },
+  "10042": {
+   "nameEN": "Lucian",
+   "slug": "lucian",
+   "names": {
+    "en": "Lucian",
+    "es": "Lucian",
+    "tr": "Lucian",
+    "pt": "Lucian",
+    "ru": "Люциан"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10042.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lucian_0.jpg"
+  },
+  "10044": {
+   "nameEN": "Leona",
+   "slug": "leona",
+   "names": {
+    "en": "Leona",
+    "es": "Leona",
+    "tr": "Leona",
+    "pt": "Leona",
+    "ru": "Леона"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10044.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Leona_0.jpg"
+  },
+  "10045": {
+   "nameEN": "Tristana",
+   "slug": "tristana",
+   "names": {
+    "en": "Tristana",
+    "es": "Tristana",
+    "tr": "Tristana",
+    "pt": "Tristana",
+    "ru": "Тристана"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10045.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Tristana_0.jpg"
+  },
+  "10046": {
+   "nameEN": "Teemo",
+   "slug": "teemo",
+   "names": {
+    "en": "Teemo",
+    "es": "Teemo",
+    "tr": "Teemo",
+    "pt": "Teemo",
+    "ru": "Тимо"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10046.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Teemo_0.jpg"
+  },
+  "10047": {
+   "nameEN": "Sona",
+   "slug": "sona",
+   "names": {
+    "en": "Sona",
+    "es": "Sona",
+    "tr": "Sona",
+    "pt": "Sona",
+    "ru": "Сона"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10047.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sona_0.jpg"
+  },
+  "10048": {
+   "nameEN": "Lulu",
+   "slug": "lulu",
+   "names": {
+    "en": "Lulu",
+    "es": "Lulu",
+    "tr": "Lulu",
+    "pt": "Lulu",
+    "ru": "Лулу"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10048.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lulu_0.jpg"
+  },
+  "10049": {
+   "nameEN": "Shyvana",
+   "slug": "shyvana",
+   "names": {
+    "en": "Shyvana",
+    "es": "Shyvana",
+    "tr": "Shyvana",
+    "pt": "Shyvana",
+    "ru": "Шивана"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10049.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Shyvana_0.jpg"
+  },
+  "10050": {
+   "nameEN": "Vi",
+   "slug": "vi",
+   "names": {
+    "en": "Vi",
+    "es": "Vi",
+    "tr": "Vi",
+    "pt": "Vi",
+    "ru": "Ви"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10050.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vi_0.jpg"
+  },
+  "10051": {
+   "nameEN": "Xayah",
+   "slug": "xayah",
+   "names": {
+    "en": "Xayah",
+    "es": "Xayah",
+    "tr": "Xayah",
+    "pt": "Xayah",
+    "ru": "Заят"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10051.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Xayah_0.jpg"
+  },
+  "10052": {
+   "nameEN": "Rakan",
+   "slug": "rakan",
+   "names": {
+    "en": "Rakan",
+    "es": "Rakan",
+    "tr": "Rakan",
+    "pt": "Rakan",
+    "ru": "Ракан"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10052.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rakan_0.jpg"
+  },
+  "10053": {
+   "nameEN": "Twitch",
+   "slug": "twitch",
+   "names": {
+    "en": "Twitch",
+    "es": "Twitch",
+    "tr": "Twitch",
+    "pt": "Twitch",
+    "ru": "Твич"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10053.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Twitch_0.jpg"
+  },
+  "10054": {
+   "nameEN": "Gwen",
+   "slug": "gwen",
+   "names": {
+    "en": "Gwen",
+    "es": "Gwen",
+    "tr": "Gwen",
+    "pt": "Gwen",
+    "ru": "Гвен"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10054.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Gwen_0.jpg"
+  },
+  "10055": {
+   "nameEN": "Camille",
+   "slug": "camille",
+   "names": {
+    "en": "Camille",
+    "es": "Camille",
+    "tr": "Camille",
+    "pt": "Camille",
+    "ru": "Камилла"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10055.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Camille_0.jpg"
+  },
+  "10056": {
+   "nameEN": "JarvanIV",
+   "slug": "jarvan-iv",
+   "names": {
+    "en": "Jarvan IV",
+    "es": "Jarvan IV",
+    "tr": "Jarvan IV",
+    "pt": "Jarvan IV",
+    "ru": "Джарван IV"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10056.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/JarvanIV_0.jpg"
+  },
+  "10057": {
+   "nameEN": "Viego",
+   "slug": "viego",
+   "names": {
+    "en": "Viego",
+    "es": "Viego",
+    "tr": "Viego",
+    "pt": "Viego",
+    "ru": "Виего"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10057.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Viego_0.jpg"
+  },
+  "10058": {
+   "nameEN": "Volibear",
+   "slug": "volibear",
+   "names": {
+    "en": "Volibear",
+    "es": "Volibear",
+    "tr": "Volibear",
+    "pt": "Volibear",
+    "ru": "Волибир"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10058.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Volibear_0.jpg"
+  },
+  "10059": {
+   "nameEN": "LeeSin",
+   "slug": "lee-sin",
+   "names": {
+    "en": "Lee Sin",
+    "es": "Lee Sin",
+    "tr": "Lee Sin",
+    "pt": "Lee Sin",
+    "ru": "Ли Син"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10059.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/LeeSin_0.jpg"
+  },
+  "10060": {
+   "nameEN": "Corki",
+   "slug": "corki",
+   "names": {
+    "en": "Corki",
+    "es": "Corki",
+    "tr": "Corki",
+    "pt": "Corki",
+    "ru": "Корки"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10060.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Corki_0.jpg"
+  },
+  "10061": {
+   "nameEN": "Kennen",
+   "slug": "kennen",
+   "names": {
+    "en": "Kennen",
+    "es": "Kennen",
+    "tr": "Kennen",
+    "pt": "Kennen",
+    "ru": "Кеннен"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10061.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kennen_0.jpg"
+  },
+  "10062": {
+   "nameEN": "DrMundo",
+   "slug": "dr-mundo",
+   "names": {
+    "en": "Dr. Mundo",
+    "es": "Dr. Mundo",
+    "tr": "Dr. Mundo",
+    "pt": "Dr. Mundo",
+    "ru": "Доктор Мундо"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10062.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/DrMundo_0.jpg"
+  },
+  "10063": {
+   "nameEN": "Zyra",
+   "slug": "zyra",
+   "names": {
+    "en": "Zyra",
+    "es": "Zyra",
+    "tr": "Zyra",
+    "pt": "Zyra",
+    "ru": "Зайра"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10063.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zyra_0.jpg"
+  },
+  "10064": {
+   "nameEN": "Rammus",
+   "slug": "rammus",
+   "names": {
+    "en": "Rammus",
+    "es": "Rammus",
+    "tr": "Rammus",
+    "pt": "Rammus",
+    "ru": "Раммус"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10064.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rammus_0.jpg"
+  },
+  "10065": {
+   "nameEN": "Nasus",
+   "slug": "nasus",
+   "names": {
+    "en": "Nasus",
+    "es": "Nasus",
+    "tr": "Nasus",
+    "pt": "Nasus",
+    "ru": "Насус"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10065.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nasus_0.jpg"
+  },
+  "10066": {
+   "nameEN": "MissFortune",
+   "slug": "miss-fortune",
+   "names": {
+    "en": "Miss Fortune",
+    "es": "Miss Fortune",
+    "tr": "Miss Fortune",
+    "pt": "Miss Fortune",
+    "ru": "Мисс Фортуна"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10066.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/MissFortune_0.jpg"
+  },
+  "10067": {
+   "nameEN": "Zeri",
+   "slug": "zeri",
+   "names": {
+    "en": "Zeri",
+    "es": "Zeri",
+    "tr": "Zeri",
+    "pt": "Zeri",
+    "ru": "Зери"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10067.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zeri_0.jpg"
+  },
+  "10068": {
+   "nameEN": "Sett",
+   "slug": "sett",
+   "names": {
+    "en": "Sett",
+    "es": "Sett",
+    "tr": "Sett",
+    "pt": "Sett",
+    "ru": "Сетт"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10068.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sett_0.jpg"
+  },
+  "10069": {
+   "nameEN": "Yone",
+   "slug": "yone",
+   "names": {
+    "en": "Yone",
+    "es": "Yone",
+    "tr": "Yone",
+    "pt": "Yone",
+    "ru": "Йоне"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10069.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yone_0.jpg"
+  },
+  "10070": {
+   "nameEN": "MasterYi",
+   "slug": "master-yi",
+   "names": {
+    "en": "Master Yi",
+    "es": "Maestro Yi",
+    "tr": "Master Yi",
+    "pt": "Master Yi",
+    "ru": "Мастер Йи"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10070.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/MasterYi_0.jpg"
+  },
+  "10071": {
+   "nameEN": "Darius",
+   "slug": "darius",
+   "names": {
+    "en": "Darius",
+    "es": "Darius",
+    "tr": "Darius",
+    "pt": "Darius",
+    "ru": "Дариус"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10071.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Darius_0.jpg"
+  },
+  "10072": {
+   "nameEN": "Graves",
+   "slug": "graves",
+   "names": {
+    "en": "Graves",
+    "es": "Graves",
+    "tr": "Graves",
+    "pt": "Graves",
+    "ru": "Грейвз"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10072.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Graves_0.jpg"
+  },
+  "10073": {
+   "nameEN": "Kindred",
+   "slug": "kindred",
+   "names": {
+    "en": "Kindred",
+    "es": "Kindred",
+    "tr": "Kindred",
+    "pt": "Kindred",
+    "ru": "Киндред"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10073.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kindred_0.jpg"
+  },
+  "10074": {
+   "nameEN": "Maokai",
+   "slug": "maokai",
+   "names": {
+    "en": "Maokai",
+    "es": "Maokai",
+    "tr": "Maokai",
+    "pt": "Maokai",
+    "ru": "Маокай"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10074.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Maokai_0.jpg"
+  },
+  "10075": {
+   "nameEN": "Janna",
+   "slug": "janna",
+   "names": {
+    "en": "Janna",
+    "es": "Janna",
+    "tr": "Janna",
+    "pt": "Janna",
+    "ru": "Жанна"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10075.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Janna_0.jpg"
+  },
+  "10076": {
+   "nameEN": "Poppy",
+   "slug": "poppy",
+   "names": {
+    "en": "Poppy",
+    "es": "Poppy",
+    "tr": "Poppy",
+    "pt": "Poppy",
+    "ru": "Поппи"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10076.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Poppy_0.jpg"
+  },
+  "10077": {
+   "nameEN": "Draven",
+   "slug": "draven",
+   "names": {
+    "en": "Draven",
+    "es": "Draven",
+    "tr": "Draven",
+    "pt": "Draven",
+    "ru": "Дрейвен"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10077.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Draven_0.jpg"
+  },
+  "10078": {
+   "nameEN": "Gnar",
+   "slug": "gnar",
+   "names": {
+    "en": "Gnar",
+    "es": "Gnar",
+    "tr": "Gnar",
+    "pt": "Gnar",
+    "ru": "Гнар"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10078.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Gnar_0.jpg"
+  },
+  "10079": {
+   "nameEN": "Ashe",
+   "slug": "ashe",
+   "names": {
+    "en": "Ashe",
+    "es": "Ashe",
+    "tr": "Ashe",
+    "pt": "Ashe",
+    "ru": "Эш"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10079.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ashe_0.jpg"
+  },
+  "10080": {
+   "nameEN": "Zilean",
+   "slug": "zilean",
+   "names": {
+    "en": "Zilean",
+    "es": "Zilean",
+    "tr": "Zilean",
+    "pt": "Zilean",
+    "ru": "Зилеан"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10080.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zilean_0.jpg"
+  },
+  "10081": {
+   "nameEN": "Alistar",
+   "slug": "alistar",
+   "names": {
+    "en": "Alistar",
+    "es": "Alistar",
+    "tr": "Alistar",
+    "pt": "Alistar",
+    "ru": "Алистар"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10081.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Alistar_0.jpg"
+  },
+  "10082": {
+   "nameEN": "Ambessa",
+   "slug": "ambessa",
+   "names": {
+    "en": "Ambessa",
+    "es": "Ambessa",
+    "tr": "Ambessa",
+    "pt": "Ambessa",
+    "ru": "Амбесса"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10082.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ambessa_0.jpg"
+  },
+  "10083": {
+   "nameEN": "Malphite",
+   "slug": "malphite",
+   "names": {
+    "en": "Malphite",
+    "es": "Malphite",
+    "tr": "Malphite",
+    "pt": "Malphite",
+    "ru": "Мальфит"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10083.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Malphite_0.jpg"
+  },
+  "10084": {
+   "nameEN": "Nidalee",
+   "slug": "nidalee",
+   "names": {
+    "en": "Nidalee",
+    "es": "Nidalee",
+    "tr": "Nidalee",
+    "pt": "Nidalee",
+    "ru": "Нидали"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10084.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nidalee_0.jpg"
+  },
+  "10085": {
+   "nameEN": "Aurora",
+   "slug": "aurora",
+   "names": {
+    "en": "Aurora",
+    "es": "Aurora",
+    "tr": "Aurora",
+    "pt": "Aurora",
+    "ru": "Аврора"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10085.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Aurora_0.jpg"
+  },
+  "10086": {
+   "nameEN": "Fizz",
+   "slug": "fizz",
+   "names": {
+    "en": "Fizz",
+    "es": "Fizz",
+    "tr": "Fizz",
+    "pt": "Fizz",
+    "ru": "Физз"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10086.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Fizz_0.jpg"
+  },
+  "10087": {
+   "nameEN": "Ziggs",
+   "slug": "ziggs",
+   "names": {
+    "en": "Ziggs",
+    "es": "Ziggs",
+    "tr": "Ziggs",
+    "pt": "Ziggs",
+    "ru": "Зиггс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10087.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ziggs_0.jpg"
+  },
+  "10088": {
+   "nameEN": "Chogath",
+   "slug": "chogath",
+   "names": {
+    "en": "Cho'Gath",
+    "es": "Cho'Gath",
+    "tr": "Cho'Gath",
+    "pt": "Cho'Gath",
+    "ru": "Чо'Гат"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10088.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Chogath_0.jpg"
+  },
+  "10089": {
+   "nameEN": "Gragas",
+   "slug": "gragas",
+   "names": {
+    "en": "Gragas",
+    "es": "Gragas",
+    "tr": "Gragas",
+    "pt": "Gragas",
+    "ru": "Грагас"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10089.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Gragas_0.jpg"
+  },
+  "10090": {
+   "nameEN": "Vladimir",
+   "slug": "vladimir",
+   "names": {
+    "en": "Vladimir",
+    "es": "Vladimir",
+    "tr": "Vladimir",
+    "pt": "Vladimir",
+    "ru": "Владимир"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10090.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vladimir_0.jpg"
+  },
+  "10091": {
+   "nameEN": "Nami",
+   "slug": "nami",
+   "names": {
+    "en": "Nami",
+    "es": "Nami",
+    "tr": "Nami",
+    "pt": "Nami",
+    "ru": "Нами"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10091.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nami_0.jpg"
+  },
+  "10092": {
+   "nameEN": "Riven",
+   "slug": "riven",
+   "names": {
+    "en": "Riven",
+    "es": "Riven",
+    "tr": "Riven",
+    "pt": "Riven",
+    "ru": "Ривен"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10092.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Riven_0.jpg"
+  },
+  "10093": {
+   "nameEN": "Varus",
+   "slug": "varus",
+   "names": {
+    "en": "Varus",
+    "es": "Varus",
+    "tr": "Varus",
+    "pt": "Varus",
+    "ru": "Варус"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10093.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Varus_0.jpg"
+  },
+  "10094": {
+   "nameEN": "Irelia",
+   "slug": "irelia",
+   "names": {
+    "en": "Irelia",
+    "es": "Irelia",
+    "tr": "Irelia",
+    "pt": "Irelia",
+    "ru": "Ирелия"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10094.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Irelia_0.jpg"
+  },
+  "10095": {
+   "nameEN": "Katarina",
+   "slug": "katarina",
+   "names": {
+    "en": "Katarina",
+    "es": "Katarina",
+    "tr": "Katarina",
+    "pt": "Katarina",
+    "ru": "Катарина"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10095.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Katarina_0.jpg"
+  },
+  "10096": {
+   "nameEN": "Singed",
+   "slug": "singed",
+   "names": {
+    "en": "Singed",
+    "es": "Singed",
+    "tr": "Singed",
+    "pt": "Singed",
+    "ru": "Синджед"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10096.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Singed_0.jpg"
+  },
+  "10097": {
+   "nameEN": "Soraka",
+   "slug": "soraka",
+   "names": {
+    "en": "Soraka",
+    "es": "Soraka",
+    "tr": "Soraka",
+    "pt": "Soraka",
+    "ru": "Сорака"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10097.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Soraka_0.jpg"
+  },
+  "10098": {
+   "nameEN": "Ezreal",
+   "slug": "ezreal",
+   "names": {
+    "en": "Ezreal",
+    "es": "Ezreal",
+    "tr": "Ezreal",
+    "pt": "Ezreal",
+    "ru": "Эзреаль"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10098.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ezreal_0.jpg"
+  },
+  "10099": {
+   "nameEN": "Galio",
+   "slug": "galio",
+   "names": {
+    "en": "Galio",
+    "es": "Galio",
+    "tr": "Galio",
+    "pt": "Galio",
+    "ru": "Галио"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10099.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Galio_0.jpg"
+  },
+  "10100": {
+   "nameEN": "Akshan",
+   "slug": "akshan",
+   "names": {
+    "en": "Akshan",
+    "es": "Akshan",
+    "tr": "Akshan",
+    "pt": "Akshan",
+    "ru": "Акшан"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10100.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Akshan_0.jpg"
+  },
+  "10101": {
+   "nameEN": "Jayce",
+   "slug": "jayce",
+   "names": {
+    "en": "Jayce",
+    "es": "Jayce",
+    "tr": "Jayce",
+    "pt": "Jayce",
+    "ru": "Джейс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10101.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jayce_0.jpg"
+  },
+  "10102": {
+   "nameEN": "Urgot",
+   "slug": "urgot",
+   "names": {
+    "en": "Urgot",
+    "es": "Urgot",
+    "tr": "Urgot",
+    "pt": "Urgot",
+    "ru": "Ургот"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10102.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Urgot_0.jpg"
+  },
+  "10103": {
+   "nameEN": "Kassadin",
+   "slug": "kassadin",
+   "names": {
+    "en": "Kassadin",
+    "es": "Kassadin",
+    "tr": "Kassadin",
+    "pt": "Kassadin",
+    "ru": "Кассадин"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10103.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kassadin_0.jpg"
+  },
+  "10104": {
+   "nameEN": "Samira",
+   "slug": "samira",
+   "names": {
+    "en": "Samira",
+    "es": "Samira",
+    "tr": "Samira",
+    "pt": "Samira",
+    "ru": "Самира"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10104.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Samira_0.jpg"
+  },
+  "10105": {
+   "nameEN": "Bard",
+   "slug": "bard",
+   "names": {
+    "en": "Bard",
+    "es": "Bardo",
+    "tr": "Bard",
+    "pt": "Bardo",
+    "ru": "Бард"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10105.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Bard_0.jpg"
+  },
+  "10106": {
+   "nameEN": "Olaf",
+   "slug": "olaf",
+   "names": {
+    "en": "Olaf",
+    "es": "Olaf",
+    "tr": "Olaf",
+    "pt": "Olaf",
+    "ru": "Олаф"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10106.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Olaf_0.jpg"
+  },
+  "10107": {
+   "nameEN": "Sivir",
+   "slug": "sivir",
+   "names": {
+    "en": "Sivir",
+    "es": "Sivir",
+    "tr": "Sivir",
+    "pt": "Sivir",
+    "ru": "Сивир"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10107.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sivir_0.jpg"
+  },
+  "10108": {
+   "nameEN": "Milio",
+   "slug": "milio",
+   "names": {
+    "en": "Milio",
+    "es": "Milio",
+    "tr": "Milio",
+    "pt": "Milio",
+    "ru": "Милио"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10108.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Milio_0.jpg"
+  },
+  "10109": {
+   "nameEN": "Lissandra",
+   "slug": "lissandra",
+   "names": {
+    "en": "Lissandra",
+    "es": "Lissandra",
+    "tr": "Lissandra",
+    "pt": "Lissandra",
+    "ru": "Лиссандра"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10109.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lissandra_0.jpg"
+  },
+  "10110": {
+   "nameEN": "Kogmaw",
+   "slug": "kogmaw",
+   "names": {
+    "en": "Kog'Maw",
+    "es": "Kog'Maw",
+    "tr": "Kog'Maw",
+    "pt": "Kog'Maw",
+    "ru": "Ког'Мао"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10110.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kogmaw_0.jpg"
+  },
+  "10112": {
+   "nameEN": "Caitlyn",
+   "slug": "caitlyn",
+   "names": {
+    "en": "Caitlyn",
+    "es": "Caitlyn",
+    "tr": "Caitlyn",
+    "pt": "Caitlyn",
+    "ru": "Кейтлин"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10112.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Caitlyn_0.jpg"
+  },
+  "10116": {
+   "nameEN": "Rell",
+   "slug": "rell",
+   "names": {
+    "en": "Rell",
+    "es": "Rell",
+    "tr": "Rell",
+    "pt": "Rell",
+    "ru": "Релл"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10116.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rell_0.jpg"
+  },
+  "10117": {
+   "nameEN": "Skarner",
+   "slug": "skarner",
+   "names": {
+    "en": "Skarner",
+    "es": "Skarner",
+    "tr": "Skarner",
+    "pt": "Skarner",
+    "ru": "Скарнер"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10117.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Skarner_0.jpg"
+  },
+  "10118": {
+   "nameEN": "Shen",
+   "slug": "shen",
+   "names": {
+    "en": "Shen",
+    "es": "Shen",
+    "tr": "Shen",
+    "pt": "Shen",
+    "ru": "Шен"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10118.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Shen_0.jpg"
+  },
+  "10119": {
+   "nameEN": "Brand",
+   "slug": "brand",
+   "names": {
+    "en": "Brand",
+    "es": "Brand",
+    "tr": "Brand",
+    "pt": "Brand",
+    "ru": "Бренд"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10119.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Brand_0.jpg"
+  },
+  "10120": {
+   "nameEN": "Sylas",
+   "slug": "sylas",
+   "names": {
+    "en": "Sylas",
+    "es": "Sylas",
+    "tr": "Sylas",
+    "pt": "Sylas",
+    "ru": "Сайлас"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10120.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sylas_0.jpg"
+  },
+  "10121": {
+   "nameEN": "Renekton",
+   "slug": "renekton",
+   "names": {
+    "en": "Renekton",
+    "es": "Renekton",
+    "tr": "Renekton",
+    "pt": "Renekton",
+    "ru": "Ренектон"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10121.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Renekton_0.jpg"
+  },
+  "10122": {
+   "nameEN": "Veigar",
+   "slug": "veigar",
+   "names": {
+    "en": "Veigar",
+    "es": "Veigar",
+    "tr": "Veigar",
+    "pt": "Veigar",
+    "ru": "Вейгар"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10122.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Veigar_0.jpg"
+  },
+  "10123": {
+   "nameEN": "Senna",
+   "slug": "senna",
+   "names": {
+    "en": "Senna",
+    "es": "Senna",
+    "tr": "Senna",
+    "pt": "Senna",
+    "ru": "Сенна"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10123.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Senna_0.jpg"
+  },
+  "10124": {
+   "nameEN": "Pyke",
+   "slug": "pyke",
+   "names": {
+    "en": "Pyke",
+    "es": "Pyke",
+    "tr": "Pyke",
+    "pt": "Pyke",
+    "ru": "Пайк"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10124.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Pyke_0.jpg"
+  },
+  "10125": {
+   "nameEN": "Sion",
+   "slug": "sion",
+   "names": {
+    "en": "Sion",
+    "es": "Sion",
+    "tr": "Sion",
+    "pt": "Sion",
+    "ru": "Сион"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10125.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sion_0.jpg"
+  },
+  "10126": {
+   "nameEN": "Swain",
+   "slug": "swain",
+   "names": {
+    "en": "Swain",
+    "es": "Swain",
+    "tr": "Swain",
+    "pt": "Swain",
+    "ru": "Свейн"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10126.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Swain_0.jpg"
+  },
+  "10127": {
+   "nameEN": "Heimerdinger",
+   "slug": "heimerdinger",
+   "names": {
+    "en": "Heimerdinger",
+    "es": "Heimerdinger",
+    "tr": "Heimerdinger",
+    "pt": "Heimerdinger",
+    "ru": "Хеймердингер"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10127.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Heimerdinger_0.jpg"
+  },
+  "10128": {
+   "nameEN": "Talon",
+   "slug": "talon",
+   "names": {
+    "en": "Talon",
+    "es": "Talon",
+    "tr": "Talon",
+    "pt": "Talon",
+    "ru": "Талон"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10128.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Talon_0.jpg"
+  },
+  "10129": {
+   "nameEN": "Velkoz",
+   "slug": "velkoz",
+   "names": {
+    "en": "Vel'Koz",
+    "es": "Vel'Koz",
+    "tr": "Vel'Koz",
+    "pt": "Vel'Koz",
+    "ru": "Вел'Коз"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Velkoz_0.jpg"
+  },
+  "10130": {
+   "nameEN": "Thresh",
+   "slug": "thresh",
+   "names": {
+    "en": "Thresh",
+    "es": "Thresh",
+    "tr": "Thresh",
+    "pt": "Thresh",
+    "ru": "Треш"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10130.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Thresh_0.jpg"
+  },
+  "10131": {
+   "nameEN": "Warwick",
+   "slug": "warwick",
+   "names": {
+    "en": "Warwick",
+    "es": "Warwick",
+    "tr": "Warwick",
+    "pt": "Warwick",
+    "ru": "Варвик"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10131.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Warwick_0.jpg"
+  },
+  "10132": {
+   "nameEN": "Nautilus",
+   "slug": "nautilus",
+   "names": {
+    "en": "Nautilus",
+    "es": "Nautilus",
+    "tr": "Nautilus",
+    "pt": "Nautilus",
+    "ru": "Наутилус"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10132.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nautilus_0.jpg"
+  },
+  "10133": {
+   "nameEN": "Fiddlesticks",
+   "slug": "fiddlesticks",
+   "names": {
+    "en": "Fiddlesticks",
+    "es": "Fiddlesticks",
+    "tr": "Fiddlesticks",
+    "pt": "Fiddlesticks",
+    "ru": "Фиддлстикс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10133.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Fiddlesticks_0.jpg"
+  },
+  "10134": {
+   "nameEN": "Kalista",
+   "slug": "kalista",
+   "names": {
+    "en": "Kalista",
+    "es": "Kalista",
+    "tr": "Kalista",
+    "pt": "Kalista",
+    "ru": "Калиста"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10134.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kalista_0.jpg"
+  },
+  "10135": {
+   "nameEN": "Lillia",
+   "slug": "lillia",
+   "names": {
+    "en": "Lillia",
+    "es": "Lillia",
+    "tr": "Lillia",
+    "pt": "Lillia",
+    "ru": "Лиллия"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10135.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lillia_0.jpg"
+  },
+  "10136": {
+   "nameEN": "Ornn",
+   "slug": "ornn",
+   "names": {
+    "en": "Ornn",
+    "es": "Ornn",
+    "tr": "Ornn",
+    "pt": "Ornn",
+    "ru": "Орн"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10136.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ornn_0.jpg"
+  },
+  "10137": {
+   "nameEN": "Ryze",
+   "slug": "ryze",
+   "names": {
+    "en": "Ryze",
+    "es": "Ryze",
+    "tr": "Ryze",
+    "pt": "Ryze",
+    "ru": "Райз"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10137.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ryze_0.jpg"
+  },
+  "10138": {
+   "nameEN": "Smolder",
+   "slug": "smolder",
+   "names": {
+    "en": "Smolder",
+    "es": "Smolder",
+    "tr": "Smolder",
+    "pt": "Smolder",
+    "ru": "Смолдер"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10138.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Smolder_0.jpg"
+  },
+  "10139": {
+   "nameEN": "Mel",
+   "slug": "mel",
+   "names": {
+    "en": "Mel",
+    "es": "Mel",
+    "tr": "Mel",
+    "pt": "Mel",
+    "ru": "Мел"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10139.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Mel_0.jpg"
+  },
+  "10140": {
+   "nameEN": "Rumble",
+   "slug": "rumble",
+   "names": {
+    "en": "Rumble",
+    "es": "Rumble",
+    "tr": "Rumble",
+    "pt": "Rumble",
+    "ru": "Рамбл"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10140.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rumble_0.jpg"
+  },
+  "10141": {
+   "nameEN": "Vex",
+   "slug": "vex",
+   "names": {
+    "en": "Vex",
+    "es": "Vex",
+    "tr": "Vex",
+    "pt": "Vex",
+    "ru": "Векс"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10141.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vex_0.jpg"
+  },
+  "10144": {
+   "nameEN": "Viktor",
+   "slug": "viktor",
+   "names": {
+    "en": "Viktor",
+    "es": "Viktor",
+    "tr": "Viktor",
+    "pt": "Viktor",
+    "ru": "Виктор"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10144.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Viktor_0.jpg"
+  },
+  "10145": {
+   "nameEN": "Reksai",
+   "slug": "reksai",
+   "names": {
+    "en": "Rek'Sai",
+    "es": "Rek'Sai",
+    "tr": "Rek'Sai",
+    "pt": "Rek'Sai",
+    "ru": "Рек'Сай"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10145.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Reksai_0.jpg"
+  },
+  "10146": {
+   "nameEN": "Taliyah",
+   "slug": "taliyah",
+   "names": {
+    "en": "Taliyah",
+    "es": "Taliyah",
+    "tr": "Taliyah",
+    "pt": "Taliyah",
+    "ru": "Талия"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10146.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Taliyah_0.jpg"
+  },
+  "10147": {
+   "nameEN": "Hwei",
+   "slug": "hwei",
+   "names": {
+    "en": "Hwei",
+    "es": "Hwei",
+    "tr": "Hwei",
+    "pt": "Hwei",
+    "ru": "Хвей"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10147.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Hwei_0.jpg"
+  },
+  "10148": {
+   "nameEN": "Yunara",
+   "slug": "yunara",
+   "names": {
+    "en": "Yunara",
+    "es": "Yunara",
+    "tr": "Yunara",
+    "pt": "Yunara",
+    "ru": "Юнара"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10148.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yunara_0.jpg"
+  },
+  "10151": {
+   "nameEN": "Nocturne",
+   "slug": "nocturne",
+   "names": {
+    "en": "Nocturne",
+    "es": "Nocturne",
+    "tr": "Nocturne",
+    "pt": "Nocturne",
+    "ru": "Ноктюрн"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10151.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nocturne_0.jpg"
+  },
+  "10152": {
+   "nameEN": "Ksante",
+   "slug": "ksante",
+   "names": {
+    "en": "K'Sante",
+    "es": "K'Sante",
+    "tr": "K'Sante",
+    "pt": "K'Sante",
+    "ru": "К'Санте"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10152.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ksante_0.jpg"
+  },
+  "10166": {
+   "nameEN": "Norra",
+   "slug": "norra",
+   "names": {
+    "en": "Norra",
+    "es": "Norra",
+    "tr": "Norra",
+    "pt": "Norra",
+    "ru": "Норра"
+   },
+   "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10166.png",
+   "poster": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Norra_0.jpg"
+  }
+ },
+ "items": {
+  "2104": {
+   "names": {
+    "en": "Amplifying Tome",
+    "es": "Libro Amplificador",
+    "tr": "Kuvvet Kitabı",
+    "pt": "Tomo Amplificador",
+    "ru": "Усиливающий фолиант"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zfdj.png",
+   "slug": "amplifying-tome"
+  },
+  "2105": {
+   "names": {
+    "en": "Aether Wisp",
+    "es": "Brisa de Éter",
+    "tr": "Ruh Yeli",
+    "pt": "Cintilação Etérea",
+    "ru": "Эфирный всполох"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ytjh.png",
+   "slug": "aether-wisp"
+  },
+  "2107": {
+   "names": {
+    "en": "Relic Shield",
+    "es": "Escudo Reliquia",
+    "tr": "Yadigâr Kalkan",
+    "pt": "Escudo Relicário",
+    "ru": "Древний щит"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzd.png",
+   "slug": "relic-shield"
+  },
+  "2108": {
+   "names": {
+    "en": "Fiendish Codex",
+    "es": "Códice Diabólico",
+    "tr": "Şeytani Külliyat",
+    "pt": "Códex Demoníaco",
+    "ru": "Бесовской манускрипт"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_emfd.png",
+   "slug": "fiendish-codex"
+  },
+  "2111": {
+   "names": {
+    "en": "Spectral Sickle",
+    "es": "Hoz Espectral",
+    "tr": "Hayalet Orak",
+    "pt": "Foice Espectral",
+    "ru": "Призрачный серп"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yhld.png",
+   "slug": "spectral-sickle"
+  },
+  "2113": {
+   "names": {
+    "en": "Ring Of Revelation",
+    "es": "Ring Of Revelation",
+    "tr": "Ring Of Revelation",
+    "pt": "Ring Of Revelation",
+    "ru": "Ring Of Revelation"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fcj.png",
+   "slug": "ring-of-revelation"
+  },
+  "2118": {
+   "names": {
+    "en": "Whispering Circlet",
+    "es": "Tiara Susurrante",
+    "tr": "Fısıldayan Taç",
+    "pt": "Tiara Sussurrante",
+    "ru": "Шепчущая диадема"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_eyth.png",
+   "slug": "whispering-circlet"
+  },
+  "2119": {
+   "names": {
+    "en": "Diadem of Songs",
+    "es": "Diadema Musical",
+    "tr": "Ezgi Diyademi",
+    "pt": "Diadema de Canções",
+    "ru": "Диадема песен"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gzqg.png",
+   "slug": "diadem-of-songs"
+  },
+  "2120": {
+   "names": {
+    "en": "Forbidden Idol",
+    "es": "Ídolo Prohibido",
+    "tr": "Yasak İdol",
+    "pt": "Ídolo Proibido",
+    "ru": "Запретный идол"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjdx.png",
+   "slug": "forbidden-idol"
+  },
+  "2121": {
+   "names": {
+    "en": "Tear of the Goddess",
+    "es": "Lágrima de la Diosa",
+    "tr": "Tanrıça'nın Gözyaşı",
+    "pt": "Lágrima da Deusa",
+    "ru": "Слеза богини"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszl.png",
+   "slug": "tear-of-the-goddess"
+  },
+  "2122": {
+   "names": {
+    "en": "Sheen",
+    "es": "Brillo",
+    "tr": "Pırıltı",
+    "pt": "Fulgor",
+    "ru": "Сияние"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yg.png",
+   "slug": "sheen"
+  },
+  "2123": {
+   "names": {
+    "en": "Haunting Guise",
+    "es": "Antifaz Embrujado",
+    "tr": "Lanetli Maske",
+    "pt": "Máscara Assustadora",
+    "ru": "Преследующая маска"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yhmj.png",
+   "slug": "haunting-guise"
+  },
+  "2124": {
+   "names": {
+    "en": "Needlessly Large Rod",
+    "es": "Vara Innecesariamente Grande",
+    "tr": "Aşırı Büyük Sopa",
+    "pt": "Bastão Desnecessariamente Grande",
+    "ru": "Слишком Большой Жезл"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wydb.png",
+   "slug": "needlessly-large-rod"
+  },
+  "2125": {
+   "names": {
+    "en": "Blasting Wand",
+    "es": "Varita Explosiva",
+    "tr": "İnfilak Değneği",
+    "pt": "Varinha Explosiva",
+    "ru": "Разящий жезл"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_blmz.png",
+   "slug": "blasting-wand"
+  },
+  "2126": {
+   "names": {
+    "en": "Catalyst of Aeons",
+    "es": "Catalizador de Eones",
+    "tr": "Antik Dönüştürücü",
+    "pt": "Catalisador das Eras",
+    "ru": "Катализатор эонов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wschs.png",
+   "slug": "catalyst-of-aeons"
+  },
+  "2127": {
+   "names": {
+    "en": "Lost Chapter",
+    "es": "Capítulo Perdido",
+    "tr": "Kayıp Cilt",
+    "pt": "Capítulo Perdido",
+    "ru": "Потерянная глава"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ysdzj.png",
+   "slug": "lost-chapter"
+  },
+  "2128": {
+   "names": {
+    "en": "Glacial Shroud",
+    "es": "Sudario Glacial",
+    "tr": "Buzul Örtü",
+    "pt": "Proteção Glacial",
+    "ru": "Ледяная пелена"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bchj.png",
+   "slug": "glacial-shroud"
+  },
+  "2129": {
+   "names": {
+    "en": "Blighting Jewel",
+    "es": "Joya Maldita",
+    "tr": "Felaket Mücevheri",
+    "pt": "Joia da Ruína",
+    "ru": "Вредоносный самоцвет"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xksj.png",
+   "slug": "blighting-jewel"
+  },
+  "2130": {
+   "names": {
+    "en": "Seeker's Armguard",
+    "es": "Guardabrazo del Buscador",
+    "tr": "Maceracının Pazubendi",
+    "pt": "Armaguarda da Caçadora",
+    "ru": "Наручи Искательницы"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png",
+   "slug": "seekers-armguard"
+  },
+  "2136": {
+   "names": {
+    "en": "Hextech Alternator",
+    "es": "Alternador Hextech",
+    "tr": "Hextech Alternatörü",
+    "pt": "Alternador Hextec",
+    "ru": "Хекстек-альтернатор"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hkskjfdj.png",
+   "slug": "hextech-alternator"
+  },
+  "2138": {
+   "names": {
+    "en": "Fated Ashes",
+    "es": "Cenizas Predestinadas",
+    "tr": "Feleğin Külleri",
+    "pt": "Cinzas do Destino",
+    "ru": "Роковой пепел"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mdhj.png",
+   "slug": "fated-ashes"
+  },
+  "2140": {
+   "names": {
+    "en": "Verdant Barrier",
+    "es": "Barrera Esmeralda",
+    "tr": "Yeşil Bariyer",
+    "pt": "Barreira Verdejante",
+    "ru": "Изумрудный оберег"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_clpz.png",
+   "slug": "verdant-barrier"
+  },
+  "2141": {
+   "names": {
+    "en": "Liandry's Torment",
+    "es": "El Tormento de Liandry",
+    "tr": "Liandry'nin Eziyeti",
+    "pt": "Tormento de Liandry",
+    "ru": "Мучения Лиандри"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png",
+   "slug": "liandrys-torment"
+  },
+  "2142": {
+   "names": {
+    "en": "Archangel's Staff",
+    "es": "Báculo del Arcángel",
+    "tr": "Başmelek Asası",
+    "pt": "Cajado do Arcanjo",
+    "ru": "Посох архангела"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dtszz.png",
+   "slug": "archangels-staff"
+  },
+  "2143": {
+   "names": {
+    "en": "Lich Bane",
+    "es": "Maldición del Liche",
+    "tr": "Lich Boğan",
+    "pt": "Perdição de Lich",
+    "ru": "Гроза Личей"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png",
+   "slug": "lich-bane"
+  },
+  "2144": {
+   "names": {
+    "en": "Void Staff",
+    "es": "Báculo del Vacío",
+    "tr": "Hiçlik Değneği",
+    "pt": "Cajado do Vazio",
+    "ru": "Посох Бездны"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png",
+   "slug": "void-staff"
+  },
+  "2145": {
+   "names": {
+    "en": "Rabadon's Deathcap",
+    "es": "Sombrero Mortífero de Rabadon",
+    "tr": "Rabadon'un Şapkası",
+    "pt": "Capuz da Morte de Rabadon",
+    "ru": "Смертельная шляпа Рабадона"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mszdswzm.png",
+   "slug": "rabadons-deathcap"
+  },
+  "2146": {
+   "names": {
+    "en": "Rylai's Crystal Scepter",
+    "es": "Cetro de Cristal de Rylai",
+    "tr": "Rylai'nin Kristal Asası",
+    "pt": "Cetro de Cristal de Rylai",
+    "ru": "Хрустальный скипетр Рилай"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rldbjjz.png",
+   "slug": "rylais-crystal-scepter"
+  },
+  "2147": {
+   "names": {
+    "en": "Rod of Ages",
+    "es": "Vara de las Edades",
+    "tr": "Asırlık Sopa",
+    "pt": "Bastão das Eras",
+    "ru": "Жезл веков"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sgzz.png",
+   "slug": "rod-of-ages"
+  },
+  "2148": {
+   "names": {
+    "en": "Luden's Echo",
+    "es": "Eco de Luden",
+    "tr": "Luden'in Feryadı",
+    "pt": "Eco de Luden",
+    "ru": "Эхо Людена"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldhs.png",
+   "slug": "ludens-echo"
+  },
+  "2149": {
+   "names": {
+    "en": "Morellonomicon",
+    "es": "Morellonomicón",
+    "tr": "Morellonomikon",
+    "pt": "Morellonomicon",
+    "ru": "Мореллономикон"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mllmd.png",
+   "slug": "morellonomicon"
+  },
+  "2150": {
+   "names": {
+    "en": "Iceborn Gauntlet",
+    "es": "Guantelete del Hijo del Hielo",
+    "tr": "Buzdoğan Eldiven",
+    "pt": "Manopla dos Glacinatas",
+    "ru": "Хладорожденная рукавица"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmhs.png",
+   "slug": "iceborn-gauntlet"
+  },
+  "2151": {
+   "names": {
+    "en": "Nashor's Tooth",
+    "es": "Diente de Nashor",
+    "tr": "Nashor'un Dişi",
+    "pt": "Dente de Na'Shor",
+    "ru": "Зуб Нашора"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszy.png",
+   "slug": "nashors-tooth"
+  },
+  "2153": {
+   "names": {
+    "en": "Oblivion Orb",
+    "es": "Orbe del Olvido",
+    "tr": "Bilinmezlik Küresi",
+    "pt": "Orbe do Oblívio",
+    "ru": "Сфера забвения"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymbz.png",
+   "slug": "oblivion-orb"
+  },
+  "2154": {
+   "names": {
+    "en": "Seraph's Embrace",
+    "es": "Abrazo del Serafín",
+    "tr": "Seraph'ın Şefkati",
+    "pt": "Abraço de Seraph",
+    "ru": "Объятья серафима"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ctszy.png",
+   "slug": "seraphs-embrace"
+  },
+  "2155": {
+   "names": {
+    "en": "Harmonic Echo",
+    "es": "Harmonic Echo",
+    "tr": "Harmonic Echo",
+    "pt": "Harmonic Echo",
+    "ru": "Мелодичное эхо"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlld.png",
+   "slug": "harmonic-echo"
+  },
+  "2158": {
+   "names": {
+    "en": "Infinity Orb",
+    "es": "Infinity Orb",
+    "tr": "Infinity Orb",
+    "pt": "Infinity Orb",
+    "ru": "Сфера бесконечности"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_InfinityOrb.png",
+   "slug": "infinity-orb"
+  },
+  "2160": {
+   "names": {
+    "en": "Staff Of Flowing Waters",
+    "es": "Staff Of Flowing Waters",
+    "tr": "Staff Of Flowing Waters",
+    "pt": "Staff Of Flowing Waters",
+    "ru": "Staff Of Flowing Waters"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Staff_Of_Flowing_Waters.png",
+   "slug": "staff-of-flowing-waters"
+  },
+  "2161": {
+   "names": {
+    "en": "Edge of Night",
+    "es": "Filo de la Noche",
+    "tr": "Gecenin Kıyısı",
+    "pt": "Limiar da Noite",
+    "ru": "Грань ночи"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png",
+   "slug": "edge-of-night"
+  },
+  "2163": {
+   "names": {
+    "en": "Imperial Mandate",
+    "es": "Mandato Imperial",
+    "tr": "İmparatorun Fermanı",
+    "pt": "Mandato Imperial",
+    "ru": "Имперский мандат"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dgzl.png",
+   "slug": "imperial-mandate"
+  },
+  "2164": {
+   "names": {
+    "en": "Black Mist Scythe",
+    "es": "Guadaña de Niebla Oscura",
+    "tr": "Kara Sis Tırpanı",
+    "pt": "Foice da Névoa Negra",
+    "ru": "Коса черного тумана"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hwjl.png",
+   "slug": "black-mist-scythe"
+  },
+  "2165": {
+   "names": {
+    "en": "Bulwark of the Mountain",
+    "es": "Baluarte de la Montaña",
+    "tr": "Dağın Siperi",
+    "pt": "Bastião da Montanha",
+    "ru": "Оплот горы"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png",
+   "slug": "bulwark-of-the-mountain"
+  },
+  "2167": {
+   "names": {
+    "en": "Cosmic Drive",
+    "es": "Impulso Cósmico",
+    "tr": "Kozmik Hızlandırıcı",
+    "pt": "Ímpeto Cósmico",
+    "ru": "Космический ускоритель"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xjqc.png",
+   "slug": "cosmic-drive"
+  },
+  "2168": {
+   "names": {
+    "en": "Riftmaker",
+    "es": "Agrietador",
+    "tr": "Vadiyaran",
+    "pt": "Criafendas",
+    "ru": "Творец разломов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xgzzz.png",
+   "slug": "riftmaker"
+  },
+  "2170": {
+   "names": {
+    "en": "Oceanids Trident",
+    "es": "Oceanids Trident",
+    "tr": "Oceanids Trident",
+    "pt": "Oceanids Trident",
+    "ru": "Oceanids Trident"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fspd.png",
+   "slug": "oceanids-trident"
+  },
+  "2171": {
+   "names": {
+    "en": "Mejai's Soulstealer",
+    "es": "Robaalmas de Mejai",
+    "tr": "Mejai'nin Ruhyiyeni",
+    "pt": "Ladrão de Almas de Mejai",
+    "ru": "Пожиратель душ Меджай"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mjdqhj.png",
+   "slug": "mejais-soulstealer"
+  },
+  "2172": {
+   "names": {
+    "en": "Horizon Focus",
+    "es": "Enfoque al Horizonte",
+    "tr": "Ufukgetiren",
+    "pt": "Foco do Horizonte",
+    "ru": "Хекстековый прицел"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjzz.png",
+   "slug": "horizon-focus"
+  },
+  "2179": {
+   "names": {
+    "en": "Redemption",
+    "es": "Redención",
+    "tr": "Kefaret",
+    "pt": "Redenção",
+    "ru": "Искупление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_jsss.png",
+   "slug": "redemption"
+  },
+  "2180": {
+   "names": {
+    "en": "Malignance",
+    "es": "Maldad",
+    "tr": "Habaset",
+    "pt": "Malevolência",
+    "ru": "Пагубность"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cy.png",
+   "slug": "malignance"
+  },
+  "2183": {
+   "names": {
+    "en": "Hollow Radiance",
+    "es": "Resplandor Vacío",
+    "tr": "Donuk Işıltı",
+    "pt": "Resplendor Vazio",
+    "ru": "Сияние пустоты"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cchx.png",
+   "slug": "hollow-radiance"
+  },
+  "2185": {
+   "names": {
+    "en": "Dusk and Dawn",
+    "es": "Ocaso y Alba",
+    "tr": "Gündüz ve Gece",
+    "pt": "Aurora e Crepúsculo",
+    "ru": "Рассвет и закат"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hhylm.png",
+   "slug": "dusk-and-dawn"
+  },
+  "2186": {
+   "names": {
+    "en": "Banshee's Veil",
+    "es": "Velo de la Banshee",
+    "tr": "Banshee'nin Duvağı",
+    "pt": "Véu da Banshee",
+    "ru": "Завеса банши"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nyms_new.png",
+   "slug": "banshees-veil"
+  },
+  "2187": {
+   "names": {
+    "en": "Cryptbloom",
+    "es": "Criptorretoño",
+    "tr": "Makber Çiçeği",
+    "pt": "Criptoflora",
+    "ru": "Могильный цветок"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ts.png",
+   "slug": "cryptbloom"
+  },
+  "2188": {
+   "names": {
+    "en": "Echoes of Helia",
+    "es": "Ecos de Helia",
+    "tr": "Helia'nın Yankıları",
+    "pt": "Ecos de Helia",
+    "ru": "Эхо Гелии"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hlydhx.png",
+   "slug": "echoes-of-helia"
+  },
+  "2189": {
+   "names": {
+    "en": "Bandleglass Mirror",
+    "es": "Espejo de Vitrobandle",
+    "tr": "Bandle Camı Ayna",
+    "pt": "Espelho de Bandópolis",
+    "ru": "Зеркало йордлов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bdeblj.png",
+   "slug": "bandleglass-mirror"
+  },
+  "2201": {
+   "names": {
+    "en": "Long Sword",
+    "es": "Espada Larga",
+    "tr": "Uzun Kılıç",
+    "pt": "Espada Longa",
+    "ru": "Длинный меч"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png",
+   "slug": "long-sword"
+  },
+  "2202": {
+   "names": {
+    "en": "Brawler's Gloves",
+    "es": "Guantes de Pelea",
+    "tr": "Dövüşçü Eldiveni",
+    "pt": "Luvas da Pancadaria",
+    "ru": "Перчатки дебошира"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gdst.png",
+   "slug": "brawlers-gloves"
+  },
+  "2204": {
+   "names": {
+    "en": "Dagger",
+    "es": "Daga",
+    "tr": "Hançer",
+    "pt": "Adaga",
+    "ru": "Кинжал"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dj.png",
+   "slug": "dagger"
+  },
+  "2206": {
+   "names": {
+    "en": "Recurve Bow",
+    "es": "Arco Recurvado",
+    "tr": "Nişancı Yayı",
+    "pt": "Arco Recurvo",
+    "ru": "Изогнутый лук"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fqzg.png",
+   "slug": "recurve-bow"
+  },
+  "2207": {
+   "names": {
+    "en": "Caulfield's Warhammer",
+    "es": "Martillo de Guerra de Caulfield",
+    "tr": "Caulfield'ın Savaş Çekici",
+    "pt": "Martelo de Guerra de Caulfield",
+    "ru": "Боевой молот Колфилда"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kefd.png",
+   "slug": "caulfields-warhammer"
+  },
+  "2209": {
+   "names": {
+    "en": "Serrated Dirk",
+    "es": "Puñal Serrado",
+    "tr": "Dişli Kama",
+    "pt": "Punhal Serrilhado",
+    "ru": "Зазубренный кинжал"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcdb.png",
+   "slug": "serrated-dirk"
+  },
+  "2210": {
+   "names": {
+    "en": "Hearthbound Axe",
+    "es": "Hacha Hogareña",
+    "tr": "Ocakbağlı Baltası",
+    "pt": "Machado Termestre",
+    "ru": "Топор Теплолюбивых"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_flzf.png",
+   "slug": "hearthbound-axe"
+  },
+  "2221": {
+   "names": {
+    "en": "Vampiric Scepter",
+    "es": "Cetro Vampírico",
+    "tr": "Vampirî Asa",
+    "pt": "Cetro Vampírico",
+    "ru": "Вампирский скипетр"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xxgjz.png",
+   "slug": "vampiric-scepter"
+  },
+  "2222": {
+   "names": {
+    "en": "Zeal",
+    "es": "Fervor",
+    "tr": "Coşku",
+    "pt": "Zelo",
+    "ru": "Рвение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kr.png",
+   "slug": "zeal"
+  },
+  "2224": {
+   "names": {
+    "en": "B. F. Sword",
+    "es": "Espadón",
+    "tr": "TEK Kılıcı",
+    "pt": "Espada G. p. C.",
+    "ru": "Самый Лучший Меч"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bfzj.png",
+   "slug": "b-f-sword"
+  },
+  "2225": {
+   "names": {
+    "en": "Last Whisper",
+    "es": "Último Suspiro",
+    "tr": "Son Fısıltı",
+    "pt": "Último Sussurro",
+    "ru": "Предсмертный шепот"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zhdqy.png",
+   "slug": "last-whisper"
+  },
+  "2226": {
+   "names": {
+    "en": "Hexdrinker",
+    "es": "Sorbechizos",
+    "tr": "Sihiriçen",
+    "pt": "Hexdrinker",
+    "ru": "Пожиратель заклятий"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksymd.png",
+   "slug": "hexdrinker"
+  },
+  "2227": {
+   "names": {
+    "en": "Phage",
+    "es": "Bacteriófago",
+    "tr": "Ağırkan",
+    "pt": "Fago",
+    "ru": "Поглотитель"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_js.png",
+   "slug": "phage"
+  },
+  "2229": {
+   "names": {
+    "en": "Executioner's Calling",
+    "es": "El Llamado del Verdugo",
+    "tr": "Celladın Çağrısı",
+    "pt": "Chamado do Carrasco",
+    "ru": "Призвание Палача"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxxg.png",
+   "slug": "executioners-calling"
+  },
+  "2231": {
+   "names": {
+    "en": "Kircheis Shard",
+    "es": "Fragmento de Kircheis",
+    "tr": "Kircheis Parçacığı",
+    "pt": "Estilhaço de Kircheis",
+    "ru": "Осколок Кирхайс"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jsassp.png",
+   "slug": "kircheis-shard"
+  },
+  "2233": {
+   "names": {
+    "en": "Noonquiver",
+    "es": "Carcaj de Mediodía",
+    "tr": "Doruk Sadağı",
+    "pt": "Aljava Vespertina",
+    "ru": "Полуденный колчан"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zwjd.png",
+   "slug": "noonquiver"
+  },
+  "2235": {
+   "names": {
+    "en": "Pickaxe",
+    "es": "Picacha",
+    "tr": "Kazma",
+    "pt": "Picareta",
+    "ru": "Кирка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_szg.png",
+   "slug": "pickaxe"
+  },
+  "2237": {
+   "names": {
+    "en": "Hexoptics C44",
+    "es": "Hexóptica C44",
+    "tr": "Hexgörü C44",
+    "pt": "Hexótica C44",
+    "ru": "Хекс-прицел С44"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksjp.png",
+   "slug": "hexoptics-c44"
+  },
+  "2238": {
+   "names": {
+    "en": "Yun Tal Wildarrows",
+    "es": "Flechas Salvajes de Yun Tal",
+    "tr": "Yun Tal Yabanokları",
+    "pt": "Flechatroz de Yun Tal",
+    "ru": "Дикие стрелы Юнталь"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yetehyj.png",
+   "slug": "yun-tal-wildarrows"
+  },
+  "2239": {
+   "names": {
+    "en": "Fiendhunter Bolts",
+    "es": "Proyectiles Cazademonios",
+    "tr": "İblis Avcısı Oku",
+    "pt": "Dardos de Caça-Demônios",
+    "ru": "Стрелы борца с демонами"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lmrnj.png",
+   "slug": "fiendhunter-bolts"
+  },
+  "2240": {
+   "names": {
+    "en": "Statikk Shiv",
+    "es": "Navaja de Statikk",
+    "tr": "Statikk Hançer",
+    "pt": "Faca de Statikk",
+    "ru": "Заточка Статикка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sttkdr_new.png",
+   "slug": "statikk-shiv"
+  },
+  "2242": {
+   "names": {
+    "en": "Blade of The Ruined King",
+    "es": "Espada del Rey Arruinado",
+    "tr": "Mahvolmuş Kralın Kılıcı",
+    "pt": "Espada do Rei Destruído",
+    "ru": "Клинок Падшего короля"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pbwzzr.png",
+   "slug": "blade-of-the-ruined-king"
+  },
+  "2243": {
+   "names": {
+    "en": "Bloodthirster",
+    "es": "La Sanguinaria",
+    "tr": "Kanasusamış",
+    "pt": "Sedenta por Sangue",
+    "ru": "Кровопийца"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yxj.png",
+   "slug": "bloodthirster"
+  },
+  "2244": {
+   "names": {
+    "en": "Trinity Force",
+    "es": "Fuerza de la Trinidad",
+    "tr": "Üçlü Kuvvet",
+    "pt": "Força da Trindade",
+    "ru": "Тройственный Союз"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png",
+   "slug": "trinity-force"
+  },
+  "2245": {
+   "names": {
+    "en": "Infinity Edge",
+    "es": "Filo del Infinito",
+    "tr": "Ebedi Kılıç",
+    "pt": "Gume do Infinito",
+    "ru": "Грань Бесконечности"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wjzr.png",
+   "slug": "infinity-edge"
+  },
+  "2246": {
+   "names": {
+    "en": "Maw of Malmortius",
+    "es": "Fauces de Malmortius",
+    "tr": "Malmortius'un Ağzı",
+    "pt": "Mandíbula de Malmortius",
+    "ru": "Зев Малмортиуса"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mmtwszs.png",
+   "slug": "maw-of-malmortius"
+  },
+  "2249": {
+   "names": {
+    "en": "Mortal Reminder",
+    "es": "Recordatorio Mortal",
+    "tr": "Fani Hatıratı",
+    "pt": "Lembrete Mortal",
+    "ru": "Глашатай смерти"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png",
+   "slug": "mortal-reminder"
+  },
+  "2250": {
+   "names": {
+    "en": "Rapid Firecannon",
+    "es": "Cañón de Fuego Rápido",
+    "tr": "Bombardıman Topu",
+    "pt": "Canhão Fumegante",
+    "ru": "Скорострельная пушка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jshp.png",
+   "slug": "rapid-firecannon"
+  },
+  "2251": {
+   "names": {
+    "en": "Runaan's Hurricane",
+    "es": "Huracán de Runaan",
+    "tr": "Runaan'ın Kasırgası",
+    "pt": "Furacão de Runaan",
+    "ru": "Ураган Рунаан"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lanj.png",
+   "slug": "runaans-hurricane"
+  },
+  "2252": {
+   "names": {
+    "en": "Chempunk Chainsword",
+    "es": "Sierraespada Quimpunk",
+    "tr": "Zaun Zincirkılıcı",
+    "pt": "Serrespada Quimiopunk",
+    "ru": "Нож-пила химпанка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ljpkljj.png",
+   "slug": "chempunk-chainsword"
+  },
+  "2255": {
+   "names": {
+    "en": "Youmuu's Ghostblade",
+    "es": "Espada Fantasma de Youmuu",
+    "tr": "Youmuu'nun Hayaletkılıcı",
+    "pt": "Lâmina Fantasma de Youmuu",
+    "ru": "Призрачный клинок Йомуу"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png",
+   "slug": "youmuus-ghostblade"
+  },
+  "2256": {
+   "names": {
+    "en": "Duskblade of Draktharr",
+    "es": "Hoja Crepuscular de Draktharr",
+    "tr": "Draktharr'ın Gece Kılıcı",
+    "pt": "Crepúsculo de Draktharr",
+    "ru": "Сумеречный клинок Драктарра"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dlks.png",
+   "slug": "duskblade-of-draktharr"
+  },
+  "2257": {
+   "names": {
+    "en": "Death's Dance",
+    "es": "Danza de la Muerte",
+    "tr": "Ölümün Dansı",
+    "pt": "Dança da Morte",
+    "ru": "Танец смерти"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzw.png",
+   "slug": "deaths-dance"
+  },
+  "2259": {
+   "names": {
+    "en": "Guardian Angel",
+    "es": "Ángel Guardián",
+    "tr": "Koruyucu Melek",
+    "pt": "Anjo Guardião",
+    "ru": "Ангел-хранитель"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_shts.png",
+   "slug": "guardian-angel"
+  },
+  "2260": {
+   "names": {
+    "en": "Phantom Dancer",
+    "es": "Bailarín Espectral",
+    "tr": "Hayalet Dansçı",
+    "pt": "Dançarina Fantasma",
+    "ru": "Призрачный Танцор"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hybhz.png",
+   "slug": "phantom-dancer"
+  },
+  "2262": {
+   "names": {
+    "en": "Manamune",
+    "es": "Manamune",
+    "tr": "Manaveren",
+    "pt": "Manamune",
+    "ru": "Манамунэ"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mz.png",
+   "slug": "manamune"
+  },
+  "2263": {
+   "names": {
+    "en": "Muramana",
+    "es": "Muramaná",
+    "tr": "Muramana",
+    "pt": "Muramana",
+    "ru": "Мурамана"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mq.png",
+   "slug": "muramana"
+  },
+  "2266": {
+   "names": {
+    "en": "Wit's End",
+    "es": "Al Filo de la Cordura",
+    "tr": "Aklın Sonu",
+    "pt": "Limite da Razão",
+    "ru": "Смерть Разума"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Wits_End.png",
+   "slug": "wits-end"
+  },
+  "2267": {
+   "names": {
+    "en": "Essence Reaver",
+    "es": "Saqueador de Esencias",
+    "tr": "Canbiçen",
+    "pt": "Colhedor de Essência",
+    "ru": "Похититель сущности"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dczl_new.png",
+   "slug": "essence-reaver"
+  },
+  "2269": {
+   "names": {
+    "en": "Serylda's Grudge",
+    "es": "Rencor de Serylda",
+    "tr": "Serylda'nın Garezi",
+    "pt": "Rancor de Serylda",
+    "ru": "Злоба Серильды"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png",
+   "slug": "seryldas-grudge"
+  },
+  "2271": {
+   "names": {
+    "en": "Navori Quickblades",
+    "es": "Navori Quickblades",
+    "tr": "Navori Quickblades",
+    "pt": "Navori Quickblades",
+    "ru": "Быстрые клинки Навори"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xr_new.png",
+   "slug": "navori-quickblades"
+  },
+  "2272": {
+   "names": {
+    "en": "Divine Sunderer",
+    "es": "Cercenador Divino",
+    "tr": "İlahsindiren",
+    "pt": "Ruptor Divino",
+    "ru": "Сокрушитель богов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_DivineSunderer.png",
+   "slug": "divine-sunderer"
+  },
+  "2274": {
+   "names": {
+    "en": "Serpent's Fang",
+    "es": "Colmillo de Serpiente",
+    "tr": "Yılan Dişi",
+    "pt": "Presa da Serpente",
+    "ru": "Змеиный клык"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jszy.png",
+   "slug": "serpents-fang"
+  },
+  "2278": {
+   "names": {
+    "en": "Lord Dominik's Regard",
+    "es": "Lord Dominik's Regard",
+    "tr": "Lord Dominik's Regard",
+    "pt": "Lord Dominik's Regard",
+    "ru": "Поклон лорда Доминика"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dmnklz.png",
+   "slug": "lord-dominiks-regard"
+  },
+  "2279": {
+   "names": {
+    "en": "Immortal Shieldbow",
+    "es": "Arcoescudo Inmortal",
+    "tr": "Ölümsüz Kalkanyay",
+    "pt": "Arco-escudo Imortal",
+    "ru": "Арбалет бессмертия"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bxdg.png",
+   "slug": "immortal-shieldbow"
+  },
+  "2280": {
+   "names": {
+    "en": "The Collector",
+    "es": "El Coleccionista",
+    "tr": "Tahsildar",
+    "pt": "A Coletora",
+    "ru": "Сборщик долгов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjz.png",
+   "slug": "the-collector"
+  },
+  "2281": {
+   "names": {
+    "en": "Spear of Shojin",
+    "es": "Lanza de Shojin",
+    "tr": "Shojin'in Mızrağı",
+    "pt": "Lança de Shojin",
+    "ru": "Копье Седзина"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjzm.png",
+   "slug": "spear-of-shojin"
+  },
+  "2285": {
+   "names": {
+    "en": "Terminus",
+    "es": "Terminus",
+    "tr": "Son Durak",
+    "pt": "Terminus",
+    "ru": "Светотень"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jg.png",
+   "slug": "terminus"
+  },
+  "2286": {
+   "names": {
+    "en": "Eclipse",
+    "es": "Eclipse",
+    "tr": "Kararma",
+    "pt": "Eclipse",
+    "ru": "Затмение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xingshi.png",
+   "slug": "eclipse"
+  },
+  "2287": {
+   "names": {
+    "en": "Sundered Sky",
+    "es": "Cielo Desgarrado",
+    "tr": "Yarık Gökyüzü",
+    "pt": "Céu Dividido",
+    "ru": "Расколотое небо"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ft.png",
+   "slug": "sundered-sky"
+  },
+  "2288": {
+   "names": {
+    "en": "Stormrazor",
+    "es": "Filo de la Tormenta",
+    "tr": "Fırtınabiçen",
+    "pt": "Chuva de Canivete",
+    "ru": "Грозовая бритва"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lq.png",
+   "slug": "stormrazor"
+  },
+  "2289": {
+   "names": {
+    "en": "Black Cleaver",
+    "es": "Cuchilla Oscura",
+    "tr": "Kara Balta",
+    "pt": "Cutelo Negro",
+    "ru": "Черная секира"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsqgz.png",
+   "slug": "black-cleaver"
+  },
+  "2291": {
+   "names": {
+    "en": "Guinsoo's Rageblade",
+    "es": "Espadafuria de Guinsoo",
+    "tr": "Guinsoo'nun Hiddeti",
+    "pt": "Lâmina da Fúria de Guinsoo",
+    "ru": "Клинок ярости Гинсу"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Guinsoos_Rageblade.png",
+   "slug": "guinsoos-rageblade"
+  },
+  "2292": {
+   "names": {
+    "en": "Kraken Slayer",
+    "es": "Matakrakens",
+    "tr": "Kraken Katili",
+    "pt": "Mata-Cráquens",
+    "ru": "Убийца кракенов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_KrakenSlayer.png",
+   "slug": "kraken-slayer"
+  },
+  "2293": {
+   "names": {
+    "en": "Stridebreaker",
+    "es": "Rompeavances",
+    "tr": "Hızkesen",
+    "pt": "Quebrapassos",
+    "ru": "Костолом"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png",
+   "slug": "stridebreaker"
+  },
+  "2294": {
+   "names": {
+    "en": "Goredrinker",
+    "es": "Bebedor de Sangre",
+    "tr": "Kaniçen",
+    "pt": "Hemodrenário",
+    "ru": "Потрошитель"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kxzf.png",
+   "slug": "goredrinker"
+  },
+  "2295": {
+   "names": {
+    "en": "水银饰带",
+    "es": "水银饰带",
+    "tr": "水银饰带",
+    "pt": "水银饰带",
+    "ru": "水银饰带"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png",
+   "slug": null
+  },
+  "2296": {
+   "names": {
+    "en": "Galeforce",
+    "es": "Fuerza del Viento",
+    "tr": "Rüzgârın Hiddeti",
+    "pt": "Força do Vendaval",
+    "ru": "Сила шторма"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kfzl.png",
+   "slug": "galeforce"
+  },
+  "2297": {
+   "names": {
+    "en": "Mercurial Scimitar",
+    "es": "Cimitarra Mercurial",
+    "tr": "Cıva Yatağan",
+    "pt": "Cimitarra Mercurial",
+    "ru": "Ртутный ятаган"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png",
+   "slug": "mercurial-scimitar"
+  },
+  "2301": {
+   "names": {
+    "en": "Cloth Armor",
+    "es": "Armadura de Tela",
+    "tr": "Dokuma Zırh",
+    "pt": "Couraça de Pano",
+    "ru": "Тканевая броня"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bj.png",
+   "slug": "cloth-armor"
+  },
+  "2302": {
+   "names": {
+    "en": "Ruby Crystal",
+    "es": "Cristal de Rubí",
+    "tr": "Yakut Kristal",
+    "pt": "Cristal de Rubi",
+    "ru": "Рубиновый кристалл"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsj.png",
+   "slug": "ruby-crystal"
+  },
+  "2304": {
+   "names": {
+    "en": "Null-Magic Mantle",
+    "es": "Manto Anulamagia",
+    "tr": "Büyüsavar Pelerin",
+    "pt": "Manto Anula-Magia",
+    "ru": "Антимагическая мантия"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kmdp.png",
+   "slug": "null-magic-mantle"
+  },
+  "2305": {
+   "names": {
+    "en": "Chain Vest",
+    "es": "Cota de Malla",
+    "tr": "Zincir Yelek",
+    "pt": "Cota de Malha",
+    "ru": "Кольчуга"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_szj.png",
+   "slug": "chain-vest"
+  },
+  "2306": {
+   "names": {
+    "en": "Kindlegem",
+    "es": "Gemaluz",
+    "tr": "Alazcevher",
+    "pt": "Gema Ardente",
+    "ru": "Воспламеняющий камень"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rsbs.png",
+   "slug": "kindlegem"
+  },
+  "2307": {
+   "names": {
+    "en": "Bami's Cinder",
+    "es": "Ceniza de Bami",
+    "tr": "Bami'nin Alevi",
+    "pt": "Brasa de Bami",
+    "ru": "Пепел Бами"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bbrz.png",
+   "slug": "bamis-cinder"
+  },
+  "2309": {
+   "names": {
+    "en": "Negatron Cloak",
+    "es": "Capa de Negatrones",
+    "tr": "Negatron Pelerini",
+    "pt": "Capa Negatron",
+    "ru": "Поглощающий плащ"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fjdp.png",
+   "slug": "negatron-cloak"
+  },
+  "2322": {
+   "names": {
+    "en": "Giant's Belt",
+    "es": "Cinturón de Gigante",
+    "tr": "Dev Kemeri",
+    "pt": "Cinto do Gigante",
+    "ru": "Пояс великана"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jryd.png",
+   "slug": "giants-belt"
+  },
+  "2323": {
+   "names": {
+    "en": "Warden's Mail",
+    "es": "Cota del Guardabosques",
+    "tr": "Başgardiyanın Zırhı",
+    "pt": "Carapaça do Vigia",
+    "ru": "Доспех хранителя"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png",
+   "slug": "wardens-mail"
+  },
+  "2324": {
+   "names": {
+    "en": "Spectre's Cowl",
+    "es": "Hábito del Espectro",
+    "tr": "Hayalet Pelerini",
+    "pt": "Capuz do Espectro",
+    "ru": "Капюшон призрака"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yhdp.png",
+   "slug": "spectres-cowl"
+  },
+  "2325": {
+   "names": {
+    "en": "Bramble Vest",
+    "es": "Vesta Espinosa",
+    "tr": "Dikenli Yelek",
+    "pt": "Colete Espinhoso",
+    "ru": "Терновый жилет"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcbx.png",
+   "slug": "bramble-vest"
+  },
+  "2326": {
+   "names": {
+    "en": "Jaurims Fist",
+    "es": "Jaurims Fist",
+    "tr": "Jaurims Fist",
+    "pt": "Jaurims Fist",
+    "ru": "Jaurims Fist"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zylzq.png",
+   "slug": "jaurims-fist"
+  },
+  "2327": {
+   "names": {
+    "en": "Winged Moonplate",
+    "es": "Placa Lunar Alada",
+    "tr": "Kanatlı Ayzırhı",
+    "pt": "Couraça Lunar Alada",
+    "ru": "Крылья луны"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dydybj.png",
+   "slug": "winged-moonplate"
+  },
+  "2341": {
+   "names": {
+    "en": "Sunfire Aegis",
+    "es": "Égida de Fuego Solar",
+    "tr": "Günateşi Kalkanı",
+    "pt": "Égide de Fogo Solar",
+    "ru": "Эгида солнечного пламени"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rydp.png",
+   "slug": "sunfire-aegis"
+  },
+  "2344": {
+   "names": {
+    "en": "Warmog's Armor",
+    "es": "Armadura de Warmog",
+    "tr": "Warmog'un Zırhı",
+    "pt": "Armadura de Warmog",
+    "ru": "Доспех Вармога"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ktkj.png",
+   "slug": "warmogs-armor"
+  },
+  "2345": {
+   "names": {
+    "en": "Randuin's Omen",
+    "es": "Presagio de Randuin",
+    "tr": "Randuin'in Alameti",
+    "pt": "Presságio de Randuin",
+    "ru": "Знамение Рандуина"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png",
+   "slug": "randuins-omen"
+  },
+  "2346": {
+   "names": {
+    "en": "Dead Man's Plate",
+    "es": "Placa del Hombre Muerto",
+    "tr": "Ölü Adamın Zırhı",
+    "pt": "Couraça do Defunto",
+    "ru": "Броня мертвеца"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png",
+   "slug": "dead-mans-plate"
+  },
+  "2348": {
+   "names": {
+    "en": "Thornmail",
+    "es": "Cota de Espinas",
+    "tr": "Çivili Zırh",
+    "pt": "Armadura de Espinhos",
+    "ru": "Шипованный доспех"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png",
+   "slug": "thornmail"
+  },
+  "2350": {
+   "names": {
+    "en": "Sterak's Gage",
+    "es": "Guantelete de Sterak",
+    "tr": "Sterak'ın Güvencesi",
+    "pt": "Sinal de Sterak",
+    "ru": "Испытание Стерака"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png",
+   "slug": "steraks-gage"
+  },
+  "2352": {
+   "names": {
+    "en": "Ardent Censer",
+    "es": "Pebetero Ardiente",
+    "tr": "Kızgın Buhurdanlık",
+    "pt": "Turíbulo Ardente",
+    "ru": "Пылающая кадильница"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_crxl.png",
+   "slug": "ardent-censer"
+  },
+  "2355": {
+   "names": {
+    "en": "Winter's Approach",
+    "es": "Umbral del Invierno",
+    "tr": "Yaklaşan Kış",
+    "pt": "Aproximação Invernal",
+    "ru": "Вестник зимы"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dzjl.png",
+   "slug": "winters-approach"
+  },
+  "2356": {
+   "names": {
+    "en": "Fimbulwinter",
+    "es": "Invierno Nórdico",
+    "tr": "Son Kış",
+    "pt": "Fimbulwinter",
+    "ru": "Великанская зима"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fbezd.png",
+   "slug": "fimbulwinter"
+  },
+  "2357": {
+   "names": {
+    "en": "Frozen Heart",
+    "es": "Corazón de Hielo",
+    "tr": "Donmuş Yürek",
+    "pt": "Coração Congelado",
+    "ru": "Ледяное сердце"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png",
+   "slug": "frozen-heart"
+  },
+  "2358": {
+   "names": {
+    "en": "Force of Nature",
+    "es": "Fuerza de la Naturaleza",
+    "tr": "Doğanın Kudreti",
+    "pt": "Força da Natureza",
+    "ru": "Сила природы"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png",
+   "slug": "force-of-nature"
+  },
+  "2361": {
+   "names": {
+    "en": "Dawnshroud",
+    "es": "Dawnshroud",
+    "tr": "Dawnshroud",
+    "pt": "Dawnshroud",
+    "ru": "Рассветная завеса"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmfb.png",
+   "slug": "dawnshroud"
+  },
+  "2362": {
+   "names": {
+    "en": "Amaranth's Twinguard",
+    "es": "Amaranth's Twinguard",
+    "tr": "Amaranth's Twinguard",
+    "pt": "Amaranth's Twinguard",
+    "ru": "Амарантовый доспех"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjtkz.png",
+   "slug": "amaranths-twinguard"
+  },
+  "2363": {
+   "names": {
+    "en": "Mantle of the Twelfth Hour",
+    "es": "Mantle of the Twelfth Hour",
+    "tr": "Mantle of the Twelfth Hour",
+    "pt": "Mantle of the Twelfth Hour",
+    "ru": "Мантия двенадцатого часа"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wsdp.png",
+   "slug": "mantle-of-the-twelfth-hour"
+  },
+  "2366": {
+   "names": {
+    "en": "Heartsteel",
+    "es": "Corazón de Acero",
+    "tr": "Çelikyürek",
+    "pt": "Coração de Aço",
+    "ru": "Сердце стали"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Heartsteel.png",
+   "slug": "heartsteel"
+  },
+  "2367": {
+   "names": {
+    "en": "Titanic Hydra",
+    "es": "Hidra Titánica",
+    "tr": "Haşmetli Hydra",
+    "pt": "Hidra Titânica",
+    "ru": "Титаническая гидра"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jxjts.png",
+   "slug": "titanic-hydra"
+  },
+  "2372": {
+   "names": {
+    "en": "Zeke's Convergence",
+    "es": "Convergencia de Zeke",
+    "tr": "Zeke'nin Ahengi",
+    "pt": "Convergência de Zeke",
+    "ru": "Конвергенция Зика"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jkdjh.png",
+   "slug": "zekes-convergence"
+  },
+  "2373": {
+   "names": {
+    "en": "Kaenic Rookern",
+    "es": "Rukerno Kaénico",
+    "tr": "Kutluyas Rukern",
+    "pt": "Rookern Lamúrico",
+    "ru": "Кейниковый рукерн"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bm.png",
+   "slug": "kaenic-rookern"
+  },
+  "2374": {
+   "names": {
+    "en": "Yordle Trap",
+    "es": "Yordle Trap",
+    "tr": "Yordle Trap",
+    "pt": "Yordle Trap",
+    "ru": "Ловушка йордлов"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yordle_ybq.png",
+   "slug": "yordle-trap"
+  },
+  "2375": {
+   "names": {
+    "en": "Hullbreaker",
+    "es": "Rompecascos",
+    "tr": "Omurgakıran",
+    "pt": "Quebracascos",
+    "ru": "Бортолом"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjz.png",
+   "slug": "hullbreaker"
+  },
+  "2377": {
+   "names": {
+    "en": "Radiant Virtue",
+    "es": "Virtud Radiante",
+    "tr": "Erdem Işığı",
+    "pt": "Virtude Radiante",
+    "ru": "Сияющая добродетель"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hymd.png",
+   "slug": "radiant-virtue"
+  },
+  "2378": {
+   "names": {
+    "en": "Overlord's Bloodmail",
+    "es": "Cota Sangrienta del Soberano",
+    "tr": "Savaş Beyinin Kanzırhı",
+    "pt": "Armadura Sangrenta do Suserano",
+    "ru": "Кровавая кольчуга господина"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3464.png",
+   "slug": "overlords-bloodmail"
+  },
+  "2379": {
+   "names": {
+    "en": "Knight's Vow",
+    "es": "Promesa del Caballero",
+    "tr": "Şövalyenin Adağı",
+    "pt": "Juramento do Cavaleiro",
+    "ru": "Клятва рыцаря"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_KnightsVow.png",
+   "slug": "knights-vow"
+  },
+  "2380": {
+   "names": {
+    "en": "Locket of the Iron Solari",
+    "es": "Relicario de los Solari de Hierro",
+    "tr": "Demir Solari'nin Broşu",
+    "pt": "Medalhão dos Solari de Ferro",
+    "ru": "Медальон Железных Солари"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png",
+   "slug": "locket-of-the-iron-solari"
+  },
+  "2381": {
+   "names": {
+    "en": "Shurelya's Battlesong",
+    "es": "Canto de Guerra de Shurelya",
+    "tr": "Shurelya'nın Savaş Şarkısı",
+    "pt": "Hino Bélico de Shurelya",
+    "ru": "Боевая песнь Шурелии"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_srydzg.png",
+   "slug": "shurelyas-battlesong"
+  },
+  "2383": {
+   "names": {
+    "en": "Gargoyle Stoneplate",
+    "es": "Armadura Pétrea",
+    "tr": "Gargoyl Taşzırhı",
+    "pt": "Placa Gargolítica",
+    "ru": "Каменный доспех гаргульи"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sxg.png",
+   "slug": "gargoyle-stoneplate"
+  },
+  "2385": {
+   "names": {
+    "en": "Hextech Rocketbelt",
+    "es": "Cinturón Cohete Hextech",
+    "tr": "Hextech Füzekemer",
+    "pt": "Explocinturão Hextec",
+    "ru": "Хекстековый ракетный ремень"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_hjyd.png",
+   "slug": "hextech-rocketbelt"
+  },
+  "2386": {
+   "names": {
+    "en": "Zhonya's Hourglass",
+    "es": "Reloj de Arena de Zhonya",
+    "tr": "Zhonya'nın Kumsaati",
+    "pt": "Ampulheta de Zhonya",
+    "ru": "Песочные часы Жони"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png",
+   "slug": "zhonyas-hourglass"
+  },
+  "2387": {
+   "names": {
+    "en": "Mikael's Blessing",
+    "es": "Bendición de Mikael",
+    "tr": "Mikael'in Lütfu",
+    "pt": "Bênção de Mikael",
+    "ru": "Благословение Микаэля"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gg.png",
+   "slug": "mikaels-blessing"
+  },
+  "2403": {
+   "names": {
+    "en": "Berserker's Greaves",
+    "es": "Grebas del Berserker",
+    "tr": "Savaşçı Çizmeleri",
+    "pt": "Grevas do Berserker",
+    "ru": "Наголенники берсерка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png",
+   "slug": "berserkers-greaves"
+  },
+  "2405": {
+   "names": {
+    "en": "Mercury's Treads",
+    "es": "Botas de Mercurio",
+    "tr": "Merkür'ün Adımları",
+    "pt": "Passos de Mercúrio",
+    "ru": "Поступь Меркурия"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sycx.png",
+   "slug": "mercurys-treads"
+  },
+  "2406": {
+   "names": {
+    "en": "Plated Steelcaps",
+    "es": "Punteras de Acero Revestidas",
+    "tr": "Çelik Kaplamalı Çizme",
+    "pt": "Botas Galvanizadas de Aço",
+    "ru": "Бронированные сапоги"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png",
+   "slug": "plated-steelcaps"
+  },
+  "2407": {
+   "names": {
+    "en": "Ionian Boots of Lucidity",
+    "es": "Botas Jonias de la Lucidez",
+    "tr": "Ionia Çizmeleri",
+    "pt": "Botas Ionianas da Lucidez",
+    "ru": "Ионийские сапоги просветления"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mlzx.png",
+   "slug": "ionian-boots-of-lucidity"
+  },
+  "2408": {
+   "names": {
+    "en": "Gluttonous Greaves",
+    "es": "Grebas Glotonas",
+    "tr": "Açgözlü Çizmeleri",
+    "pt": "Grevas Vorazes",
+    "ru": "Алчные наголенники"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png",
+   "slug": "gluttonous-greaves"
+  },
+  "2409": {
+   "names": {
+    "en": "Boots of Mana",
+    "es": "Boots of Mana",
+    "tr": "Boots of Mana",
+    "pt": "Boots of Mana",
+    "ru": "Ботинки маны"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png",
+   "slug": "boots-of-mana"
+  },
+  "2410": {
+   "names": {
+    "en": "Boots of Dynamism",
+    "es": "Boots of Dynamism",
+    "tr": "Boots of Dynamism",
+    "pt": "Boots of Dynamism",
+    "ru": "Ботинки динамизма"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ckx.png",
+   "slug": "boots-of-dynamism"
+  },
+  "2412": {
+   "names": {
+    "en": "Gunmetal Greaves",
+    "es": "Grebas de Armacero",
+    "tr": "Bakır-Çinko Çizmeler",
+    "pt": "Grevas Bélicas",
+    "ru": "Наголенники из орудийной стали"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ptjj.png",
+   "slug": "gunmetal-greaves"
+  },
+  "2413": {
+   "names": {
+    "en": "Chainlaced Crushers",
+    "es": "Trituradoras Aceradas",
+    "tr": "Zincirli Eziciler",
+    "pt": "Esmagadores Acorrentados",
+    "ru": "Цепные крушители"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dlnsz.png",
+   "slug": "chainlaced-crushers"
+  },
+  "2414": {
+   "names": {
+    "en": "Armored Advance",
+    "es": "Blindadas de Avance ",
+    "tr": "Zırhlı Atılım",
+    "pt": "Mobilização Blindada",
+    "ru": "Тяжелое наступление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjzx.png",
+   "slug": "armored-advance"
+  },
+  "2415": {
+   "names": {
+    "en": "Crimson Lucidity",
+    "es": "Botas de Lucidez Carmesí ",
+    "tr": "Kızıl Ionia Çizmeleri",
+    "pt": "Lucidez Escarlate",
+    "ru": "Алое просветление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xhml.png",
+   "slug": "crimson-lucidity"
+  },
+  "2416": {
+   "names": {
+    "en": "Immortal Treads",
+    "es": "Immortal Treads",
+    "tr": "Immortal Treads",
+    "pt": "Immortal Treads",
+    "ru": "Immortal Treads"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bxzx.png",
+   "slug": null
+  },
+  "2417": {
+   "names": {
+    "en": "Spellslinger's Shoes",
+    "es": "Zapatos de Lanzahechizos",
+    "tr": "Sahir Pabuçları",
+    "pt": "Sapatos Enfeitiçados",
+    "ru": "Сапоги заклинателя"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lns.png",
+   "slug": "spellslingers-shoes"
+  },
+  "2418": {
+   "names": {
+    "en": "Armorcrusher Boots",
+    "es": "Armorcrusher Boots",
+    "tr": "Armorcrusher Boots",
+    "pt": "Armorcrusher Boots",
+    "ru": "Сапоги сокрушителя брони"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjzzx.png",
+   "slug": "armorcrusher-boots"
+  },
+  "2601": {
+   "names": {
+    "en": "Boots of Speed",
+    "es": "Botas de Velocidad",
+    "tr": "Sürat Çizmesi",
+    "pt": "Botas da Velocidade",
+    "ru": "Скороходы"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sdzx.png",
+   "slug": "boots-of-speed"
+  },
+  "2611": {
+   "names": {
+    "en": "Redemption",
+    "es": "Redención",
+    "tr": "Kefaret",
+    "pt": "Redenção",
+    "ru": "Искупление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_jsss.png",
+   "slug": "redemption"
+  },
+  "2701": {
+   "names": {
+    "en": "Stormsurge",
+    "es": "Descarga Tormentosa",
+    "tr": "Yıldırım Asası",
+    "pt": "Ápice da Tempestade",
+    "ru": "Штормовой прилив"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fbky.png",
+   "slug": "stormsurge"
+  },
+  "2704": {
+   "names": {
+    "en": "Abyssal Mask",
+    "es": "Máscara Abisal",
+    "tr": "Cehennem Maskesi",
+    "pt": "Máscara Abissal",
+    "ru": "Маска пустоты"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_symj_new.png",
+   "slug": "abyssal-mask"
+  },
+  "2803": {
+   "names": {
+    "en": "Unending Despair",
+    "es": "Desesperación Eterna",
+    "tr": "Sonsuz Çaresizlik",
+    "pt": "Desespero Eterno",
+    "ru": "Бесконечное отчаяние"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
+   "slug": "unending-despair"
+  },
+  "2804": {
+   "names": {
+    "en": "Blackfire Torch",
+    "es": "Antorcha de Fuegoscuro",
+    "tr": "Siyahateş Meşalesi",
+    "pt": "Tocha de Chamas Negras",
+    "ru": "Факел темного огня"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
+   "slug": "blackfire-torch"
+  },
+  "2806": {
+   "names": {
+    "en": "Experimental Hexplate",
+    "es": "Placa Hexperimental",
+    "tr": "Deneysel Hexzırh",
+    "pt": "Hexoplaca Experimental",
+    "ru": "Экспериментальная хекстековая броня"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlgb.png",
+   "slug": "experimental-hexplate"
+  },
+  "2906": {
+   "names": {
+    "en": "潜行药剂",
+    "es": "潜行药剂",
+    "tr": "潜行药剂",
+    "pt": "潜行药剂",
+    "ru": "潜行药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_qx.png",
+   "slug": null
+  },
+  "2907": {
+   "names": {
+    "en": "军团药剂",
+    "es": "军团药剂",
+    "tr": "军团药剂",
+    "pt": "军团药剂",
+    "ru": "军团药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jt.png",
+   "slug": null
+  },
+  "2908": {
+   "names": {
+    "en": "水银药剂",
+    "es": "水银药剂",
+    "tr": "水银药剂",
+    "pt": "水银药剂",
+    "ru": "水银药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sy.png",
+   "slug": null
+  },
+  "2909": {
+   "names": {
+    "en": "闪现药剂",
+    "es": "闪现药剂",
+    "tr": "闪现药剂",
+    "pt": "闪现药剂",
+    "ru": "闪现药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sx.png",
+   "slug": null
+  },
+  "2910": {
+   "names": {
+    "en": "重生药剂",
+    "es": "重生药剂",
+    "tr": "重生药剂",
+    "pt": "重生药剂",
+    "ru": "重生药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cs.png",
+   "slug": null
+  },
+  "2911": {
+   "names": {
+    "en": "驱散药剂",
+    "es": "驱散药剂",
+    "tr": "驱散药剂",
+    "pt": "驱散药剂",
+    "ru": "驱散药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_qs.png",
+   "slug": null
+  },
+  "2912": {
+   "names": {
+    "en": "龙魂药剂",
+    "es": "龙魂药剂",
+    "tr": "龙魂药剂",
+    "pt": "龙魂药剂",
+    "ru": "龙魂药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lh.png",
+   "slug": null
+  },
+  "2913": {
+   "names": {
+    "en": "祖安药剂",
+    "es": "祖安药剂",
+    "tr": "祖安药剂",
+    "pt": "祖安药剂",
+    "ru": "祖安药剂"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_za.png",
+   "slug": null
+  },
+  "2963": {
+   "names": {
+    "en": "Bloodletter's Curse",
+    "es": "Maldición de la Vampiresa",
+    "tr": "Kandöken'in Laneti",
+    "pt": "Maldição Sanguessuga",
+    "ru": "Проклятие кровопускателя"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxzdzz_new.png",
+   "slug": "bloodletters-curse"
+  }
+ },
+ "runes": {
+  "572111001": {
+   "names": {
+    "en": "Grasp of the Undying",
+    "es": "Agarre del Perpetuo",
+    "tr": "Hortlağın Pençesi",
+    "pt": "Aperto dos Mortos-Vivos",
+    "ru": "Хватка нежити"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_GraspoftheUndying.png",
+   "slug": "grasp-of-the-undying"
+  },
+  "572112001": {
+   "names": {
+    "en": "Conqueror",
+    "es": "Conquistador",
+    "tr": "Yenilmez",
+    "pt": "Conquistador",
+    "ru": "Завоеватель"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Conqueror.png",
+   "slug": "conqueror"
+  },
+  "572113001": {
+   "names": {
+    "en": "Electrocute",
+    "es": "Electrocutar",
+    "tr": "Elektrik Ver",
+    "pt": "Eletrocutar",
+    "ru": "Казнь электричеством"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Electrocute.png",
+   "slug": "electrocute"
+  },
+  "572114001": {
+   "names": {
+    "en": "Aery",
+    "es": "Aery",
+    "tr": "Aery",
+    "pt": "Aery",
+    "ru": "Пушинка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Aery.png",
+   "slug": "aery"
+  },
+  "572115001": {
+   "names": {
+    "en": "Phase Rush",
+    "es": "Phase Rush",
+    "tr": "Phase Rush",
+    "pt": "Phase Rush",
+    "ru": "Фазовый рывок"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_PhaseRush.png",
+   "slug": "phase-rush"
+  },
+  "572116001": {
+   "names": {
+    "en": "Fleet Footwork",
+    "es": "Sobre la Marcha",
+    "tr": "Ayağı Çabuk",
+    "pt": "Agilidade nos Pés",
+    "ru": "Искусное лавирование"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FleetofFoot.png",
+   "slug": "fleet-footwork"
+  },
+  "572118001": {
+   "names": {
+    "en": "Font of Life",
+    "es": "Fuente de Vida",
+    "tr": "Yaşam Kaynağı",
+    "pt": "Fonte da Vida",
+    "ru": "Живой источник"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FontofLife.png",
+   "slug": "font-of-life"
+  },
+  "572120001": {
+   "names": {
+    "en": "Lethal Tempo",
+    "es": "Cadencia Letal",
+    "tr": "Ölümcül Tempo",
+    "pt": "Ritmo Fatal",
+    "ru": "Смертельный темп"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_LethalTempo.png",
+   "slug": "lethal-tempo"
+  },
+  "572122001": {
+   "names": {
+    "en": "First Strike",
+    "es": "Primer Golpe",
+    "tr": "İlk Vuruş",
+    "pt": "Primeiro Ataque",
+    "ru": "Удар на опережение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FirstStrike.png",
+   "slug": "first-strike"
+  },
+  "572123001": {
+   "names": {
+    "en": "Empowerment",
+    "es": "Empowerment",
+    "tr": "Empowerment",
+    "pt": "Empowerment",
+    "ru": "Усиление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_PresstheAttack.png",
+   "slug": "empowerment"
+  },
+  "572124001": {
+   "names": {
+    "en": "Arcane Comet",
+    "es": "Cometa Arcano",
+    "tr": "Sihirli Yıldız",
+    "pt": "Cometa Arcano",
+    "ru": "Магическая комета"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_ArcaneComet.png",
+   "slug": "arcane-comet"
+  },
+  "572126001": {
+   "names": {
+    "en": "Dark Harvest",
+    "es": "Cosecha Oscura",
+    "tr": "Kara Hasat",
+    "pt": "Colheita Sombria",
+    "ru": "Темная жатва"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_hasg.png",
+   "slug": "dark-harvest"
+  },
+  "572127001": {
+   "names": {
+    "en": "Ice Overlord",
+    "es": "Ice Overlord",
+    "tr": "Ice Overlord",
+    "pt": "Ice Overlord",
+    "ru": "Ледяной властелин"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FrostLord.png",
+   "slug": "ice-overlord"
+  },
+  "572129001": {
+   "names": {
+    "en": "Guardian",
+    "es": "Guardián",
+    "tr": "Muhafız",
+    "pt": "Guardião",
+    "ru": "Страж"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Guardian.png",
+   "slug": "guardian"
+  },
+  "572211001": {
+   "names": {
+    "en": "Brutal",
+    "es": "Brutal",
+    "tr": "Brutal",
+    "pt": "Brutal",
+    "ru": "Жестокость"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_Brutal.png",
+   "slug": "brutal"
+  },
+  "572212001": {
+   "names": {
+    "en": "Cut Down",
+    "es": "Corte",
+    "tr": "Biç Devir",
+    "pt": "Dilacerar",
+    "ru": "Реванш"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_CutDown.png",
+   "slug": "cut-down"
+  },
+  "572213001": {
+   "names": {
+    "en": "Scorch",
+    "es": "Quemadura",
+    "tr": "Kızart",
+    "pt": "Chamuscar",
+    "ru": "Ожог"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_Scorch.png",
+   "slug": "scorch"
+  },
+  "572215001": {
+   "names": {
+    "en": "Gathering Storm",
+    "es": "Tormenta Creciente",
+    "tr": "Yaklaşan Fırtına",
+    "pt": "Tempestade Crescente",
+    "ru": "Надвигающаяся буря"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_572215001.png",
+   "slug": "gathering-storm"
+  },
+  "572217001": {
+   "names": {
+    "en": "Sudden Impact",
+    "es": "Impacto Súbito",
+    "tr": "Ani Darbe",
+    "pt": "Impacto Repentino",
+    "ru": "Внезапный удар"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_SuddenImpact.png",
+   "slug": "sudden-impact"
+  },
+  "572220001": {
+   "names": {
+    "en": "Last Stand",
+    "es": "La Última Batalla",
+    "tr": "Son Direniş",
+    "pt": "Até a Morte",
+    "ru": "Последний рубеж"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LastStand.png",
+   "slug": "last-stand"
+  },
+  "572221001": {
+   "names": {
+    "en": "Legend: Alacrity",
+    "es": "Leyenda: Celeridad",
+    "tr": "Efsane: Çeviklik",
+    "pt": "Lenda: Espontaneidade",
+    "ru": "Легенда: рвение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LegendAlacrity.png",
+   "slug": "legend-alacrity"
+  },
+  "572223001": {
+   "names": {
+    "en": "Legend: Bloodline",
+    "es": "Leyenda: Linaje",
+    "tr": "Efsane: Kan",
+    "pt": "Lenda: Linhagem",
+    "ru": "Легенда: родословная"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LegendBloodline.png",
+   "slug": "legend-bloodline"
+  },
+  "572224001": {
+   "names": {
+    "en": "Coup de Grace",
+    "es": "Golpe de Gracia",
+    "tr": "Son Darbe",
+    "pt": "Golpe de Misericórdia",
+    "ru": "Удар милосердия"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_CoupdeGrace.png",
+   "slug": "coup-de-grace"
+  },
+  "572225001": {
+   "names": {
+    "en": "Battle Zeal",
+    "es": "Battle Zeal",
+    "tr": "Battle Zeal",
+    "pt": "Battle Zeal",
+    "ru": "Боевое рвение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_572225001.png",
+   "slug": "battle-zeal"
+  },
+  "572226001": {
+   "names": {
+    "en": "Legend: Haste",
+    "es": "Leyenda: Aceleración",
+    "tr": "Efsane: Hız",
+    "pt": "Lenda: Aceleração",
+    "ru": "Легенда: ускорение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LegendHaste.png",
+   "slug": "legend-haste"
+  },
+  "572311001": {
+   "names": {
+    "en": "Backbone",
+    "es": "Backbone",
+    "tr": "Backbone",
+    "pt": "Backbone",
+    "ru": "Backbone"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Backbone.png",
+   "slug": null
+  },
+  "572312001": {
+   "names": {
+    "en": "Bone Plating",
+    "es": "Coraza Ósea",
+    "tr": "Kemik Zırh",
+    "pt": "Osso Revestido",
+    "ru": "Костяная пластина"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_BonePlating.png",
+   "slug": "bone-plating"
+  },
+  "572315001": {
+   "names": {
+    "en": "Conditioning",
+    "es": "Acondicionamiento",
+    "tr": "Kondisyon",
+    "pt": "Condicionamento",
+    "ru": "Накопление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defence_Conditioning.png",
+   "slug": null
+  },
+  "572316001": {
+   "names": {
+    "en": "Perseverance",
+    "es": "Perseverance",
+    "tr": "Perseverance",
+    "pt": "Perseverance",
+    "ru": "Упорство"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_tenacity.png",
+   "slug": "perseverance"
+  },
+  "572318001": {
+   "names": {
+    "en": "Second Wind",
+    "es": "Segundo Aire",
+    "tr": "İkinci Şans",
+    "pt": "Ventos Revigorantes",
+    "ru": "Второе дыхание"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Regeneration.png",
+   "slug": "second-wind"
+  },
+  "572319001": {
+   "names": {
+    "en": "UltimateShield",
+    "es": "UltimateShield",
+    "tr": "UltimateShield",
+    "pt": "UltimateShield",
+    "ru": "UltimateShield"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_UltimateShield.png",
+   "slug": null
+  },
+  "572320001": {
+   "names": {
+    "en": "Nullifying Orb",
+    "es": "Nullifying Orb",
+    "tr": "Nullifying Orb",
+    "pt": "Nullifying Orb",
+    "ru": "Сфера уничтожения"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defence_NullifyingOrb.png",
+   "slug": "nullifying-orb"
+  },
+  "572322001": {
+   "names": {
+    "en": "Revitalize",
+    "es": "Revitalizar",
+    "tr": "Canlandır",
+    "pt": "Revitalizar",
+    "ru": "Оживление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defencs_Revitalize.png",
+   "slug": "revitalize"
+  },
+  "572323001": {
+   "names": {
+    "en": "Courage of the Colossus",
+    "es": "Courage of the Colossus",
+    "tr": "Courage of the Colossus",
+    "pt": "Courage of the Colossus",
+    "ru": "Отвага Колосса"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defence_CourageOfTheColossus.png",
+   "slug": "courage-of-the-colossus"
+  },
+  "572324001": {
+   "names": {
+    "en": "Overgrowth",
+    "es": "Crecimiento Excesivo",
+    "tr": "Aşırı Büyüme",
+    "pt": "Crescimento Excessivo",
+    "ru": "Разрастание"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Overgrowth.png",
+   "slug": "overgrowth"
+  },
+  "572326001": {
+   "names": {
+    "en": "Unshakeable",
+    "es": "Unshakeable",
+    "tr": "Unshakeable",
+    "pt": "Unshakeable",
+    "ru": "Непоколебимость"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_jjbl.png",
+   "slug": "unshakeable"
+  },
+  "572412001": {
+   "names": {
+    "en": "Manaflow Band",
+    "es": "Anillo de Flujo de Maná",
+    "tr": "Mana Akışı Yüzüğü",
+    "pt": "Faixa de Fluxo de Mana",
+    "ru": "Поток маны"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_ManaflowBand.png",
+   "slug": "manaflow-band"
+  },
+  "572414001": {
+   "names": {
+    "en": "Triumph",
+    "es": "Triunfo",
+    "tr": "Zafer",
+    "pt": "Triunfo",
+    "ru": "Триумф"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_Triumph.png",
+   "slug": "triumph"
+  },
+  "572415001": {
+   "names": {
+    "en": "Demolish",
+    "es": "Demolición",
+    "tr": "Tahrip",
+    "pt": "Demolir",
+    "ru": "Снос"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Demolish.png",
+   "slug": "demolish"
+  },
+  "572416001": {
+   "names": {
+    "en": "Botanist",
+    "es": "Botanist",
+    "tr": "Botanist",
+    "pt": "Botanist",
+    "ru": "Ботаник"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_572416001.png",
+   "slug": "botanist"
+  },
+  "572417001": {
+   "names": {
+    "en": "Nimbus Cloak",
+    "es": "Capa del Nimbo",
+    "tr": "Bulut Pelerini",
+    "pt": "Manto de Nimbus",
+    "ru": "Сияющий плащ"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_NimbusCloak.png",
+   "slug": "nimbus-cloak"
+  },
+  "572418001": {
+   "names": {
+    "en": "Transcendence",
+    "es": "Trascendencia",
+    "tr": "Yücelik",
+    "pt": "Transcendência",
+    "ru": "Превосходство"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_Detached.png",
+   "slug": "transcendence"
+  },
+  "572421001": {
+   "names": {
+    "en": "Hextech Flashtraption",
+    "es": "Destello Hextech",
+    "tr": "Hextech Sıçratıcısı",
+    "pt": "Flashtração Hextec",
+    "ru": "Хекстековый скачок"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_HextechFlashtraption.png",
+   "slug": "hextech-flashtraption"
+  },
+  "572424001": {
+   "names": {
+    "en": "Axiom Arcanist",
+    "es": "Arcanista Axiomático",
+    "tr": "Aksiyom Üstadı",
+    "pt": "Arcanista do Axioma",
+    "ru": "Мастер Аксиом"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_glms.png",
+   "slug": "axiom-arcanist"
+  },
+  "572425001": {
+   "names": {
+    "en": "Celerity",
+    "es": "Celeridad",
+    "tr": "Sürat",
+    "pt": "Celeridade",
+    "ru": "Быстрота"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_Pathfinder.png",
+   "slug": "celerity"
+  },
+  "572427001": {
+   "names": {
+    "en": "Absolute Focus",
+    "es": "Concentración Absoluta",
+    "tr": "Mutlak Odak",
+    "pt": "Foco Absoluto",
+    "ru": "Полная сосредоточенность"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_AbsoluteFocus.png",
+   "slug": "absolute-focus"
+  },
+  "572514001": {
+   "names": {
+    "en": "Empowered Attack",
+    "es": "Empowered Attack",
+    "tr": "Empowered Attack",
+    "pt": "Empowered Attack",
+    "ru": "Усиленная атака"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_EmpoweredAttack.png",
+   "slug": "empowered-attack"
+  },
+  "572515001": {
+   "names": {
+    "en": "Cheap Shot",
+    "es": "Golpe Bajo",
+    "tr": "Belden Aşağı",
+    "pt": "Golpe Desleal",
+    "ru": "Грязный прием"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_CheapSho.png",
+   "slug": "cheap-shot"
+  },
+  "572516001": {
+   "names": {
+    "en": "Eyeball Collector",
+    "es": "Eyeball Collector",
+    "tr": "Eyeball Collector",
+    "pt": "Eyeball Collector",
+    "ru": "Коллекция глаз"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_EyeballCollection.png",
+   "slug": "eyeball-collector"
+  },
+  "572518001": {
+   "names": {
+    "en": "Zombie Ward",
+    "es": "Zombie Ward",
+    "tr": "Zombie Ward",
+    "pt": "Zombie Ward",
+    "ru": "Тотем-зомби"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_ZombieWard.png",
+   "slug": "zombie-ward"
+  },
+  "572520001": {
+   "names": {
+    "en": "Ixtali Seedjar",
+    "es": "Ixtali Seedjar",
+    "tr": "Ixtali Seedjar",
+    "pt": "Ixtali Seedjar",
+    "ru": "Банка семян Иштали"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/lol_seedJar_rune.png",
+   "slug": "ixtali-seedjar"
+  },
+  "572523001": {
+   "names": {
+    "en": "Chain Assault",
+    "es": "Chain Assault",
+    "tr": "Chain Assault",
+    "pt": "Chain Assault",
+    "ru": "Цепная атака"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_lp.png",
+   "slug": "chain-assault"
+  },
+  "572524001": {
+   "names": {
+    "en": "Tyrant",
+    "es": "Tyrant",
+    "tr": "Tyrant",
+    "pt": "Tyrant",
+    "ru": "Тиран"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_lr.png",
+   "slug": "tyrant"
+  },
+  "572526001": {
+   "names": {
+    "en": "Relentless Hunter",
+    "es": "Cazador Implacable",
+    "tr": "İnsafsız Avcı",
+    "pt": "Caça Incansável",
+    "ru": "Беспощадный охотник"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_RuthlessHunter.png",
+   "slug": "relentless-hunter"
+  },
+  "572527001": {
+   "names": {
+    "en": "Hubris",
+    "es": "Hubris",
+    "tr": "Hubris",
+    "pt": "Hubris",
+    "ru": "Гордыня"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_Arrogant.png",
+   "slug": "hubris"
+  }
+ },
+ "spells": {
+  "81010101": {
+   "names": {
+    "en": "Ghost",
+    "es": "Fantasma",
+    "tr": "Hayalet",
+    "pt": "Fantasma",
+    "ru": "Призрак"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_01.png",
+   "slug": "ghost"
+  },
+  "81020101": {
+   "names": {
+    "en": "Mark",
+    "es": "Marca",
+    "tr": "Tuttur",
+    "pt": "Marca",
+    "ru": "Метка"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_02.png",
+   "slug": null
+  },
+  "81030101": {
+   "names": {
+    "en": "Heal",
+    "es": "Curación",
+    "tr": "Şifa",
+    "pt": "Curar",
+    "ru": "Исцеление"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_03.png",
+   "slug": "heal"
+  },
+  "81041011": {
+   "names": {
+    "en": "Clarity",
+    "es": "Claridad",
+    "tr": "Berrak Zihin",
+    "pt": "Clareza",
+    "ru": "Ясность"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_04.png",
+   "slug": null
+  },
+  "81050101": {
+   "names": {
+    "en": "Barrier",
+    "es": "Barrera",
+    "tr": "Bariyer",
+    "pt": "Barreira",
+    "ru": "Барьер"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_05.png",
+   "slug": "barrier"
+  },
+  "81060101": {
+   "names": {
+    "en": "Exhaust",
+    "es": "Extenuación",
+    "tr": "Bitkinlik",
+    "pt": "Exaustão",
+    "ru": "Изнурение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_06.png",
+   "slug": "exhaust"
+  },
+  "81070101": {
+   "names": {
+    "en": "Cleanse",
+    "es": "Purificación",
+    "tr": "Arındır",
+    "pt": "Purificar",
+    "ru": "Очищение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_cleanse.png",
+   "slug": "cleanse"
+  },
+  "81090101": {
+   "names": {
+    "en": "Flash",
+    "es": "Destello",
+    "tr": "Sıçra",
+    "pt": "Flash",
+    "ru": "Скачок"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png",
+   "slug": "flash"
+  },
+  "81100101": {
+   "names": {
+    "en": "Ignite",
+    "es": "Ignición",
+    "tr": "Tutuştur",
+    "pt": "Incendiar",
+    "ru": "Воспламенение"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_10.png",
+   "slug": "ignite"
+  },
+  "81110101": {
+   "names": {
+    "en": "Smite",
+    "es": "Castigo",
+    "tr": "Çarp",
+    "pt": "Golpear",
+    "ru": "Кара"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_11.png",
+   "slug": "smite"
+  },
+  "81210101": {
+   "names": {
+    "en": "Teleport",
+    "es": "Teleportación",
+    "tr": "Işınlan",
+    "pt": "Teleporte",
+    "ru": "Телепорт"
+   },
+   "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_teleport.png",
+   "slug": "teleport"
+  }
+ },
+ "oldChampionSlugs": {
+  "mfortune": "miss-fortune",
+  "wukong": "wukong",
+  "mundo": "dr-mundo",
+  "jarvan": "jarvan-iv",
+  "trynda": "tryndamere",
+  "fiddle": "fiddlesticks",
+  "seraph": "seraphine",
+  "tw-fate": "twisted-fate",
+  "au-sol": "aurelion-sol",
+  "morde": "mordekaiser",
+  "heimer": "heimerdinger",
+  "monkeyking": "wukong"
+ },
+ "report": {
+  "heroes": {
+   "dd": 143,
+   "noDD": [
+    "Norra"
+   ]
+  },
+  "items": {
+   "dd": 161,
+   "noDD": 16,
+   "sampleNoDD": [
+    "Ring Of Revelation",
+    "Harmonic Echo",
+    "Infinity Orb",
+    "Staff Of Flowing Waters",
+    "Oceanids Trident",
+    "Navori Quickblades",
+    "Lord Dominik's Regard",
+    "Jaurims Fist",
+    "Dawnshroud",
+    "Amaranth's Twinguard",
+    "Mantle of the Twelfth Hour",
+    "Yordle Trap",
+    "Boots of Mana",
+    "Boots of Dynamism",
+    "Immortal Treads"
+   ]
+  },
+  "runes": {
+   "dd": 35,
+   "noDD": [
+    "Aery",
+    "Phase Rush",
+    "Empowerment",
+    "Ice Overlord",
+    "Brutal",
+    "Battle Zeal",
+    "Backbone",
+    "Perseverance",
+    "UltimateShield",
+    "Nullifying Orb",
+    "Courage of the Colossus",
+    "Unshakeable",
+    "Botanist",
+    "Empowered Attack",
+    "Eyeball Collector",
+    "Zombie Ward",
+    "Ixtali Seedjar",
+    "Chain Assault",
+    "Tyrant",
+    "Hubris"
+   ]
+  },
+  "spells": {
+   "dd": 11,
+   "noDD": [
+    "Snowball_tank",
+    "Snowball_heal",
+    "Snowball_throw"
+   ]
+  }
+ }
+}
