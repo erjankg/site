@@ -117,11 +117,12 @@ function PickerSheet({
   );
   return (
     <div className="fixed inset-0 z-[75] flex items-stretch justify-center bg-black/60 sm:items-center sm:p-6" onClick={onClose}>
+      {/* Высота окна постоянная (не зависит от длины списка) — при смене фильтра оно не прыгает */}
       <div
         role="dialog"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="surface pb-safe flex h-[100dvh] w-full flex-col gap-3 border border-line-strong p-3 shadow-pop sm:h-auto sm:max-h-[86dvh] sm:max-w-3xl sm:rounded-xl sm:p-4"
+        className="surface pb-safe flex h-[100dvh] w-full flex-col gap-3 border border-line-strong p-3 shadow-pop sm:h-[min(86dvh,760px)] sm:max-w-3xl sm:rounded-xl sm:p-4"
       >
         <div className="flex items-center gap-2">
           <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
