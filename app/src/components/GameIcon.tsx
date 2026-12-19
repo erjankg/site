@@ -29,7 +29,7 @@ export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, c
           patch={change.patch}
           size={Math.max(10, Math.round(size * 0.24))}
           entity={{ kind: kind as "items" | "runes", key: name }}
-          className="absolute -right-0.5 -top-0.5"
+          className="absolute right-0.5 top-0.5"
         />
       </span>
     );

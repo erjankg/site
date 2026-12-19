@@ -9,8 +9,6 @@ import { GameIcon } from "@/components/GameIcon"; // min: be
 import { BackLink } from "@/components/BackLink"; // min: kc
 import { runes, runesById } from "@/data/catalog"; // min: on, Bd
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
-import { CompareButton } from "@/components/compare/CompareHost";
-import { UsedBy } from "@/components/items/UsedBy";
 import { PatchCompare } from "@/components/compare/PatchCompare";
 import { findEnt } from "@/components/compare/shared";
 import { DescText } from "@/components/DescText";
@@ -34,7 +32,6 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
               {t ? t.ru : n.key ? "любая ветка" : "вне веток"} · {n.key ? "ключевая руна" : "обычная руна"}
             </p>
             {n.short && <p className="mt-2 text-base text-txt-2">{pickShort(n.short, lang)}</p>}
-            <CompareButton kind="runes" keyName={n.en} className="mt-2 !h-8" />
           </div>
         </div>
       </Card>
@@ -43,7 +40,6 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
           <Card title="Описание">
             {n.desc.ru.length ? <DescText desc={n.desc} /> : <p className="text-base text-txt-2">Описания пока нет.</p>}
           </Card>
-          <UsedBy title="Кто берёт" ids={n.used} total={n.usedN} />
           {findEnt("runes", n.en) && (
             <Card title="Изменения по патчам" subtitle="Выбери два патча: слева до, справа после">
               <PatchCompare kind="runes" ent={findEnt("runes", n.en)!} />

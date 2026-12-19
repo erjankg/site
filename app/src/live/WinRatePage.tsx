@@ -105,7 +105,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
   // Мобайл: имя тянется, цифры у правого края, но всё влезает (мелкий шрифт). ПК: имя фикс. 13rem,
   // цифры сразу за именем, в конце 1fr-пустышка (данные близко к чемпу, не улетают к краю).
-  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_4rem_3rem_3rem] sm:grid-cols-[2rem_13rem_5.4rem_4rem_4rem_1fr]";
+  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_3.6rem_3rem_3rem] sm:grid-cols-[2rem_13rem_4.6rem_4rem_4rem_1fr]";
 
   return (
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
@@ -201,7 +201,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           </div>
         );
         const moversNode = <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />;
-        const title = <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>;
+        // Телефон: заголовок «Win rate» скрыт (и так понятно по нижнему меню); с 600 px — виден
+        const title = <h1 className="hidden font-display text-2xl font-extrabold tracking-tight sm:block sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
           <FreeLayout
             pageKey="winrate"
@@ -314,9 +315,10 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
         aria-pressed={active || undefined}
         className={cn("grid w-full items-center gap-1 border-b border-line/40 px-2.5 py-1.5 text-left transition-colors hover:bg-txt/[0.06]", active && "bg-txt/[0.09]", cols)}
       >
-        {/* место (тир здесь не показываем — по просьбе владельца, на всех экранах) */}
-        <span className="flex flex-col items-center leading-none">
+        {/* место + под ним сдвиг за сутки (↑1 зелёный / ↓2 красный) — в колонке номера, а не у винрейта */}
+        <span className="flex flex-col items-center gap-0.5 leading-none">
           <span className={cn("tnum text-sm font-bold", place <= 3 ? "text-gold" : "text-txt-2")}>{place}</span>
+          {showTrend && <Trend t={x.wrTrend} />}
         </span>
         <span className="flex min-w-0 items-center gap-2">
           <ChampAvatar id={c?.nameEN ?? ""} size={30} />
@@ -328,8 +330,7 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
         {/* Столбцы цифр: блок фиксированной ширины по центру столбца, цифры в нём выровнены вправо —
             одинаковые поля слева и справа от подсветки, и цифры стоят ровно одна под другой. */}
         <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "wr" && "bg-txt/[0.06]")}>
-          <span className="tnum w-[2.6rem] text-right text-[12px] font-semibold sm:w-[3.1rem] sm:text-sm">{num(x.wr)}</span>
-          <span className="flex w-[1.1rem] justify-start pl-0.5 sm:w-[1.4rem]">{showTrend && <Trend t={x.wrTrend} />}</span>
+          <span className="tnum w-[2.9rem] text-right text-[12px] font-semibold sm:w-[3.4rem] sm:text-sm">{num(x.wr)}</span>
         </span>
         <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
           <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "pr" && "text-txt")}>{num(x.pr)}</span>

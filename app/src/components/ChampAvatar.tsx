@@ -26,7 +26,7 @@ export function ChampAvatar({ id, size = 32, className, patch }: ChampAvatarProp
         patch={change.patch}
         size={size >= 48 ? 13 : 10}
         entity={{ kind: "champions", key: id }}
-        className="absolute -right-0.5 -top-0.5"
+        className="absolute right-0.5 top-0.5"
       />
     </span>
   ) : (

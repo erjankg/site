@@ -39,8 +39,8 @@ type Tab = "matchups" | "partners" | "core" | "boots" | "runes" | "spells";
 // Левая колонка — тумблер Матчапы/Дуэты. Правая — остальное. Заклинания убраны (не нужны).
 const TABS: { key: Tab; label: string }[] = [
   { key: "core", label: "Предметы" },
-  { key: "boots", label: "Ботинки" },
   { key: "runes", label: "Руны" },
+  { key: "boots", label: "Ботинки" }, // ботинки — всегда последними
 ];
 
 export function HeroPage({
@@ -86,16 +86,20 @@ export function HeroPage({
   const name = (getLang() === "ru" ? champ?.nameRU : champ?.nameEN) || champ?.nameEN || champ?.nameRU || d.nameEN;
   const src = d.sources ?? {};
 
-  const summary =
-    rk && !rk.notInRating ? (
-      <>
-        <Stat label={t("stat.wr")} value={pct(rk.wr)} accent />
-        <Stat label={t("stat.pick")} value={pct(rk.pr)} />
-        <Stat label={t("stat.ban")} value={pct(rk.br)} />
-        {rk.wrRank != null && <Stat label={t("stat.place")} value={`#${rk.wrRank}`} />}
-        {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
-      </>
-    ) : null;
+  const shown = rk && !rk.notInRating;
+  const rates = shown ? (
+    <>
+      <Stat label={t("stat.wr")} value={pct(rk.wr)} accent />
+      <Stat label={t("stat.pick")} value={pct(rk.pr)} />
+      <Stat label={t("stat.ban")} value={pct(rk.br)} />
+    </>
+  ) : null;
+  const place = shown ? (
+    <>
+      {rk.wrRank != null && <Stat label={t("stat.place")} value={`#${rk.wrRank}`} />}
+      {rk.wrTrend ? <Trend t={rk.wrTrend} /> : null}
+    </>
+  ) : null;
 
   return (
     <div className="flex flex-col gap-3">
@@ -108,19 +112,21 @@ export function HeroPage({
           <h1 className="truncate font-display text-xl font-extrabold tracking-tight sm:text-2xl">{name}</h1>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-txt-2">
             {roles.map((r) => (
-              <span key={r.role} className="flex items-center gap-1">
-                <RoleIcon role={LANE_ROLE[r.role]} className="size-3.5" />
-                {t("role." + LANE_ROLE[r.role])}
+              <span key={r.role} title={t("role." + LANE_ROLE[r.role])} className="flex items-center gap-1">
+                {/* роли — иконками (подпись — в подсказке) */}
+                <RoleIcon role={LANE_ROLE[r.role]} className="size-4" />
+                <span className="sr-only">{t("role." + LANE_ROLE[r.role])}</span>
               </span>
             ))}
           </div>
         </div>
-        {summary && <div className="hidden items-center gap-6 pr-1 md:flex">{summary}</div>}
+        {/* Место и «Сутки» — всегда в шапке; WR/Пик/Бан — в шапке с 840 px, на телефоне строкой ниже */}
+        {rates && <div className="hidden items-center gap-6 md:flex">{rates}</div>}
+        {place && <div className="flex items-center gap-3 pr-1 md:gap-6">{place}</div>}
         {rk?.tier && <TierBadge tier={rk.tier} />}
       </div>
 
-      {/* Сводка на телефоне — отдельным блоком под шапкой (на ПК она в шапке, см. выше) */}
-      {summary && <div className="surface flex items-center justify-between gap-2 rounded-lg px-3 py-2 md:hidden">{summary}</div>}
+      {rates && <div className="surface flex items-center justify-around gap-2 rounded-lg px-3 py-2 md:hidden">{rates}</div>}
       {rk?.notInRating && (
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">{t("hero.notInRating")}</p>
       )}
@@ -158,12 +164,14 @@ export function HeroPage({
             key={r.role}
             type="button"
             onClick={() => setLaneSel(r.role)}
+            title={t("role." + LANE_ROLE[r.role])}
+            aria-label={t("role." + LANE_ROLE[r.role])}
             className={cn(
-              "press h-8 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-semibold",
+              "press grid h-8 w-10 shrink-0 place-items-center rounded-md text-sm font-semibold",
               lane === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
-            {t("role." + LANE_ROLE[r.role])}
+            <RoleIcon role={LANE_ROLE[r.role]} className="size-4" />
           </button>
         ))}
         <span className="mx-1 h-5 w-px shrink-0 bg-line" />
@@ -189,7 +197,7 @@ export function HeroPage({
 
       )}
 
-      {main === "overview" && map.data && <Overview rk={rk} map={map.data} go={go} date={dataDate(src.core)} heroId={id} champKey={d.nameEN} />}
+      {main === "overview" && <Overview heroId={id} champKey={d.nameEN} />}
       {main === "stats" && <HeroStatsTab id={d.nameEN} role={lane ? LANE_ROLE[lane] : undefined} />}
 
       {/* Блок «Рекомендуемая сборка» временно скрыт (мешает) — вернём позже, флаг ниже. */}
@@ -209,7 +217,7 @@ export function HeroPage({
               node: (
                 <div className="surface flex min-w-0 flex-col gap-2 rounded-xl p-2">
                   {/* Подвкладки — внутри той же карточки, что и таблица: верх ровно с соседними таблицами. */}
-                  <div className="scroll-thin flex gap-1 overflow-x-auto">
+                  <div className="flex flex-wrap gap-1">
                     {TABS.map((tb) => (
                       <button
                         key={tb.key}
@@ -294,66 +302,12 @@ function AdaptiveTables({ blocks }: { blocks: { id: string; title: string; node:
   );
 }
 
-// Вкладка «Обзор»: умения + самая популярная сборка на выбранной линии и ранге.
-function Overview({ rk, map, go, date, heroId, champKey }: { rk: HeroRankData | undefined; map: TencentMap; go: (r: string) => void; date: string; heroId: string; champKey: string }) {
-  const top = <T extends { pr: number }>(rows: T[] | undefined) => [...(rows ?? [])].sort((a, b) => b.pr - a.pr)[0];
-  const core = top(rk?.core);
-  const boots = top(rk?.boots);
-  const runes = top(rk?.runes);
-  const spells = top(rk?.spells);
-  const Line = ({ title, children, wr, pr }: { title: string; children: React.ReactNode; wr: number; pr: number }) => (
-    // Телефон: подпись строкой выше, иконки — в один ряд (не переносятся). С 600 px — подпись слева, как было.
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line/60 py-2 first:border-t-0 sm:flex-nowrap">
-      <span className="w-full shrink-0 text-xs text-txt-3 sm:w-24">{title}</span>
-      <span className="flex min-w-0 flex-1 items-center gap-1.5">{children}</span>
-      <WrPr wr={wr} pr={pr} />
-    </div>
-  );
+// Вкладка «Обзор»: умения чемпиона. «Самая популярная сборка» отсюда убрана по просьбе владельца (сборки — во «Винрейтах»).
+function Overview({ heroId, champKey }: { heroId: string; champKey: string }) {
   return (
-    <div className="grid items-start gap-3 lg:grid-cols-2">
-      <div className="surface rounded-xl p-3">
-        <h2 className="mb-2 font-display text-base font-bold">Умения</h2>
-        <Abilities heroId={heroId} champKey={champKey} />
-      </div>
-      <div className="surface rounded-xl p-3">
-        <div className="mb-1 flex items-center justify-between gap-2">
-          <h2 className="font-display text-base font-bold">Самая популярная сборка</h2>
-          {date && <span className="text-[11px] text-txt-3">данные {date}</span>}
-        </div>
-        {!rk || (!core && !boots && !runes && !spells) ? (
-          <Empty />
-        ) : (
-          <div className="max-w-[34rem]">
-            {core && (
-              <Line title="Предметы" wr={core.wr} pr={core.pr}>
-                {core.items.map((i, k) => (
-                  <IdIcon key={k} kind="items" id={i} map={map} size={34} go={go} />
-                ))}
-              </Line>
-            )}
-            {boots && (
-              <Line title="Ботинки" wr={boots.wr} pr={boots.pr}>
-                <IdIcon kind="items" id={boots.item} map={map} size={34} go={go} />
-              </Line>
-            )}
-            {runes && (
-              <Line title="Руны" wr={runes.wr} pr={runes.pr}>
-                {runes.runes.map((i, k) => (
-                  <IdIcon key={k} kind="runes" id={i} map={map} size={28} go={go} />
-                ))}
-              </Line>
-            )}
-            {spells && (
-              <Line title="Заклинания" wr={spells.wr} pr={spells.pr}>
-                {spells.spells.map((i, k) => (
-                  <IdIcon key={k} kind="spells" id={i} map={map} size={28} go={go} />
-                ))}
-              </Line>
-            )}
-            <p className="mt-1 text-[11px] text-txt-3">Самая частая у игроков на этой линии и ранге (по пикрейту).</p>
-          </div>
-        )}
-      </div>
+    <div className="surface rounded-xl p-3">
+      <h2 className="mb-2 font-display text-base font-bold">Умения</h2>
+      <Abilities heroId={heroId} champKey={champKey} />
     </div>
   );
 }
@@ -396,32 +350,51 @@ const detailsByNorm = new Map(Object.entries(championDetails).map(([k, v]) => [n
 function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
   const texts = useSpellTexts(heroId);
   const lang = useLang();
+  const [slot, setSlot] = useState<string>("q");
   const det = detailsByNorm.get(normKey(champKey));
   const named = new Map<string, { nameRu?: string; nameEn?: string }>((det?.v.abilities ?? []).map((a: any) => [a.slot, a]));
   if (!texts)
     return (
       <p className="rounded-lg border border-dashed border-line-strong px-3 py-6 text-center text-sm text-txt-3">Загружаю описания…</p>
     );
+  const avail = SLOTS.filter((sl) => texts[sl]?.ru || texts[sl]?.en);
+  const cur = avail.includes(slot as (typeof SLOTS)[number]) ? (slot as (typeof SLOTS)[number]) : avail[0];
+  const nameOf = (sl: string) => {
+    const nm = named.get(sl);
+    return (lang === "ru" ? nm?.nameRu : nm?.nameEn) || nm?.nameEn || nm?.nameRu;
+  };
+  const tx = cur ? texts[cur] : undefined;
   return (
-    <div>
-      {SLOTS.filter((s) => texts[s]?.ru || texts[s]?.en).map((s) => {
-        const tx = texts[s];
-        const nm = named.get(s);
-        const title = (lang === "ru" ? nm?.nameRu : nm?.nameEn) || nm?.nameEn || nm?.nameRu;
-        const icon = det ? ABILITY_ICONS[`${det.key}_${s}`] : undefined;
-        return (
-          <div key={s} className="flex gap-3 border-t border-line/60 py-2 first:border-t-0">
-            <SkillIcon src={icon} letter={SLOT_KEY[s]} />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium">
-                <span className="text-xs text-txt-3">{SLOT_KEY[s]}</span>
-                {title ? ` · ${title}` : ""}
-              </p>
-              <p className="text-sm text-txt-2">{lang === "ru" ? tx.ru : tx.en ?? tx.ru}</p>
-            </div>
-          </div>
-        );
-      })}
+    // Пять кнопок-вкладок P · Q · W · E · R; по умолчанию открыта Q. Ниже — название и описание выбранного умения.
+    <div className="flex flex-col gap-3">
+      <div role="tablist" aria-label="Умения" className="grid grid-cols-5 gap-1.5 sm:flex">
+        {avail.map((sl) => (
+          <button
+            key={sl}
+            type="button"
+            role="tab"
+            aria-selected={cur === sl}
+            title={nameOf(sl)}
+            onClick={() => setSlot(sl)}
+            className={cn(
+              "press flex h-12 min-w-0 items-center justify-center gap-2 rounded-md px-1.5 sm:w-auto sm:px-3",
+              cur === sl ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+            )}
+          >
+            <SkillIcon src={det ? ABILITY_ICONS[`${det.key}_${sl}`] : undefined} letter={SLOT_KEY[sl]} />
+            <span className="hidden max-w-[10rem] truncate text-sm font-semibold sm:inline">{nameOf(sl) ?? SLOT_KEY[sl]}</span>
+          </button>
+        ))}
+      </div>
+      {cur && tx && (
+        <div>
+          <p className="text-sm font-semibold">
+            <span className="text-txt-3">{SLOT_KEY[cur]}</span>
+            {nameOf(cur) ? ` · ${nameOf(cur)}` : ""}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-txt-2">{lang === "ru" ? tx.ru : tx.en ?? tx.ru}</p>
+        </div>
+      )}
     </div>
   );
 }

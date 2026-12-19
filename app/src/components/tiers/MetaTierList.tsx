@@ -111,11 +111,10 @@ export function MetaTierList({ view: e }: { view: string }) {
                           u.pr < LOW_PICK_RATE && selId !== u.id && "opacity-40",
                         )}
                       >
+                        {/* как на вкладке «Чемпионы»: картинка приближается внутри рамки, сама иконка не растёт, без белой обводки */}
                         <span
-                          className={cn(
-                            "block overflow-hidden rounded-md transition-transform duration-200",
-                            selId === u.id && "z-[1] scale-[1.15] ring-2 ring-txt",
-                          )}
+                          data-zoom=""
+                          className={cn("block overflow-hidden rounded-md", selId === u.id && "[&_img]:![transform:translateZ(0)_scale(1.2)]")}
                         >
                           <ChampIcon id={u.id} size={48} />
                         </span>
