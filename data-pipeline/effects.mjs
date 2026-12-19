@@ -92,8 +92,28 @@ export function fixFormulas(champ) {
     const width = Math.max(0, ...rows.map((r) => r.length));
     const drop = new Set(Array.from({ length: width }, (_, j) => j).filter((j) => rows.every((r) => r[j] == null)));
     sp.formulas = rows.map((r, i) => r.map((c, j) => c ?? (drop.has(j) ? null : { ...sp.formulas[i][j], unknown: ['—'] })).filter(Boolean));
+    sp.formulas.forEach((comps, i) => critOf(comps, sp.textCN?.[i] || ''));
   }
   return champ;
+}
+
+// Урон растёт от крита: × (1 + эфф. × шанс крита × (крит. урон − 1)) — формула Riot из нотов 7.3.
+// «该伤害受益于暴击几率和暴击伤害，效能为50%» относится к ближайшему урону ПЕРЕД фразой; про число пуль (Люциан) — не урон.
+function critOf(comps, text) {
+  const dmg = comps.filter((c) => c.kind === 'damage' && c.text && text.includes(c.text));
+  for (const m of text.matchAll(/([^。]*?)受益于暴击几率和暴击伤害率?，效能为(\d+(?:\.\d+)?)%/g)) {
+    if (/子弹数量/.test(m[1])) continue;
+    const before = dmg.filter((c) => text.indexOf(c.text) < m.index).sort((a, b) => text.indexOf(b.text) - text.indexOf(a.text));
+    if (before[0]) before[0].crit = +m[2];
+  }
+  // Кейтлин R: «…650物理伤害（650+100%额外攻击力），并附加目标20%已损失生命值的物理伤害» — доля недостающего здоровья к тому же урону
+  for (const m of text.matchAll(/并附加目标(\d+(?:\.\d+)?)%已损失生命值的/g)) {
+    const c = dmg.filter((x) => text.indexOf(x.text) < m.index).sort((a, b) => text.indexOf(b.text) - text.indexOf(a.text))[0];
+    if (c && !c.ratios.some((x) => x.stat === 'targetMissingHp')) c.ratios = [...c.ratios, { stat: 'targetMissingHp', pct: +m[1] }];
+  }
+  // Акшан R: «每次射击都可以获得相当于当前暴击率的30%的伤害加成» — все выстрелы
+  const per = text.match(/每次射击都可以获得相当于当前暴击率的(\d+)%的伤害加成/);
+  if (per) for (const c of dmg) c.crit = +per[1];
 }
 
 // ── пассивки предметов и руны ───────────────────────────────────────────────

@@ -122,7 +122,7 @@ export function parseNotes(patch, enHtml, ruHtml) {
 
 // ── числа ───────────────────────────────────────────────────────────────────
 const STAT_OF = [
-  [/target'?s? max(imum)? health|max(imum)? health of the target/i, 'targetMaxHp'],
+  [/target'?s? max(imum)? health|max(imum)? health of the target/i, 'targetMaxHp'], [/target'?s? missing health|missing health of the target/i, 'targetMissingHp'],
   [/bonus attack damage|bonus ad\b/i, 'bonusAd'], [/attack damage|\bad\b/i, 'ad'], [/ability power|\bap\b/i, 'ap'],
   [/bonus health/i, 'bonusHp'], [/max(imum)? health/i, 'maxHp'], [/bonus armor/i, 'bonusArmor'],
   [/bonus magic resist/i, 'bonusMr'], [/armor/i, 'armor'], [/magic resist/i, 'mr'],
@@ -197,7 +197,57 @@ function applyVar(v, n, b, a, pct) {
   if (cur.length !== n || cur.some(Number.isNaN)) return null;
   return { verdict: verdict(cur, b, a), set: () => { v.ranks = asRanks(a, n).map((x) => `${x}${pct ? '%' : ''}`); } };
 }
+// «(80/100 + 100% bonus AD) × (1 + Critical Rate × 40% + (Crit Damage - 2) × 40% × Critical Rate)» → формула + эффективность крита
+const CRIT_RE = /^(.+?)\s*[×*]\s*\(\s*1\s*\+\s*(?:crit(?:ical)? rate\s*[×*]\s*([\d.]+)\s*%|([\d.]+)\s*%\s*[×*]\s*crit(?:ical)? rate)\s*(\+[^()]*\([^)]*\)[^()]*)?\)\s*$/i;
+function critSplit(t) {
+  const m = String(t).trim().match(CRIT_RE);
+  if (!m) return { text: t, crit: 0, noDmg: false };
+  return { text: m[1].replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim(), crit: +(m[2] ?? m[3]), noDmg: !m[4] };
+}
 function applySpell(sp, r) {
+  // эффективность крита: «Crit stats ratio: 50% → 70%»
+  if (/^crit(ical)? stats ratio$/i.test(r.label || '')) {
+    const b = nums(r.before), a = nums(r.after);
+    const own = sp.formulas.flat().filter((c) => c.crit);
+    if (!b || !a || b.length !== 1 || a.length !== 1 || !own.length) return 'textOnly';
+    if (own.every((c) => c.crit === a[0])) return 'already';
+    if (!own.every((c) => c.crit === b[0])) return 'textOnly';
+    own.forEach((c) => { c.crit = a[0]; });
+    return 'applied';
+  }
+  // «50% * Critical Rate → 30% × Critical Rate + (Critical Damage - 2) × Critical Rate × 0.3»: меняется только эффективность крита
+  const PURE = /^([\d.]+)\s*%\s*[*×]\s*crit(?:ical)? rate(\s*\+.*)?$/i;
+  const pb = String(r.before).trim().match(PURE), pa = String(r.after).trim().match(PURE);
+  if (pb && pa) {
+    const own = sp.formulas.flat().filter((c) => c.crit);
+    const is = (c, m) => c.crit === +m[1] && !!c.critNoDmg === !m[2];
+    if (!own.length) return 'textOnly';
+    if (own.every((c) => is(c, pa))) return 'already';
+    if (!own.every((c) => is(c, pb))) return 'textOnly';
+    own.forEach((c) => { c.crit = +pa[1]; if (pa[2]) delete c.critNoDmg; else c.critNoDmg = true; });
+    return 'applied';
+  }
+  const cb = critSplit(r.before), ca = critSplit(r.after);
+  if ((cb.crit || ca.crit) && !r._crit) {
+    const trial = structuredClone(sp);
+    const res = applySpell(trial, { ...r, before: cb.text, after: ca.text, _crit: true });
+    if (res !== 'applied' && res !== 'already') return 'textOnly';
+    const A = side(ca.text), n = trial.formulas.length;
+    const width = Math.max(0, ...trial.formulas.map((f) => f.length));
+    const js = Array.from({ length: width }, (_, j) => j).filter((j) => trial.formulas.every((f, i) => {
+      const c = f[j];
+      return c && c.kind === 'damage' && (!A.base || eq(c.base, at(A.base, i))) && A.ratios.every((q) => c.ratios.some((x) => x.stat === q.stat && eq(x.pct, at(q.pct, i))));
+    }));
+    if (js.length !== 1 || !fits(A.base || [0], n)) return 'textOnly';
+    let changed = res === 'applied';
+    for (const f of trial.formulas) {
+      const c = f[js[0]];
+      if ((c.crit || 0) !== ca.crit || !!c.critNoDmg !== (ca.crit ? ca.noDmg : false)) changed = true;
+      if (ca.crit) { c.crit = ca.crit; if (ca.noDmg) c.critNoDmg = true; else delete c.critNoDmg; } else { delete c.crit; delete c.critNoDmg; }
+    }
+    Object.assign(sp, trial);
+    return changed ? 'applied' : 'already';
+  }
   // «150/250/350 ~ 300/400/500» = нижний и верхний вариант: обе половины должны сойтись, иначе не трогаем
   const strip = (t) => String(t).replace(/\(based on distance\)/i, '').split('~').map((x) => x.trim());
   if (/~/.test(r.before) && /~/.test(r.after) && /\//.test(r.before)) {
