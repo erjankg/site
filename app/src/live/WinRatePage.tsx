@@ -104,7 +104,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
   // Мобайл: имя тянется, цифры у правого края, но всё влезает (мелкий шрифт). ПК: имя фикс. 13rem,
   // цифры сразу за именем, в конце 1fr-пустышка (данные близко к чемпу, не улетают к краю).
-  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_3rem_2.5rem_2.5rem] sm:grid-cols-[2rem_13rem_4rem_3.6rem_3.6rem_1fr]";
+  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_4rem_3rem_3rem] sm:grid-cols-[2rem_13rem_5.4rem_4rem_4rem_1fr]";
 
   return (
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
@@ -168,10 +168,12 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                   <span className="text-center">#</span>
                   <span>{t("col.champion")}</span>
                   {(["wr", "pr", "br"] as SortKey[]).map((k) => (
-                    <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("-my-2 flex items-center justify-end self-stretch py-2 uppercase transition-colors hover:text-txt", wide && "hover:bg-txt/[0.06]", sort === k && "bg-txt/[0.05] text-txt")}>
-                      {/* место под стрелку есть у каждой колонки всегда (у несортированных она невидима) — подписи не дёргаются */}
-                      {sort === k && asc ? <ArrowUp className="mr-0.5 size-3 shrink-0" /> : <ArrowDown className={cn("mr-0.5 size-3 shrink-0", sort !== k && "invisible")} />}
-                      <span className="pr-0.5">{k}</span>
+                    <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("-my-2 flex items-center justify-center self-stretch rounded-t-md py-2 uppercase transition-colors hover:text-txt", wide && "hover:bg-txt/[0.06]", sort === k && "bg-txt/[0.06] text-txt")}>
+                      {/* подпись строго по центру столбца; стрелка висит слева от неё и ничего не сдвигает */}
+                      <span className="relative">
+                        {sort === k && (asc ? <ArrowUp className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" /> : <ArrowDown className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" />)}
+                        {k}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -318,12 +320,18 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
             {roles && <span className="block truncate text-[11px] text-txt-3">{roles}</span>}
           </span>
         </span>
-        <span className={cn("-my-1.5 flex items-center justify-end gap-0.5 self-stretch py-1.5 pr-0.5", sortKey === "wr" && "bg-txt/[0.05]")}>
-          <span className="tnum text-[12px] font-semibold sm:text-sm">{num(x.wr)}</span>
-          {showTrend && <Trend t={x.wrTrend} />}
+        {/* Столбцы цифр: блок фиксированной ширины по центру столбца, цифры в нём выровнены вправо —
+            одинаковые поля слева и справа от подсветки, и цифры стоят ровно одна под другой. */}
+        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "wr" && "bg-txt/[0.06]")}>
+          <span className="tnum w-[2.6rem] text-right text-[12px] font-semibold sm:w-[3.1rem] sm:text-sm">{num(x.wr)}</span>
+          <span className="flex w-[1.1rem] justify-start pl-0.5 sm:w-[1.4rem]">{showTrend && <Trend t={x.wrTrend} />}</span>
         </span>
-        <span className={cn("tnum -my-1.5 flex items-center justify-end self-stretch py-1.5 pr-0.5 text-[11px] text-txt-2 sm:text-[13px]", sortKey === "pr" && "bg-txt/[0.05] text-txt")}>{num(x.pr)}</span>
-        <span className={cn("tnum -my-1.5 flex items-center justify-end self-stretch py-1.5 pr-0.5 text-[11px] text-txt-2 sm:text-[13px]", sortKey === "br" && "bg-txt/[0.05] text-txt")}>{num(x.br)}</span>
+        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
+          <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "pr" && "text-txt")}>{num(x.pr)}</span>
+        </span>
+        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "br" && "bg-txt/[0.06]")}>
+          <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "br" && "text-txt")}>{num(x.br)}</span>
+        </span>
       </button>
     </li>
   );
