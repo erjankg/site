@@ -13,7 +13,7 @@
     // воркер включается только здесь; всё остальное отдаётся как файлы, без него
     "run_worker_first": [
       "/en", "/en/*", "/ru", "/ru/*", "/es", "/es/*", "/tr", "/tr/*", "/pt", "/pt/*",
-      "/sitemap.xml", "/robots.txt", "/data/*", "/bg/*", "/renders/*",
+      "/sitemap.xml", "/robots.txt", "/data/*", "/bg/*", "/renders/*", "/ic/*",
       "/champions", "/champions/*", "/tier-list", "/tier-list/*", "/items/*", "/runes/*",
       "/drafter/*", "/damage-calculator/*", "/map-strategy/*", "/coaching/*"
     ]

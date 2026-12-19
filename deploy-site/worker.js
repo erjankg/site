@@ -48,10 +48,18 @@ export default {
         const type = file.endsWith('.mjs') ? 'text/javascript; charset=utf-8' : 'application/json; charset=utf-8';
         const branch = isPatch ? 'data-patches' : 'data-hero-tech';
         // Списки — 5 минут: иначе новая версия сайта до часа получает старый список без новых полей. Ошибки не храним.
-        const ttl = ['patches.json', 'index.json', 'ratings.json', 'builds.json', 'wr-calc.mjs'].includes(file) ? 300 : 3600;
+        const ttl = isPatch || ['patches.json', 'index.json', 'ratings.json', 'builds.json', 'wr-calc.mjs'].includes(file) ? 300 : 3600;
         // ?t= — номер отрезка времени: Cloudflare держал старую копию дольше срока, теперь новый отрезок = новый запрос.
         const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/${branch}/${file}?t=${Math.floor(Date.now() / 1000 / ttl)}`, { cf: { cacheTtlByStatus: { '200-299': ttl, '300-599': 0 }, cacheEverything: true } });
         return new Response(r.body, { status: r.status, headers: { 'Content-Type': type, 'Cache-Control': r.ok ? `public, max-age=${Math.min(ttl, 900)}` : 'no-store' } });
+      }
+      // Свои иконки: имя файла = адрес картинки у Tencent/Riot, содержимое не меняется — браузер хранит неделю
+      if (/^\/ic\/[\w.-]+\.webp$/.test(p)) {
+        const r = await env.ASSETS.fetch(request);
+        if (r.status === 200 && !(r.headers.get('Content-Type') || '').includes('image')) return new Response('Not found', { status: 404 });
+        const h = new Headers(r.headers);
+        h.set('Cache-Control', 'public, max-age=604800');
+        return new Response(r.body, { status: r.status, headers: h });
       }
       // Видео (фоны /bg, рендеры /renders): отдаём кусками (Range → 206) — без этого Safari не зацикливает видео.
       if (/^\/(bg|renders)\/[\w-]+\.mp4$/.test(p)) {
