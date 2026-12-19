@@ -13,6 +13,9 @@ export interface Champion {
   search: string;
 }
 
+// Имена Riot заменили прежние (2026-12-20): по старому имени чемпион тоже находится в поиске
+const OLD_RU: Record<string, string> = {"Атрокс":"Аатрокс","Каин":"Кейн","Нуну и Виллумп":"Нуну","Ксин Жао":"Син Жао","Ка'Зикс":"Каазикс","Твистед Фэйт":"Твистед Фейт","Кай'Са":"Каиса","Кейл":"Кайл","Вай":"Ви","Шая":"Заят","Рэйкан":"Ракан","Ёнэ":"Йоне","Брэнд":"Бренд","Мэл":"Мел","Хвэй":"Хвей"};
+
 // min: ma
 export const CHAMPIONS: Champion[] = championsData.champions.map((c) => ({
   id: c.key,
@@ -21,7 +24,7 @@ export const CHAMPIONS: Champion[] = championsData.champions.map((c) => ({
   alt: c.ru,
   roles: c.roles.map((r) => ROSTER_ROLE_TO_ROLE[r]).filter(Boolean),
   icon: c.icon,
-  search: [c.name, c.ru, c.key].map(normalizeSearch).join("|"),
+  search: [c.name, c.ru, c.key, OLD_RU[c.ru] ?? ""].map(normalizeSearch).join("|"),
 }));
 
 // min: Se
