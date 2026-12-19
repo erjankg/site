@@ -7,7 +7,7 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
-import { legQClass } from "@/components/rankOption";
+import { legQClass, textOnlyRank } from "@/components/rankOption";
 import { FreeLayout } from "@/components/FreeLayout";
 import { TierBadge } from "@/components/TierBadge";
 import type { RankKey } from "@/data/tierStats";
@@ -180,8 +180,8 @@ export function HeroPage({
             )}
           >
             <span className="flex items-center gap-1">
-              <RankIcon rank={r.key as RankKey} size={16} />
-              <span className={cn("hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
+              {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
+              <span className={cn(textOnlyRank(r.key) ? "" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
             </span>
           </button>
         ))}

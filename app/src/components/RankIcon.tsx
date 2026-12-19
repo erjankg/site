@@ -8,7 +8,7 @@ const RANK_ASSET: Partial<Record<RankKey, string>> = {
   diamond_plus: "Diamond",
   master_plus: "Master",
   challenger: "Challenger",
-  apex: "Sovereign",
+  // apex = Leg Q (легендарная очередь) — отдельная система, НЕ Суверен: иконки нет, только надпись
 };
 
 // min: hc

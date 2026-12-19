@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
-import { legQClass } from "@/components/rankOption";
+import { legQClass, textOnlyRank } from "@/components/rankOption";
 import { FreeLayout } from "@/components/FreeLayout";
 import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
@@ -150,8 +150,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                   )}
                 >
                   <span className="flex items-center justify-center gap-1">
-                    {r.key !== "all" && <RankIcon rank={r.key as RankKey} size={16} />}
-                    <span className={cn(r.key === "all" ? "text-xs sm:text-sm" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
+                    {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
+                    <span className={cn(textOnlyRank(r.key) ? "text-xs sm:text-sm" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
                   </span>
                 </button>
               ))}

@@ -23,8 +23,10 @@ export const RANK_LONG_LABEL: Record<RankKey, string> = {
   all: "Все ранги",
 };
 
-// «Leg Q» (легендарная очередь, ключ apex) везде пишется розовым. На выбранной (светлой) кнопке — темнее, чтобы читалось.
-export const legQClass = (key: string, active?: boolean) => (key === "apex" ? (active ? "text-[#c2185b]" : "text-[#ff6fb5]") : "");
+// «Leg Q» (легендарная очередь, ключ apex) везде пишется кроваво-красным. На выбранной (светлой) кнопке — темнее, чтобы читалось.
+export const legQClass = (key: string, active?: boolean) => (key === "apex" ? (active ? "text-[#8b0000]" : "text-[#d0021b]") : "");
+// Без иконки (подпись видна и на телефоне): «Все» и «Leg Q»
+export const textOnlyRank = (key: string) => key === "all" || key === "apex";
 
 // min: gc
 export function rankOption(rank: { key: RankKey; label: string }): SegmentedOption<RankKey> {
@@ -36,9 +38,9 @@ export function rankOption(rank: { key: RankKey; label: string }): SegmentedOpti
         title={RANK_LONG_LABEL[rank.key]}
         className="flex flex-col items-center gap-0.5 leading-none sm:flex-row sm:gap-1.5"
       >
-        {rank.key === "all" ? <span className="hidden h-[18px] sm:hidden" /> : <RankIcon rank={rank.key} size={18} />}
+        {textOnlyRank(rank.key) ? <span className="hidden h-[18px] sm:hidden" /> : <RankIcon rank={rank.key} size={18} />}
         {/* телефон: только иконка ранга (подпись — для экранных читалок); «Все» без иконки — текстом */}
-        <span className={cn(rank.key === "all" ? "text-sm" : "sr-only sm:not-sr-only sm:text-sm", legQClass(rank.key))}>{RANK_SHORT_LABEL[rank.key]}</span>
+        <span className={cn(textOnlyRank(rank.key) ? "text-sm font-semibold" : "sr-only sm:not-sr-only sm:text-sm", legQClass(rank.key))}>{RANK_SHORT_LABEL[rank.key]}</span>
       </span>
     ),
   };
