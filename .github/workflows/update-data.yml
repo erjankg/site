@@ -110,6 +110,8 @@ jobs:
             mkdir -p "$DIR" && git -C "$DIR" init -q -b data-patches
           fi
           node data-pipeline/publish-patches.mjs "$DIR" --ratings "$RUNNER_TEMP/data-hero-tech/ratings.json"
+          # изменения КАЖДОГО патча из официальных патч-нотов (таймеры, золото, механика — в своём патче)
+          node data-pipeline/patch-notes-archive.mjs "$DIR" || echo "::warning::архив патч-нотов не обновился — остался вчерашний"
           cd "$DIR"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
