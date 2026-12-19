@@ -6,6 +6,8 @@ import { StatIcon } from "@/components/StatIcon"; // min: cn
 import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
 import { type CatalogItem } from "@/data/catalog";
 import { ItemStat } from "./ItemStat"; // min: w5
+import { pickDesc } from "@/components/DescText";
+import { getLang } from "@/i18n";
 
 export type ItemTooltipHandle = { show: (it: CatalogItem, el: HTMLElement) => void; hide: () => void };
 
@@ -49,9 +51,8 @@ export const ItemTooltip = forwardRef<ItemTooltipHandle>(function ItemTooltip(_a
         <div className="mt-2 flex flex-col gap-1">
           {Object.entries(o.stats).map(([l, d]) => STAT_FORMATTERS[l] && <ItemStat key={l} k={l} v={d!} small />)}
         </div>
-      ) : (
-        <p className="mt-1 text-xs text-txt-3">Цифры — из админки</p>
-      )}
+      ) : null}
+      {o.desc.ru.length ? <p className="mt-2 line-clamp-4 text-xs leading-relaxed text-txt-2">{pickDesc(o.desc, getLang())[0]}</p> : null}
       <p className="mt-2 text-xs text-txt-3">Клик — подробнее</p>
     </div>,
     document.body,

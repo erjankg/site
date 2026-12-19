@@ -8,16 +8,19 @@ import { GameIcon } from "@/components/GameIcon"; // min: be
 import { runes, type CatalogRune } from "@/data/catalog"; // min: on
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
 import { openQuick, isDesktop } from "@/lib/compareBus";
+import { useLang } from "@/i18n";
+import { pickShort } from "@/components/DescText";
 
 // Build signature is `function yx(e)` — props received but unused.
 export function RunesPage({ go }: { go?: (route: string) => void }) {
   const trees = RUNE_TREES.map((p) => ({
     ...p,
-    keys: runes.filter((c) => c.tree === p.key && c.key),
-    minor: runes.filter((c) => c.tree === p.key && !c.key),
+    minor: runes.filter((c) => c.tree === p.key && !c.key).sort((a, b) => a.order - b.order),
   }));
-  const noTree = runes.filter((p) => !p.tree);
+  const keystones = runes.filter((p) => p.key); // ключевые — общие для всех веток
+  const noTree = runes.filter((p) => !p.tree && !p.key);
   const [sel, setSel] = useState<CatalogRune | null>(null);
+  const lang = useLang();
   const treeOf = (p: CatalogRune) => RUNE_TREES.find((c) => c.key === p.tree);
 
   const runeBtn = (p: CatalogRune, c: number) => (
@@ -47,9 +50,9 @@ export function RunesPage({ go }: { go?: (route: string) => void }) {
               <span className="min-w-0 flex-1">
                 <b className="block truncate">{sel.ru}</b>
                 <span className={cn("block truncate text-sm", treeOf(sel)?.color ?? "text-txt-3")}>
-                  {treeOf(sel)?.ru ?? "ветка не подтверждена"} · {sel.key ? "ключевая" : "обычная"}
+                  {treeOf(sel)?.ru ?? (sel.key ? "любая ветка" : "вне веток")} · {sel.key ? "ключевая" : "обычная"}
                 </span>
-                <span className="block truncate text-xs text-txt-3">Описание появится, когда добавим тексты рун</span>
+                <span className="block truncate text-xs text-txt-3">{pickShort(sel.short, lang)}</span>
               </span>
               <button
                 type="button"
@@ -66,7 +69,7 @@ export function RunesPage({ go }: { go?: (route: string) => void }) {
       </div>
       <Card title="Ключевые руны">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(46px,1fr))] justify-items-center gap-1">
-          {trees.flatMap((p) => p.keys).map((p) => runeBtn(p, 42))}
+          {keystones.map((p) => runeBtn(p, 42))}
         </div>
       </Card>
       <Card title="Ветки">
@@ -81,7 +84,7 @@ export function RunesPage({ go }: { go?: (route: string) => void }) {
           ))}
           {noTree.length > 0 && (
             <div>
-              <div className="caps mb-1 text-txt-3">Ветка не подтверждена</div>
+              <div className="caps mb-1 text-txt-3">Вне веток</div>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] justify-items-center gap-1">
                 {noTree.map((p) => runeBtn(p, 36))}
               </div>

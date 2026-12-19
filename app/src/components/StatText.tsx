@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"; // min: E
 import { StatIcon } from "@/components/StatIcon"; // min: cn
 
 // min: f5
-const STAT_PATTERNS: { re: RegExp; stat: string; color: string }[] = [
+const STAT_PATTERNS_RAW: { re: RegExp; stat: string; color: string }[] = [
   { re: /физ(?:\.|ическ\w*)\s*урон\w*/i, stat: "ad", color: "text-stat-ad" },
   { re: /маг(?:\.|ическ\w*)\s*урон\w*/i, stat: "ap", color: "text-stat-ap" },
   { re: /чист\w*\s*урон\w*/i, stat: "critdmg", color: "text-txt" },
@@ -20,6 +20,8 @@ const STAT_PATTERNS: { re: RegExp; stat: string; color: string }[] = [
   { re: /щит\w*/i, stat: "hsp", color: "text-stat-hp" },
   { re: /неуязвим\w*/i, stat: "tenacity", color: "text-txt" },
 ];
+// \w в JS не ловит кириллицу — без этого «здоровья» рвалось на «здоровь» + «я»
+const STAT_PATTERNS = STAT_PATTERNS_RAW.map((e) => ({ ...e, re: new RegExp(e.re.source.replace(/\\w/g, "[\\wа-яё]"), e.re.flags) }));
 
 // min: hx — optional leading number like "+40", "−12,5 %"
 const NUM = String.raw`[+−-]?\d+(?:[.,]\d+)?\s*%?`;

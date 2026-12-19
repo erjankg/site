@@ -19,6 +19,7 @@ import { itemsById, runesById } from "@/data/catalog";
 import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories";
 import { STAT_FORMATTERS } from "@/data/statFormatters";
 import { RUNE_TREES } from "@/data/runeTrees";
+import { DescText } from "@/components/DescText";
 
 function useEsc(on: boolean, close: () => void) {
   useEffect(() => {
@@ -133,8 +134,9 @@ export function CompareHost() {
                 {Object.entries(it.stats).map(([s, o]) => STAT_FORMATTERS[s] && <ItemStat key={s} k={s} v={o!} />)}
               </div>
             ) : (
-              <p className="text-sm text-txt-2">Цифры этого предмета подключатся из админки.</p>
+              <p className="text-sm text-txt-2">Без прибавки к характеристикам.</p>
             )}
+            <DescText desc={it.desc} small />
             {it.act && (
               <div className="rounded-lg border border-line p-3">
                 <p className="text-sm text-txt-3">
@@ -181,7 +183,7 @@ export function CompareHost() {
             <p className={cn("text-sm", tree?.color ?? "text-txt-3")}>
               {tree ? tree.ru : "ветка не подтверждена"} · {r.key ? "ключевая руна" : "обычная руна"}
             </p>
-            <p className="text-sm text-txt-2">Описание и цифры руны подключатся из админки.</p>
+            <DescText desc={r.desc} small />
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="button"

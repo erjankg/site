@@ -17,11 +17,10 @@ export const KEYSTONES = RUNES.filter((e) => e.key);
 // min: jd — обычные руны ветки
 export const treeRunes = (tree: string) => RUNES.filter((a) => a.tree === tree && !a.key);
 
-// min: U5 — руны ветки, разбитые на 3 ряда «по порядку» (демо-раскладка)
+// min: U5 — руны ветки по 3 рядам, как в игре (ряд и порядок — из данных Tencent)
 export const treeRows = (tree: string) => {
   const a = treeRunes(tree);
-  const n = Math.ceil(a.length / 3);
-  return [a.slice(0, n), a.slice(n, 2 * n), a.slice(2 * n)];
+  return [0, 1, 2].map((r) => a.filter((x) => x.row === r).sort((x, y) => x.order - y.order));
 };
 
 // min: Xm — страница рун по гайду чемпиона

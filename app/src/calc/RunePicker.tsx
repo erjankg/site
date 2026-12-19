@@ -4,6 +4,9 @@ import { cn } from "@/lib/utils"; // min: E
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { RUNE_TREES } from "@/data/runeTrees"; // min: at
 import { KEYSTONES, treeRows, type RunePage } from "./runePresets"; // min: X5, U5
+import { runesById } from "@/data/catalog";
+import { pickShort } from "@/components/DescText";
+import { getLang } from "@/i18n";
 
 type Rune = { id: string; en: string; ru: string; tree?: string | null };
 
@@ -133,11 +136,11 @@ export function RunePicker({ value, onChange }: { value: RunePage; onChange: (v:
           <>
             <b>{info.ru}</b>{" "}
             <span className="text-txt-3">· {RUNE_TREES.find((d) => d.key === info.tree)?.ru ?? "ключевая"}</span>
-            <p className="mt-1 text-txt-3">Описание и числа руны подключит Claude Code.</p>
+            <p className="mt-1 text-txt-3">{pickShort(runesById[info.id]?.short, getLang())}</p>
           </>
         ) : (
           <span className="text-txt-3">
-            Нажми руну — описание здесь. Ряды веток пока по порядку (демо) — игровую раскладку даст Claude Code.
+            Нажми руну — описание здесь.
           </span>
         )}
       </div>

@@ -1,5 +1,7 @@
 // min: vx — single rune page (hash route #rune-<id>)
 import { cn } from "@/lib/utils"; // min: E
+import { useLang } from "@/i18n";
+import { pickShort } from "@/components/DescText";
 import { Button } from "@/components/ui/button"; // min: Z
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { EmptyState } from "@/components/EmptyState"; // min: bl
@@ -11,12 +13,14 @@ import { CompareButton } from "@/components/compare/CompareHost";
 import { UsedBy } from "@/components/items/UsedBy";
 import { PatchCompare } from "@/components/compare/PatchCompare";
 import { findEnt } from "@/components/compare/shared";
+import { DescText } from "@/components/DescText";
 
 export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => void }) {
   const n = runesById[e];
   if (!n) return <EmptyState title="Руна не найдена" action={<Button onClick={() => a("runes")}>К рунам</Button>} />;
   const t = RUNE_TREES.find((o) => o.key === n.tree);
   const s = runes.filter((o) => o.tree === n.tree && o.key === n.key && o.id !== n.id);
+  const lang = useLang();
 
   return (
     <>
@@ -27,8 +31,9 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
           <div className="min-w-0 flex-1">
             <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{n.ru}</h1>
             <p className={cn("mt-1 text-base", t?.color ?? "text-txt-3")}>
-              {t ? t.ru : "ветка не подтверждена"} · {n.key ? "ключевая руна" : "обычная руна"}
+              {t ? t.ru : n.key ? "любая ветка" : "вне веток"} · {n.key ? "ключевая руна" : "обычная руна"}
             </p>
+            {n.short && <p className="mt-2 text-base text-txt-2">{pickShort(n.short, lang)}</p>}
             <CompareButton kind="runes" keyName={n.en} className="mt-2 !h-8" />
           </div>
         </div>
@@ -36,7 +41,7 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-6">
           <Card title="Описание">
-            <p className="text-base text-txt-2">Описание и цифры руны подключатся из админки.</p>
+            {n.desc.ru.length ? <DescText desc={n.desc} /> : <p className="text-base text-txt-2">Описания пока нет.</p>}
           </Card>
           <UsedBy title="Кто берёт" ids={n.used} total={n.usedN} />
           {findEnt("runes", n.en) && (

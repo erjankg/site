@@ -7,7 +7,7 @@ import { FilterChip as Chip } from "@/components/FilterChip"; // min: Ad
 import { EmptyState } from "@/components/EmptyState"; // min: bl
 import { SearchField } from "@/components/SearchField";
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
-import { items, itemsById, type ItemCategory } from "@/data/catalog"; // min: va, Mn
+import { catalog, items, itemsById, type ItemCategory } from "@/data/catalog"; // min: va, Mn
 import { ITEM_CATEGORY_TABS } from "@/data/itemCategories"; // min: rx
 import { ItemCell } from "@/components/items/ItemCell"; // min: bx
 import { ItemTooltip, type ItemTooltipHandle } from "@/components/items/ItemTooltip"; // min: wx
@@ -84,9 +84,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
       </Card>
       <p className="flex items-start gap-2 text-sm text-txt-3">
         <Info className="mt-0.5 size-4 shrink-0" />
-        Цена и статы есть пока у {items.filter((l) => l.stats).length} предметов (из калькулятора). Остальные цифры
-        подключатся из админки. Категория у части предметов определена по тому, кто их собирает, — помечено на
-        странице предмета.
+        Цены, характеристики и описания — из игровых данных Tencent, патч {catalog.patch}. Обновляются каждую ночь.
       </p>
       <ItemTooltip ref={tip} />
     </>

@@ -12,6 +12,7 @@ import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories"; // min: xm
 import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
 import { CompareButton } from "@/components/compare/CompareHost";
 import { UsedBy } from "@/components/items/UsedBy";
+import { DescText } from "@/components/DescText";
 
 export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => void }) {
   const n = itemsById[e];
@@ -36,7 +37,6 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
               ) : null}
               <span className="inline-flex h-8 items-center rounded-sm border border-line px-2.5 text-sm text-txt-2">
                 {ITEM_CATEGORY_LABEL[n.cat]}
-                {n.catInferred ? " · по сборкам" : ""}
               </span>
               <CompareButton kind="items" keyName={n.en} className="!h-8" />
               {n.demo && (
@@ -56,8 +56,9 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
                 {Object.entries(n.stats).map(([s, o]) => STAT_FORMATTERS[s] && <ItemStat key={s} k={s} v={o!} />)}
               </div>
             ) : (
-              <p className="text-base text-txt-2">Цифры этого предмета подключатся из админки.</p>
+              <p className="text-base text-txt-2">Без прибавки к характеристикам.</p>
             )}
+            {n.desc.ru.length > 0 && <DescText desc={n.desc} className="mt-4 border-t border-line pt-4" />}
             {n.act && (
               <div className="mt-4 rounded-lg border border-line p-3">
                 <p className="text-sm text-txt-3">
@@ -70,6 +71,12 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
               </div>
             )}
           </Card>
+          {(n.from?.length || n.into?.length) ? (
+            <Card title="Сборка">
+              {n.from?.length ? <ItemRow label="Собирается из" ids={n.from} go={a} /> : null}
+              {n.into?.length ? <ItemRow label="Входит в" ids={n.into} go={a} className={n.from?.length ? "mt-4" : ""} /> : null}
+            </Card>
+          ) : null}
           <UsedBy title="Кто собирает" ids={n.used} total={n.usedN} />
         </div>
         <aside className="flex flex-col gap-6">
@@ -97,5 +104,25 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
         </aside>
       </div>
     </>
+  );
+}
+
+// Ряд предметов-ссылок: из чего собирается / во что входит
+function ItemRow({ label, ids, go, className }: { label: string; ids: string[]; go: (r: string) => void; className?: string }) {
+  const list = ids.map((id) => itemsById[id]).filter(Boolean);
+  if (!list.length) return null;
+  return (
+    <div className={className}>
+      <p className="mb-2 text-sm text-txt-3">{label}</p>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(72px,1fr))] gap-2">
+        {list.map((s) => (
+          <button key={s.id} type="button" title={s.ru} onClick={() => go(`item-${s.id}`)} className="flex min-w-0 flex-col items-center gap-1 rounded-md p-1">
+            <GameIcon kind="items" name={s.en} size={48} />
+            <span className="line-clamp-2 h-7 w-full text-center text-[10px] leading-[14px] text-txt-3">{s.ru}</span>
+            {s.price ? <span className="tnum text-[11px] text-gold">{s.price}</span> : null}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -1,6 +1,8 @@
 // Resolve item/rune/spell display name -> icon URL. Source: index.html lines ~948–952 (v2, x2, S2, P2, ti, R2, B2).
 import iconPaths from "@/data/raw/icon-paths.json"; // v2 / x2 / S2 transcribed verbatim
 import { INLINE_ICONS } from "@/data/inlineIcons";
+import liveIcons from "@/data/raw/live-icons.json"; // иконки из живых данных Tencent (scripts/gen-catalog.mjs)
+const LIVE = liveIcons as Partial<Record<IconKind, Record<string, string>>>;
 
 export type IconKind = "items" | "runes" | "spells";
 
@@ -16,6 +18,8 @@ const ICON_PATHS_LOWER = {
 
 // min: B2 — exact name, then case-insensitive; path replaced by inlined data URI (P4) when present
 export function resolveIcon(kind: IconKind, name: string): string | undefined {
+  const live = LIVE[kind]?.[name];
+  if (live) return live;
   const n = ICON_PATHS[kind][name] ?? ICON_PATHS_LOWER[kind][name.toLowerCase()];
   return n ? INLINE_ICONS[n] ?? n : undefined;
 }
