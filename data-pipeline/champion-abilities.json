@@ -150,7 +150,7 @@
    "dd": "Aatrox",
    "id": "10002",
    "en": "Aatrox",
-   "ru": "Аатрокс",
+   "ru": "Атрокс",
    "lean": "ad",
    "baseStats": {
     "ad": 62,
@@ -4499,7 +4499,7 @@
    "dd": "Brand",
    "id": "10119",
    "en": "Brand",
-   "ru": "Бренд",
+   "ru": "Брэнд",
    "lean": "ap",
    "baseStats": {
     "ad": 58,
@@ -14682,7 +14682,7 @@
    "dd": "Kaisa",
    "id": "10026",
    "en": "Kaisa",
-   "ru": "Каиса",
+   "ru": "Кай'Са",
    "lean": "ad",
    "baseStats": {
     "ad": 62,
@@ -16364,7 +16364,7 @@
    "dd": "Kayle",
    "id": "10041",
    "en": "Kayle",
-   "ru": "Кайл",
+   "ru": "Кейл",
    "lean": "ap",
    "baseStats": {
     "ad": 54,
@@ -16737,7 +16737,7 @@
    "dd": "Kayn",
    "id": "10005",
    "en": "Kayn",
-   "ru": "Кейн",
+   "ru": "Каин",
    "lean": "ad",
    "baseStats": {
     "ad": 70,
@@ -17519,7 +17519,7 @@
    "dd": "Khazix",
    "id": "10017",
    "en": "Khazix",
-   "ru": "Каазикс",
+   "ru": "Ка'Зикс",
    "lean": "ad",
    "baseStats": {
     "ad": 58,
@@ -22771,7 +22771,7 @@
    "dd": "Mel",
    "id": "10139",
    "en": "Mel",
-   "ru": "Мел",
+   "ru": "Мэл",
    "lean": "ap",
    "baseStats": {
     "ad": 52,
@@ -26760,7 +26760,7 @@
    "dd": "Nunu",
    "id": "10008",
    "en": "Nunu",
-   "ru": "Нуну",
+   "ru": "Нуну и Виллумп",
    "lean": "ap",
    "baseStats": {
     "ad": 64,
@@ -29635,7 +29635,7 @@
    "dd": "Rakan",
    "id": "10052",
    "en": "Rakan",
-   "ru": "Ракан",
+   "ru": "Рэйкан",
    "lean": "ap",
    "baseStats": {
     "ad": 58,
@@ -40167,7 +40167,7 @@
    "dd": "TwistedFate",
    "id": "10025",
    "en": "TwistedFate",
-   "ru": "Твистед Фейт",
+   "ru": "Твистед Фэйт",
    "lean": "ap",
    "baseStats": {
     "ad": 52,
@@ -42834,7 +42834,7 @@
    "dd": "Vi",
    "id": "10050",
    "en": "Vi",
-   "ru": "Ви",
+   "ru": "Вай",
    "lean": "ad",
    "baseStats": {
     "ad": 64,
@@ -45414,7 +45414,7 @@
    "dd": "Xayah",
    "id": "10051",
    "en": "Xayah",
-   "ru": "Заят",
+   "ru": "Шая",
    "lean": "ad",
    "baseStats": {
     "ad": 54,
@@ -45670,7 +45670,7 @@
    "dd": "XinZhao",
    "id": "10016",
    "en": "XinZhao",
-   "ru": "Син Жао",
+   "ru": "Ксин Жао",
    "lean": "ad",
    "baseStats": {
     "ad": 62,
@@ -46319,7 +46319,7 @@
    "dd": "Yone",
    "id": "10069",
    "en": "Yone",
-   "ru": "Йоне",
+   "ru": "Ёнэ",
    "lean": "ad",
    "baseStats": {
     "ad": 54,
