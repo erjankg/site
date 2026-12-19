@@ -298,7 +298,8 @@ export function compare(a, b) {
         if (ra?.cost || rb.cost) rows.push({ key: 'cost', label: 'стоимость', a: ra?.cost ?? null, b: rb.cost, diff: round1((rb.cost ?? 0) - (ra?.cost ?? 0)), verdict: better('cost', ra?.cost, rb.cost) });
         rb.rows.forEach((row, j) => {
           const ar = ra?.rows?.find((x) => x.key === row.key && x.label === row.label) || (ra?.rows?.[j]?.label === row.label ? ra.rows[j] : null);
-          const va = ar?.afterResist ?? ar?.value, vb = row.afterResist ?? row.value;
+          // строки «рост от крита» раньше не было — значит 0%, а не «не менялось»
+          const va = ar ? ar.afterResist ?? ar.value : /c$/.test(row.key) ? 0 : undefined, vb = row.afterResist ?? row.value;
           rows.push({ key: row.key, label: row.label, a: round1(va), b: round1(vb), diff: va != null && vb != null ? round1(vb - va) : null,
             verdict: better(row.kind, va, vb), why: row.why || ar?.why || (ar ? null : 'раньше формула была другой'), formulaA: ar?.formula || null, formulaB: row.formula });
         });
