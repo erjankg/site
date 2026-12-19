@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T09:50:46.575Z",
+  "updated": "2026-12-19T09:25:23.489Z",
   "count": 144,
   "champions": [
     {
@@ -204,7 +204,7 @@
       "slug": "graves",
       "name": "Graves",
       "role": "Лес",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "slug": "gwen",
@@ -264,7 +264,7 @@
       "slug": "jhin",
       "name": "Jhin",
       "role": "Дракон",
-      "tier": "A"
+      "tier": "S"
     },
     {
       "slug": "jinx",
@@ -324,7 +324,7 @@
       "slug": "khazix",
       "name": "Kha'Zix",
       "role": "Лес",
-      "tier": "D"
+      "tier": "C"
     },
     {
       "slug": "kindred",
@@ -336,13 +336,13 @@
       "slug": "kogmaw",
       "name": "Kog'Maw",
       "role": "Дракон",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "lee-sin",
       "name": "Lee Sin",
       "role": "Лес",
-      "tier": "S"
+      "tier": "S+"
     },
     {
       "slug": "leona",
@@ -354,7 +354,7 @@
       "slug": "lillia",
       "name": "Lillia",
       "role": "Лес",
-      "tier": "B"
+      "tier": "C"
     },
     {
       "slug": "lissandra",
@@ -462,13 +462,13 @@
       "slug": "nocturne",
       "name": "Nocturne",
       "role": "Лес",
-      "tier": "S+"
+      "tier": "S"
     },
     {
       "slug": "norra",
       "name": "Norra",
       "role": "Мид",
-      "tier": "A"
+      "tier": "D"
     },
     {
       "slug": "nunu-and-willump",
@@ -498,7 +498,7 @@
       "slug": "pantheon",
       "name": "Pantheon",
       "role": "Лес",
-      "tier": "B"
+      "tier": "A"
     },
     {
       "slug": "poppy",
@@ -708,7 +708,7 @@
       "slug": "twisted-fate",
       "name": "Twisted Fate",
       "role": "Мид",
-      "tier": "D"
+      "tier": "C"
     },
     {
       "slug": "twitch",
@@ -726,7 +726,7 @@
       "slug": "varus",
       "name": "Varus",
       "role": "Дракон",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "slug": "vayne",
@@ -774,7 +774,7 @@
       "slug": "vladimir",
       "name": "Vladimir",
       "role": "Мид",
-      "tier": "C"
+      "tier": "D"
     },
     {
       "slug": "volibear",
@@ -822,7 +822,7 @@
       "slug": "yunara",
       "name": "Yunara",
       "role": "Дракон",
-      "tier": "S"
+      "tier": "A"
     },
     {
       "slug": "yuumi",
@@ -852,7 +852,7 @@
       "slug": "zilean",
       "name": "Zilean",
       "role": "Саппорт",
-      "tier": "S"
+      "tier": "D"
     },
     {
       "slug": "zoe",
