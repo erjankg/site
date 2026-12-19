@@ -213,14 +213,17 @@ function page(lang, { path, title, desc, body, crumbs = [], image, modified }) {
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [{ name: t.home, url: `/${lang}/` }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: ORIGIN + c.url })) },
-    { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: HREFLANG[lang], url: `${ORIGIN}/${lang}${path}`, ...(modified ? { dateModified: modified } : {}) },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'PRO-WILDRIFT', url: ORIGIN + '/', logo: ORIGIN + '/icon-512.png' },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PRO-WILDRIFT', url: ORIGIN + '/' },
+    { '@context': 'https://schema.org', '@type': 'WebPage', primaryImageOfPage: image || ORIGIN + '/og.jpg', name: title, description: desc, inLanguage: HREFLANG[lang], url: `${ORIGIN}/${lang}${path}`, ...(modified ? { dateModified: modified } : {}) },
   ];
   const langLinks = LANGS.map((l) => `<a href="/${l}${path}" hreflang="${HREFLANG[l]}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('');
   return `<!doctype html><html lang="${HREFLANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${ORIGIN}/${lang}${path}">
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}/en${path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PRO-WILDRIFT"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}/${lang}${path}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+<meta property="og:type" content="website"><meta property="og:site_name" content="PRO-WILDRIFT"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}/${lang}${path}"><meta property="og:image" content="${esc(image || ORIGIN + '/og.jpg')}"><meta name="twitter:image" content="${esc(image || ORIGIN + '/og.jpg')}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="google-site-verification" content="TIUrZqRHsoStR6ASx-k6uKFFQsrSIJu7qYFuuSZ1z-g"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0F1013">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>${CSS}</style></head><body>
