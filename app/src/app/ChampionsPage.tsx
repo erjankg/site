@@ -81,8 +81,9 @@ export function ChampionsPage() {
                 {wr[c.id] != null && (
                   <span
                     className={cn(
-                      "tnum absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent pb-0.5 pt-2 text-center text-[10px] font-bold leading-none",
-                      wr[c.id] >= 52 ? "text-good" : wr[c.id] < 48 ? "text-bad" : "text-white",
+                      "tnum absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent pb-0.5 pt-2 text-center text-[10px] font-bold leading-none lg:pt-3 lg:text-[13px]",
+                      // > 51 — зелёный, 49–51 — жёлтый, < 49 — красный
+                      wr[c.id] > 51 ? "text-good" : wr[c.id] < 49 ? "text-bad" : "text-gold",
                     )}
                   >
                     {wr[c.id].toFixed(1)}
