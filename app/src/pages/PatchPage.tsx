@@ -1,7 +1,7 @@
 // Вкладка «Патч» на живых данных.
 //  «Изменения» — перемотка по всем патчам (patches.json → notes), список изменений патча (notes.json):
 //    обычная игра по разделам, другие режимы отдельно, причина от Riot под объектом.
-//  «История карты» — как менялись Барон, драконы, лес и т.д. (mechanics.json, фильтр по метке), грузится только при открытии.
+//  «История карты» — по патчам: кнопки патчей + «Ранее», внутри — изменения карты этого патча по темам (mechanics.json).
 // Направление (баф/нерф) в патчноутах не размечено — показываем нейтрально «было → стало», без выдуманных цветов.
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -370,57 +370,106 @@ function Line({ r }: { r: NoteRow }) {
 // ───────────── История карты ─────────────
 
 function HistoryTab({ current }: { current: string }) {
-  const [tag, setTag] = useState<NoteTag>("baron");
+  // По патчам: сверху кнопки патчей, где карту меняли (последние — кнопками, старые — в «Ранее»),
+  // ниже — все изменения карты этого патча, по темам (Барон, драконы, лес…). Фильтр темы — по желанию.
+  const [tag, setTag] = useState<NoteTag | "all">("all");
+  const [sel, setSel] = useState<string | null>(null);
   const mech = useLoad(current ? `mech:${current}` : null, () => loadMechanics(current));
-  const counts = useMemo(() => {
-    const c: Partial<Record<NoteTag, number>> = {};
-    for (const r of Array.isArray(mech.data?.rows) ? mech.data!.rows : []) for (const t of r.tags ?? []) c[t] = (c[t] ?? 0) + 1;
-    return c;
-  }, [mech.data]);
-  // Новые патчи сверху, внутри патча — порядок файла.
-  const byPatch = useMemo(() => {
+  const rowsAll = Array.isArray(mech.data?.rows) ? mech.data!.rows : [];
+  const patchesList = useMemo(() => {
     const m = new Map<string, { patch: string; date?: string; rows: NoteRow[] }>();
-    for (const r of Array.isArray(mech.data?.rows) ? mech.data!.rows : []) {
-      if (!r.tags?.includes(tag)) continue;
+    for (const r of rowsAll) {
+      if (tag !== "all" && !r.tags?.includes(tag)) continue;
       const k = r.patch ?? "?";
       if (!m.has(k)) m.set(k, { patch: k, date: r.date, rows: [] });
       m.get(k)!.rows.push(r);
     }
-    return [...m.values()].reverse();
-  }, [mech.data, tag]);
+    return [...m.values()].reverse(); // новые сверху
+  }, [rowsAll, tag]);
+  const cur = patchesList.find((p) => p.patch === sel) ?? patchesList[0];
+  const counts = useMemo(() => {
+    const c: Partial<Record<NoteTag, number>> = {};
+    for (const r of rowsAll) for (const t of r.tags ?? []) c[t] = (c[t] ?? 0) + 1;
+    return c;
+  }, [rowsAll]);
+  const byTag = useMemo(() => {
+    const m = new Map<string, NoteRow[]>();
+    for (const r of cur?.rows ?? []) {
+      const t = (tag !== "all" ? tag : r.tags?.[0]) ?? "other";
+      m.set(t, [...(m.get(t) ?? []), r]);
+    }
+    return [...m.entries()].sort((a, b) => TAG_ORDER.indexOf(a[0] as NoteTag) - TAG_ORDER.indexOf(b[0] as NoteTag));
+  }, [cur, tag]);
 
   return (
     <>
-      <p className="px-1 text-xs text-txt-3">Как менялись таймеры и механика карты от патча к патчу. Выбери, что смотреть:</p>
-      <div className="flex flex-wrap gap-1.5">
-        {TAG_ORDER.map((t) => (
-          <Chip key={t} on={tag === t} onClick={() => setTag(t)} label={TAG_LABEL[t]} n={mech.data ? (counts[t] ?? 0) : undefined} />
-        ))}
-      </div>
       {mech.error && <p className="text-sm text-bad">Не удалось загрузить историю карты.</p>}
       {mech.loading && !mech.data && <p className="py-6 text-center text-sm text-txt-3">Загружаю историю…</p>}
       {mech.data && (
-        <div className="surface flex flex-col divide-y divide-line/60 rounded-xl">
-          {byPatch.length === 0 && <p className="py-8 text-center text-sm text-txt-3">Изменений нет.</p>}
-          {byPatch.map((p) => (
-            <div key={p.patch} className="px-3 py-2.5">
-              <p className="mb-1 text-xs font-bold text-txt-2">
-                Патч {p.patch}
-                {p.date && <span className="ml-1.5 font-normal text-txt-3">{fmtDateISO(p.date)}</span>}
+        <>
+          <div className="flex items-stretch gap-1.5">
+            {patchesList.map((p, i) => (
+              <button
+                key={p.patch}
+                type="button"
+                onClick={() => setSel(p.patch)}
+                className={cn(
+                  "press h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1.5 leading-tight sm:flex-none sm:px-3.5",
+                  p === cur ? "flex" : i < 3 ? "flex" : i < 5 ? "hidden sm:flex" : i < 8 ? "hidden lg:flex" : "hidden",
+                  p === cur ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+                )}
+              >
+                <span className="text-sm font-semibold">{p.patch}</span>
+                {p.date && <span className="text-[10px] opacity-70">{fmtDateISO(p.date)}</span>}
+              </button>
+            ))}
+            {patchesList.length > 3 && (
+              <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
+                <span className="pointer-events-none">Ранее ▾</span>
+                <select aria-label="Ранние патчи" value={cur?.patch ?? ""} onChange={(e) => setSel(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0">
+                  {patchesList.map((p) => (
+                    <option key={p.patch} value={p.patch}>
+                      {p.patch}
+                      {p.date ? ` · ${fmtDateISO(p.date)}` : ""} · {p.rows.length}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <Chip on={tag === "all"} onClick={() => setTag("all")} label="Всё" n={rowsAll.length} />
+            {TAG_ORDER.filter((t) => counts[t]).map((t) => (
+              <Chip key={t} on={tag === t} onClick={() => setTag(t)} label={TAG_LABEL[t]} n={counts[t] ?? 0} />
+            ))}
+          </div>
+          {!cur ? (
+            <p className="surface rounded-xl py-8 text-center text-sm text-txt-3">Изменений нет.</p>
+          ) : (
+            <div className="surface flex flex-col divide-y divide-line/60 rounded-xl">
+              <p className="px-3 py-2 text-xs font-bold text-txt-2">
+                Патч {cur.patch}
+                {cur.date && <span className="ml-1.5 font-normal text-txt-3">{fmtDateISO(cur.date)}</span>}
+                <span className="ml-1.5 font-normal text-txt-3">· изменений карты: {cur.rows.length}</span>
               </p>
-              {subGroups(p.rows).map(([head, rows]) => (
-                <div key={head} className="mb-1 last:mb-0">
-                  <p className="text-xs font-semibold text-txt-2">{head}</p>
-                  <ul className="flex flex-col gap-0.5">
-                    {rows.map((r, i) => (
-                      <Line key={i} r={r} />
-                    ))}
-                  </ul>
+              {byTag.map(([t, rows]) => (
+                <div key={t} className="px-3 py-2.5">
+                  <p className="caps mb-1 text-txt-3">{TAG_LABEL[t as NoteTag] ?? "Прочее"}</p>
+                  {subGroups(rows).map(([head, rs]) => (
+                    <div key={head} className="mb-1 last:mb-0">
+                      <p className="text-xs font-semibold text-txt-2">{head}</p>
+                      <ul className="flex flex-col gap-0.5">
+                        {rs.map((r, i) => (
+                          <Line key={i} r={r} />
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
-          ))}
-        </div>
+          )}
+        </>
       )}
     </>
   );

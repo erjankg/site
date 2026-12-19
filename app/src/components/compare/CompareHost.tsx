@@ -129,7 +129,11 @@ export function CompareHost() {
             ) : (
               <p className="text-sm text-txt-2">Без прибавки к характеристикам.</p>
             )}
-            <DescText desc={it.desc} small />
+            {/* Описание — в своём блоке, чтобы было видно, где оно начинается и кончается */}
+            {(it.desc.ru.length > 0 || it.act) && (
+            <div className="glass-inset flex flex-col gap-2 rounded-lg p-3">
+              <p className="caps text-txt-3">Описание</p>
+            {it.desc.ru.length > 0 && <DescText desc={it.desc} small />}
             {it.act && (
               <div className="rounded-lg border border-line p-3">
                 <p className="text-sm text-txt-3">
@@ -140,6 +144,8 @@ export function CompareHost() {
                   <StatText text={it.act.d} />
                 </p>
               </div>
+            )}
+            </div>
             )}
             {/* Внутри сайта страница предмета не открывается (она только для поиска Google) — всё в этом окне, вместе с изменениями */}
             <div className="border-t border-line pt-3">
@@ -165,7 +171,12 @@ export function CompareHost() {
             <p className={cn("text-sm", tree?.color ?? "text-txt-3")}>
               {tree ? `${tree.ru} · ` : ""}{r.key ? "ключевая руна" : "обычная руна"}
             </p>
-            <DescText desc={r.desc} small />
+            {r.desc.ru.length > 0 && (
+              <div className="glass-inset flex flex-col gap-2 rounded-lg p-3">
+                <p className="caps text-txt-3">Описание</p>
+                <DescText desc={r.desc} small />
+              </div>
+            )}
             <div className="border-t border-line pt-3">
               <p className="caps mb-2 text-txt-3">Изменения</p>
               <ChangeHistory kind="rune" id={r.id} nameEn={r.en} />

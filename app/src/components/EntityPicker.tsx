@@ -1,0 +1,176 @@
+// Выбор чемпиона / предмета / руны. Правило сайта: НИКОГДА не выпадающий текстовый список.
+// Нажал на поле → открывается окно (на телефоне — на весь экран) с иконками и фильтром → выбрал → окно закрылось.
+import { useMemo, useState } from "react";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ChampAvatar } from "@/components/ChampAvatar";
+import { GameIcon } from "@/components/GameIcon";
+import { RoleIcon } from "@/components/RoleIcon";
+import { items as catalogItems, runes as catalogRunes } from "@/data/catalog";
+import { ITEM_CATEGORY_TABS } from "@/data/itemCategories";
+import { RUNE_TREES } from "@/data/runeTrees";
+import { useIndex } from "@/live/hooks";
+import { LANES } from "@/live/resolve";
+import { t } from "@/i18n";
+
+export type PickKind = "champion" | "item" | "rune";
+type Opt = { id: string; name: string; en: string; groups: string[] };
+
+function useOptions(kind: PickKind, champIds?: string[]): { opts: Opt[]; filters: { key: string; label: React.ReactNode; title: string }[] } {
+  const index = useIndex();
+  return useMemo(() => {
+    if (kind === "champion") {
+      const list = (index.data?.champions ?? []).filter((c) => !champIds || champIds.includes(c.heroId));
+      return {
+        opts: list.map((c) => ({ id: c.heroId, name: c.nameRU || c.nameEN, en: c.nameEN, groups: c.roles })),
+        filters: LANES.map((l) => ({ key: l.key, label: <RoleIcon role={l.role} className="size-4" />, title: t("role." + l.role) })),
+      };
+    }
+    if (kind === "item")
+      return {
+        opts: catalogItems.map((i) => ({ id: i.id, name: i.ru, en: i.en, groups: [i.cat] })),
+        filters: ITEM_CATEGORY_TABS.map((c) => ({ key: c.key, label: c.short, title: c.label })),
+      };
+    return {
+      opts: catalogRunes.map((r) => ({ id: r.id, name: r.ru, en: r.en, groups: [r.key ? "key" : r.tree ?? ""] })),
+      filters: [{ key: "key", label: "Ключевые", title: "Ключевые руны" }, ...RUNE_TREES.map((tr) => ({ key: tr.key, label: tr.ru, title: tr.ru }))],
+    };
+  }, [kind, index.data, champIds]);
+}
+
+/** Поле выбора: показывает выбранное (иконка + имя); по нажатию — окно-выбиралка. */
+export function EntityPicker({
+  kind,
+  value,
+  onChange,
+  label,
+  champIds,
+  mark,
+}: {
+  kind: PickKind;
+  value: string | null;
+  onChange: (id: string) => void;
+  label: string;
+  champIds?: string[]; // ограничить список чемпионов (например, теми, по кому есть данные)
+  mark?: (id: string) => boolean; // точка «менялся в последнем патче»
+}) {
+  const [open, setOpen] = useState(false);
+  const { opts, filters } = useOptions(kind, champIds);
+  const cur = opts.find((o) => o.id === value);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="press glass-ctl flex h-12 min-w-0 items-center gap-2.5 rounded-md px-3 text-left">
+        <span className="shrink-0 text-sm text-txt-3">{label}</span>
+        <span className="ml-auto flex min-w-0 items-center gap-2">
+          {cur && <Icon kind={kind} o={cur} size={28} />}
+          <span className="min-w-0 truncate text-sm font-semibold">{cur?.name ?? "Выбрать"}</span>
+          <span className="text-xs text-txt-3">▾</span>
+        </span>
+      </button>
+      {open && (
+        <PickerSheet
+          kind={kind}
+          title={label}
+          opts={opts}
+          filters={filters}
+          value={value}
+          mark={mark}
+          onClose={() => setOpen(false)}
+          onPick={(id) => {
+            onChange(id);
+            setOpen(false);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function Icon({ kind, o, size }: { kind: PickKind; o: Opt; size: number }) {
+  if (kind === "champion") return <ChampAvatar id={o.en} size={size} />;
+  return <GameIcon kind={kind === "item" ? "items" : "runes"} name={o.en} size={size} round={kind === "rune"} />;
+}
+
+function PickerSheet({
+  kind,
+  title,
+  opts,
+  filters,
+  value,
+  mark,
+  onClose,
+  onPick,
+}: {
+  kind: PickKind;
+  title: string;
+  opts: Opt[];
+  filters: { key: string; label: React.ReactNode; title: string }[];
+  value: string | null;
+  mark?: (id: string) => boolean;
+  onClose: () => void;
+  onPick: (id: string) => void;
+}) {
+  const [f, setF] = useState<string | null>(null);
+  const list = useMemo(
+    () => opts.filter((o) => !f || o.groups.includes(f)).sort((a, b) => a.name.localeCompare(b.name, "ru")),
+    [opts, f],
+  );
+  return (
+    <div className="fixed inset-0 z-[75] flex items-stretch justify-center bg-black/60 sm:items-center sm:p-6" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+        className="surface pb-safe flex h-[100dvh] w-full flex-col gap-3 border border-line-strong p-3 shadow-pop sm:h-auto sm:max-h-[86dvh] sm:max-w-3xl sm:rounded-xl sm:p-4"
+      >
+        <div className="flex items-center gap-2">
+          <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
+          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-9 place-items-center rounded-md">
+            <X className="size-4" />
+          </button>
+        </div>
+        {/* Фильтр: роли / виды предметов / ветки рун. Без прокрутки вбок — переносится */}
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setF(null)}
+            className={cn("press h-9 rounded-md px-3 text-sm font-semibold", f === null ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+          >
+            Все
+          </button>
+          {filters.map((x) => (
+            <button
+              key={x.key}
+              type="button"
+              title={x.title}
+              aria-label={x.title}
+              onClick={() => setF(x.key)}
+              className={cn("press grid h-9 min-w-9 place-items-center rounded-md px-2.5 text-sm font-semibold", f === x.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+        <div className="scroll-thin -mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
+          {list.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              title={o.name}
+              onClick={() => onPick(o.id)}
+              className={cn("press relative flex min-w-0 flex-col items-center gap-1 rounded-md p-1", o.id === value && "bg-txt [&_span:last-of-type]:text-txt-inv")}
+            >
+              <span data-zoom="" className="block overflow-hidden rounded-md">
+                <Icon kind={kind} o={o} size={48} />
+              </span>
+              <span className="line-clamp-2 h-7 w-full text-center text-[10px] leading-[14px] text-txt-2">{o.name}</span>
+              {mark?.(o.id) && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-gold" aria-label="менялся в последнем патче" />}
+            </button>
+          ))}
+        </div>
+        </div>
+      </div>
+    </div>
+  );
+}

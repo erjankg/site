@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { dirOf } from "@/lib/patchHistory";
-import { DirIcon, LINE_TINT, type ChangeDir } from "@/components/PatchLine";
+import { DirIcon, type ChangeDir } from "@/components/PatchLine";
 import { championDetails } from "@/data/championDetails";
 import { loadNotes, loadPatches, useLoad, type NoteRow, type PatchNoteRef } from "./patchLive";
 import { useSpellTexts } from "./spellTexts";
@@ -256,15 +256,17 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
 }
 
 // ── строки «было → стало» ──
+// «Рецепт» (из чего собирается) в изменениях не показываем — по просьбе владельца
+const isRecipe = (r: NoteRow) => /build path|recipe|рецепт/i.test(`${r.label ?? ""} ${r.line} ${r.lineRu ?? ""}`.slice(0, 40));
 function Rows({ rows, ru }: { rows: NoteRow[]; ru: boolean }) {
   return (
     <ul className="flex flex-col gap-1.5">
-      {rows.map((r, i) => {
+      {rows.filter((r) => !isRecipe(r)).map((r, i) => {
         const ln = ru ? r.lineRu ?? r.line : r.line;
         const hasArrow = ln.includes("→") || (r.before != null && r.after != null);
         if (!hasArrow)
           return (
-            <li key={i} className={cn("rounded-md border-l-[3px] px-3 py-2 text-sm text-txt-2", LINE_TINT.flat)}>
+            <li key={i} className="glass-inset rounded-md px-3 py-2 text-sm text-txt-2">
               {r.part && <span className="mr-1 text-txt-3">{ru ? r.partRu ?? r.part : r.part}:</span>}
               {ln}
             </li>
@@ -275,7 +277,7 @@ function Rows({ rows, ru }: { rows: NoteRow[]; ru: boolean }) {
         const dir: ChangeDir = dirOf(`${labelOf(r, true)} ${r.label ?? ""}`, r.before ?? b, r.after ?? a);
         const d = delta(r.before ?? b, r.after ?? a);
         return (
-          <li key={i} className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-md border-l-[3px] px-3 py-2", LINE_TINT[dir])}>
+          <li key={i} className="glass-inset grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-md px-3 py-2">
             <span className="min-w-0 text-sm font-semibold">{label}</span>
             <span className={cn("tnum text-right text-sm font-bold", dir === "up" ? "text-good" : dir === "down" ? "text-bad" : "text-txt-2")}>
               {d ?? ""}
