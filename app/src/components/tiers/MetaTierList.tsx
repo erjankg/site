@@ -87,6 +87,8 @@ export function MetaTierList({ view: e }: { view: string }) {
       </div>
       )}
       <Card>
+        {/* Откуда тир: это не наш расчёт, а «сила чемпиона» из официального приложения Tencent */}
+        <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold">Тир-лист от Tencent</p>
         {(live.loading || live.error) && (
           <p className={cn("mb-2 text-sm", live.error ? "text-bad" : "text-txt-3")}>
             {live.error ? "Не удалось загрузить рейтинг. Обнови страницу чуть позже." : "Загружаю рейтинг…"}
