@@ -11,7 +11,7 @@ import { GrowthTip } from "./GrowthTip"; // min: fy
 import { RoleFilter, type RoleFilterValue } from "./RoleFilter"; // min: Ac
 import { SortHeaderButton } from "./SortHeaderButton"; // min: ym
 import { StatsRow } from "./StatsRow"; // min: gy
-import { STATS_COLUMNS, STATS_GRID } from "./statsTableConfig"; // min: si, u5
+import { STATS_COLUMNS, STATS_GRID, statsColsFor, statsGridStyle } from "./statsTableConfig"; // min: si, u5
 import { usePinnedRow } from "./usePinnedRow"; // min: d5
 
 type SortKey = BaseStatKey | "name";
@@ -35,6 +35,22 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
   const tableRef = React.useRef<HTMLDivElement>(null);
   const tipRef = React.useRef<HTMLDivElement>(null);
   const offCell = React.useRef<HTMLElement | null>(null); // ячейка, которую только что закрыли повторным нажатием
+  // Сколько колонок влезает — по реальной ширине таблицы, а не по ширине экрана.
+  const [fit, setFit] = React.useState({ n: 10, wide: true });
+  React.useLayoutEffect(() => {
+    const el = tableRef.current;
+    if (!el) return;
+    const upd = () => {
+      const raw = statsColsFor(el.clientWidth);
+      const n = Math.max(5, raw);
+      const wide = raw >= 5; // уже 5 колонок не влезает — компактная сетка, как на телефоне
+      setFit((f) => (f.n === n && f.wide === wide ? f : { n, wide }));
+    };
+    upd();
+    const ro = new ResizeObserver(upd);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const lvlRef = React.useRef(lvl);
   lvlRef.current = lvl;
 
@@ -149,7 +165,11 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
         >
           <div role="rowgroup" className="sticky-head sticky z-[5] rounded-md shadow-raised" style={{ top: stickyTop }}>
             {headExtra && <div className="px-2 pt-2 sm:px-3">{headExtra}</div>}
-            <div role="row" className={cn(STATS_GRID, "h-11 px-2 text-sm text-txt-2 sm:px-3")}>
+            <div
+              role="row"
+              className={cn(STATS_GRID, "h-11 px-2 text-sm text-txt-2 sm:px-3")}
+              style={statsGridStyle(fit.n, fit.wide)}
+            >
               <div
                 role="columnheader"
                 aria-sort={sort.key === "name" ? (sort.dir < 0 ? "descending" : "ascending") : "none"}
@@ -164,7 +184,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
                   Чемпион
                 </SortHeaderButton>
               </div>
-              {STATS_COLUMNS.map((col) => {
+              {STATS_COLUMNS.map((col, i) => {
                 const on = sort.key === col.key;
                 return (
                   <div
@@ -172,7 +192,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
                     data-col={col.key}
                     role="columnheader"
                     aria-sort={on ? (sort.dir < 0 ? "descending" : "ascending") : "none"}
-                    className={cn("items-center justify-center", col.vis || "flex")}
+                    className={cn("items-center justify-center", i < fit.n ? "flex" : "hidden")}
                   >
                     <SortHeaderButton
                       stack
@@ -196,7 +216,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
           )}
           <div role="rowgroup" onClick={onRowsClick}>
             {rows.map((c) => (
-              <StatsRow key={c.id} r={c} lvl={lvl} best={best} pin={pinned === c.id} at={statAtLevel} approx={approx} />
+              <StatsRow key={c.id} r={c} lvl={lvl} best={best} pin={pinned === c.id} at={statAtLevel} approx={approx} n={fit.n} wide={fit.wide} />
             ))}
           </div>
         </div>
