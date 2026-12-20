@@ -1,0 +1,52 @@
+// Знания о чемпионах и связках, которые не зависят от патча: что умеет, чем опасен, с кем и против кого работает.
+// Файл kb.json собирает scripts/build-draft-kb.mjs из docs/draft-research/*.json — руками его не правим.
+import type { Lane } from "./rules";
+
+/** Свойства чемпиона, шкала 0–3. */
+export type Tag =
+  | "front" | "engage" | "peel" | "cc" | "knockup" | "poke" | "burst" | "dps" | "aoe" | "pick"
+  | "split" | "mobility" | "heal" | "shield" | "waveclear" | "objective" | "invade";
+
+export interface ChampKb {
+  roles: Lane[];
+  dmg: "AP" | "AD" | "mix";
+  t: Partial<Record<Tag, number>>;
+  /** Сила в начале, середине и конце игры, 0–3. */
+  curve: [number, number, number];
+  /** Сложность исполнения, 0–3. */
+  skill: number;
+  /** Лес: скорость зачистки 0–3 (если играется в лесу). */
+  clear?: number;
+  /** Не держится контролем (Олаф R и подобные). */
+  ccImmune?: boolean;
+  /** Убивает танков (урон от здоровья, чистый урон). */
+  shred?: boolean;
+  /** Антищит ложится в его сборку: easy — без потерь, hard — жертвует уроном, no — не может. */
+  shieldBreak?: "easy" | "hard" | "no";
+}
+
+export interface Setup {
+  champs: string[];
+  why: string;
+  /** Чем ломается. */
+  by: string[];
+  /** Сила связки 1–3. */
+  w: number;
+}
+export interface MatchRule {
+  a: string;
+  b: string;
+  lane: Lane;
+  why: string;
+  /** Насколько a лучше b, 1–3. */
+  w: number;
+}
+export interface DraftKb {
+  champs: Record<string, ChampKb>;
+  setups: Setup[];
+  matchups: MatchRule[];
+  /** Доля про-игр, где чемпиона взяли или забанили (0..1), и число игр в выборке. */
+  pro: { games: number; presence: Record<string, number> };
+}
+
+export const EMPTY_KB: DraftKb = { champs: {}, setups: [], matchups: [], pro: { games: 0, presence: {} } };

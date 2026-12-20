@@ -1,9 +1,11 @@
 // ИИ-капитан для компета (5×5, турниры). Прозрачные правила, каждое число объяснено.
-// Единица всех оценок — «процентные пункты шанса на победу» (п.п.), прикидка по данным ранкеда Tencent.
-// Ранкед — только основа: поверх него пулы игроков, их уровень, флекс, фаза драфта и тир-лист капитана.
+// Главное — состав: связки, вход в бой, контроль, типы урона, план победы (comp.ts + kb.json).
+// Цифры ранкеда — слабая подсказка (SOLO): на турнире команда играет не так, как соло-очередь.
 import type { TTier } from "@/live/types";
 import { LANE_LABEL } from "@/live/resolve";
 import type { DraftModel } from "./model";
+import type { ChampKb, DraftKb } from "./kb";
+import { compScore, fitNotes, holesOf, planOf, setupsOf, setupsWith, versusNotes } from "./comp";
 import { LANES, type DraftState, type Lane, type Side, currentStep, other, picksLeft, picksOf, unavailable } from "./rules";
 
 /** Игрок команды: линия, пул (null = играет всё), уровень 1..5 (3 = средний). */
@@ -26,6 +28,9 @@ export interface BrainCtx {
   model: DraftModel;
   teams: Record<Side, Team>;
   tiers?: Partial<Record<Side, CaptainTiers>>;
+  kb: DraftKb;
+  /** Линии, которые капитан назначил своим чемпионам сам. Соперник их не видит. */
+  pins?: Partial<Record<Side, Record<string, Lane>>>;
 }
 
 export interface Part {
@@ -36,12 +41,16 @@ export interface Option {
   hero: string;
   score: number;
   lane: Lane | null;
+  /** Свободные линии, куда он может встать. Две и больше — флекс. */
+  flex: Lane[];
   parts: Part[];
   /** Почему НЕ стоит (пусто — нет запретов). */
   note?: string;
 }
 
 const TIER_PTS: Record<TTier, number> = { "S+": 3, S: 2, A: 1, B: 0, C: -1, D: -2 };
+/** Доля, с которой цифры ранкеда входят в оценку. */
+const SOLO = 0.35;
 const r1 = (x: number) => Math.round(x * 10) / 10;
 /** Доверие к цифре по доле пиков: редкий чемпион/матчап = мало игр = цифра шумная. */
 const trust = (pr: number, half = 1) => pr / (pr + half);
@@ -49,8 +58,27 @@ const clamp = (x: number, m: number) => Math.max(-m, Math.min(m, x));
 // Претендент — мало игр: крайние цифры матчапов (30–70%) и напарников (18–71%) почти всегда шум.
 // Поэтому сильное сжатие к 50% и потолок вклада одной пары.
 const MU_HALF = 2.5, MU_CAP = 3, PT_HALF = 4, PT_CAP = 1.5;
-/** Вклад матчапа a против b (п.п. для a). */
-const muPts = (wr: number, pr: number) => clamp((wr - 50) * trust(pr, MU_HALF), MU_CAP);
+/** Вклад матчапа a против b на линии: правило из базы знаний важнее, чем винрейт ранкеда. */
+function muPts(ctx: BrainCtx, lane: Lane, a: string, b: string): number | null {
+  const ka = ctx.model.keyOf[a], kb = ctx.model.keyOf[b];
+  const rule = ctx.kb.matchups.find((m) => m.lane === lane && ((m.a === ka && m.b === kb) || (m.a === kb && m.b === ka)));
+  const d = ctx.model.mu(lane, a, b);
+  const solo = d ? clamp((d.wr - 50) * trust(d.pr, MU_HALF), MU_CAP) * SOLO : 0;
+  if (rule) return (rule.a === ka ? 1 : -1) * rule.w * 0.9 + solo;
+  return d ? solo : null;
+}
+const ruleOf = (ctx: BrainCtx, lane: Lane, a: string, b: string) => {
+  const ka = ctx.model.keyOf[a], kb = ctx.model.keyOf[b];
+  return ctx.kb.matchups.find((m) => m.lane === lane && ((m.a === ka && m.b === kb) || (m.a === kb && m.b === ka)));
+};
+const keyed = (ctx: BrainCtx, hs: string[]) => hs.map((h) => ctx.model.keyOf[h]);
+const kbOf = (ctx: BrainCtx, hs: string[]) => keyed(ctx, hs).map((k) => ctx.kb.champs[k]).filter((c): c is ChampKb => !!c);
+/** Доля чемпиона на линии: статистика ранкеда плюс роли из базы знаний (про-флексы). */
+function roleShare(ctx: BrainCtx, h: string, lane: Lane): number {
+  const s = ctx.model.laneShare(h, lane);
+  const roles = ctx.kb.champs[ctx.model.keyOf[h]]?.roles ?? [];
+  return roles.includes(lane) ? Math.max(s, 0.2) : s;
+}
 
 // ───────── Линии: кто куда встанет ─────────
 
@@ -58,14 +86,17 @@ const muPts = (wr: number, pr: number) => clamp((wr - 50) * trust(pr, MU_HALF), 
 function canPlay(ctx: BrainCtx, side: Side, h: string, lane: Lane): boolean {
   const pl = ctx.teams[side].players?.find((p) => p.lane === lane);
   if (pl && pl.pool && !pl.pool.includes(h)) return false;
-  return ctx.model.lanes(h).includes(lane) || !!(pl?.pool && pl.pool.includes(h));
+  return roleShare(ctx, h, lane) > 0 || !!(pl?.pool && pl.pool.includes(h));
 }
+
+/** Вес чемпиона не на своей линии: почти ноль, но не ноль — чтобы пятёрка без стрелка не ломала всю раскладку. */
+const OFF_LANE = 0.0005;
 
 /** Вес «чемпион на этой линии»: доля его игр там (или 1, если игрок держит его в пуле на этой линии). */
 function laneWeight(ctx: BrainCtx, side: Side, h: string, lane: Lane): number {
   if (!canPlay(ctx, side, h, lane)) return 0;
   const pl = ctx.teams[side].players?.find((p) => p.lane === lane);
-  const share = ctx.model.laneShare(h, lane);
+  const share = roleShare(ctx, h, lane);
   return pl?.pool ? Math.max(share, 0.35) : share;
 }
 
@@ -73,10 +104,13 @@ function laneWeight(ctx: BrainCtx, side: Side, h: string, lane: Lane): number {
  * Распределение уже взятых чемпионов по линиям: перебор всех раскладок (≤ 120),
  * вероятность раскладки = произведение весов. Возвращает для каждой линии: кто там с какой вероятностью.
  * Это и есть «флекс»: пока чемпион может встать на 2 линии, соперник не знает, кого контрить.
+ * own — смотрит сама команда: она знает линии, назначенные капитаном. Соперник видит только вероятности.
  */
-export function laneOdds(ctx: BrainCtx, side: Side, picks: string[]): Map<Lane, Map<string, number>> {
+export function laneOdds(ctx: BrainCtx, side: Side, picks: string[], own = true): Map<Lane, Map<string, number>> {
   const out = new Map<Lane, Map<string, number>>(LANES.map((l) => [l, new Map()]));
   if (!picks.length) return out;
+  const pins = own ? ctx.pins?.[side] : undefined;
+  const pinnedLane = new Set(picks.map((h) => pins?.[h]).filter(Boolean));
   let total = 0;
   const acc: { lanes: Lane[]; w: number }[] = [];
   const rec = (i: number, used: Lane[], w: number) => {
@@ -87,32 +121,42 @@ export function laneOdds(ctx: BrainCtx, side: Side, picks: string[]): Map<Lane, 
     }
     for (const l of LANES) {
       if (used.includes(l)) continue;
-      const lw = laneWeight(ctx, side, picks[i], l);
-      if (lw <= 0) continue;
+      const pin = pins?.[picks[i]];
+      if (pin ? pin !== l : pinnedLane.has(l)) continue;
+      const lw = pin ? 1 : Math.max(OFF_LANE, laneWeight(ctx, side, picks[i], l));
       used.push(l);
       rec(i + 1, used, w * lw);
       used.pop();
     }
   };
   rec(0, [], 1);
-  if (!total) {
-    // Никакая раскладка не подходит (офф-мета пики) — раскладываем по порядку свободных линий
-    picks.forEach((h, i) => out.get(LANES[i])!.set(h, 1));
-    return out;
-  }
+  if (!total) return out;
   for (const a of acc) a.lanes.forEach((l, i) => out.get(l)!.set(picks[i], (out.get(l)!.get(picks[i]) ?? 0) + a.w / total));
   return out;
 }
 
-/** Самая вероятная раскладка (для подписи линии в слоте). */
-export function likelyLanes(ctx: BrainCtx, side: Side, picks: string[]): Record<string, Lane> {
-  const odds = laneOdds(ctx, side, picks);
-  const res: Record<string, Lane> = {};
-  const taken = new Set<Lane>();
-  const pairs: { h: string; l: Lane; p: number }[] = [];
-  odds.forEach((m, l) => m.forEach((p, h) => pairs.push({ h, l, p })));
-  pairs.sort((a, b) => b.p - a.p);
-  for (const { h, l } of pairs) if (!res[h] && !taken.has(l)) (res[h] = l), taken.add(l);
+/** Самая вероятная раскладка целиком (для подписи линии в слоте). */
+export function likelyLanes(ctx: BrainCtx, side: Side, picks: string[], own = true): Record<string, Lane> {
+  const pins = own ? ctx.pins?.[side] : undefined;
+  const pinnedLane = new Set(picks.map((h) => pins?.[h]).filter(Boolean));
+  let best = -1;
+  let res: Record<string, Lane> = {};
+  const rec = (i: number, cur: Record<string, Lane>, used: Set<Lane>, w: number) => {
+    if (i === picks.length) {
+      if (w > best) (best = w), (res = { ...cur });
+      return;
+    }
+    const pin = pins?.[picks[i]];
+    for (const l of LANES) {
+      if (used.has(l) || (pin ? pin !== l : pinnedLane.has(l))) continue;
+      cur[picks[i]] = l;
+      used.add(l);
+      rec(i + 1, cur, used, w * (pin ? 1 : Math.max(OFF_LANE, laneWeight(ctx, side, picks[i], l))));
+      used.delete(l);
+      delete cur[picks[i]];
+    }
+  };
+  rec(0, {}, new Set(), 1);
   return res;
 }
 
@@ -144,7 +188,7 @@ function pov(st: DraftState, side: Side, ctx: BrainCtx): Pov {
     myPicks,
     enPicks,
     myOdds: laneOdds(ctx, side, myPicks),
-    enOdds: laneOdds(ctx, other(side), enPicks),
+    enOdds: laneOdds(ctx, other(side), enPicks, false),
   };
 }
 
@@ -154,7 +198,7 @@ function metaPts(ctx: BrainCtx, side: Side, h: string, lane: Lane): Part | null 
   if (t) return { label: `Тир-лист капитана: ${t}`, value: TIER_PTS[t] };
   const s = ctx.model.stat(h, lane);
   if (!s) return null;
-  return { label: `Мета: WR ${s.wr.toFixed(1)}% на линии`, value: (s.wr - 50) * trust(s.pr, 1.5) };
+  return { label: `Ранкед: WR ${s.wr.toFixed(1)}% на линии`, value: (s.wr - 50) * trust(s.pr, 1.5) * SOLO };
 }
 
 /** Лучшие ответы соперника на этой линии (кто контрит h), из тех, кого он ещё может взять. */
@@ -163,12 +207,14 @@ function bestCounters(ctx: BrainCtx, p: Pov, h: string, lane: Lane, n = 3) {
   const list: { hero: string; d: number }[] = [];
   for (const e of ctx.model.heroes) {
     if (e === h || p.taken.has(e) || !canPlay(ctx, en, e, lane)) continue;
-    const m = ctx.model.mu(lane, e, h);
-    if (!m) continue;
-    list.push({ hero: e, d: muPts(m.wr, m.pr) });
+    const d = muPts(ctx, lane, e, h);
+    if (d != null) list.push({ hero: e, d });
   }
   return list.sort((a, b) => b.d - a.d).slice(0, n);
 }
+
+const flexOf = (ctx: BrainCtx, p: Pov, h: string) =>
+  LANES.filter((l) => laneFilled(p.myOdds, l) < 0.6 && canPlay(ctx, p.side, h, l) && roleShare(ctx, h, l) >= 0.15);
 
 function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: Pov } = {}): { score: number; parts: Part[] } {
   const parts: Part[] = [];
@@ -180,13 +226,13 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   let muSum = 0;
   let known = 0;
   p.enOdds.get(lane)!.forEach((prob, e) => {
-    const mu = ctx.model.mu(lane, h, e);
     known += prob;
-    if (mu) muSum += prob * muPts(mu.wr, mu.pr);
+    muSum += prob * (muPts(ctx, lane, h, e) ?? 0);
   });
   if (known > 0.05 && Math.abs(muSum) >= 0.05) {
     const opp = [...p.enOdds.get(lane)!.entries()].sort((a, b) => b[1] - a[1])[0][0];
-    parts.push({ label: `Линия против ${name(ctx, opp)}${known < 0.95 ? " (если он туда встанет)" : ""}`, value: muSum });
+    const rule = ruleOf(ctx, lane, h, opp);
+    parts.push({ label: `Линия против ${name(ctx, opp)}${known < 0.95 ? " (если он туда встанет)" : ""}${rule ? `: ${rule.why}` : ""}`, value: muSum });
   }
 
   // Слепой пик: соперник ещё может законтрить на этой линии
@@ -206,12 +252,31 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   for (const a of p.myPicks) {
     const pt = ctx.model.partner(h, a);
     if (!pt) continue;
-    const d = clamp((pt.wr - ctx.model.partnerBase(h)) * trust(pt.pr, PT_HALF) * 0.6, PT_CAP);
-    if (Math.abs(d) >= 0.15) parts.push({ label: `Вместе с ${name(ctx, a)}: WR ${pt.wr.toFixed(1)}%`, value: d });
+    const d = clamp((pt.wr - ctx.model.partnerBase(h)) * trust(pt.pr, PT_HALF) * 0.6, PT_CAP) * SOLO;
+    if (Math.abs(d) >= 0.15) parts.push({ label: `Ранкед: вместе с ${name(ctx, a)}: WR ${pt.wr.toFixed(1)}%`, value: d });
   }
 
+  // Состав: связки, чего не хватает, что делает с их командой
+  const key = ctx.model.keyOf[h];
+  const meKb = ctx.kb.champs[key];
+  const allies = keyed(ctx, p.myPicks);
+  const foes = keyed(ctx, p.enPicks);
+  const links = setupsWith(ctx.kb, key, allies).sort((a, b) => b.w - a.w);
+  links.slice(0, 2).forEach((s, i) => {
+    const mates = s.champs.filter((c) => c !== key).map((c) => nameFn(c)).join(" и ");
+    parts.push({ label: `Связка с ${mates}: ${s.why}`, value: s.w * (i ? 0.4 : 0.9) });
+  });
+  const broken = setupsOf(ctx.kb, foes).find((s) => s.by.includes(key));
+  if (broken) parts.push({ label: `Ломает их связку ${broken.champs.map((c) => nameFn(c)).join(" + ")}`, value: broken.w * 0.6 });
+  if (meKb) {
+    for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
+    for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ label: n.label, value: n.value });
+  }
+  const pres = ctx.kb.pro.games >= 20 ? ctx.kb.pro.presence[key] ?? 0 : 0;
+  if (pres >= 0.1) parts.push({ label: `Турниры: в ${Math.round(pres * 100)}% игр взят или забанен`, value: Math.min(1.5, pres * 2) });
+
   // Флекс: может встать на 2+ свободные линии и соперник ещё будет пикать
-  const flexLanes = LANES.filter((l) => laneFilled(p.myOdds, l) < 0.5 && canPlay(ctx, p.side, h, l) && ctx.model.laneShare(h, l) >= 0.15);
+  const flexLanes = flexOf(ctx, p, h);
   if (flexLanes.length >= 2 && enLeft >= 2)
     parts.push({ label: `Флекс: ${flexLanes.map(laneRu).join(" / ")} — соперник не знает, кого контрить`, value: Math.min(0.9, 0.45 * (flexLanes.length - 1)) });
 
@@ -252,7 +317,7 @@ export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
       // Свободных линий может быть мало: пик, который ломает раскладку, хуже
       const fit = laneWeight(ctx, side, h, l);
       const s = score - (fit < 0.15 ? 1.5 : 0);
-      if (!best || s > best.score) best = { hero: h, score: s, lane: l, parts: fit < 0.15 ? [...parts, { label: "Редко играется на этой линии", value: -1.5 }] : parts };
+      if (!best || s > best.score) best = { hero: h, score: s, lane: l, flex: flexOf(ctx, p, h), parts: fit < 0.15 ? [...parts, { label: "Редко играется на этой линии", value: -1.5 }] : parts };
     }
     if (best) out.push(best);
   }
@@ -275,9 +340,9 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
     for (const l of LANES) {
       if (laneFilled(ep.myOdds, l) >= 0.95 || !canPlay(ctx, en, h, l)) continue;
       const { score, parts } = pickParts(ctx, ep, h, l);
-      const fit = ctx.model.laneShare(h, l);
+      const fit = roleShare(ctx, h, l);
       const s = score * Math.max(0.3, fit);
-      if (!best || s > best.score) best = { hero: h, score: s, lane: l, parts: parts.map((x) => ({ ...x, label: `У них: ${x.label}` })) };
+      if (!best || s > best.score) best = { hero: h, score: s, lane: l, flex: flexOf(ctx, ep, h), parts: parts.map((x) => ({ ...x, label: `У них: ${x.label}` })) };
     }
     if (!best) continue;
     // Мета-давление: часто банят и часто берут на высоком ранге = соперник почти наверняка готов на нём играть
@@ -326,6 +391,8 @@ export function aiMove(ctx: BrainCtx, st: DraftState, level: 1 | 2 | 3, rnd = Ma
 
 export interface Forecast {
   blue: number; // % шанса синих
+  /** Состав каждой стороны словами: план победы, связки, дыры. */
+  teams: Record<Side, { plan: string | null; links: string[]; holes: string[] }>;
   lanes: { lane: Lane; blue: string | null; red: string | null; value: number }[];
 }
 /** Прикидка шанса по линиям и напарникам. Не точный прогноз: только то, что видно в данных ранкеда. */
@@ -344,8 +411,7 @@ export function forecast(ctx: BrainCtx, st: DraftState): Forecast {
     if (b) v += meta("blue", b);
     if (r) v -= meta("red", r);
     if (b && r) {
-      const m = ctx.model.mu(lane, b, r);
-      if (m) v += muPts(m.wr, m.pr);
+      v += muPts(ctx, lane, b, r) ?? 0;
     }
     total += v;
     return { lane, blue: b, red: r, value: r1(v) };
@@ -356,14 +422,25 @@ export function forecast(ctx: BrainCtx, st: DraftState): Forecast {
     for (let i = 0; i < ps.length; i++)
       for (let j = i + 1; j < ps.length; j++) {
         const pt = ctx.model.partner(ps[i], ps[j]);
-        if (pt) s += clamp((pt.wr - ctx.model.partnerBase(ps[i])) * trust(pt.pr, PT_HALF) * 0.3, PT_CAP);
+        if (pt) s += clamp((pt.wr - ctx.model.partnerBase(ps[i])) * trust(pt.pr, PT_HALF) * 0.3, PT_CAP) * SOLO;
       }
-    return s;
+    const ks = keyed(ctx, ps);
+    for (const l of setupsOf(ctx.kb, ks).sort((a, b) => b.w - a.w).slice(0, 3)) s += l.w * 0.7;
+    return s + compScore(kbOf(ctx, ps), kbOf(ctx, picksOf(st, other(side))));
   };
   total += syn("blue") - syn("red");
   // Каждая линия влияет на исход игры лишь частично: сжимаем сумму, чтобы не обещать 80%
-  const blue = 50 + Math.max(-20, Math.min(20, total * 0.6));
-  return { blue: r1(blue), lanes };
+  const blue = 50 + Math.max(-20, Math.min(20, total * 0.8));
+  const about = (side: Side) => {
+    const ps = picksOf(st, side);
+    const cs = kbOf(ctx, ps);
+    return {
+      plan: planOf(cs)?.text ?? null,
+      links: setupsOf(ctx.kb, keyed(ctx, ps)).sort((a, b) => b.w - a.w).slice(0, 3).map((l) => `${l.champs.map((c) => nameFn(c)).join(" + ")}: ${l.why}`),
+      holes: holesOf(cs),
+    };
+  };
+  return { blue: r1(blue), lanes, teams: { blue: about("blue"), red: about("red") } };
 }
 
 // ───────── Комментарий к ходу ─────────
@@ -387,12 +464,12 @@ export function commentMove(ctx: BrainCtx, before: DraftState, hero: string | nu
   const me = idx >= 0 ? opts[idx] : null;
   const top = opts[0];
   const gain = top && me ? top.score - me.score : top ? top.score : 0;
-  const verdict: Comment["verdict"] = !hero ? "weak" : idx === 0 ? "best" : idx >= 0 && idx < 5 && gain < 0.8 ? "good" : gain < 1.5 ? "ok" : "weak";
+  const verdict: Comment["verdict"] = !hero ? "weak" : idx === 0 ? "best" : gain < 1 || (idx >= 0 && idx < 6 && gain < 1.8) ? "good" : gain < 3 ? "ok" : "weak";
   const who = s.side === "blue" ? "Синие" : "Красные";
   const act = s.kind === "ban" ? "банят" : "берут";
   const text = !hero
     ? `${who} пропустили бан`
-    : `${who} ${act} ${name(ctx, hero)}${me?.lane && s.kind === "pick" ? ` (${laneRu(me.lane)})` : ""}`;
+    : `${who} ${act} ${name(ctx, hero)}${me?.lane && s.kind === "pick" ? ` (${me.flex.length >= 2 ? `флекс: ${me.flex.map(laneRu).join(" / ")}` : laneRu(me.lane)})` : ""}`;
   return {
     step: before.actions.length,
     side: s.side,
@@ -401,7 +478,7 @@ export function commentMove(ctx: BrainCtx, before: DraftState, hero: string | nu
     verdict,
     text,
     why: (me?.parts ?? []).slice().sort((a, b) => Math.abs(b.value) - Math.abs(a.value)).slice(0, 4),
-    better: top && top.hero !== hero && gain >= 0.5 ? { hero: top.hero, gain: r1(gain) } : undefined,
+    better: top && top.hero !== hero && gain >= 1 ? { hero: top.hero, gain: r1(gain) } : undefined,
   };
 }
 

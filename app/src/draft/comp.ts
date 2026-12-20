@@ -1,0 +1,154 @@
+// Состав команды: чего не хватает, как он выигрывает и что делает с составом соперника.
+// Веса — наша экспертная прикидка по правилам из docs/draft-research, а не измеренная статистика.
+import type { ChampKb, DraftKb, Tag } from "./kb";
+
+export interface Note {
+  id: string;
+  label: string;
+  value: number;
+}
+
+export const tag = (c: ChampKb | undefined, t: Tag) => c?.t[t] ?? 0;
+const sum = (cs: ChampKb[], t: Tag) => cs.reduce((s, c) => s + tag(c, t), 0);
+const threat = (c: ChampKb) => Math.max(tag(c, "burst"), tag(c, "dps"), tag(c, "poke"));
+
+/** Потребности состава: сколько нужно на пятерых, сколько стоит закрыть, как это назвать. */
+const NEEDS: { t: Tag; target: number; w: number; gives: string; lacks: string }[] = [
+  { t: "front", target: 4, w: 1.8, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
+  { t: "engage", target: 4, w: 1.8, gives: "Даёт вход в бой", lacks: "нечем начать драку" },
+  { t: "cc", target: 7, w: 1.6, gives: "Добавляет жёсткий контроль", lacks: "мало контроля" },
+  { t: "dps", target: 4, w: 1.6, gives: "Даёт постоянный урон", lacks: "нет постоянного урона: танков и объекты бить нечем" },
+  { t: "peel", target: 3, w: 0.7, gives: "Защищает своих керри", lacks: "керри некому прикрыть" },
+  { t: "waveclear", target: 6, w: 0.6, gives: "Чистит волны", lacks: "плохо с зачисткой волн" },
+];
+
+/** Доля магического урона по тем, кто реально наносит урон (0..1), или null, если урона ещё нет. */
+export function apShare(cs: ChampKb[]): number | null {
+  let ap = 0;
+  let all = 0;
+  for (const c of cs) {
+    const w = threat(c);
+    all += w;
+    ap += w * (c.dmg === "AP" ? 1 : c.dmg === "mix" ? 0.5 : 0);
+  }
+  return all ? ap / all : null;
+}
+
+/** Оценка состава самого по себе. Растёт по мере закрытия потребностей. */
+function teamNotes(cs: ChampKb[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const n of NEEDS) m.set(n.t, n.w * Math.min(1, sum(cs, n.t) / n.target));
+  const ap = apShare(cs);
+  if (ap != null && cs.length >= 2) {
+    const skew = Math.max(0, Math.abs(ap - 0.5) - 0.3) / 0.2; // 0 при 20–80%, 1 при полном перекосе
+    m.set("dmg", -2 * skew * (cs.length / 5));
+  }
+  if (cs.length >= 3) {
+    const early = cs.reduce((s, c) => s + c.curve[0], 0) / cs.length;
+    const late = cs.reduce((s, c) => s + c.curve[2], 0) / cs.length;
+    m.set("curve", -0.8 * Math.max(0, 1.2 - early) - 0.6 * Math.max(0, 1.2 - late));
+  }
+  return m;
+}
+
+const DMG_WORD = (c: ChampKb) => (c.dmg === "AP" ? "магический" : c.dmg === "AD" ? "физический" : "смешанный");
+
+/** Что чемпион меняет в нашем составе. */
+export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
+  const before = teamNotes(mine);
+  const after = teamNotes([...mine, me]);
+  // Первые пики почти не говорят о составе: вес растёт с каждым следующим
+  const scale = 0.35 + 0.65 * Math.min(1, mine.length / 3);
+  const out: Note[] = [];
+  for (const n of NEEDS) {
+    const d = (after.get(n.t)! - before.get(n.t)!) * scale;
+    if (d >= 0.1) out.push({ id: n.t, label: n.gives, value: d });
+  }
+  const dmg = (after.get("dmg") ?? 0) - (before.get("dmg") ?? 0);
+  if (Math.abs(dmg) >= 0.15)
+    out.push({ id: "dmg", label: dmg > 0 ? `Выравнивает урон: он ${DMG_WORD(me)}, а его не хватает` : `Перекос урона: снова ${DMG_WORD(me)}, соперник соберёт одну защиту`, value: dmg });
+  const curve = (after.get("curve") ?? 0) - (before.get("curve") ?? 0);
+  if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
+  return out;
+}
+
+/** Чем чемпион хорош или плох против уже взятых соперников. */
+export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
+  if (!enemy.length) return [];
+  const out: Note[] = [];
+  const add = (id: string, label: string, value: number) => Math.abs(value) >= 0.1 && out.push({ id, label, value });
+  const over = (t: Tag, from: number, full: number) => Math.max(0, Math.min(1, (sum(enemy, t) - from) / (full - from)));
+  const tanks = enemy.filter((c) => tag(c, "front") >= 3).length;
+
+  // Команда, которая живёт контролем, теряет смысл против того, кого контролем не удержать
+  if (me.ccImmune) {
+    const weakDmg = enemy.reduce((s, c) => s + threat(c), 0) / enemy.length < 2 ? 1.3 : 1;
+    add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 2.4 * over("cc", 3, 8) * weakDmg);
+  }
+  if (tanks) {
+    if (me.shred) add("shred", "Убивает танков, а они их уже взяли", 0.7 * Math.min(3, tanks));
+    else if (tag(me, "burst") >= 3 && tag(me, "dps") <= 1 && tanks >= 2) add("burstTank", "Взрывной урон уйдёт в танков", -0.6 * tanks);
+  }
+  const soft = enemy.filter((c) => threat(c) >= 2 && tag(c, "front") <= 1 && tag(c, "mobility") <= 1).length;
+  if (soft && tag(me, "engage") + tag(me, "mobility") >= 4 && tag(me, "burst") >= 2) add("dive", "Достаёт их неподвижных керри", 0.5 * Math.min(3, soft));
+  if (tag(me, "peel") >= 2) add("antiEngage", "Срывает их вход в бой", 1.1 * over("engage", 3, 8) * (tag(me, "peel") / 3));
+  if (tag(me, "engage") >= 2) add("antiPoke", "Врывается в тех, кто бьёт издалека", 1.0 * over("poke", 4, 9) * (tag(me, "engage") / 3));
+  const sh = over("shield", 3, 7);
+  if (sh && me.shieldBreak === "easy") add("antiShield", "Антищит ложится в его сборку, а у них много щитов", 1.2 * sh);
+  return out;
+}
+
+/** Каким способом состав хочет выигрывать. */
+export interface Plan {
+  id: "engage" | "poke" | "pick" | "split" | "protect";
+  text: string;
+}
+const PLAN_TEXT: Record<Plan["id"], string> = {
+  engage: "врываться и выигрывать драку 5 на 5",
+  poke: "изматывать издалека и забирать объекты без драки",
+  pick: "ловить одиночек и драться в большинстве",
+  split: "давить боковую линию и растягивать карту",
+  protect: "беречь керри и дожить до его предметов",
+};
+export function planOf(cs: ChampKb[]): Plan | null {
+  if (cs.length < 3) return null;
+  const n = cs.length;
+  const hyper = Math.max(...cs.map((c) => (tag(c, "dps") >= 3 && c.curve[2] >= 3 ? 1 : 0)));
+  const s: Record<Plan["id"], number> = {
+    engage: (sum(cs, "engage") + sum(cs, "aoe") * 0.7) / n,
+    poke: (sum(cs, "poke") * 1.5) / n,
+    pick: (sum(cs, "pick") * 1.3) / n,
+    split: Math.max(...cs.map((c) => tag(c, "split"))) >= 3 ? (sum(cs, "split") * 1.3) / n : 0,
+    protect: hyper ? ((sum(cs, "peel") + sum(cs, "shield") + sum(cs, "heal")) * 0.9) / n + 0.3 : 0,
+  };
+  const id = (Object.keys(s) as Plan["id"][]).sort((a, b) => s[b] - s[a])[0];
+  return s[id] >= 0.8 ? { id, text: PLAN_TEXT[id] } : null;
+}
+
+// Кто чей план ломает. Источники расходятся, поэтому вес маленький.
+const BEATS: Partial<Record<Plan["id"], Plan["id"][]>> = { engage: ["poke", "split"], poke: ["protect"], pick: ["split"], split: ["protect"] };
+export const planEdge = (a: Plan | null, b: Plan | null) => (!a || !b ? 0 : BEATS[a.id]?.includes(b.id) ? 1 : BEATS[b.id]?.includes(a.id) ? -1 : 0);
+
+/** Дыры готового (или почти готового) состава — словами. */
+export function holesOf(cs: ChampKb[]): string[] {
+  if (cs.length < 4) return [];
+  const out = NEEDS.filter((n) => sum(cs, n.t) < n.target * 0.45).map((n) => n.lacks);
+  const ap = apShare(cs);
+  if (ap != null && ap <= 0.15) out.push("почти весь урон физический");
+  if (ap != null && ap >= 0.85) out.push("почти весь урон магический");
+  return out;
+}
+
+/** Сила состава: сам по себе + против соперника. */
+export function compScore(mine: ChampKb[], enemy: ChampKb[]): number {
+  let s = 0;
+  teamNotes(mine).forEach((v) => (s += v));
+  for (const c of mine) for (const n of versusNotes(enemy, c)) s += n.value * 0.6;
+  return s + 0.8 * planEdge(planOf(mine), planOf(enemy));
+}
+
+/** Связки чемпиона с уже взятыми союзниками (ключи чемпионов). */
+export const setupsWith = (kb: DraftKb, me: string, allies: string[]) =>
+  kb.setups.filter((s) => s.champs.includes(me) && s.champs.some((c) => allies.includes(c)) && s.champs.every((c) => c === me || allies.includes(c)));
+/** Готовые связки команды. */
+export const setupsOf = (kb: DraftKb, team: string[]) => kb.setups.filter((s) => s.champs.every((c) => team.includes(c)));
