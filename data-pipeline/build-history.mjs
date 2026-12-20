@@ -87,6 +87,8 @@ for (const c of Object.values(snap.champions)) {
   }
 }
 
+const riotLabels = Object.fromEntries(Object.values(snap.champions).flatMap((c) => c.spells).flatMap((s) => s.vars || []).filter((v) => v.label).map((v) => [v.type, v.label]));
+
 // ── подписи чисел умений и рост с уровнем: сверяем с сегодняшними формулами ──
 const labels = {}, levels = {};
 const spellOf = (name, slot) => { const c = Object.values(snap.champions).find((x) => x.nameEN === name); return [c, c?.spells.find((s) => s.slot === slot)]; };
@@ -268,7 +270,7 @@ const out = {
   patches: order.map((p) => ({ patch: p, date: notes[p].date })),
   crit: { base: critNow, mult: Object.fromEntries(Object.keys(critMult).map((id) => [id, critOf(id, CUR).mult])) },
   attack, range, labels, levels,
-  undo, effects: live, born, text, varLabels: VAR_LABEL,
+  undo, effects: live, born, text, varLabels: { ...VAR_LABEL, ...riotLabels },
 };
 const file = join(REPO, 'patches', CUR, 'history.json');
 writeFileSync(file, JSON.stringify(out));

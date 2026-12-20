@@ -341,10 +341,68 @@ function applySpell(sp, r) {
 
   // Прочие числа умения (замедление, скорость атаки…): ровно одна переменная с такими значениями
   if (!b.base || !a.base || b.ratios.length || a.ratios.length || (b.base.length === 1 && a.base.length !== n) || n < 2 || (b.base.length === 1 && a.base.length === 1)) return 'textOnly';
-  const opts = (sp.vars || []).filter((v) => v.type !== 'cd' && v.type !== 'MP').map((v) => [v, applyVar(v, n, b.base, a.base, b.pct)]).filter(([v, x]) => x && x.verdict !== 'conflict' && /%/.test(v.ranks[0]) === b.pct);
+  let opts = (sp.vars || []).filter((v) => v.type !== 'cd' && v.type !== 'MP').map((v) => [v, applyVar(v, n, b.base, a.base, b.pct)]).filter(([v, x]) => x && x.verdict !== 'conflict' && /%/.test(v.ranks[0]) === b.pct);
+  // число, подтверждённое нотами Riot, важнее вспомогательного поля Tencent
+  if (opts.length > 1 && opts.filter(([v]) => v.riot).length === 1) opts = opts.filter(([v]) => v.riot);
   if (opts.length !== 1) return 'textOnly';
   if (opts[0][1].verdict === 'applied') opts[0][1].set();
   return opts[0][1].verdict;
+}
+
+// ── числа умений, которых нет в разборе Tencent ────────────────────────────
+// «Armor Shred: 10% → 15%», «Healing: 9% ~ 18% (based on level) → …»: Riot назвал и «было», и «стало»,
+// значит число точное. Заводим у умения отдельную переменную (v.riot — метка Riot, v.label — подпись ru).
+const OTHER_MODE = /\baram\b|arena|\baaa\b|urf/i;
+const lvlRange = (t) => { const m = String(t).match(/^\s*([\d.]+)\s*(%?)\s*[~–-]\s*([\d.]+)\s*(%?)\s*\((?:based on|scales? with) level\)\s*$/i); return m ? { base: [+m[1]], hi: [+m[3]], pct: !!(m[2] || m[4]) } : null; };
+// Сторона строки → список { key, list, pct, tail }: одно простое число/ряд, размах по уровням или «база + доли»
+function riotParts(text, label) {
+  const l = lvlRange(text);
+  if (l) return [{ key: `${label}|lo`, list: l.base, pct: l.pct, tail: ' на 1 уровне' }, { key: `${label}|hi`, list: l.hi, pct: l.pct, tail: ' на 15 уровне' }];
+  const s = side(text);
+  if (!s) return null;
+  const out = s.base ? [{ key: label, list: s.base, pct: s.pct, tail: '' }] : [];
+  for (const q of s.ratios) out.push({ key: `${label}|${q.stat}`, list: q.pct, pct: true, tail: `: доля ${RATIO_RU[q.stat] || q.stat}` });
+  return out;
+}
+const RATIO_RU = { ad: 'силы атаки', bonusAd: 'доп. силы атаки', ap: 'силы умений', maxHp: 'макс. здоровья', bonusHp: 'доп. здоровья', armor: 'брони', bonusArmor: 'доп. брони', mr: 'сопр. магии', bonusMr: 'доп. сопр. магии', maxMana: 'макс. маны', targetMaxHp: 'макс. здоровья цели', targetMissingHp: 'недостающего здоровья цели', targetCurrentHp: 'текущего здоровья цели' };
+const KNOWN_VAR = { 'bonus attack damage': '额外攻击力', 'attack speed': '攻速加成' }; // у Tencent уже есть такое поле
+const rowKey = (r) => String(r.label || '').trim().toLowerCase();
+// Переменные строки r у умения: { v, b, a } или null, если хоть одной нет
+function riotVars(sp, r) {
+  const b = riotParts(r.before, rowKey(r)), a = riotParts(r.after, rowKey(r));
+  if (!b?.length || !a || b.length !== a.length || b.some((x, i) => x.key !== a[i].key)) return null;
+  const L = b.map((x, i) => ({ v: (sp.vars || []).find((v) => v.riot === x.key), b: x, a: a[i] }));
+  return L.every((x) => x.v) ? L : null;
+}
+function applyRiotVar(sp, r) {
+  const L = riotVars(sp, r);
+  if (!L) return null;
+  const res = L.map(({ v, b, a }) => applyVar(v, v.ranks.length, b.list, a.list, b.pct));
+  if (res.some((x) => !x || x.verdict === 'conflict')) return null;
+  res.forEach((x) => { if (x.verdict === 'applied') x.set(); });
+  return res.some((x) => x.verdict === 'applied') ? 'applied' : 'already';
+}
+// Завести переменные для строки (со значением «было»)
+function seedRiotVar(sp, r) {
+  if (/^cooldown$|^(mana )?cost$|ratio/i.test(r.label || '') || OTHER_MODE.test(r.part || '')) return false;
+  const b = riotParts(r.before, rowKey(r)), a = riotParts(r.after, rowKey(r));
+  if (!b?.length || !a || b.length !== a.length || b.some((x, i) => x.key !== a[i].key || x.pct !== a[i].pct)) return false;
+  const n = sp.formulas?.length || sp.textCN?.length || 1;
+  if (![...b, ...a].every((x) => fits(x.list, n))) return false;
+  // такое же число уже стоит в формуле, но однозначно не нашлось — второе рядом не показываем
+  if (n > 1 && b[0].list.length === n && sp.formulas.length && sp.formulas[0].some((_, j) => sp.formulas.every((f, i) => f[j]?.base === b[0].list[i]))) return false;
+  let ru = String(r.lineRu || '').split(/[:：]/)[0].trim();
+  if (!ru || ru.length > 70 || /→/.test(ru)) return false;
+  if (b.some((x) => x.tail.startsWith(':')) && r.partRu) ru = `${r.partRu}, ${ru[0].toLowerCase()}${ru.slice(1)}`; // «Урон» без формы умения непонятен
+  b.forEach((x, i) => {
+    if ((sp.vars || []).some((v) => v.riot === x.key)) return;
+    const len = Math.max(x.list.length, a[i].list.length);
+    const ranks = asRanks(x.list, len).map((q) => `${q}${x.pct ? '%' : ''}`);
+    const type = KNOWN_VAR[x.key], own = type && (sp.vars || []).find((v) => v.type === type);
+    if (own) { own.ranks = ranks; own.riot = x.key; return; } // вспомогательное поле Tencent устарело: верим Riot
+    (sp.vars ||= []).push({ type: type || `riot:${key(r.part)}|${x.key}`, ranks, riot: x.key, ...(type ? {} : { label: ru[0].toLowerCase() + ru.slice(1) + x.tail }) });
+  });
+  return true;
 }
 
 // ── предмет ─────────────────────────────────────────────────────────────────
@@ -417,6 +475,10 @@ export function applyHotfixes(snapshot, notes, abilityNames) {
   const was = run(snapshot, fresh, abilityNames).report.rows;
   for (const r of probe.report.rows) if (r.status === 'already' && old.some((n) => n.patch === r.patch)) exact(r, r.after);
   for (const r of was) if (r.status === 'applied') exact(r, r.before, true);
+  for (const r of was) if (r.kind === 'champion' && r.slot && r.status === 'textOnly' && r.before != null) {
+    const sp = before.champions[r.id]?.spells.find((x) => x.slot === r.slot);
+    if (sp) seedRiotVar(sp, r);
+  }
   const res = run(before, fresh, abilityNames);
   // Все буквы патча одним списком (для вкладки «Патч»); включённые в справочник — inCalc.
   const oldSet = new Set(old.map((n) => n.patch));
@@ -445,7 +507,7 @@ export function run(snapshot, notes, abil) {
         const names = abil.get(key(ent.nameEN)) || abil.get(key(ent.names?.en)) || {};
         slot = slotOf(names, r.part);
         const sp = slot && ent.spells.find((s) => s.slot === slot);
-        if (sp) status = applySpell(sp, r);
+        if (sp) status = applyRiotVar(sp, r) ?? applySpell(sp, r);
         else if (r.part && !/aram|arena/i.test(r.part)) {
           // имя умения не узнали: годится, только если числа сошлись ровно у ОДНОГО умения и их несколько
           const fit = (side(r.before)?.base?.length || 0) > 1 ? ent.spells.filter((s) => applySpell(structuredClone(s), r) === 'applied') : [];

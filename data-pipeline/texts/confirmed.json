@@ -1,0 +1,12 @@
+{
+ "_": "Одиночные числа умений, проверенные глазами: в описании то самое число, о котором пишет Riot. Формат: патч|чемпион|умение|метка Riot",
+ "rows": [
+  "7.3g|Garen|e|Armor Shred",
+  "7.3h|Tryndamere|e|Fury Gained per Enemy Hit",
+  "7.3h|Nasus|q|Stacks",
+  "7.3g|Sylas|q|Explosion Damage to Minions",
+  "7.3h|Reksai|passive|Healing",
+  "7.3h|Reksai|passive|Out-of-Combat Fury Decay",
+  "7.3h|Reksai|q|Attack Speed"
+ ]
+}

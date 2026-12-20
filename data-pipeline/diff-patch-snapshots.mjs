@@ -88,6 +88,7 @@ function diffChampion(a, b) {
     if (s1.cost !== s2.cost && !has('MP')) out.push({ field: `${slot}.cost`, label: `${label}: стоимость`, before: s1.cost, after: s2.cost, dir: dirOf('cost', s1.cost, s2.cost) });
     const V1 = Object.fromEntries((s1.vars || []).map((v) => [v.type, v.ranks]));
     const V2 = Object.fromEntries((s2.vars || []).map((v) => [v.type, v.ranks]));
+    const own = Object.fromEntries([...(s1.vars || []), ...(s2.vars || [])].filter((v) => v.label).map((v) => [v.type, v.label])); // подписи чисел из нот Riot
     let numeric = false;
     for (const t of new Set([...Object.keys(V1), ...Object.keys(V2)])) {
       if (same(V1[t], V2[t])) continue;
@@ -95,7 +96,7 @@ function diffChampion(a, b) {
       const r1 = V1[t] || [], r2 = V2[t] || [];
       const dirs = r2.map((v, i) => dirOf(t, r1[i], v)).filter((d) => d !== 'adjust');
       const dir = dirs.length && dirs.every((d) => d === dirs[0]) ? dirs[0] : 'adjust';
-      out.push({ field: `${slot}.${t}`, label: `${label}: ${varLabel(t)}`, before: r1.length ? ranks(r1) : '', after: r2.length ? ranks(r2) : '', dir });
+      out.push({ field: `${slot}.${t}`, label: `${label}: ${own[t] || varLabel(t)}`, before: r1.length ? ranks(r1) : '', after: r2.length ? ranks(r2) : '', dir });
     }
     // Формулы: числа вместе с коэффициентами (у vars коэффициентов нет)
     const width = Math.min(...[s1, s2].map((s) => Math.max(0, ...(s.formulas || []).map((f) => f.length))));
