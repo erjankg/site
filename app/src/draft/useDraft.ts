@@ -4,7 +4,7 @@ import type { TRank } from "@/live/types";
 import type { DraftKb } from "./kb";
 import { loadDraftKb, loadDraftModel, type DraftModel } from "./model";
 import { type DraftState, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
-import { type BrainCtx, type Comment, aiMove, commentMove, forecast, rankMoves } from "./brain";
+import { type BrainCtx, type Comment, type Player, aiMove, commentMove, forecast, rankMoves } from "./brain";
 
 export type Level = 1 | 2 | 3;
 /** Фирлес-серия: до 7 карт, сыгранные чемпионы недоступны обеим командам до конца серии. */
@@ -22,6 +22,8 @@ export function useDraft() {
   const { st, comments } = game;
   const [sel, setSel] = useState<string | null>(null);
   const [series, setSeries] = useState<PlayedMap[]>([]);
+  // Игроки своей команды (null — не заданы: ИИ советует любого чемпиона на любую линию)
+  const [players, setPlayers] = useState<Player[] | null>(null);
   const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
   const mapNo = series.length + 1;
 
@@ -38,8 +40,11 @@ export function useDraft() {
   }, [rank]);
 
   const ctx = useMemo<BrainCtx | null>(
-    () => (data ? { ...data, teams: { blue: { name: "Синие", players: null }, red: { name: "Красные", players: null } } } : null),
-    [data],
+    () =>
+      data
+        ? { ...data, teams: { blue: { name: "Синие", players: mySide === "blue" ? players : null }, red: { name: "Красные", players: mySide === "red" ? players : null } } }
+        : null,
+    [data, players, mySide],
   );
   const step = currentStep(st);
   const done = isDone(st);
@@ -101,6 +106,6 @@ export function useDraft() {
   return {
     rank, setRank, mySide, level, setLevel, model: data?.model ?? null, kb: data?.kb ?? null, err,
     st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc,
-    series, mapNo, nextMap, newSeries,
+    series, mapNo, nextMap, newSeries, players, setPlayers,
   };
 }
