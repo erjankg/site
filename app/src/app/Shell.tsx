@@ -10,6 +10,7 @@
 import { useEffect } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { Rail } from "@/nav/Rail"; // min: $6
+import { DraftScreen } from "@/draft/DraftScreen";
 import { MobileTabBar as PhoneNav } from "@/nav/MobileTabBar"; // min: eS
 import { navVariantsRich as useCtlStyle, navVariantsCompact as useDensity } from "@/nav/navConfig"; // min: _9, $9
 import { SiteMapPage as Sitemap } from "@/sitemap/SiteMapPage"; // min: ky
@@ -101,6 +102,20 @@ export function Shell() {
   useEffect(() => {
     document.documentElement.toggleAttribute("data-art", v.bg === "splash");
   }, [v.bg]);
+
+  // Драфт — отдельная страница на весь экран: без меню сайта и нижних кнопок, только драфт и «Назад»
+  if (active === "draft")
+    return (
+      <>
+        <BackgroundArt champ={champ} />
+        <div className="relative z-[1] min-h-dvh">
+          <PageErrorBoundary key="draft">
+            <DraftScreen onExit={() => (window.history.length > 1 ? window.history.back() : go("winrate"))} />
+          </PageErrorBoundary>
+        </div>
+        <CompareHost />
+      </>
+    );
 
   return (
     <>
