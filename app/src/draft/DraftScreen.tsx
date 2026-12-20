@@ -373,7 +373,7 @@ function TeamStrip({ side, st, model, lanes, me, preview }: { side: Side; st: Dr
 // ── выбор чемпиона: поиск + линия, сетка фиксированной высоты (фильтр не двигает блок) ──
 function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; model: DraftModel; locked: boolean; sel: string | null; best: string | null; onSelect: (h: string) => void }) {
   const [q, setQ] = useState("");
-  const [lane, setLane] = useState<"all" | Lane>("all");
+  const [lane, setLane] = useState<"all" | Lane>("Baron"); // по умолчанию выбран Топ
   const taken = useMemo(() => unavailable(st), [st]);
   const list = useMemo(() => {
     const n = normalizeSearch(q);
