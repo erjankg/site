@@ -2,7 +2,7 @@
 // Ищем патчи, где эта штука менялась (от новых к старым), по умолчанию открыт её последний патч изменений:
 // так каждого можно сравнить «до → после», даже если в последнем патче его не трогали.
 // Чемпион: вкладки P · Q · W · E · R и «Статы»; в каждой — описание умения и строки «было → стало» с разницей.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { dirOf } from "@/lib/patchHistory";
 import { DirIcon, type ChangeDir } from "@/components/PatchLine";
@@ -134,19 +134,33 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
   const [sel, setSel] = useState<string | null>(null);
   useEffect(() => setSel(null), [kind, id]);
   const cur = found.find((f) => f.patch === sel) ?? found[0];
+  // Сколько кнопок патчей влезает — по ширине самого ряда (не экрана), остальное в «Ранее».
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [fitN, setFitN] = useState(3);
+  useLayoutEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const upd = () => setFitN(Math.max(2, Math.min(8, Math.floor((el.clientWidth - 84) / 92))));
+    upd();
+    const ro = new ResizeObserver(upd);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const curIdx = cur ? found.indexOf(cur) : 0;
+  const shown = (i: number) => (curIdx < fitN ? i < fitN : i < fitN - 1 || i === curIdx);
 
   return (
     <div className="flex flex-col gap-3">
       {/* Патчи, где менялось: последние — кнопками (сколько влезет), остальные — в шторке «Ранее» */}
-      <div className="flex items-stretch gap-1.5">
+      <div ref={rowRef} className="flex items-stretch gap-1.5">
         {found.map((f, i) => (
           <button
             key={f.patch}
             type="button"
             onClick={() => setSel(f.patch)}
             className={cn(
-              "press h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1.5 leading-tight sm:flex-none sm:px-3.5",
-              f === cur ? "flex" : i < 3 ? "flex" : i < 5 ? "hidden sm:flex" : i < 8 ? "hidden lg:flex" : "hidden",
+              "press h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1.5 leading-tight sm:max-w-[7.5rem] sm:px-3.5",
+              shown(i) ? "flex" : "hidden",
               f === cur ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
             )}
           >
@@ -154,7 +168,7 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
             <span className="text-[10px] opacity-70">{f.date}</span>
           </button>
         ))}
-        {(found.length > 3 || !done) && (
+        {(found.length > fitN || !done) && (
           <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
             <span className="pointer-events-none">Ранее ▾</span>
             <select

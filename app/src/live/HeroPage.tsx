@@ -1,5 +1,6 @@
 // Страница чемпиона на реальных данных Tencent. Собрана заново: только нужное, по образцу приложения.
 // Вкладки: Матчапы · Дуэты · Предметы · Ботинки · Руны · Заклинания + рекомендуемая сборка. См. DATA-BRIEF.md.
+import { ChangeHistory } from "./ChangeHistory";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/BackLink";
@@ -67,7 +68,7 @@ export function HeroPage({
   const [rank, setRank] = useState<TRank>("diamond_plus");
   const [tab, setTab] = useState<Tab>("core");
   // Три главные вкладки страницы чемпиона: Обзор (умения + популярная сборка) · Винрейты · Статы.
-  const [main, setMain] = useState<"overview" | "wr" | "stats">("overview");
+  const [main, setMain] = useState<"overview" | "wr" | "stats" | "patch">("overview");
   const lane = laneSel ?? defLane;
   const roleObj = roles.find((r) => r.role === lane);
   const rankKeys = roleObj ? (Object.keys(roleObj.ranks) as TRank[]) : [];
@@ -133,12 +134,13 @@ export function HeroPage({
       )}
 
       {/* Главные вкладки */}
-      <div role="tablist" aria-label="Разделы чемпиона" className="surface grid grid-cols-3 gap-1 rounded-lg p-1 shadow-raised">
+      <div role="tablist" aria-label="Разделы чемпиона" className="surface grid grid-cols-4 gap-1 rounded-lg p-1 shadow-raised">
         {(
           [
             ["overview", "Обзор"],
             ["wr", "Винрейты"],
             ["stats", "Статы"],
+            ["patch", "Patch"],
           ] as const
         ).map(([k, label]) => (
           <button
@@ -158,7 +160,7 @@ export function HeroPage({
       </div>
 
       {/* Линия + ранг — один ряд, без горизонтальной прокрутки (если не влезет — перенос). Телефон: у рангов только иконки. Для «Статов» не нужен */}
-      {main !== "stats" && (
+      {main !== "stats" && main !== "patch" && (
       <div className="flex flex-wrap items-center gap-1.5">
         {roles.map((r) => (
           <button
@@ -199,6 +201,11 @@ export function HeroPage({
       )}
 
       {main === "overview" && <Overview heroId={id} champKey={d.nameEN} />}
+      {main === "patch" && (
+        <div className="surface rounded-lg p-3 shadow-raised sm:p-4">
+          <ChangeHistory kind="champion" id={id} nameEn={d.nameEN} />
+        </div>
+      )}
       {main === "stats" && <HeroStatsTab id={d.nameEN} role={lane ? LANE_ROLE[lane] : undefined} />}
 
       {/* Блок «Рекомендуемая сборка» временно скрыт (мешает) — вернём позже, флаг ниже. */}
