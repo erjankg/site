@@ -112,6 +112,7 @@ const D: Record<string, Entry> = {
   "nav.gold": { ru: "Золото", en: "Gold", es: "Oro", tr: "Altın", pt: "Ouro" },
   "nav.map": { ru: "Карта", en: "Map", es: "Mapa", tr: "Harita", pt: "Mapa" },
   "nav.coach": { ru: "Коуч карта", en: "Coach map", es: "Mapa coach", tr: "Koç harita", pt: "Mapa coach" },
+  "nav.draft": { ru: "Драфт", en: "Draft", es: "Draft", tr: "Draft", pt: "Draft" },
   "nav.patch": { ru: "Патч", en: "Patch", es: "Parche", tr: "Yama", pt: "Patch" },
   "nav.settings": { ru: "Настройки", en: "Settings", es: "Ajustes", tr: "Ayarlar", pt: "Config." },
   "group.main": { ru: "Главное", en: "Main", es: "Principal", tr: "Ana", pt: "Principal" },
