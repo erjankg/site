@@ -394,18 +394,18 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
             </button>
           )}
         </label>
-        <div className="grid w-full grid-cols-6 gap-1 sm:w-auto" role="radiogroup" aria-label="Линия">
-          {(["all", ...LANES] as ("all" | Lane)[]).map((l) => (
+        <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" aria-label="Линия (нажми ещё раз — снова все)">
+          {/* кнопки «Все» нет: нажал роль — фильтр, нажал её же ещё раз — снова все чемпионы */}
+          {LANES.map((l) => (
             <button
               key={l}
               type="button"
-              role="radio"
-              aria-checked={lane === l}
-              title={l === "all" ? "Все линии" : LANE_LABEL[l]}
-              onClick={() => setLane(l)}
+              aria-pressed={lane === l}
+              title={LANE_LABEL[l]}
+              onClick={() => setLane(lane === l ? "all" : l)}
               className={cn("press grid h-10 min-w-0 place-items-center rounded-md px-2 text-xs font-semibold sm:min-w-10", lane === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
             >
-              {l === "all" ? "Все" : <RoleIcon role={LANE_ROLE[l]} className="size-4" />}
+              <RoleIcon role={LANE_ROLE[l]} className="size-4" />
             </button>
           ))}
         </div>
