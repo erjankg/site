@@ -1,7 +1,7 @@
 {
   "_source": "https://ry2x.github.io/WildRift-Merged-Champion-Data/data_en_US.json",
   "_sourceRepo": "https://github.com/ry2x/WildRift-Merged-Champion-Data",
-  "_fetchedAt": "2026-12-19T09:27:48.887Z",
+  "_fetchedAt": "2026-12-20T09:35:49.749Z",
   "_note": "Оси радара Мета-хаба (шкала 1-3). Обновлять раз в патч: node data-pipeline/fetch-champion-qualities.mjs",
   "count": 143,
   "champions": [
