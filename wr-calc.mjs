@@ -308,7 +308,7 @@ export function compare(a, b) {
           const va = parseFloat(ra?.vars?.[t]), vb = parseFloat(rb.vars[t]);
           const other = sb2.ranks.some((x, k) => parseFloat(sa2?.ranks?.[k]?.vars?.[t]) !== parseFloat(x.vars[t]));
           if (!other || Number.isNaN(va) || Number.isNaN(vb) || /伤害|系数|护盾|回复|丨|HPPer|Resource/.test(t)) continue;
-          rows.push({ key: `var:${t}`, varKey: t, label: t + (/%/.test(rb.vars[t]) ? ', %' : ''), a: va, b: vb, diff: round1(vb - va), verdict: /冷却|消耗|充能时间/.test(t) ? better('cd', va, vb) : better('value', va, vb), why: null });
+          rows.push({ key: `var:${t}`, varKey: t, label: t + (/%/.test(rb.vars[t]) ? ', %' : ''), a: va, b: vb, diff: round1(vb - va), verdict: /冷却|消耗|充能时间|cooldown|cost|channel|cast time|charge time|delay/i.test(t) ? better('cd', va, vb) : better('value', va, vb), why: null });
         }
         return { rank: rb.rank, rows };
       }),
