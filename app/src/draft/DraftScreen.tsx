@@ -1,10 +1,11 @@
 // Драфтер — отдельная страница на весь экран (без меню сайта): тренировка капитана против ИИ + ИИ-помощник.
 // Логика — rules.ts / model.ts / brain.ts (не менялась). Здесь только вид, по дизайну сайта:
 //  • стекло, выбранное — белое, невыбранное — стекло; без прокрутки вбок; один стиль на всех ширинах;
-//  • ПК (≥1200): Синие | выбор | Красные в один экран, ниже ИИ-помощник;
+//  • ПК (≥1200): всё в один экран без прокрутки страницы: Синие | выбор | Красные | ИИ-помощник;
+//  • фирлес-серия до 7 карт: сыгранные чемпионы видны полоской сверху и недоступны обеим командам;
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, RotateCcw, Settings2, Undo2, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X } from "lucide-react";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { CHAMPIONS, CHAMPION_BY_ID } from "@/data/champions";
@@ -33,6 +34,8 @@ const LEVELS: { v: Level; l: string }[] = [
 const VERDICT: Record<Comment["verdict"], string> = { best: "Лучший ход", good: "Хороший ход", ok: "Нормально", weak: "Слабый ход" };
 const fmt = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
 const SIDE_RU: Record<Side, string> = { blue: "Синие", red: "Красные" };
+const MAX_MAPS = 7; // фирлес-серия до 7 карт
+type PlayedMap = { blue: string[]; red: string[] };
 const sideText = (s: Side) => (s === "blue" ? "text-blue" : "text-red");
 
 // ── маленькие общие кусочки ──
@@ -73,6 +76,10 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
   const { st, comments } = game;
   const [sel, setSel] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  // Фирлес: сыгранные карты серии. Их пики недоступны обеим командам до конца серии.
+  const [series, setSeries] = useState<PlayedMap[]>([]);
+  const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
+  const mapNo = series.length + 1;
 
   useEffect(() => {
     let live = true;
@@ -115,8 +122,20 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
 
   const restart = (side = mySide) => {
     setMySide(side);
+    setGame({ st: newDraft(lockedAll), comments: [] });
+    setSel(null);
+  };
+  const nextMap = () => {
+    const played = { blue: picksOf(st, "blue"), red: picksOf(st, "red") };
+    setSeries((v) => [...v, played]);
+    setGame({ st: newDraft([...lockedAll, ...played.blue, ...played.red]), comments: [] });
+    setSel(null);
+  };
+  const newSeries = () => {
+    setSeries([]);
     setGame({ st: newDraft(), comments: [] });
     setSel(null);
+    setShowSettings(false);
   };
   const canUndo = st.actions.some((_, i) => st.steps[i].side === mySide);
   const undo = () => {
@@ -144,14 +163,14 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">Драфт</h1>
         <p className="truncate text-[11px] text-txt-3">
-          против ИИ · {LEVELS.find((x) => x.v === level)?.l} · <span className={legQClass(rank)}>{RANK_LABEL[rank]}</span>
+          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ · {LEVELS.find((x) => x.v === level)?.l} · <span className={legQClass(rank)}>{RANK_LABEL[rank]}</span>
           {date ? ` · данные ${date}` : ""}
         </p>
       </div>
       <IconBtn onClick={undo} label="Отменить ход" disabled={!canUndo}>
         <Undo2 className="size-5" />
       </IconBtn>
-      <IconBtn onClick={() => restart()} label="Заново">
+      <IconBtn onClick={() => restart()} label="Заново эту карту">
         <RotateCcw className="size-5" />
       </IconBtn>
       <IconBtn onClick={() => setShowSettings((v) => !v)} label="Настройки драфта">
@@ -161,10 +180,13 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
   );
 
   const settings = showSettings && (
-    <div className="surface grid gap-2 rounded-xl p-3 sm:grid-cols-3">
+    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr_auto]">
       <Seg label="Моя сторона" value={mySide} onChange={(v) => restart(v)} options={[{ v: "blue", l: "Я за синих", cls: "text-blue" }, { v: "red", l: "Я за красных", cls: "text-red" }]} />
       <Seg label="Сила ИИ" value={level} onChange={setLevel} options={LEVELS.map((x) => ({ v: x.v, l: x.l }))} />
       <Seg label="Чьи данные" value={rank} onChange={setRank} options={RANK_OPTS.map((r) => ({ v: r, l: RANK_LABEL[r], cls: legQClass(r) }))} />
+      <button type="button" onClick={newSeries} className="press glass-ctl h-10 rounded-md px-3 text-sm font-semibold text-txt-2">
+        Новая серия
+      </button>
     </div>
   );
 
@@ -184,7 +206,22 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
     );
 
   const grid = <Picker st={st} model={model} locked={!myTurn} sel={sel} best={best} onSelect={setSel} />;
-  const action = myTurn && (
+  const action = done ? (
+    <div className="surface flex shrink-0 items-center gap-2.5 rounded-xl p-2 shadow-pop">
+      <span className="min-w-0 flex-1 truncate px-1 text-sm font-bold">
+        Карта {mapNo} — драфт готов{mapNo >= MAX_MAPS ? " · серия закончена" : ""}
+      </span>
+      {mapNo < MAX_MAPS ? (
+        <button type="button" onClick={nextMap} className="press flex h-11 shrink-0 items-center gap-1.5 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+          Карта {mapNo + 1} <ArrowRight className="size-4" />
+        </button>
+      ) : (
+        <button type="button" onClick={newSeries} className="press h-11 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+          Новая серия
+        </button>
+      )}
+    </div>
+  ) : myTurn && (
     <ActionBar
       kind={step!.kind}
       side={step!.side}
@@ -195,20 +232,23 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       onSkip={() => apply(null)}
     />
   );
+  const pool = series.length > 0 && <FearlessPool series={series} model={model} />;
   const helper = <Helper done={done} aiTurn={aiTurn} kind={step?.kind} options={options} comments={comments} fc={fc} model={model} sel={sel} mySide={mySide} onPick={setSel} />;
 
   return (
     <Frame>
       {top}
       {settings}
-      {/* ПК: три колонки в один экран */}
-      <div className="hidden min-h-0 gap-3 lg:grid lg:grid-cols-[minmax(220px,1fr)_minmax(0,2.4fr)_minmax(220px,1fr)]">
+      {pool}
+      {/* ПК: всё в один экран, страница не прокручивается — Синие | выбор | Красные | помощник */}
+      <div className="hidden min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]">
         <TeamColumn side="blue" st={st} model={model} lanes={lanesOf.blue} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
-        <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">
+        <div className="surface flex min-h-0 min-w-0 flex-col gap-3 rounded-xl p-3">
           {grid}
           {action}
         </div>
         <TeamColumn side="red" st={st} model={model} lanes={lanesOf.red} me={mySide === "red"} preview={step?.side === "red" ? sel : null} mirror />
+        {helper}
       </div>
       {/* Планшет и телефон: команды строками, ниже выбор */}
       <div className="flex flex-col gap-3 lg:hidden">
@@ -216,15 +256,40 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <TeamStrip side="red" st={st} model={model} lanes={lanesOf.red} me={mySide === "red"} preview={step?.side === "red" ? sel : null} />
         <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">{grid}</div>
         {action && <div className="sticky bottom-3 z-10">{action}</div>}
+        {helper}
       </div>
-      {helper}
     </Frame>
   );
 }
 
 // Вся страница: без меню сайта, по центру, с отступами
 function Frame({ children }: { children: React.ReactNode }) {
-  return <div className="pb-safe mx-auto flex w-full max-w-[1500px] flex-col gap-3 px-3 py-3 sm:px-5 sm:py-4">{children}</div>;
+  return <div className="pb-safe mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:h-full lg:py-3">{children}</div>;
+}
+
+// Фирлес: чемпионы, сыгранные на прошлых картах серии — маленькими иконками, по картам
+function FearlessPool({ series, model }: { series: PlayedMap[]; model: DraftModel }) {
+  const icon = (h: string, side: Side) => {
+    const key = model.keyOf[h];
+    return (
+      <span key={side + h} title={`${ruName(key)} — сыгран, недоступен`} className={cn("shrink-0 overflow-hidden rounded-[5px] ring-1", side === "blue" ? "ring-blue/60" : "ring-red/60")}>
+        <ChampionIcon id={champOf(key)?.id ?? key} size={22} className="grayscale-[40%]" />
+      </span>
+    );
+  };
+  return (
+    <section aria-label="Фирлес: уже сыграны" className="surface flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl px-3 py-2">
+      <span className="text-[11px] font-semibold text-txt-3">Сыграны · недоступны:</span>
+      {series.map((m, i) => (
+        <span key={i} className="glass-inset flex items-center gap-1 rounded-md px-1.5 py-1">
+          <span className="w-4 text-center text-[10px] font-bold text-txt-3">{i + 1}</span>
+          {m.blue.map((h) => icon(h, "blue"))}
+          <span className="mx-0.5 h-4 w-px bg-line" />
+          {m.red.map((h) => icon(h, "red"))}
+        </span>
+      ))}
+    </section>
+  );
 }
 
 function ForecastBar({ blue }: { blue: number }) {
@@ -248,13 +313,13 @@ function TeamColumn({ side, st, model, lanes, me, preview, mirror }: { side: Sid
   const activePick = step?.side === side && step.kind === "pick" ? picks.length : -1;
   const activeBan = step?.side === side && step.kind === "ban" ? bans.length : -1;
   return (
-    <section aria-label={SIDE_RU[side]} className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">
+    <section aria-label={SIDE_RU[side]} className="surface flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl p-3">
       <header className={cn("flex items-baseline gap-2", mirror && "flex-row-reverse")}>
         <span className={cn("font-display text-lg font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
         <span className="text-xs text-txt-3">{me ? "ты" : "ИИ"}</span>
       </header>
-      <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} mirror={mirror} size={34} />
-      <div className="flex flex-col gap-2">
+      <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} mirror={mirror} size={28} />
+      <div className="flex min-h-0 flex-1 flex-col gap-2">
         {Array.from({ length: 5 }, (_, i) => {
           const h = picks[i] ?? (i === activePick ? preview : null);
           const isPrev = !picks[i] && i === activePick && !!preview;
@@ -264,17 +329,17 @@ function TeamColumn({ side, st, model, lanes, me, preview, mirror }: { side: Sid
             <div
               key={i}
               className={cn(
-                "flex h-16 min-w-0 items-center gap-3 rounded-lg px-2.5",
+                "flex min-h-0 min-w-0 max-h-16 flex-1 items-center gap-3 rounded-lg px-2.5",
                 mirror && "flex-row-reverse text-right",
                 i === activePick ? cn("ring-2", side === "blue" ? "ring-blue/70 bg-blue/10" : "ring-red/70 bg-red/10") : "glass-inset",
               )}
             >
               {key ? (
                 <span className={cn("shrink-0 overflow-hidden rounded-md", isPrev && "opacity-50")}>
-                  <ChampionIcon id={champOf(key)?.id ?? key} size={48} />
+                  <ChampionIcon id={champOf(key)?.id ?? key} size={44} />
                 </span>
               ) : (
-                <span className="grid size-12 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-xs text-txt-3">{i + 1}</span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-xs text-txt-3">{i + 1}</span>
               )}
               <span className="min-w-0 flex-1">
                 <span className={cn("block truncate text-sm font-bold", isPrev && "text-txt-3")}>{key ? ruName(key) : i === activePick ? "выбирает…" : `Пик ${i + 1}`}</span>
@@ -383,7 +448,7 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
       .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
   }, [model, q, lane]);
   return (
-    <div className="flex min-w-0 flex-col gap-2">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <label className="glass-ctl flex h-10 min-w-0 basis-full items-center gap-2 rounded-md px-3 sm:basis-auto sm:flex-1">
           <Search className="size-4 shrink-0 text-txt-3" />
@@ -410,7 +475,7 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
           ))}
         </div>
       </div>
-      <div className="scroll-thin h-[44vh] min-h-[260px] overflow-y-auto pr-1 lg:h-[min(52vh,520px)]">
+      <div className="scroll-thin h-[44vh] min-h-[260px] overflow-y-auto pr-1 lg:h-auto lg:min-h-0 lg:flex-1">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(58px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(66px,1fr))]">
           {list.map(({ h, c }) => (
             <Cell key={h} h={h} id={c!.id} ru={c!.ru} off={taken.has(h)} on={sel === h} star={best === h} locked={locked} onSelect={onSelect} />
@@ -502,7 +567,7 @@ function Helper({
 }) {
   const [tab, setTab] = useState<"tips" | "log">("tips");
   const tips = (
-    <section className="surface flex min-w-0 flex-col gap-2 rounded-xl p-3">
+    <section className="surface flex min-h-0 min-w-0 flex-col gap-2 rounded-xl p-3 scroll-thin lg:flex-1 lg:overflow-y-auto">
       <h2 className="font-display text-base font-bold">{done ? "Итог драфта" : aiTurn ? "Ходит ИИ…" : kind === "ban" ? "Кого банить — совет ИИ" : "Кого брать — совет ИИ"}</h2>
       {done ? (
         fc && <ForecastView fc={fc} model={model} />
@@ -511,7 +576,7 @@ function Helper({
       ) : (
         <>
           <p className="text-xs text-txt-3">Оценка — в процентах шанса на победу: мета, линия, контрпики, напарники. Нажми — выберется.</p>
-          <div className="grid gap-1.5 sm:grid-cols-2">
+          <div className="scroll-thin grid min-h-0 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-1">
             {options.slice(0, 6).map((o, i) => (
               <OptionRow key={o.hero} o={o} model={model} best={i === 0} active={sel === o.hero} onPick={() => onPick(o.hero)} />
             ))}
@@ -521,12 +586,12 @@ function Helper({
     </section>
   );
   const log = (
-    <section className="surface flex min-w-0 flex-col gap-2 rounded-xl p-3">
+    <section className="surface flex min-h-0 min-w-0 flex-col gap-2 rounded-xl p-3 lg:flex-1">
       <h2 className="font-display text-base font-bold">Разбор ходов</h2>
       {comments.length === 0 ? (
         <p className="text-sm text-txt-3">ИИ комментирует каждый ход — и твой, и соперника. Пока ходов нет.</p>
       ) : (
-        <ol className="scroll-thin grid max-h-[420px] gap-1.5 overflow-y-auto pr-1">
+        <ol className="scroll-thin grid max-h-[420px] min-h-0 content-start gap-1.5 overflow-y-auto pr-1 lg:max-h-none">
           {comments.map((c) => (
             <CommentRow key={c.step} c={c} model={model} mine={c.side === mySide} />
           ))}
@@ -534,17 +599,12 @@ function Helper({
       )}
     </section>
   );
+  // Везде вкладками; на ПК — колонкой справа на всю высоту, длинное прокручивается внутри
   return (
-    <>
-      <div className="hidden gap-3 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        {tips}
-        {log}
-      </div>
-      <div className="flex flex-col gap-2 lg:hidden">
-        <Seg label="Помощник" value={tab} onChange={setTab} options={[{ v: "tips", l: done ? "Итог" : "Совет ИИ" }, { v: "log", l: `Разбор${comments.length ? ` · ${comments.length}` : ""}` }]} />
-        {tab === "tips" ? tips : log}
-      </div>
-    </>
+    <div className="flex min-h-0 min-w-0 flex-col gap-2">
+      <Seg label="Помощник" value={tab} onChange={setTab} options={[{ v: "tips", l: done ? "Итог" : "Совет ИИ" }, { v: "log", l: `Разбор${comments.length ? ` · ${comments.length}` : ""}` }]} />
+      {tab === "tips" ? tips : log}
+    </div>
   );
 }
 

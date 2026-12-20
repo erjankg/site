@@ -7,7 +7,7 @@
 //   #item-<id>  #rune-<id>
 //   #map:strata[?b=…] → replaceState в #coach[?b=…] (старые ссылки на страту); всё "map*" → раздел map
 //   иное → заглушка «Профиль»
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { Rail } from "@/nav/Rail"; // min: $6
 import { DraftScreen } from "@/draft/DraftScreen";
@@ -85,6 +85,9 @@ export function Shell() {
                 : route;
   // «map:…» и прочие подадреса скрытого раздела тоже ведут на «Винрейт»
   const active = isHidden(active0) ? "winrate" : active0;
+  // Откуда пришли в драфт — туда и возвращает «Назад» (history.back в окне макета/встройке может не сработать)
+  const beforeDraft = useRef("winrate");
+  if (active !== "draft") beforeDraft.current = route;
 
   const railMode = useRailMode();
   const lab = useLab();
@@ -108,9 +111,9 @@ export function Shell() {
     return (
       <>
         <BackgroundArt champ={champ} />
-        <div className="relative z-[1] min-h-dvh">
+        <div className="relative z-[1] min-h-dvh lg:h-dvh lg:overflow-hidden">
           <PageErrorBoundary key="draft">
-            <DraftScreen onExit={() => (window.history.length > 1 ? window.history.back() : go("winrate"))} />
+            <DraftScreen onExit={() => go(beforeDraft.current)} />
           </PageErrorBoundary>
         </div>
         <CompareHost />
