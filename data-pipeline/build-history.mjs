@@ -34,7 +34,6 @@ let snap = { champions: J(`patches/${CUR}/champions.json`), items: J(`patches/${
 const effects = { item: {}, rune: {} };
 for (const it of Object.values(snap.items)) { const e = parseEffects(passiveText(it.textCN), it.id); if (e.m.length || e.gains) effects.item[it.id] = e; }
 for (const r of Object.values(snap.runes)) { const e = parseEffects(r.textCN, r.id); if (e.m.length) effects.rune[r.id] = e; }
-const live = structuredClone(effects);
 
 const undo = { champion: {}, item: {}, rune: {} };
 const text = { champion: {}, item: {}, rune: {} };
@@ -121,7 +120,7 @@ const critOf = (id, upTo) => {
 for (const c of Object.values(snap.champions)) c.stats.CritDmg = critOf(c.id, CUR).v;
 
 // ── пассивка/руна: найти число «стало» и поставить «было» ────────────────────
-const LABEL_CAT = [[/cooldown/i, ['cd']], [/attack speed/i, ['as', 'asDown']], [/slow/i, ['slow']], [/movement speed/i, ['ms', 'slow']], [/shield/i, ['shield', 'shieldDown', 'healPower']], [/heal|restor|regen|recover/i, ['heal', 'healPower']],
+const LABEL_CAT = [[/^attack damage$/i, ['ad']], [/cooldown/i, ['cd']], [/attack speed/i, ['as', 'asDown']], [/slow/i, ['slow']], [/movement speed/i, ['ms', 'slow']], [/shield/i, ['shield', 'shieldDown', 'healPower']], [/heal|restor|regen|recover/i, ['heal', 'healPower']],
   [/critical|crit/i, ['critDmg', 'crit']], [/haste/i, ['haste', 'ultHaste']], [/vamp|steal/i, ['omni']], [/resist|armor/i, ['resists', 'armor', 'mr', 'armorDown', 'mrDown', 'armorPenPct', 'magicPenPct']],
   [/damage/i, ['damage', 'amp', 'reduce']], [/ability power/i, ['ap', 'apAmp']], [/health/i, ['hp', 'heal', 'shield']], [/mana/i, ['mana', 'manaBack']]];
 const pairOf = (t) => { // «380 - 700 (melee) / 320 - 550 (Ranged)»
@@ -167,6 +166,16 @@ function swapEffect(fx, r) {
   if (ok || ok2) for (const g of fx.gains || []) { const N = parseRiot(r.after), W = parseRiot(r.before); if (N?.base && W?.base) for (const k of ['pct', 'flat']) if (g[k] === N.base[0]) g[k] = W.base[0]; }
   return ok || ok2;
 }
+
+// ── хотфиксы Riot, которых ещё нет в справочнике Tencent: накладываем на пассивки вперёд («было» → «стало»).
+// Когда Tencent обновится сам, «было» не найдётся и строка просто пропустится.
+const upTo = J(`patches/${CUR}/meta.json`).includesUpTo;
+if (upTo) for (const p of [...order].reverse()) {
+  if (ord(p) <= ord(upTo)) continue;
+  for (const r of notes[p].rows) if (['item', 'rune'].includes(r.kind) && r.id && !r.mode && r.before != null && r.after != null && !/^base\s*stats?$/i.test(r.part || ''))
+    swapEffect(effects[r.kind][r.id], { ...r, before: r.after, after: r.before });
+}
+const live = structuredClone(effects);
 
 // ── отмотка ─────────────────────────────────────────────────────────────────
 const abil = await fetchAbilityNames().catch((e) => { throw new Error(`имена умений не загрузились: ${e.message}`); });

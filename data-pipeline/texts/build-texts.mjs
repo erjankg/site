@@ -25,6 +25,25 @@ function tr(cn, where, d = dict) {
 }
 const paras = (text) => (text || '').split(/\n+/).map((s) => s.trim()).filter(Boolean);
 
+// Правки Riot к пассивкам, которых ещё нет в тексте Tencent (status textOnly): «было» → «стало» прямо в описании.
+// Меняем, только если старое число стоит в ru и en ровно один раз — иначе не трогаем.
+const numRe = (t) => new RegExp(`(?<![\\d.,–-])${t.replace(/[.]/g, '[.,]')}(?![\\d–%-]|[.,]\\d)`, 'g');
+const numsOf = (t) => [...String(t).replace(/\s*[-–~]\s*/g, '–').matchAll(/\d+(?:\.\d+)?%?(?:–\d+(?:\.\d+)?%?)?/g)].map((m) => m[0]);
+function patchText(x, ru, en) {
+  for (const r of x.riot || []) {
+    if (r.status !== 'textOnly' || r.before == null || r.after == null) continue;
+    const b = numsOf(r.before), a = numsOf(r.after);
+    if (!b.length || b.length !== a.length) continue;
+    const pairs = b.map((v, i) => [v, a[i]]).filter(([v, w]) => v !== w);
+    const one = (l, v) => l.join('\n').match(numRe(v))?.length === 1;
+    if (!pairs.every(([v]) => one(ru, v) && one(en, v))) continue;
+    for (const [v, w] of pairs) {
+      ru.forEach((s, i) => { ru[i] = s.replace(numRe(v), () => w.replace(/\./g, ',')); });
+      en.forEach((s, i) => { en[i] = s.replace(numRe(v), () => w); });
+    }
+  }
+}
+
 // Предметы: только абзацы эффектов (строки статов пропускаем)
 const items = {};
 for (const x of Object.values(read('items.json'))) {
@@ -34,6 +53,7 @@ for (const x of Object.values(read('items.json'))) {
     const t = tr(p, `item ${x.id} ${x.names?.ru || ''}`);
     if (t) { ru.push(t.ru); en.push(t.en); } else missing++;
   }
+  patchText(x, ru, en);
   items[x.id] = { ru, en, ...(missing ? { missing } : {}) };
 }
 
@@ -46,6 +66,7 @@ for (const x of Object.values(read('runes.json'))) {
     const t = tr(p, `rune ${x.id} ${x.names?.ru || ''}`);
     if (t) { ru.push(t.ru); en.push(t.en); } else missing++;
   }
+  patchText(x, ru, en);
   runes[x.id] = { short: s, ru, en, ...(missing || (x.shortCN && !s) ? { missing: missing + (x.shortCN && !s ? 1 : 0) } : {}) };
 }
 
