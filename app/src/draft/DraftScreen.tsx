@@ -14,7 +14,7 @@ import { LANE_LABEL, LANE_ROLE, RANK_LABEL } from "@/live/resolve";
 import { legQClass } from "@/components/rankOption";
 import type { TRank } from "@/live/types";
 import { loadDraftModel, type DraftModel } from "./model";
-import { LANES, type Lane, type Side, bansOf, currentStep, isDone, newDraft, picksOf, stepLabel, unavailable, type DraftState } from "./rules";
+import { LANES, type Lane, type Side, bansOf, currentStep, isDone, newDraft, picksOf, unavailable, type DraftState } from "./rules";
 import { aiMove, commentMove, forecast, laneRu, likelyLanes, rankMoves, setNameFn, type BrainCtx, type Comment, type Option } from "./brain";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -183,26 +183,6 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       </Frame>
     );
 
-  const banner = (
-    <div className="surface flex flex-col gap-2 rounded-xl px-3 py-2.5">
-      <div className="flex items-center gap-2">
-        <span className={cn("size-2.5 shrink-0 rounded-full", step ? (step.side === "blue" ? "bg-blue" : "bg-red") : "bg-txt-3", myTurn && "animate-pulse")} />
-        <p className="min-w-0 flex-1 truncate text-sm font-bold">
-          {step ? (
-            <>
-              <span className={sideText(step.side)}>{SIDE_RU[step.side]}</span> · {stepLabel(st)}
-            </>
-          ) : (
-            "Драфт завершён"
-          )}
-        </p>
-        <span className="shrink-0 text-xs text-txt-3">{!step ? "итог ниже" : aiTurn ? "ИИ думает…" : "твой ход"}</span>
-      </div>
-      <PhaseStrip st={st} />
-      {fc && <ForecastBar blue={fc.blue} />}
-    </div>
-  );
-
   const grid = <Picker st={st} model={model} locked={!myTurn} sel={sel} best={best} onSelect={setSel} />;
   const action = myTurn && (
     <ActionBar
@@ -221,7 +201,6 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
     <Frame>
       {top}
       {settings}
-      {banner}
       {/* ПК: три колонки в один экран */}
       <div className="hidden min-h-0 gap-3 lg:grid lg:grid-cols-[minmax(220px,1fr)_minmax(0,2.4fr)_minmax(220px,1fr)]">
         <TeamColumn side="blue" st={st} model={model} lanes={lanesOf.blue} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
@@ -246,26 +225,6 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
 // Вся страница: без меню сайта, по центру, с отступами
 function Frame({ children }: { children: React.ReactNode }) {
   return <div className="pb-safe mx-auto flex w-full max-w-[1500px] flex-col gap-3 px-3 py-3 sm:px-5 sm:py-4">{children}</div>;
-}
-
-// ── 20 шагов драфта: баны — низкие, пики — высокие; сделанные — залиты цветом стороны, текущий — белый ──
-function PhaseStrip({ st }: { st: DraftState }) {
-  const cur = st.actions.length;
-  return (
-    <div className="grid items-end gap-[3px]" style={{ gridTemplateColumns: `repeat(${st.steps.length}, minmax(0, 1fr))` }} aria-label="Порядок драфта">
-      {st.steps.map((s, i) => (
-        <span
-          key={i}
-          title={`${SIDE_RU[s.side]} · ${s.kind === "ban" ? "бан" : "пик"}`}
-          className={cn(
-            "rounded-sm",
-            s.kind === "ban" ? "h-1.5" : "h-3",
-            i === cur ? "bg-txt" : i < cur ? (s.side === "blue" ? "bg-blue" : "bg-red") : s.side === "blue" ? "bg-blue/20" : "bg-red/20",
-          )}
-        />
-      ))}
-    </div>
-  );
 }
 
 function ForecastBar({ blue }: { blue: number }) {
