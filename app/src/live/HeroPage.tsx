@@ -8,7 +8,6 @@ import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
 import { legQClass, textOnlyRank } from "@/components/rankOption";
-import { FreeLayout } from "@/components/FreeLayout";
 import { TierBadge } from "@/components/TierBadge";
 import type { RankKey } from "@/data/tierStats";
 import { useHero, useMap, useIndex } from "./hooks";
@@ -207,7 +206,6 @@ export function HeroPage({
         <Recommended rec={rk.recommended} map={map.data} go={go} date={dataDate(src.core)} />
       )}
 
-      {/* Свободная раскладка: глобальная кнопка «Раскладка» внизу справа. По умолчанию — аккуратная сетка. */}
       {main === "wr" && map.data &&
         (() => {
           const heroBlocks = [
@@ -241,10 +239,7 @@ export function HeroPage({
             },
           ];
           return (
-            <FreeLayout
-              pageKey="hero2"
-              blocks={[{ id: "tables", title: "Матчапы · Дуэты · Предметы", node: <AdaptiveTables blocks={heroBlocks} /> }]}
-            />
+            <AdaptiveTables blocks={heroBlocks} />
           );
         })()}
     </div>

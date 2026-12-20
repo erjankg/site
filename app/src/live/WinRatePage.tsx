@@ -7,7 +7,6 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
 import { legQClass, textOnlyRank } from "@/components/rankOption";
-import { FreeLayout } from "@/components/FreeLayout";
 import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
 import { LANES, RANKS, LANE_ROLE } from "./resolve";
@@ -110,8 +109,6 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   return (
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
 
-      {/* Весь контент — блоки для редактора раскладки: линии, ранги+поиск, таблица, движения.
-          Включи «Раскладку» — двигай/меняй размер/скрывай любой. По умолчанию — обычный вид. */}
       {(() => {
         const lanesNode = (
           // Правило: без горизонтальной прокрутки. Телефон — 5 равных кнопок (иконка над подписью), с 600 px — как было.
@@ -204,15 +201,12 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         // Телефон: заголовок «Win rate» скрыт (и так понятно по нижнему меню); с 600 px — виден
         const title = <h1 className="hidden font-display text-2xl font-extrabold tracking-tight sm:block sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
-          <FreeLayout
-            pageKey="winrate"
-            blocks={[
-              { id: "lanes", title: "Линии", node: lanesNode, w: 560, h: 56 },
-              { id: "ranks", title: "Ранги + поиск", node: ranksNode, w: 560, h: 64 },
-              { id: "list", title: "Таблица", node: listNode, w: 560, h: 560 },
-              { id: "movers", title: "Движения за сутки", node: moversNode, w: 300, h: 420 },
-            ]}
-          />
+          <div className="relative flex w-full flex-col gap-3">
+            <div className="min-w-0">{lanesNode}</div>
+            <div className="min-w-0">{ranksNode}</div>
+            <div className="min-w-0">{listNode}</div>
+            <div className="min-w-0">{moversNode}</div>
+          </div>
         );
         // ПК (lg+): всё слева, карточка выбранного чемпиона справа — с самого верха страницы.
         // Липнет к той же высоте, на которой стоит изначально, поэтому при прокрутке вообще не сдвигается.
