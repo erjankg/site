@@ -16,6 +16,8 @@ export interface Player {
   /** Любимые чемпионы игрока (комфорт) — часть пула. */
   comfort?: string[];
   level: number;
+  /** Механика 1–3: 1 — слабые руки (сложных чемпионов не даём), 3 — потянет любого. Макро тут ни при чём. */
+  mech?: 1 | 2 | 3;
 }
 export interface Team {
   name: string;
@@ -404,6 +406,8 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     const lvl = (pl.level - 3) * 0.5;
     if (pl.comfort?.includes(h)) parts.push({ label: `Комфорт ${pl.nick}`, value: 0.8 + Math.max(0, lvl) });
     else if (Math.abs(lvl) >= 0.25) parts.push({ label: `Уровень ${pl.nick}`, value: lvl * 0.5 });
+    const sk = ctx.kb.champs[ctx.model.keyOf[h]]?.skill;
+    if (pl.mech && sk != null && sk > pl.mech && !pl.comfort?.includes(h)) parts.push({ label: `Сложный для ${pl.nick}: механически не вытянет`, value: -(sk - pl.mech) * 1.2 });
   }
 
   // Отказ сопернику: этот чемпион нужен и им
@@ -460,6 +464,19 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
   const mine = pov(st, side, ctx);
   const enTeam = ctx.teams[en].players;
   const out: Option[] = [];
+  // Щит-бан: наш взятый чемпион ещё без соперника на линии — баним его худшие контрпики (R3 + два бана после)
+  const shield = new Map<string, { of: string; d: number }>();
+  if (picksLeft(st, en, st.actions.length + 1) > 0) {
+    const myLanes = likelyLanes(ctx, side, mine.myPicks);
+    for (const m of mine.myPicks) {
+      const lm = myLanes[m];
+      if (!lm) continue;
+      let known = 0;
+      mine.enOdds.get(lm)?.forEach((pr) => (known += pr));
+      if (known >= 0.5) continue;
+      for (const c of bestCounters(ctx, mine, m, lm, 3)) if (c.d >= 0.3 && (shield.get(c.hero)?.d ?? 0) < c.d) shield.set(c.hero, { of: m, d: c.d });
+    }
+  }
   for (const h of ctx.model.heroes) {
     if (ep.taken.has(h)) continue;
     if (enTeam && !enTeam.some((pl) => !pl.pool || pl.pool.includes(h))) {
@@ -477,6 +494,8 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
     // Мета-давление: часто банят и часто берут на высоком ранге = соперник почти наверняка готов на нём играть
     const st0 = best.lane ? ctx.model.stat(h, best.lane) : undefined;
     if (st0 && st0.br + st0.pr > 15 && !enTeam) best.parts.push({ label: `Частый пик/бан: PR ${st0.pr.toFixed(1)}% · BR ${st0.br.toFixed(1)}%`, value: Math.min(1.2, (st0.br + st0.pr - 15) / 20) });
+    const sh = shield.get(h);
+    if (sh) best.parts.push({ label: `Прикрывает нашего ${name(ctx, sh.of)} от контрпика`, value: sh.d * 0.6 });
     // Целевой бан: комфорт конкретного игрока соперника
     const target = enTeam?.find((pl) => pl.comfort?.includes(h));
     if (target) best.parts.push({ label: `Целевой бан: комфорт ${target.nick}`, value: 1 + Math.max(0, (target.level - 3) * 0.5) });

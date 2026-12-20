@@ -14,7 +14,7 @@ const threat = (c: ChampKb) => Math.max(tag(c, "burst"), tag(c, "dps"), tag(c, "
 
 /** Потребности состава: сколько нужно на пятерых, сколько стоит закрыть, как это назвать. */
 const NEEDS: { t: Tag; target: number; w: number; gives: string; lacks: string }[] = [
-  { t: "front", target: 4, w: 1.3, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
+  { t: "front", target: 4, w: 1.0, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
   { t: "engage", target: 4, w: 1.8, gives: "Даёт вход в бой", lacks: "нечем начать драку" },
   { t: "cc", target: 7, w: 1.6, gives: "Добавляет жёсткий контроль", lacks: "мало контроля" },
   { t: "dps", target: 4, w: 1.6, gives: "Даёт постоянный урон", lacks: "нет постоянного урона: танков и объекты бить нечем" },
@@ -69,6 +69,20 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
     out.push({ id: "dmg", label: dmg > 0 ? `Выравнивает урон: он ${DMG_WORD(me)}, а его не хватает` : `Перекос урона: снова ${DMG_WORD(me)}, соперник соберёт одну защиту`, value: dmg });
   // Первичная инициация считается отдельно: четверо «догоняющих» не начнут ни одного боя
   if (me.init && mine.length && !mine.some((c) => c.init)) out.push({ id: "init", label: "Начинает бой первым — у вас такого ещё нет", value: mine.length >= 3 ? 1.3 : 0.6 });
+  // Одно направление (разборы Worlds): хвалим того, кто сам тянет в сторону состава; штраф — только за прямое противоречие,
+  // например защитный танк в составе на вход. Керри без тегов направления нейтральны
+  if (mine.length >= 2) {
+    const s0 = planScores(mine);
+    const id = topPlan(s0);
+    if (s0[id] >= 0.7) {
+      const own = planScores([me]);
+      const mine1 = topPlan(own);
+      const k = mine.length >= 3 ? 1 : 0.6;
+      if (own[id] >= 2 && (id !== "protect" || tag(me, "peel") >= 2)) out.push({ id: "plan", label: `Усиливает план: ${PLAN_TEXT[id]}`, value: 0.5 * k * Math.min(1.5, own[id] / 2) });
+      else if (id === "engage" && (mine1 === "protect" || mine1 === "poke") && own[mine1] >= 2.5 && own.engage < 1.5)
+        out.push({ id: "plan", label: `Тянет в другую сторону: состав хочет ${PLAN_TEXT.engage}`, value: -0.6 * k });
+    }
+  }
   const curve = (after.get("curve") ?? 0) - (before.get("curve") ?? 0);
   if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
   return out;
@@ -117,20 +131,25 @@ const PLAN_TEXT: Record<Plan["id"], string> = {
   poke: "изматывать издалека и забирать объекты без драки",
   pick: "ловить одиночек и драться в большинстве",
   split: "давить боковую линию и растягивать карту",
-  protect: "беречь керри и дожить до его предметов",
+  protect: "отход: дать им зайти, сорвать вход и наказать",
 };
-export function planOf(cs: ChampKb[]): Plan | null {
-  if (cs.length < 3) return null;
-  const n = cs.length;
-  const hyper = Math.max(...cs.map((c) => (tag(c, "dps") >= 3 && c.curve[2] >= 3 ? 1 : 0)));
-  const s: Record<Plan["id"], number> = {
+/** Насколько состав тянет в каждую сторону. Три главных: вход, отход, поук; вылов и сплит — реже. */
+export function planScores(cs: ChampKb[]): Record<Plan["id"], number> {
+  const n = Math.max(1, cs.length);
+  const hyper = cs.some((c) => tag(c, "dps") >= 3 && c.curve[2] >= 3) ? 0.3 : 0;
+  return {
     engage: (sum(cs, "engage") + sum(cs, "aoe") * 0.7) / n,
     poke: (sum(cs, "poke") * 1.5) / n,
     pick: (sum(cs, "pick") * 1.3) / n,
-    split: Math.max(...cs.map((c) => tag(c, "split"))) >= 3 ? (sum(cs, "split") * 1.3) / n : 0,
-    protect: hyper ? ((sum(cs, "peel") + sum(cs, "shield") + sum(cs, "heal")) * 0.9) / n + 0.3 : 0,
+    split: Math.max(0, ...cs.map((c) => tag(c, "split"))) >= 3 ? (sum(cs, "split") * 1.3) / n : 0,
+    protect: ((sum(cs, "peel") * 1.2 + sum(cs, "shield") + sum(cs, "heal") * 0.5) * 0.9) / n + hyper,
   };
-  const id = (Object.keys(s) as Plan["id"][]).sort((a, b) => s[b] - s[a])[0];
+}
+const topPlan = (s: Record<Plan["id"], number>) => (Object.keys(s) as Plan["id"][]).sort((a, b) => s[b] - s[a])[0];
+export function planOf(cs: ChampKb[]): Plan | null {
+  if (cs.length < 3) return null;
+  const s = planScores(cs);
+  const id = topPlan(s);
   return s[id] >= 0.8 ? { id, text: PLAN_TEXT[id] } : null;
 }
 
@@ -144,6 +163,7 @@ export function holesOf(cs: ChampKb[]): string[] {
   if (cs.length < 4) return [];
   const out = NEEDS.filter((n) => sum(cs, n.t) < n.target * 0.45).map((n) => n.lacks);
   if (!cs.some((c) => c.init) && sum(cs, "engage") >= 4 * 0.45) out.push("бой хорошо продолжают, но некому начать его первым");
+  if (!planOf(cs)) out.push("нет понятного плана: ни входа, ни отхода, ни дальности");
   const ap = apShare(cs);
   if (ap != null && ap <= 0.15) out.push("почти весь урон физический");
   if (ap != null && ap >= 0.85) out.push("почти весь урон магический");
