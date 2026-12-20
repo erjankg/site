@@ -34,7 +34,7 @@ import { useLab } from "./lab";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
 import { isHidden } from "@/nav/hidden";
-import { useRailMode } from "./useRailMode";
+import { useMediaQuery, useRailMode } from "./useRailMode";
 import { useFavs } from "./favorites";
 import { useVariants } from "./variants";
 import { SettingsPage } from "./SettingsPage";
@@ -42,7 +42,7 @@ import { ChampionsPage } from "./ChampionsPage";
 import { StatsPage } from "./StatsPage";
 import { WinRatePage } from "@/live/WinRatePage";
 import { HeroPage } from "@/live/HeroPage";
-import { CoachLobby } from "./CoachLobby";
+import { CoachBoard } from "@/coach/CoachBoard";
 import { UsersPage } from "./UsersPage";
 import { DraftPage } from "./DraftPage";
 import { Placeholder } from "./Placeholder";
@@ -85,6 +85,8 @@ export function Shell() {
   // «map:…» и прочие подадреса скрытого раздела тоже ведут на «Винрейт»
   const active = isHidden(active0) ? "winrate" : active0;
 
+  const stagePage = active === "map" || active === "coach";
+  const narrow = useMediaQuery("(max-aspect-ratio: 3/2)"); // планшет: на «Карте» и доске меню сворачивается до иконок, место отдаём карте
   const railMode = useRailMode();
   const lab = useLab();
   const topNav = lab.desktop && (lab.nav === "top" || lab.nav === "two");
@@ -113,7 +115,7 @@ export function Shell() {
               <RailLabeled
                 active={active}
                 onSelect={(r) => go(r)}
-                collapsed={lab.railOpen === "closed"}
+                collapsed={lab.railOpen === "closed" || (stagePage && narrow)}
                 onToggle={() => lab.setRailOpen(lab.railOpen === "closed" ? "open" : "closed")}
               />
             ) : (
@@ -128,6 +130,7 @@ export function Shell() {
               className={cn(
                 "px-4 pb-28 pt-2 sm:px-6 sm:pb-10 sm:pl-3 short:pb-10",
                 v.ads === "sticky" && "pb-44",
+                stagePage && "!p-0", // «Карта» и «Коуч карта» занимают весь экран
                 v.ads === "side" && "xl:grid xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-6",
               )}
             >
@@ -153,7 +156,7 @@ export function Shell() {
                 ) : active === "stats" ? (
                   <StatsPage kind="stats" favs={favs} />
                 ) : active === "coach" ? (
-                  <CoachLobby />
+                  <CoachBoard />
                 ) : active === "users" ? (
                   <UsersPage go={go} />
                 ) : active === "tiers" ? (
