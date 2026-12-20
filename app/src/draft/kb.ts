@@ -17,6 +17,8 @@ export interface ChampKb {
   skill: number;
   /** Лес: скорость зачистки 0–3 (если играется в лесу). */
   clear?: number;
+  /** Сам начинает бой первым (Малфит, Рэлл). Те, кто хорош в уже начатом бою, сюда не входят. */
+  init?: 1;
   /** 2 — не держится контролем всю драку (Олаф), 1 — гасит одно умение контроля. */
   ccImmune?: 1 | 2;
   /** Лес: насколько легко наказать вторжением в начале игры, 0–3. */
@@ -45,10 +47,18 @@ export interface MatchRule {
   /** Насколько a лучше b, 1–3. */
   w: number;
 }
+/** Против кого чемпион работает в драке, независимо от линии: a лучше b. */
+export interface Counter {
+  a: string;
+  b: string;
+  why: string;
+  w: number;
+}
 export interface DraftKb {
   champs: Record<string, ChampKb>;
   setups: Setup[];
   matchups: MatchRule[];
+  counters: Counter[];
   /** Доля про-игр, где чемпиона взяли или забанили (0..1), и число игр в выборке. */
   pro: {
     /** Свежие игры (по ним частота) и все игры с 2024 года. */

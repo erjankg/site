@@ -67,6 +67,8 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
   const dmg = (after.get("dmg") ?? 0) - (before.get("dmg") ?? 0);
   if (Math.abs(dmg) >= 0.15)
     out.push({ id: "dmg", label: dmg > 0 ? `Выравнивает урон: он ${DMG_WORD(me)}, а его не хватает` : `Перекос урона: снова ${DMG_WORD(me)}, соперник соберёт одну защиту`, value: dmg });
+  // Первичная инициация считается отдельно: четверо «догоняющих» не начнут ни одного боя
+  if (me.init && mine.length && !mine.some((c) => c.init)) out.push({ id: "init", label: "Начинает бой первым — у вас такого ещё нет", value: mine.length >= 3 ? 1.3 : 0.6 });
   const curve = (after.get("curve") ?? 0) - (before.get("curve") ?? 0);
   if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
   return out;
@@ -83,7 +85,7 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   // Команда, которая живёт контролем, теряет смысл против того, кого контролем не удержать
   if (me.ccImmune) {
     const weakDmg = enemy.reduce((s, c) => s + threat(c), 0) / enemy.length < 2 ? 1.3 : 1;
-    if (me.ccImmune === 2) add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 2.4 * over("cc", 3, 8) * weakDmg);
+    if (me.ccImmune === 2) add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 1.8 * over("cc", 3, 8) * weakDmg);
     else add("ccImmune", "Гасит одно их умение контроля", 0.7 * over("cc", 3, 8));
   }
   if (tanks) {
@@ -133,13 +135,15 @@ export function planOf(cs: ChampKb[]): Plan | null {
 }
 
 // Кто чей план ломает. Источники расходятся, поэтому вес маленький.
-const BEATS: Partial<Record<Plan["id"], Plan["id"][]>> = { engage: ["poke", "split"], poke: ["protect"], pick: ["split"], split: ["protect"] };
+// Круг тем (P77): отход бьёт вход, издалека бьёт отход, вход бьёт издалека
+const BEATS: Partial<Record<Plan["id"], Plan["id"][]>> = { engage: ["poke", "split"], poke: ["protect"], pick: ["split"], split: ["protect"], protect: ["engage"] };
 export const planEdge = (a: Plan | null, b: Plan | null) => (!a || !b ? 0 : BEATS[a.id]?.includes(b.id) ? 1 : BEATS[b.id]?.includes(a.id) ? -1 : 0);
 
 /** Дыры готового (или почти готового) состава — словами. */
 export function holesOf(cs: ChampKb[]): string[] {
   if (cs.length < 4) return [];
   const out = NEEDS.filter((n) => sum(cs, n.t) < n.target * 0.45).map((n) => n.lacks);
+  if (!cs.some((c) => c.init) && sum(cs, "engage") >= 4 * 0.45) out.push("бой хорошо продолжают, но некому начать его первым");
   const ap = apShare(cs);
   if (ap != null && ap <= 0.15) out.push("почти весь урон физический");
   if (ap != null && ap >= 0.85) out.push("почти весь урон магический");

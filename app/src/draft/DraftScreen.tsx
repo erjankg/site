@@ -17,7 +17,7 @@ import type { TRank } from "@/live/types";
 import { useDraft, type Level } from "./useDraft";
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
-import { forecast, laneRu, setNameFn, type Comment, type Option } from "./brain";
+import { forecast, setNameFn, type Comment, type Option } from "./brain";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
@@ -66,10 +66,8 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
 );
 
 export function DraftScreen({ onExit }: { onExit?: () => void }) {
-  const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, pins, setLane, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, lanesOf } = useDraft();
+  const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc } = useDraft();
   const [showSettings, setShowSettings] = useState(false);
-  // Окно выбора линии своему чемпиону (hero id) — или закрыто
-  const [laneFor, setLaneFor] = useState<string | null>(null);
   const date = model?.dates.matchups ? model.dates.matchups.split("-").reverse().join(".") : null;
   const myTurn = !!step && !aiTurn;
   const best = options[0]?.hero ?? null;
@@ -114,7 +112,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <p className="surface rounded-xl p-4 text-sm text-txt-2">Не удалось загрузить данные для драфта ({err}). Обнови страницу.</p>
       </Frame>
     );
-  if (!model || !ctx || !lanesOf)
+  if (!model || !ctx)
     return (
       <Frame>
         {top}
@@ -134,7 +132,6 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       onSkip={() => apply(null)}
     />
   );
-  const pickLane = (side: Side) => (side === mySide ? setLaneFor : undefined);
   const helper = <Helper done={done} aiTurn={aiTurn} kind={step?.kind} options={options} comments={comments} fc={fc} model={model} sel={sel} mySide={mySide} onPick={setSel} />;
 
   return (
@@ -143,25 +140,22 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       {settings}
       {/* ПК: всё в один экран, страница не прокручивается — Синие | выбор | Красные | помощник */}
       <div className="hidden min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]">
-        <TeamColumn side="blue" st={st} model={model} lanes={lanesOf.blue} pins={mySide === "blue" ? pins : undefined} onLane={pickLane("blue")} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
+        <TeamColumn side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
         <div className="surface flex min-h-0 min-w-0 flex-col gap-3 rounded-xl p-3">
           {grid}
           {action}
         </div>
-        <TeamColumn side="red" st={st} model={model} lanes={lanesOf.red} pins={mySide === "red" ? pins : undefined} onLane={pickLane("red")} me={mySide === "red"} preview={step?.side === "red" ? sel : null} mirror />
+        <TeamColumn side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} mirror />
         {helper}
       </div>
       {/* Планшет и телефон: команды строками, ниже выбор */}
       <div className="flex flex-col gap-3 lg:hidden">
-        <TeamStrip side="blue" st={st} model={model} lanes={lanesOf.blue} pins={mySide === "blue" ? pins : undefined} onLane={pickLane("blue")} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
-        <TeamStrip side="red" st={st} model={model} lanes={lanesOf.red} pins={mySide === "red" ? pins : undefined} onLane={pickLane("red")} me={mySide === "red"} preview={step?.side === "red" ? sel : null} />
+        <TeamStrip side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
+        <TeamStrip side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} />
         <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">{grid}</div>
         {action && <div className="sticky bottom-3 z-10">{action}</div>}
         {helper}
       </div>
-      {laneFor && lanesOf[mySide][laneFor] !== undefined && (
-        <LaneDialog hero={laneFor} model={model} cur={lanesOf[mySide][laneFor]} pinned={!!pins[laneFor]} onPick={(l) => setLane(laneFor, l)} onClose={() => setLaneFor(null)} />
-      )}
     </Frame>
   );
 }
@@ -185,7 +179,7 @@ function ForecastBar({ blue }: { blue: number }) {
 }
 
 // ── ПК: колонка команды ──
-function TeamColumn({ side, st, model, lanes, pins, onLane, me, preview, mirror }: { side: Side; st: DraftState; model: DraftModel; lanes: Record<string, Lane>; pins?: Record<string, Lane>; onLane?: (hero: string) => void; me: boolean; preview: string | null; mirror?: boolean }) {
+function TeamColumn({ side, st, model, me, preview, mirror }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; mirror?: boolean }) {
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
@@ -203,16 +197,11 @@ function TeamColumn({ side, st, model, lanes, pins, onLane, me, preview, mirror 
           const h = picks[i] ?? (i === activePick ? preview : null);
           const isPrev = !picks[i] && i === activePick && !!preview;
           const key = h ? model.keyOf[h] : null;
-          const lane = picks[i] ? lanes[picks[i]] : undefined;
-          const canLane = !!onLane && !!picks[i];
-          const Row = canLane ? "button" : "div";
           return (
-            <Row
+            <div
               key={i}
-              {...(canLane ? { type: "button" as const, onClick: () => onLane!(picks[i]), title: "Поставить линию" } : {})}
               className={cn(
                 "flex min-h-0 min-w-0 max-h-16 flex-1 items-center gap-3 rounded-lg px-2.5 text-left",
-                canLane && "press",
                 mirror && "flex-row-reverse text-right",
                 i === activePick ? cn("ring-2", side === "blue" ? "ring-blue/70 bg-blue/10" : "ring-red/70 bg-red/10") : "glass-inset",
               )}
@@ -226,19 +215,11 @@ function TeamColumn({ side, st, model, lanes, pins, onLane, me, preview, mirror 
               )}
               <span className="min-w-0 flex-1">
                 <span className={cn("block truncate text-sm font-bold", isPrev && "text-txt-3")}>{key ? ruName(key) : i === activePick ? "выбирает…" : `Пик ${i + 1}`}</span>
-                {lane && (
-                  <span className={cn("mt-0.5 flex items-center gap-1 text-xs", canLane ? "text-txt-2" : "text-txt-3", mirror && "flex-row-reverse")}>
-                    <RoleIcon role={LANE_ROLE[lane]} className="size-3.5" />
-                    {LANE_LABEL[lane]}
-                    {canLane && <span className="text-txt-3">{pins?.[picks[i]] ? "· твоя ▾" : "▾"}</span>}
-                  </span>
-                )}
               </span>
-            </Row>
+            </div>
           );
         })}
       </div>
-      {onLane && picks.length > 0 && <p className="text-[10px] leading-tight text-txt-3">Нажми на своего чемпиона — поставишь линию. Соперник её не видит.</p>}
     </section>
   );
 }
@@ -271,7 +252,7 @@ function Bans({ bans, active, preview, model, mirror, size }: { bans: (string | 
 }
 
 // ── планшет/телефон: команда одной карточкой: имя + баны, ниже 5 пиков квадратами ──
-function TeamStrip({ side, st, model, lanes, pins, onLane, me, preview }: { side: Side; st: DraftState; model: DraftModel; lanes: Record<string, Lane>; pins?: Record<string, Lane>; onLane?: (hero: string) => void; me: boolean; preview: string | null }) {
+function TeamStrip({ side, st, model, me, preview }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null }) {
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
@@ -291,11 +272,8 @@ function TeamStrip({ side, st, model, lanes, pins, onLane, me, preview }: { side
           const h = picks[i] ?? (i === activePick ? preview : null);
           const isPrev = !picks[i] && i === activePick && !!preview;
           const key = h ? model.keyOf[h] : null;
-          const lane = picks[i] ? lanes[picks[i]] : undefined;
-          const canLane = !!onLane && !!picks[i];
-          const Cellw = canLane ? "button" : "div";
           return (
-            <Cellw key={i} {...(canLane ? { type: "button" as const, onClick: () => onLane!(picks[i]), title: "Поставить линию" } : {})} className={cn("flex min-w-0 flex-col items-center gap-1", canLane && "press")}>
+            <div key={i} className="flex min-w-0 flex-col items-center gap-1">
               <span
                 className={cn(
                   "relative grid aspect-square w-full max-w-[64px] place-items-center overflow-hidden rounded-lg",
@@ -307,59 +285,13 @@ function TeamStrip({ side, st, model, lanes, pins, onLane, me, preview }: { side
                 ) : (
                   <span className="text-xs text-txt-3">{i + 1}</span>
                 )}
-                {lane && (
-                  <span className={cn("absolute bottom-0.5 right-0.5 grid size-5 place-items-center rounded", canLane && pins?.[picks[i]] ? "bg-txt text-txt-inv" : "bg-black/60")}>
-                    <RoleIcon role={LANE_ROLE[lane]} className="size-3.5" />
-                  </span>
-                )}
               </span>
               <span className={cn("w-full truncate text-center text-[10px]", key && !isPrev ? "text-txt-2" : "text-txt-3")}>{key ? ruName(key) : i === activePick ? "выбирает" : ""}</span>
-            </Cellw>
+            </div>
           );
         })}
       </div>
-      {onLane && picks.length > 0 && <p className="text-[10px] leading-tight text-txt-3">Нажми на своего чемпиона — поставишь линию. Соперник её не видит.</p>}
     </section>
-  );
-}
-
-// ── окно: линия своему чемпиону. Если линия занята своим — меняются местами (это делает useDraft) ──
-function LaneDialog({ hero, model, cur, pinned, onPick, onClose }: { hero: string; model: DraftModel; cur: Lane; pinned: boolean; onPick: (l: Lane) => void; onClose: () => void }) {
-  const key = model.keyOf[hero];
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" onClick={onClose} role="presentation">
-      <div role="dialog" aria-label="Линия чемпиона" onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-sm flex-col gap-3 rounded-xl p-4 shadow-pop">
-        <div className="flex items-center gap-3">
-          <ChampionIcon id={champOf(key)?.id ?? key} size={44} />
-          <div className="min-w-0 flex-1">
-            <div className="truncate font-display text-base font-bold">{ruName(key)}</div>
-            <div className="text-xs text-txt-3">{pinned ? "линию поставил ты" : "линию угадал ИИ"} — можно поменять</div>
-          </div>
-          <IconBtn onClick={onClose} label="Закрыть">
-            <X className="size-5" />
-          </IconBtn>
-        </div>
-        <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Линия">
-          {LANES.map((l) => (
-            <button
-              key={l}
-              type="button"
-              role="radio"
-              aria-checked={cur === l}
-              onClick={() => {
-                onPick(l);
-                onClose();
-              }}
-              className={cn("press flex h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-md text-[11px] font-semibold", cur === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-            >
-              <RoleIcon role={LANE_ROLE[l]} className="size-5" />
-              <span className="w-full truncate px-0.5 text-center">{LANE_LABEL[l]}</span>
-            </button>
-          ))}
-        </div>
-        <p className="text-xs text-txt-3">Если линия занята твоим чемпионом — они поменяются местами. Соперник твои линии не видит.</p>
-      </div>
-    </div>
   );
 }
 
@@ -448,7 +380,6 @@ function ActionBar({ kind, side, sel, opt, model, onLock, onSkip }: { kind: "ban
           {opt ? (
             <>
               оценка ИИ <b className={opt.score >= 0 ? "text-good" : "text-bad"}>{fmt(opt.score)}</b>
-              {opt.lane ? ` · ${laneRu(opt.lane)}` : ""}
             </>
           ) : (
             <>
@@ -545,7 +476,7 @@ function OptionRow({ o, model, best, active, onPick }: { o: Option; model: Draft
     .slice()
     .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
     .slice(0, 4);
-  const flex = o.flex.length >= 2 ? o.flex : o.lane ? [o.lane] : [];
+  const flex = o.flex.length >= 2 ? o.flex : [];
   return (
     <button type="button" onClick={onPick} className={cn("press flex w-full min-w-0 items-start gap-2.5 rounded-lg p-2 text-left", active ? "bg-txt text-txt-inv" : "glass-inset")}>
       <ChampionIcon id={champOf(key)?.id ?? key} size={40} />
@@ -558,7 +489,7 @@ function OptionRow({ o, model, best, active, onPick }: { o: Option; model: Draft
               {flex.map((l) => (
                 <RoleIcon key={l} role={LANE_ROLE[l]} className="size-3.5 shrink-0" />
               ))}
-              {flex.length >= 2 && <span className="ml-0.5 text-[10px] font-semibold">флекс</span>}
+              <span className="ml-0.5 text-[10px] font-semibold">флекс</span>
             </span>
           )}
         </span>

@@ -284,6 +284,27 @@ function bestCounters(ctx: BrainCtx, p: Pov, h: string, lane: Lane, n = 3) {
   return out;
 }
 
+// Роль «кончается» (P83): сильных на линию почти не осталось — бери сейчас, второй фазой её добьют
+const STRONG = (ctx: BrainCtx, h: string, l: Lane) => (ctx.kb.pro.presence[ctx.model.keyOf[h]] ?? 0) >= 0.08 && roleShare(ctx, h, l) >= 0.35;
+const scarceMemo = new WeakMap<DraftState, { ctx: BrainCtx; m: Map<Lane, [number, number]> }>();
+function scarcity(ctx: BrainCtx, p: Pov): Map<Lane, [number, number]> {
+  const hit = scarceMemo.get(p.st);
+  if (hit && hit.ctx === ctx) return hit.m;
+  const m = new Map<Lane, [number, number]>();
+  for (const l of LANES) {
+    let all = 0;
+    let left = 0;
+    for (const h of ctx.model.heroes) {
+      if (!STRONG(ctx, h, l)) continue;
+      all++;
+      if (!p.taken.has(h)) left++;
+    }
+    m.set(l, [left, all]);
+  }
+  scarceMemo.set(p.st, { ctx, m });
+  return m;
+}
+
 const flexOf = (ctx: BrainCtx, p: Pov, h: string) =>
   LANES.filter((l) => p.free.has(l) && canPlay(ctx, p.side, h, l) && roleShare(ctx, h, l) >= 0.15);
 
@@ -351,6 +372,12 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     if (d && Math.abs(d.value) >= 0.12) parts.push(d);
   }
   const broken = setupsOf(ctx.kb, foes).find((s) => s.by.includes(key));
+  // Против кого работает в драке, независимо от линии (разборы WR-видео)
+  for (const f of foes)
+    for (const c of ctx.kb.counters ?? []) {
+      if (c.a === key && c.b === f) parts.push({ label: `Против ${nameFn(f)}: ${c.why}`, value: c.w * 0.7 });
+      else if (c.a === f && c.b === key) parts.push({ label: `${nameFn(f)} у них: ${c.why}`, value: -c.w * 0.7 });
+    }
   if (broken) parts.push({ label: `Ломает их связку ${broken.champs.map((c) => nameFn(c)).join(" + ")}`, value: broken.w * 0.6 });
   if (meKb) {
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
@@ -361,8 +388,15 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
 
   // Флекс: может встать на 2+ свободные линии и соперник ещё будет пикать
   const flexLanes = flexOf(ctx, p, h);
+  // Флекс дороже в первых пиках: пока роли не раскрыты, сопернику не на что отвечать (P75)
   if (flexLanes.length >= 2 && enLeft >= 2)
-    parts.push({ label: `Флекс: ${flexLanes.map(laneRu).join(" / ")} — соперник не знает, кого контрить`, value: Math.min(0.9, 0.45 * (flexLanes.length - 1)) });
+    parts.push({ label: `Флекс: ${flexLanes.map(laneRu).join(" / ")} — соперник не знает, кого контрить`, value: Math.min(0.9, 0.45 * (flexLanes.length - 1) * (p.myPicks.length <= 2 ? 1.3 : 1)) });
+  // Предпоследний пик между двумя оставшимися ролями: соперник гадает, какую дыру вы закроете последней (P80)
+  else if (p.free.size === 2 && flexLanes.length === 2 && enLeft >= 1) parts.push({ label: "Закрывает любую из двух оставшихся ролей — соперник не знает, какая останется", value: 0.5 });
+
+  const [left, all] = scarcity(ctx, p).get(lane)!;
+  if (all >= 4 && left <= Math.max(2, all * 0.4) && p.myPicks.length < 4 && STRONG(ctx, h, lane))
+    parts.push({ label: `Роль «${laneRu(lane)}»: сильных осталось ${left} из ${all} — бери сейчас, потом не будет`, value: 0.7 });
 
   // Комфорт игрока
   const pl = ctx.teams[p.side].players?.find((x) => x.lane === lane);
@@ -579,7 +613,7 @@ export function commentMove(ctx: BrainCtx, before: DraftState, hero: string | nu
   const act = s.kind === "ban" ? "банят" : "берут";
   const text = !hero
     ? `${who} пропустили бан`
-    : `${who} ${act} ${name(ctx, hero)}${me?.lane && s.kind === "pick" ? ` (${me.flex.length >= 2 ? `флекс: ${me.flex.map(laneRu).join(" / ")}` : laneRu(me.lane)})` : ""}`;
+    : `${who} ${act} ${name(ctx, hero)}`;
   return {
     step: before.actions.length,
     side: s.side,
