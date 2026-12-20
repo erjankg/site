@@ -2,6 +2,7 @@
 // Источник: ratings.json + draft/<ранг>.json + draft/partners.json (ящик data-hero-tech, обновляется каждую ночь).
 import { DATA_BASE } from "@/live/store";
 import type { IndexFile, RatingsFile, TRank, TTier } from "@/live/types";
+import type { DraftKb } from "./kb";
 import { LANES, type Lane } from "./rules";
 
 export interface LaneStat {
@@ -134,3 +135,7 @@ export function buildModel(rank: TRank, ratings: RatingsFile, index: IndexFile, 
     partner: (a, b) => parts.get(`${a}|${b}`) ?? parts.get(`${b}|${a}`),
   };
 }
+
+let kbLoad: Promise<DraftKb> | null = null;
+/** База знаний лежит отдельным куском сайта: грузится только на экране драфта. */
+export const loadDraftKb = () => (kbLoad ??= import("./kb.json").then((m) => m.default as unknown as DraftKb));

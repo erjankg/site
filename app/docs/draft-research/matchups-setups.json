@@ -1,0 +1,5755 @@
+{
+ "_meta": {
+  "built": "2026-12-20",
+  "keys": "nameEN из data-hero-tech/index.json",
+  "scope": "Знания без привязки к патчу: механика, не винрейт",
+  "basis": {
+   "sourced": "направление или факт назван в источнике; поле sourceCovers говорит, что именно подтверждено",
+   "inferred": "вывод из умений или общих знаний LoL, источника нет"
+  },
+  "weakSource": "wildriftcounter.com местами противоречит сам себе (пара указана в обе стороны). Если другого подтверждения нет, важность снижена до 1 (Olaf>Amumu до 2). 35 пар без источника, но с обратным мнением, убраны.",
+  "severity": "1 лёгкое преимущество, 2 заметное, 3 почти непроходимый контрпик; шкала экспертная (inferred)",
+  "archetypeUse": "beats/losesTo это наклон, а не закон. Сначала проверять, есть ли у состава needs.",
+  "readEnemyWinCondition": [
+   "Посчитать readSignals по уже взятым пикам, выбрать 1–2 ведущих архетипа.",
+   "Найти чемпиона, без которого план не работает (единственный инициатор, единственный керри), и бить по нему баном или контрпиком.",
+   "Проверить failsWhen: можем ли мы это создать оставшимися пиками.",
+   "До 3-го пика врага держать две гипотезы, флекс-пики не считать за одну роль."
+  ]
+ },
+ "matchups": [
+  {
+   "a": "Vayne",
+   "b": "Malphite",
+   "lane": "Baron",
+   "favored": "Vayne",
+   "why": "чистый урон с % HP и дальность против медленного танка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=PktKgC6VQxs",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Gragas",
+   "b": "Malphite",
+   "lane": "Baron",
+   "favored": "Gragas",
+   "why": "отхил и маг. урон: броня Мальфита не работает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=PktKgC6VQxs ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Vayne",
+   "b": "DrMundo",
+   "lane": "Baron",
+   "favored": "Vayne",
+   "why": "чистый урон с % HP, танк не доходит до неё",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vayne",
+   "b": "Ornn",
+   "lane": "Baron",
+   "favored": "Vayne",
+   "why": "чистый урон с % HP, танк не доходит до неё",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vayne",
+   "b": "Sion",
+   "lane": "Baron",
+   "favored": "Vayne",
+   "why": "чистый урон с % HP, танк не доходит до неё",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Vayne",
+   "b": "Ksante",
+   "lane": "Baron",
+   "favored": "Vayne",
+   "why": "чистый урон с % HP, танк не доходит до неё",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/ksante",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vayne",
+   "b": "Chogath",
+   "lane": "Baron",
+   "favored": "Vayne",
+   "why": "чистый урон с % HP, танк не доходит до неё",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Fiora",
+   "b": "Ornn",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "чистый урон с % HP, W парирует главный контроль",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/ornn",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fiora",
+   "b": "Sion",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "чистый урон с % HP, W парирует главный контроль",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/sion",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fiora",
+   "b": "Chogath",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "чистый урон с % HP, W парирует главный контроль",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fiora",
+   "b": "DrMundo",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "чистый урон с % HP, W парирует главный контроль",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/dr-mundo",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fiora",
+   "b": "Aatrox",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "W парирует подброс Q и оглушает в ответ",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/aatrox",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fiora",
+   "b": "Camille",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "W парирует вход с крюка или усиленную Q",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/camille",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fiora",
+   "b": "Nasus",
+   "lane": "Baron",
+   "favored": "Fiora",
+   "why": "парирует сильный Q, бьёт уязвимости и уходит",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Jax",
+   "b": "Yasuo",
+   "lane": "Baron",
+   "favored": "Jax",
+   "why": "E уклоняется от автоатак, Q Ясуо тоже считается атакой",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/ut7xf1/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Jax",
+   "b": "Tryndamere",
+   "lane": "Baron",
+   "favored": "Jax",
+   "why": "E обнуляет автоатаки и оглушает в ответ",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Jax",
+   "b": "Yone",
+   "lane": "Baron",
+   "favored": "Jax",
+   "why": "E обнуляет автоатаки и оглушает в ответ",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Jax",
+   "b": "Irelia",
+   "lane": "Baron",
+   "favored": "Jax",
+   "why": "E обнуляет автоатаки и оглушает в ответ",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Jax",
+   "b": "Fiora",
+   "lane": "Baron",
+   "favored": "Jax",
+   "why": "E обнуляет автоатаки и оглушает в ответ",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Jax",
+   "b": "Camille",
+   "lane": "Baron",
+   "favored": "Jax",
+   "why": "E уклоняется от усиленной Q, дуэль длиннее у Джакса",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Malphite",
+   "b": "Tryndamere",
+   "lane": "Baron",
+   "favored": "Malphite",
+   "why": "броня + E режет скорость атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1paletk/ ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/tryndamere",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Malphite",
+   "b": "Yasuo",
+   "lane": "Baron",
+   "favored": "Malphite",
+   "why": "броня + E режет скорость атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1paletk/ ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/yasuo",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Malphite",
+   "b": "Jax",
+   "lane": "Baron",
+   "favored": "Malphite",
+   "why": "броня + E режет скорость атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1paletk/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Malphite",
+   "b": "Irelia",
+   "lane": "Baron",
+   "favored": "Malphite",
+   "why": "броня + E режет скорость атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1paletk/ ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/irelia",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Malphite",
+   "b": "Yone",
+   "lane": "Baron",
+   "favored": "Malphite",
+   "why": "броня + E режет скорость атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1paletk/ ; https://www.wildriftfire.com/guide/yone",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Malphite",
+   "b": "Fiora",
+   "lane": "Baron",
+   "favored": "Malphite",
+   "why": "броня и срез скорости атаки, обмены через Q издалека",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/fiora",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Teemo",
+   "b": "Tryndamere",
+   "lane": "Baron",
+   "favored": "Teemo",
+   "why": "слепота отменяет ключевые атаки + кайт",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/tryndamere",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Teemo",
+   "b": "Jax",
+   "lane": "Baron",
+   "favored": "Teemo",
+   "why": "слепота отменяет ключевые атаки + кайт",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/jax",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Teemo",
+   "b": "Nasus",
+   "lane": "Baron",
+   "favored": "Teemo",
+   "why": "слепота отменяет ключевые атаки + кайт",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Teemo",
+   "b": "Darius",
+   "lane": "Baron",
+   "favored": "Teemo",
+   "why": "дальний бой: не даёт подойти, слепота на атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Teemo",
+   "b": "Garen",
+   "lane": "Baron",
+   "favored": "Teemo",
+   "why": "дальний бой: не даёт подойти, слепота на атаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Irelia",
+   "b": "Teemo",
+   "lane": "Baron",
+   "favored": "Irelia",
+   "why": "дэши по миньонам сокращают дистанцию, W гасит обмен",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1khifd4/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Aatrox",
+   "b": "Teemo",
+   "lane": "Baron",
+   "favored": "Aatrox",
+   "why": "урон с умений, слепота ему не мешает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1khifd4/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Kennen",
+   "b": "Darius",
+   "lane": "Baron",
+   "favored": "Kennen",
+   "why": "дальний бой и оглушение, не даёт себя догнать",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Kennen",
+   "b": "Fiora",
+   "lane": "Baron",
+   "favored": "Kennen",
+   "why": "дальний бой и оглушение, не даёт себя догнать",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Kayle",
+   "b": "Urgot",
+   "lane": "Baron",
+   "favored": "Kayle",
+   "why": "дальность после апгрейда и перерастает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Kayle",
+   "b": "Sett",
+   "lane": "Baron",
+   "favored": "Kayle",
+   "why": "дальность после апгрейда и перерастает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Gnar",
+   "b": "Garen",
+   "lane": "Baron",
+   "favored": "Gnar",
+   "why": "кайтит дальней формой, прыжок как выход",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Jayce",
+   "b": "Garen",
+   "lane": "Baron",
+   "favored": "Jayce",
+   "why": "дальний поук + отбрасывание от ближнего бойца",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Jayce",
+   "b": "Nasus",
+   "lane": "Baron",
+   "favored": "Jayce",
+   "why": "дальний поук + отбрасывание от ближнего бойца",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Jayce",
+   "b": "Sion",
+   "lane": "Baron",
+   "favored": "Jayce",
+   "why": "дальний поук + отбрасывание от ближнего бойца",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Darius",
+   "b": "Nasus",
+   "lane": "Baron",
+   "favored": "Darius",
+   "why": "ранняя сила и кровотечение ломают набор стаков",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Darius",
+   "b": "Sion",
+   "lane": "Baron",
+   "favored": "Darius",
+   "why": "ранняя сила и кровотечение ломают набор стаков",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Darius",
+   "b": "Vladimir",
+   "lane": "Baron",
+   "favored": "Darius",
+   "why": "после лужи Влад без выхода, притягивание + казнь",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Mordekaiser",
+   "b": "Vladimir",
+   "lane": "Baron",
+   "favored": "Mordekaiser",
+   "why": "пассивная аура и R: Влад не уходит из дуэли",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Mordekaiser",
+   "b": "DrMundo",
+   "lane": "Baron",
+   "favored": "Mordekaiser",
+   "why": "R крадёт статы и отрезает от команды",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Renekton",
+   "b": "Nasus",
+   "lane": "Baron",
+   "favored": "Renekton",
+   "why": "ранняя сила: оглушение W до того, как те вырастут",
+   "severity": 3,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Renekton",
+   "b": "Riven",
+   "lane": "Baron",
+   "favored": "Renekton",
+   "why": "усиленный W снимает щит и оглушает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/riven",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Renekton",
+   "b": "Camille",
+   "lane": "Baron",
+   "favored": "Renekton",
+   "why": "усиленный W снимает щит и оглушает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Riven",
+   "b": "Nasus",
+   "lane": "Baron",
+   "favored": "Riven",
+   "why": "мобильность и берст до набора стаков",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Poppy",
+   "b": "Riven",
+   "lane": "Baron",
+   "favored": "Poppy",
+   "why": "W останавливает дэши, E в стену оглушает",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Poppy",
+   "b": "Irelia",
+   "lane": "Baron",
+   "favored": "Poppy",
+   "why": "W останавливает дэши, E в стену оглушает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/irelia",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Poppy",
+   "b": "Ambessa",
+   "lane": "Baron",
+   "favored": "Poppy",
+   "why": "W останавливает дэши, E в стену оглушает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/ambessa",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://www.wildriftfire.com/guide/poppy"
+  },
+  {
+   "a": "Poppy",
+   "b": "Yasuo",
+   "lane": "Baron",
+   "favored": "Poppy",
+   "why": "W останавливает дэши, E в стену оглушает",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Poppy",
+   "b": "Fiora",
+   "lane": "Baron",
+   "favored": "Poppy",
+   "why": "W останавливает дэши, E в стену оглушает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/fiora",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Gwen",
+   "b": "Ornn",
+   "lane": "Baron",
+   "favored": "Gwen",
+   "why": "урон от % HP + чистый урон режут танков",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Gwen",
+   "b": "Sion",
+   "lane": "Baron",
+   "favored": "Gwen",
+   "why": "урон от % HP + чистый урон режут танков",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/sion",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Gwen",
+   "b": "Chogath",
+   "lane": "Baron",
+   "favored": "Gwen",
+   "why": "урон от % HP + чистый урон режут танков",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Gwen",
+   "b": "DrMundo",
+   "lane": "Baron",
+   "favored": "Gwen",
+   "why": "урон от % HP + чистый урон режут танков",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/dr-mundo",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Olaf",
+   "b": "Mordekaiser",
+   "lane": "Baron",
+   "favored": "Olaf",
+   "why": "под R Олафа Морде не может забрать его в свою R",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=Bw06YAtNCBk ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Olaf",
+   "b": "Sion",
+   "lane": "Baron",
+   "favored": "Olaf",
+   "why": "чистый урон E, под R танк не может остановить",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Olaf",
+   "b": "Ornn",
+   "lane": "Baron",
+   "favored": "Olaf",
+   "why": "чистый урон E, под R танк не может остановить",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Olaf",
+   "b": "Malphite",
+   "lane": "Baron",
+   "favored": "Olaf",
+   "why": "чистый урон E, под R танк не может остановить",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nasus",
+   "b": "Tryndamere",
+   "lane": "Baron",
+   "favored": "Nasus",
+   "why": "W сильно режет скорость атаки автоатакеру",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/tryndamere",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nasus",
+   "b": "Jax",
+   "lane": "Baron",
+   "favored": "Nasus",
+   "why": "W сильно режет скорость атаки автоатакеру",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nasus",
+   "b": "Yasuo",
+   "lane": "Baron",
+   "favored": "Nasus",
+   "why": "W сильно режет скорость атаки автоатакеру",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Shen",
+   "b": "Tryndamere",
+   "lane": "Baron",
+   "favored": "Shen",
+   "why": "зона W блокирует автоатаки в решающий момент",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Sett",
+   "b": "Irelia",
+   "lane": "Baron",
+   "favored": "Sett",
+   "why": "W чистым уроном наказывает бой вплотную",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Sett",
+   "b": "Yasuo",
+   "lane": "Baron",
+   "favored": "Sett",
+   "why": "W чистым уроном наказывает бой вплотную",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Sett",
+   "b": "Yone",
+   "lane": "Baron",
+   "favored": "Sett",
+   "why": "W чистым уроном наказывает бой вплотную",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Camille",
+   "b": "Kayle",
+   "lane": "Baron",
+   "favored": "Camille",
+   "why": "крюк достаёт хрупкого стрелка до его силы",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Camille",
+   "b": "Gnar",
+   "lane": "Baron",
+   "favored": "Camille",
+   "why": "крюк достаёт хрупкого стрелка до его силы",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Camille",
+   "b": "Jayce",
+   "lane": "Baron",
+   "favored": "Camille",
+   "why": "крюк достаёт хрупкого стрелка до его силы",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Teemo",
+   "lane": "Baron",
+   "favored": "Pantheon",
+   "why": "точечное оглушение W и ранний берст",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Kayle",
+   "lane": "Baron",
+   "favored": "Pantheon",
+   "why": "точечное оглушение W и ранний берст",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Vladimir",
+   "lane": "Baron",
+   "favored": "Pantheon",
+   "why": "точечное оглушение W и ранний берст",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Garen",
+   "b": "Riven",
+   "lane": "Baron",
+   "favored": "Garen",
+   "why": "немота Q ломает комбо, щит и броня W гасят берст",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Garen",
+   "b": "Vladimir",
+   "lane": "Baron",
+   "favored": "Garen",
+   "why": "перелечивает поук Влада пассивкой, нужен антихил",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Lillia",
+   "b": "Rammus",
+   "lane": "Jungle",
+   "favored": "Lillia",
+   "why": "% HP урон и скорость: кайтит ближнего танка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0 ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/rammus",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Lillia",
+   "b": "Amumu",
+   "lane": "Jungle",
+   "favored": "Lillia",
+   "why": "% HP урон и скорость: кайтит ближнего танка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0 ; https://www.wildriftfire.com/guide/amumu",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Lillia",
+   "b": "Skarner",
+   "lane": "Jungle",
+   "favored": "Lillia",
+   "why": "% HP урон и скорость: кайтит ближнего танка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0 ; https://www.wildriftfire.com/guide/skarner",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Khazix",
+   "b": "Lillia",
+   "lane": "Jungle",
+   "favored": "Khazix",
+   "why": "берст в изоляции, Лиллия хрупкая и без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Evelynn",
+   "b": "Lillia",
+   "lane": "Jungle",
+   "favored": "Evelynn",
+   "why": "входит из невидимости и убивает до раскачки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0 ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/lillia",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Talon",
+   "b": "Lillia",
+   "lane": "Jungle",
+   "favored": "Talon",
+   "why": "берст быстрее, чем она набирает стаки",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Kindred",
+   "b": "Lillia",
+   "lane": "Jungle",
+   "favored": "Kindred",
+   "why": "дальний урон и рывок, R отменяет добивание",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=CyX46haeqp0",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://www.wildriftfire.com/guide/kindred"
+  },
+  {
+   "a": "Olaf",
+   "b": "Amumu",
+   "lane": "Jungle",
+   "favored": "Olaf",
+   "why": "под R неуязвим к контролю, на котором держится танк",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Olaf",
+   "b": "Rammus",
+   "lane": "Jungle",
+   "favored": "Olaf",
+   "why": "под R неуязвим к контролю, на котором держится танк",
+   "severity": 3,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Olaf",
+   "b": "Skarner",
+   "lane": "Jungle",
+   "favored": "Olaf",
+   "why": "под R неуязвим к контролю, на котором держится танк",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/skarner",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Olaf",
+   "b": "Nunu",
+   "lane": "Jungle",
+   "favored": "Olaf",
+   "why": "под R неуязвим к контролю, на котором держится танк",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Olaf",
+   "b": "Vi",
+   "lane": "Jungle",
+   "favored": "Olaf",
+   "why": "R снимает ценность её точечного подброса",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Jax",
+   "b": "MasterYi",
+   "lane": "Jungle",
+   "favored": "Jax",
+   "why": "E уклоняется от всех автоатак Йи и оглушает",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Rammus",
+   "b": "MasterYi",
+   "lane": "Jungle",
+   "favored": "Rammus",
+   "why": "точечная провокация + броня против автоатак",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/master-yi",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Rammus",
+   "b": "XinZhao",
+   "lane": "Jungle",
+   "favored": "Rammus",
+   "why": "точечная провокация + броня против автоатак",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/xin-zhao",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Rammus",
+   "b": "Kindred",
+   "lane": "Jungle",
+   "favored": "Rammus",
+   "why": "точечная провокация + броня против автоатак",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/kindred",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Amumu",
+   "b": "MasterYi",
+   "lane": "Jungle",
+   "favored": "Amumu",
+   "why": "массовое оглушение ловит после выхода из Q",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Warwick",
+   "b": "MasterYi",
+   "lane": "Jungle",
+   "favored": "Warwick",
+   "why": "подавление R и отхил в дуэли ближнего боя",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Poppy",
+   "b": "LeeSin",
+   "lane": "Jungle",
+   "favored": "Poppy",
+   "why": "W останавливает дэш, на котором построен вход",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Poppy",
+   "b": "Viego",
+   "lane": "Jungle",
+   "favored": "Poppy",
+   "why": "W останавливает дэш, на котором построен вход",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Poppy",
+   "b": "Kayn",
+   "lane": "Jungle",
+   "favored": "Poppy",
+   "why": "W останавливает дэш, на котором построен вход",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Poppy",
+   "b": "Ambessa",
+   "lane": "Jungle",
+   "favored": "Poppy",
+   "why": "W останавливает дэш, на котором построен вход",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Poppy",
+   "b": "Hecarim",
+   "lane": "Jungle",
+   "favored": "Poppy",
+   "why": "W останавливает дэш, на котором построен вход",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "XinZhao",
+   "b": "Rengar",
+   "lane": "Jungle",
+   "favored": "XinZhao",
+   "why": "сильнее в ранней дуэли, сбивает с темпа",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "XinZhao",
+   "b": "Evelynn",
+   "lane": "Jungle",
+   "favored": "XinZhao",
+   "why": "сильнее в ранней дуэли, сбивает с темпа",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "LeeSin",
+   "b": "Evelynn",
+   "lane": "Jungle",
+   "favored": "LeeSin",
+   "why": "ранние вторжения в лес против слабого старта",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/evelynn",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "LeeSin",
+   "b": "Khazix",
+   "lane": "Jungle",
+   "favored": "LeeSin",
+   "why": "E раскрывает невидимость, ранняя дуэль сильнее",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nunu",
+   "b": "Shyvana",
+   "lane": "Jungle",
+   "favored": "Nunu",
+   "why": "контроль объектов и вторжения с Q против фармера",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nunu",
+   "b": "MasterYi",
+   "lane": "Jungle",
+   "favored": "Nunu",
+   "why": "контроль объектов и вторжения с Q против фармера",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Gwen",
+   "b": "Rammus",
+   "lane": "Jungle",
+   "favored": "Gwen",
+   "why": "% HP и чистый урон против танка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Gwen",
+   "b": "Amumu",
+   "lane": "Jungle",
+   "favored": "Gwen",
+   "why": "% HP и чистый урон против танка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Gwen",
+   "b": "Nunu",
+   "lane": "Jungle",
+   "favored": "Gwen",
+   "why": "% HP и чистый урон против танка",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Kindred",
+   "b": "Nunu",
+   "lane": "Jungle",
+   "favored": "Kindred",
+   "why": "кайт и % HP урон, R спасает от добивания",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Kindred",
+   "b": "Amumu",
+   "lane": "Jungle",
+   "favored": "Kindred",
+   "why": "кайт и % HP урон, R спасает от добивания",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "JarvanIV",
+   "b": "Khazix",
+   "lane": "Jungle",
+   "favored": "JarvanIV",
+   "why": "арена R держит, дуэль один на один ранняя",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Vi",
+   "b": "Kindred",
+   "lane": "Jungle",
+   "favored": "Vi",
+   "why": "R догоняет цель и не останавливается контролем",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://www.wildriftfire.com/guide/vi"
+  },
+  {
+   "a": "Vi",
+   "b": "Graves",
+   "lane": "Jungle",
+   "favored": "Vi",
+   "why": "R догоняет цель и не останавливается контролем",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vi",
+   "b": "Lillia",
+   "lane": "Jungle",
+   "favored": "Vi",
+   "why": "R догоняет цель и не останавливается контролем",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/lillia",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Pantheon",
+   "b": "MasterYi",
+   "lane": "Jungle",
+   "favored": "Pantheon",
+   "why": "точечный стан и ранняя сила против фармера",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Evelynn",
+   "lane": "Jungle",
+   "favored": "Pantheon",
+   "why": "точечный стан и ранняя сила против фармера",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Rengar",
+   "b": "Kindred",
+   "lane": "Jungle",
+   "favored": "Rengar",
+   "why": "прыжок из кустов убивает хрупкого стрелка",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com ; https://www.wildriftfire.com/guide/rengar"
+  },
+  {
+   "a": "Rengar",
+   "b": "Graves",
+   "lane": "Jungle",
+   "favored": "Rengar",
+   "why": "прыжок из кустов убивает хрупкого стрелка",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Galio",
+   "b": "Akali",
+   "lane": "Mid",
+   "favored": "Galio",
+   "why": "маг. щит и провокация против магов-ассасинов",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/ut7xf1/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Galio",
+   "b": "Katarina",
+   "lane": "Mid",
+   "favored": "Galio",
+   "why": "маг. щит и провокация против магов-ассасинов",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/ut7xf1/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Galio",
+   "b": "Fizz",
+   "lane": "Mid",
+   "favored": "Galio",
+   "why": "маг. щит и провокация против магов-ассасинов",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/ut7xf1/ ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/fizz",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Galio",
+   "b": "Diana",
+   "lane": "Mid",
+   "favored": "Galio",
+   "why": "маг. щит и провокация против магов-ассасинов",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/ut7xf1/ ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/diana",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Galio",
+   "b": "Ekko",
+   "lane": "Mid",
+   "favored": "Galio",
+   "why": "маг. щит и провокация против магов-ассасинов",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/ut7xf1/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Galio",
+   "b": "Vladimir",
+   "lane": "Mid",
+   "favored": "Galio",
+   "why": "два контроля подряд ловят Влада после лужи",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Camille",
+   "b": "Galio",
+   "lane": "Mid",
+   "favored": "Camille",
+   "why": "щит от маг. урона + чистый урон против танка-мага",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)",
+   "note": "Пример из задания. Проверка: ПК-статистика около 50/50 (Lolalytics 49.07%, Mobalytics 50.0% на 14 играх; из поисковой выдачи). Жёстким контрпиком НЕ считать."
+  },
+  {
+   "a": "Kassadin",
+   "b": "Vladimir",
+   "lane": "Mid",
+   "favored": "Kassadin",
+   "why": "мобильность и берст, Влад не успевает отхилиться",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/ ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/vladimir",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Kassadin",
+   "b": "Veigar",
+   "lane": "Mid",
+   "favored": "Kassadin",
+   "why": "маг. щит и R-прыжки догоняют неподвижного мага",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/veigar",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Kassadin",
+   "b": "AurelionSol",
+   "lane": "Mid",
+   "favored": "Kassadin",
+   "why": "маг. щит и R-прыжки догоняют неподвижного мага",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Kassadin",
+   "b": "Ziggs",
+   "lane": "Mid",
+   "favored": "Kassadin",
+   "why": "маг. щит и R-прыжки догоняют неподвижного мага",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Kassadin",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Kassadin",
+   "why": "маг. щит и R-прыжки догоняют неподвижного мага",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/lux",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Syndra",
+   "b": "Vladimir",
+   "lane": "Mid",
+   "favored": "Syndra",
+   "why": "дальность и берст, Влад не успевает меняться",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Ryze",
+   "b": "Vladimir",
+   "lane": "Mid",
+   "favored": "Ryze",
+   "why": "точечный рут + постоянный урон на линии",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Lissandra",
+   "b": "Vladimir",
+   "lane": "Mid",
+   "favored": "Lissandra",
+   "why": "точечный стан R + рут, лужа уходит рано",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Vladimir",
+   "lane": "Mid",
+   "favored": "Pantheon",
+   "why": "точечное оглушение не даёт нажать лужу",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Akshan",
+   "lane": "Mid",
+   "favored": "Pantheon",
+   "why": "точечный стан W, у Акшана мало хп",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Fizz",
+   "lane": "Mid",
+   "favored": "Pantheon",
+   "why": "точечный стан и ранний берст до их силы",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/ ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Akali",
+   "lane": "Mid",
+   "favored": "Pantheon",
+   "why": "точечный стан и ранний берст до их силы",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Pantheon",
+   "b": "Katarina",
+   "lane": "Mid",
+   "favored": "Pantheon",
+   "why": "точечный стан сбивает её R и вход",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Zed",
+   "b": "Kassadin",
+   "lane": "Mid",
+   "favored": "Zed",
+   "why": "физ. берст по хрупкому, R уходит от ответа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/kassadin",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Zed",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Zed",
+   "why": "физ. берст по хрупкому, R уходит от ответа",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Zed",
+   "b": "AurelionSol",
+   "lane": "Mid",
+   "favored": "Zed",
+   "why": "физ. берст по хрупкому, R уходит от ответа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/aurelion-sol",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Zed",
+   "b": "Ziggs",
+   "lane": "Mid",
+   "favored": "Zed",
+   "why": "физ. берст по хрупкому, R уходит от ответа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/ziggs",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Zed",
+   "b": "Velkoz",
+   "lane": "Mid",
+   "favored": "Zed",
+   "why": "физ. берст по хрупкому, R уходит от ответа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Talon",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Talon",
+   "why": "физ. берст: маг. щит Кассадина бесполезен",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Talon",
+   "b": "Ziggs",
+   "lane": "Mid",
+   "favored": "Talon",
+   "why": "физ. берст: маг. щит Кассадина бесполезен",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "стена ветра съедает ключевые снаряды",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/lux",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Velkoz",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "стена ветра съедает ключевые снаряды",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Zoe",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "стена ветра съедает ключевые снаряды",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/zoe",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Yasuo",
+   "b": "TwistedFate",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "стена ветра съедает ключевые снаряды",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Ahri",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "стена ветра съедает ключевые снаряды",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Syndra",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "стена ветра съедает ключевые снаряды",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/syndra",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Ziggs",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "дэши по миньонам достают неподвижного мага",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/ziggs",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "Veigar",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "дэши по миньонам достают неподвижного мага",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Yasuo",
+   "b": "AurelionSol",
+   "lane": "Mid",
+   "favored": "Yasuo",
+   "why": "дэши по миньонам достают неподвижного мага",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/aurelion-sol",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vex",
+   "b": "Yasuo",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх прерывает дэши, рывок врага даёт ей метку",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/yasuo",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vex",
+   "b": "Yone",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх прерывает дэши, рывок врага даёт ей метку",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/yone",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vex",
+   "b": "Akali",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх прерывает дэши, рывок врага даёт ей метку",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vex",
+   "b": "Irelia",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх прерывает дэши, рывок врага даёт ей метку",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/irelia",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vex",
+   "b": "Katarina",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх прерывает дэши, рывок врага даёт ей метку",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/katarina",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Vex",
+   "b": "Ahri",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх прерывает дэши, рывок врага даёт ей метку",
+   "severity": 3,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Vex",
+   "b": "Fizz",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх и метка наказывают каждый рывок",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/fizz",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vex",
+   "b": "Zed",
+   "lane": "Mid",
+   "favored": "Vex",
+   "why": "страх и метка наказывают каждый рывок",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/zed",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Mel",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Mel",
+   "why": "W отражает снаряд-контроль обратно в мага",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Mel",
+   "b": "Zoe",
+   "lane": "Mid",
+   "favored": "Mel",
+   "why": "W отражает снаряд-контроль обратно в мага",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Mel",
+   "b": "Velkoz",
+   "lane": "Mid",
+   "favored": "Mel",
+   "why": "W отражает снаряд-контроль обратно в мага",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Mel",
+   "b": "Ahri",
+   "lane": "Mid",
+   "favored": "Mel",
+   "why": "W отражает снаряд-контроль обратно в мага",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Annie",
+   "b": "Zed",
+   "lane": "Mid",
+   "favored": "Annie",
+   "why": "точечное оглушение: увернуться нельзя",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Annie",
+   "b": "Yasuo",
+   "lane": "Mid",
+   "favored": "Annie",
+   "why": "точечное оглушение: увернуться нельзя",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Annie",
+   "b": "Katarina",
+   "lane": "Mid",
+   "favored": "Annie",
+   "why": "точечное оглушение: увернуться нельзя",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lissandra",
+   "b": "Zed",
+   "lane": "Mid",
+   "favored": "Lissandra",
+   "why": "точечный контроль, R на себя спасает от берста",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/zed",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Lissandra",
+   "b": "Katarina",
+   "lane": "Mid",
+   "favored": "Lissandra",
+   "why": "точечный контроль, R на себя спасает от берста",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/katarina",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lissandra",
+   "b": "Yasuo",
+   "lane": "Mid",
+   "favored": "Lissandra",
+   "why": "точечный контроль, R на себя спасает от берста",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lissandra",
+   "b": "Akali",
+   "lane": "Mid",
+   "favored": "Lissandra",
+   "why": "точечный контроль, R на себя спасает от берста",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/akali",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lissandra",
+   "b": "Fizz",
+   "lane": "Mid",
+   "favored": "Lissandra",
+   "why": "точечный контроль, R на себя спасает от берста",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/fizz",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fizz",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Fizz",
+   "why": "E уходит от ключевого умения, маг без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Fizz",
+   "b": "Ziggs",
+   "lane": "Mid",
+   "favored": "Fizz",
+   "why": "E уходит от ключевого умения, маг без рывка",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Fizz",
+   "b": "Veigar",
+   "lane": "Mid",
+   "favored": "Fizz",
+   "why": "E уходит от ключевого умения, маг без рывка",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Fizz",
+   "b": "Zoe",
+   "lane": "Mid",
+   "favored": "Fizz",
+   "why": "E уходит от ключевого умения, маг без рывка",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Fizz",
+   "b": "Velkoz",
+   "lane": "Mid",
+   "favored": "Fizz",
+   "why": "E уходит от ключевого умения, маг без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/velkoz",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Akali",
+   "b": "Akshan",
+   "lane": "Mid",
+   "favored": "Akali",
+   "why": "туман прячет от автоатак, берст по хрупкому",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Taliyah",
+   "b": "Yasuo",
+   "lane": "Mid",
+   "favored": "Taliyah",
+   "why": "мины E взрываются от дэшей",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Taliyah",
+   "b": "Irelia",
+   "lane": "Mid",
+   "favored": "Taliyah",
+   "why": "мины E взрываются от дэшей",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Taliyah",
+   "b": "Akali",
+   "lane": "Mid",
+   "favored": "Taliyah",
+   "why": "мины E взрываются от дэшей",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Taliyah",
+   "b": "Ahri",
+   "lane": "Mid",
+   "favored": "Taliyah",
+   "why": "мины E взрываются от дэшей",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Diana",
+   "b": "Lux",
+   "lane": "Mid",
+   "favored": "Diana",
+   "why": "рывок и притягивание ловят мага без мобильности",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Diana",
+   "b": "Veigar",
+   "lane": "Mid",
+   "favored": "Diana",
+   "why": "рывок и притягивание ловят мага без мобильности",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Zoe",
+   "b": "Veigar",
+   "lane": "Mid",
+   "favored": "Zoe",
+   "why": "дальний берст через сон по неподвижному",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Ahri",
+   "b": "Veigar",
+   "lane": "Mid",
+   "favored": "Ahri",
+   "why": "очарование и три рывка против медленного мага",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Ahri",
+   "b": "AurelionSol",
+   "lane": "Mid",
+   "favored": "Ahri",
+   "why": "очарование и три рывка против медленного мага",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Draven",
+   "b": "Jinx",
+   "lane": "Dragon",
+   "favored": "Draven",
+   "why": "самый сильный ранний урон против слабого старта",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Draven",
+   "b": "Vayne",
+   "lane": "Dragon",
+   "favored": "Draven",
+   "why": "самый сильный ранний урон против слабого старта",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/vayne",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Draven",
+   "b": "Kogmaw",
+   "lane": "Dragon",
+   "favored": "Draven",
+   "why": "самый сильный ранний урон против слабого старта",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://www.wildriftfire.com/guide/draven"
+  },
+  {
+   "a": "Draven",
+   "b": "Smolder",
+   "lane": "Dragon",
+   "favored": "Draven",
+   "why": "самый сильный ранний урон против слабого старта",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/smolder",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Draven",
+   "b": "Ashe",
+   "lane": "Dragon",
+   "favored": "Draven",
+   "why": "самый сильный ранний урон против слабого старта",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/ashe",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Caitlyn",
+   "b": "Vayne",
+   "lane": "Dragon",
+   "favored": "Caitlyn",
+   "why": "превосходит в дальности, давит под вышкой",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/vayne",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Caitlyn",
+   "b": "Samira",
+   "lane": "Dragon",
+   "favored": "Caitlyn",
+   "why": "превосходит в дальности, давит под вышкой",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/samira",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Caitlyn",
+   "b": "Nilah",
+   "lane": "Dragon",
+   "favored": "Caitlyn",
+   "why": "превосходит в дальности, давит под вышкой",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Caitlyn",
+   "b": "Kogmaw",
+   "lane": "Dragon",
+   "favored": "Caitlyn",
+   "why": "превосходит в дальности, давит под вышкой",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/kogmaw",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Caitlyn",
+   "b": "Twitch",
+   "lane": "Dragon",
+   "favored": "Caitlyn",
+   "why": "превосходит в дальности, давит под вышкой",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/twitch",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "MissFortune",
+   "b": "Vayne",
+   "lane": "Dragon",
+   "favored": "MissFortune",
+   "why": "сильные ранние обмены, рикошет Q",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "MissFortune",
+   "b": "Kogmaw",
+   "lane": "Dragon",
+   "favored": "MissFortune",
+   "why": "сильные ранние обмены, рикошет Q",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lucian",
+   "b": "Vayne",
+   "lane": "Dragon",
+   "favored": "Lucian",
+   "why": "ранний берст и рывок до пика гипер-керри",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Lucian",
+   "b": "Smolder",
+   "lane": "Dragon",
+   "favored": "Lucian",
+   "why": "ранний берст и рывок до пика гипер-керри",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/smolder",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lucian",
+   "b": "Jinx",
+   "lane": "Dragon",
+   "favored": "Lucian",
+   "why": "ранний берст и рывок до пика гипер-керри",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Samira",
+   "b": "Jhin",
+   "lane": "Dragon",
+   "favored": "Samira",
+   "why": "W уничтожает снаряды, вход за спину",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Samira",
+   "b": "Ezreal",
+   "lane": "Dragon",
+   "favored": "Samira",
+   "why": "W уничтожает снаряды, вход за спину",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/ezreal",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nilah",
+   "b": "Jinx",
+   "lane": "Dragon",
+   "favored": "Nilah",
+   "why": "W уклоняется от автоатак стрелка в ближнем бою",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Nilah",
+   "b": "Kogmaw",
+   "lane": "Dragon",
+   "favored": "Nilah",
+   "why": "W уклоняется от автоатак стрелка в ближнем бою",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Nilah",
+   "b": "Vayne",
+   "lane": "Dragon",
+   "favored": "Nilah",
+   "why": "W уклоняется от автоатак стрелка в ближнем бою",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Tristana",
+   "b": "Jhin",
+   "lane": "Dragon",
+   "favored": "Tristana",
+   "why": "прыжок и берст бомбой по неподвижному",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Tristana",
+   "b": "Ashe",
+   "lane": "Dragon",
+   "favored": "Tristana",
+   "why": "прыжок и берст бомбой по неподвижному",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Xayah",
+   "b": "Samira",
+   "lane": "Dragon",
+   "favored": "Xayah",
+   "why": "перья держат рутом, R уходит от входа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Xayah",
+   "b": "Nilah",
+   "lane": "Dragon",
+   "favored": "Xayah",
+   "why": "перья держат рутом, R уходит от входа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Sivir",
+   "b": "Varus",
+   "lane": "Dragon",
+   "favored": "Sivir",
+   "why": "щит E блокирует рут или ульт-снаряд",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Ezreal",
+   "b": "Ashe",
+   "lane": "Dragon",
+   "favored": "Ezreal",
+   "why": "рывок E уходит от контроля, поук издалека",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Vayne",
+   "b": "Kogmaw",
+   "lane": "Dragon",
+   "favored": "Vayne",
+   "why": "кувырок уходит от поука, выигрывает дуэль",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/kogmaw",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Morgana",
+   "b": "Blitzcrank",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит отменяет хук целиком",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/blitzcrank",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Morgana",
+   "b": "Thresh",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит отменяет хук целиком",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Morgana",
+   "b": "Pyke",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит отменяет хук целиком",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Morgana",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит отменяет цепочку контроля",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/leona",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Morgana",
+   "b": "Nautilus",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит отменяет цепочку контроля",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/nautilus",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Morgana",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит отменяет цепочку контроля",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Morgana",
+   "b": "Lux",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит блокирует рут и оглушение",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Morgana",
+   "b": "Rell",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит блокирует рут и оглушение",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Morgana",
+   "b": "Amumu",
+   "lane": "Support",
+   "favored": "Morgana",
+   "why": "Чёрный щит блокирует рут и оглушение",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Janna",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Janna",
+   "why": "торнадо и R сбивают вход на подлёте",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/leona",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Janna",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Janna",
+   "why": "торнадо и R сбивают вход на подлёте",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com ; https://www.wildriftfire.com/guide/alistar",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Janna",
+   "b": "Rakan",
+   "lane": "Support",
+   "favored": "Janna",
+   "why": "торнадо и R сбивают вход на подлёте",
+   "severity": 3,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Janna",
+   "b": "Rell",
+   "lane": "Support",
+   "favored": "Janna",
+   "why": "торнадо и R отбрасывают вошедшего",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/rell",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Janna",
+   "b": "Nautilus",
+   "lane": "Support",
+   "favored": "Janna",
+   "why": "торнадо и R отбрасывают вошедшего",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/nautilus",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Lulu",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Lulu",
+   "why": "превращение W и подброс R спасают керри",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Lulu",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Lulu",
+   "why": "превращение W и подброс R спасают керри",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Lulu",
+   "b": "Rakan",
+   "lane": "Support",
+   "favored": "Lulu",
+   "why": "превращение W и подброс R спасают керри",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Zilean",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Zilean",
+   "why": "R воскрешает цель, на которую потратили вход",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions",
+   "sourceCovers": "направление + причина",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Zilean",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Zilean",
+   "why": "R воскрешает цель, на которую потратили вход",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Zilean",
+   "b": "Nautilus",
+   "lane": "Support",
+   "favored": "Zilean",
+   "why": "R воскрешает цель, на которую потратили вход",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions ; https://wildriftcounter.com",
+   "sourceCovers": "направление + причина"
+  },
+  {
+   "a": "Milio",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Milio",
+   "why": "R снимает контроль со всех рядом (не подброс)",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Braum",
+   "b": "Blitzcrank",
+   "lane": "Support",
+   "favored": "Braum",
+   "why": "щит E ловит снаряд-хук вместо керри",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/blitzcrank",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Braum",
+   "b": "Nautilus",
+   "lane": "Support",
+   "favored": "Braum",
+   "why": "щит E ловит снаряд-хук вместо керри",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Braum",
+   "b": "Senna",
+   "lane": "Support",
+   "favored": "Braum",
+   "why": "щит E поглощает снаряды и поук",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://www.wildriftfire.com/guide/braum"
+  },
+  {
+   "a": "Alistar",
+   "b": "Blitzcrank",
+   "lane": "Support",
+   "favored": "Alistar",
+   "why": "хук притягивает его к вашему керри, он рад",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Alistar",
+   "b": "Pyke",
+   "lane": "Support",
+   "favored": "Alistar",
+   "why": "хук притягивает его к вашему керри, он рад",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Leona",
+   "b": "Blitzcrank",
+   "lane": "Support",
+   "favored": "Leona",
+   "why": "притянул танка с контролем себе в керри",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/blitzcrank",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Leona",
+   "b": "Soraka",
+   "lane": "Support",
+   "favored": "Leona",
+   "why": "цепочка контроля убивает хрупкого без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Leona",
+   "b": "Sona",
+   "lane": "Support",
+   "favored": "Leona",
+   "why": "цепочка контроля убивает хрупкого без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Leona",
+   "b": "Yuumi",
+   "lane": "Support",
+   "favored": "Leona",
+   "why": "цепочка контроля убивает хрупкого без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Leona",
+   "b": "Lux",
+   "lane": "Support",
+   "favored": "Leona",
+   "why": "цепочка контроля убивает хрупкого без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Leona",
+   "b": "Senna",
+   "lane": "Support",
+   "favored": "Leona",
+   "why": "цепочка контроля убивает хрупкого без рывка",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Blitzcrank",
+   "b": "Soraka",
+   "lane": "Support",
+   "favored": "Blitzcrank",
+   "why": "один хук по неподвижному = убийство",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/soraka",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Blitzcrank",
+   "b": "Sona",
+   "lane": "Support",
+   "favored": "Blitzcrank",
+   "why": "один хук по неподвижному = убийство",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/sona",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Blitzcrank",
+   "b": "Lux",
+   "lane": "Support",
+   "favored": "Blitzcrank",
+   "why": "один хук по неподвижному = убийство",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Blitzcrank",
+   "b": "Seraphine",
+   "lane": "Support",
+   "favored": "Blitzcrank",
+   "why": "один хук по неподвижному = убийство",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/seraphine",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Blitzcrank",
+   "b": "Lulu",
+   "lane": "Support",
+   "favored": "Blitzcrank",
+   "why": "один хук по неподвижному = убийство",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/lulu",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nautilus",
+   "b": "Sona",
+   "lane": "Support",
+   "favored": "Nautilus",
+   "why": "хук + точечный R, спасения у цели нет",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Nautilus",
+   "b": "Soraka",
+   "lane": "Support",
+   "favored": "Nautilus",
+   "why": "хук + точечный R, спасения у цели нет",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Pyke",
+   "b": "Sona",
+   "lane": "Support",
+   "favored": "Pyke",
+   "why": "хук и казнь по хрупким целям",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/sona",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Pyke",
+   "b": "Soraka",
+   "lane": "Support",
+   "favored": "Pyke",
+   "why": "хук и казнь по хрупким целям",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://www.wildriftfire.com/guide/pyke"
+  },
+  {
+   "a": "Pyke",
+   "b": "Lux",
+   "lane": "Support",
+   "favored": "Pyke",
+   "why": "хук и казнь по хрупким целям",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://www.wildriftfire.com/guide/lux",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Rell",
+   "b": "Lulu",
+   "lane": "Support",
+   "favored": "Rell",
+   "why": "Q ломает щиты и оглушает",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Rell",
+   "b": "Karma",
+   "lane": "Support",
+   "favored": "Rell",
+   "why": "Q ломает щиты и оглушает",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Rell",
+   "b": "Milio",
+   "lane": "Support",
+   "favored": "Rell",
+   "why": "Q ломает щиты и оглушает",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Rakan",
+   "b": "Sona",
+   "lane": "Support",
+   "favored": "Rakan",
+   "why": "быстрый вход с очарованием по хрупким",
+   "severity": 2,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Rakan",
+   "b": "Soraka",
+   "lane": "Support",
+   "favored": "Rakan",
+   "why": "быстрый вход с очарованием по хрупким",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Thresh",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Thresh",
+   "why": "E сбивает рывок входа на подлёте",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Thresh",
+   "b": "Rakan",
+   "lane": "Support",
+   "favored": "Thresh",
+   "why": "E сбивает рывок входа на подлёте",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Thresh",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Thresh",
+   "why": "E сбивает рывок входа на подлёте",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Zyra",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Zyra",
+   "why": "растения и рут наказывают подход",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Zyra",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Zyra",
+   "why": "растения и рут наказывают подход",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com ; https://www.wildriftfire.com/guide/alistar",
+   "sourceCovers": "только направление; причина выведена из умений",
+   "conflict": "обратное направление указано: https://wildriftcounter.com"
+  },
+  {
+   "a": "Karma",
+   "b": "Yuumi",
+   "lane": "Support",
+   "favored": "Karma",
+   "why": "поук на линии сильнее раннего хила",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Brand",
+   "b": "Sona",
+   "lane": "Support",
+   "favored": "Brand",
+   "why": "горение по площади с % HP",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Soraka",
+   "b": "Karma",
+   "lane": "Support",
+   "favored": "Soraka",
+   "why": "хил перекрывает поук, пока нет антихила",
+   "severity": 1,
+   "basis": "inferred",
+   "source": "общие знания LoL + официальные тексты умений WR (abilities-en.json)"
+  },
+  {
+   "a": "Soraka",
+   "b": "Zyra",
+   "lane": "Support",
+   "favored": "Soraka",
+   "why": "хил перекрывает поук, пока нет антихила",
+   "severity": 1,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Poppy",
+   "b": "Leona",
+   "lane": "Support",
+   "favored": "Poppy",
+   "why": "W останавливает рывок входа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  },
+  {
+   "a": "Poppy",
+   "b": "Alistar",
+   "lane": "Support",
+   "favored": "Poppy",
+   "why": "W останавливает рывок входа",
+   "severity": 2,
+   "basis": "sourced",
+   "source": "https://wildriftcounter.com",
+   "sourceCovers": "только направление; причина выведена из умений"
+  }
+ ],
+ "setups": [
+  {
+   "champs": [
+    "Rell",
+    "Vladimir"
+   ],
+   "type": "wombo",
+   "why": "Релл стягивает толпу, Влад бьёт её R и E по площади",
+   "how": "Релл W с фланга, затем R; Влад сразу R (+урон по цели), E, Q",
+   "counteredBy": [
+    "Janna",
+    "Morgana",
+    "Olaf",
+    "Gragas",
+    "Poppy"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Rell",
+    "Aatrox"
+   ],
+   "type": "wombo",
+   "why": "Релл держит кучей, Аатрокс попадает всеми Q",
+   "how": "Релл W подбрасывает и R тянет к себе; Аатрокс кладёт краевые Q и лечится",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Olaf",
+    "Katarina",
+    "Gragas"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Rell",
+    "Samira"
+   ],
+   "type": "wombo",
+   "why": "стяжка Релл копит стиль и собирает цели под R Самиры",
+   "how": "Релл W+R, Самира рывком в кучу, набор стиля, R",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Lulu",
+    "Xayah"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://www.sportskeeda.com/esports/best-league-legends-champions-partner-rell (по выдаче поиска, страница не открыта)",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Rell",
+    "MissFortune"
+   ],
+   "type": "wombo",
+   "why": "стянутые враги стоят в полном R Мисс Фортуны",
+   "how": "Релл W+R, МФ даёт R с расстояния",
+   "counteredBy": [
+    "Braum",
+    "Yasuo",
+    "Samira",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Rell",
+    "Orianna"
+   ],
+   "type": "wombo",
+   "why": "Релл везёт шар в толпу, две стяжки подряд",
+   "how": "Шар E на Релл, Релл W+R, Орианна R",
+   "counteredBy": [
+    "Janna",
+    "Morgana",
+    "Gragas"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Malphite",
+    "Yasuo"
+   ],
+   "type": "wombo",
+   "why": "массовый подброс R Мальфита открывает R Ясуо",
+   "how": "Мальфит R по нескольким целям, Ясуо сразу R, не дожидаясь приземления",
+   "counteredBy": [
+    "Janna",
+    "Olaf",
+    "Zilean",
+    "Kindred"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Gragas",
+    "Yasuo"
+   ],
+   "type": "wombo",
+   "why": "R Грагаса откидывает группу в воздух под R Ясуо",
+   "how": "Бочка R так, чтобы несколько врагов полетели к Ясуо",
+   "counteredBy": [
+    "Poppy",
+    "Olaf",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Janna",
+    "Yasuo"
+   ],
+   "type": "lane",
+   "why": "частое торнадо Жанны даёт R Ясуо",
+   "how": "Жанна заряжает Q, Ясуо R по подброшенному",
+   "counteredBy": [
+    "Olaf",
+    "Vex",
+    "Poppy"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Alistar",
+    "Yasuo"
+   ],
+   "type": "wombo",
+   "why": "W+Q Алистара: надёжный подброс под R Ясуо",
+   "how": "Алистар W+Q по керри, Ясуо R",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Vex"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://duniagames.co.id/amp/discover/article/5-champion-wild-rift-terbaik-untuk-dikombinasikan-dengan-yasuo-sorye-ge-ton/en (по выдаче поиска)",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "MonkeyKing",
+    "Yasuo"
+   ],
+   "type": "wombo",
+   "why": "два подброса R Вуконга = долгое окно для Ясуо",
+   "how": "Вуконг невидимкой W в толпу, R, Ясуо R на первом подбросе",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Olaf"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Diana",
+    "Yasuo"
+   ],
+   "type": "wombo",
+   "why": "Диана стягивает толпу, Ясуо бьёт по площади",
+   "how": "Диана E+R, следом вихрь Q Ясуо и R",
+   "counteredBy": [
+    "Janna",
+    "Galio",
+    "Poppy"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "XinZhao",
+    "Yasuo"
+   ],
+   "type": "pick",
+   "why": "третий удар Q Синь Чжао подбрасывает для R Ясуо",
+   "how": "Гань: E, три удара Q, Ясуо R",
+   "counteredBy": [
+    "Poppy",
+    "Janna",
+    "Vex"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Yone",
+    "Yasuo"
+   ],
+   "type": "wombo",
+   "why": "R Ёне подбрасывает линию, Ясуо продлевает",
+   "how": "Ёне R или третий Q, Ясуо R; риск: два физ. керри без танка",
+   "counteredBy": [
+    "Malphite",
+    "Jax",
+    "Vex",
+    "Poppy",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Malphite",
+    "Yone"
+   ],
+   "type": "wombo",
+   "why": "R Мальфита держит цели в линии под R Ёне",
+   "how": "Мальфит R, Ёне E и R вдоль группы",
+   "counteredBy": [
+    "Janna",
+    "Olaf",
+    "Vex"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Gragas",
+    "Yone"
+   ],
+   "type": "wombo",
+   "why": "бочка сбивает врагов в кучу под линию R Ёне",
+   "how": "Грагас R на себя, Ёне R насквозь",
+   "counteredBy": [
+    "Janna",
+    "Poppy"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Yone",
+    "Yuumi"
+   ],
+   "type": "protect",
+   "why": "Юми даёт Ёне хил и скорость в глубоком входе",
+   "how": "Юми сидит на Ёне, её R после R Ёне",
+   "counteredBy": [
+    "Vex",
+    "Jax",
+    "Katarina"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Orianna",
+    "Malphite"
+   ],
+   "type": "wombo",
+   "why": "шар на Мальфите: подброс + стяжка одним входом",
+   "how": "Орианна E шар на Мальфита, он R, она R",
+   "counteredBy": [
+    "Janna",
+    "Morgana",
+    "Gragas"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Orianna",
+    "MonkeyKing"
+   ],
+   "type": "wombo",
+   "why": "Вуконг несёт шар невидимкой, два контроля подряд",
+   "how": "Шар E, Вуконг W в толпу, Орианна R, Вуконг R",
+   "counteredBy": [
+    "Janna",
+    "Morgana",
+    "LeeSin"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Orianna",
+    "JarvanIV"
+   ],
+   "type": "wombo",
+   "why": "Джарван везёт шар и запирает врагов ареной",
+   "how": "Шар на Джарвана, E+Q+R, Орианна R внутри арены",
+   "counteredBy": [
+    "Janna",
+    "Kalista",
+    "Morgana"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Orianna",
+    "LeeSin"
+   ],
+   "type": "wombo",
+   "why": "Ли Син быстро доставляет шар на керри",
+   "how": "Шар на Ли, вход Q, Орианна R",
+   "counteredBy": [
+    "Poppy",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Orianna",
+    "Jax"
+   ],
+   "type": "wombo",
+   "why": "Джакс прыгает с шаром, станы E и R подряд",
+   "how": "Шар на Джакса, Q, E, Орианна R",
+   "counteredBy": [
+    "Poppy",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Orianna",
+    "Hecarim"
+   ],
+   "type": "wombo",
+   "why": "Гекарим вносит шар прямо в заднюю линию",
+   "how": "Шар на Гекарима, его R, Орианна R",
+   "counteredBy": [
+    "Poppy",
+    "Janna",
+    "Vayne"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "JarvanIV",
+    "MissFortune"
+   ],
+   "type": "wombo",
+   "why": "арена не даёт выйти из R Мисс Фортуны",
+   "how": "Джарван E+Q+R, МФ R по арене",
+   "counteredBy": [
+    "Braum",
+    "Yasuo",
+    "Samira",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "JarvanIV",
+    "Rumble"
+   ],
+   "type": "wombo",
+   "why": "арена держит врагов на полосе R Рамбла",
+   "how": "Джарван R, Рамбл R поперёк арены",
+   "counteredBy": [
+    "Janna",
+    "Kalista",
+    "Ezreal"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Amumu",
+    "MissFortune"
+   ],
+   "type": "wombo",
+   "why": "массовый стан Амуму даёт полный R МФ",
+   "how": "Амуму Q+R, МФ R сразу",
+   "counteredBy": [
+    "Olaf",
+    "Morgana",
+    "Braum",
+    "Milio"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Amumu",
+    "Galio"
+   ],
+   "type": "wombo",
+   "why": "стан Амуму, потом подброс Галио на него же",
+   "how": "Амуму Q+R, Галио R на Амуму",
+   "counteredBy": [
+    "Olaf",
+    "Janna",
+    "Milio"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Amumu",
+    "Kennen"
+   ],
+   "type": "wombo",
+   "why": "два массовых стана + доп. урон от проклятия",
+   "how": "Амуму R, Кеннен влетает R внутри стана",
+   "counteredBy": [
+    "Olaf",
+    "Milio",
+    "Janna",
+    "Morgana"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Amumu",
+    "Orianna"
+   ],
+   "type": "wombo",
+   "why": "шар на бинте Амуму, стан + стяжка",
+   "how": "Шар на Амуму, Q+R, Орианна R",
+   "counteredBy": [
+    "Olaf",
+    "Morgana",
+    "Milio"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://gamingonphone.com/guides/best-wild-rift-duo-champions-combo-to-run-towards-victory (по выдаче поиска)",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Kennen",
+    "Galio"
+   ],
+   "type": "wombo",
+   "why": "Кеннен станит группу, Галио падает сверху",
+   "how": "Кеннен R, Галио R на него, W провокация",
+   "counteredBy": [
+    "Olaf",
+    "Janna",
+    "Milio"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Galio",
+    "JarvanIV"
+   ],
+   "type": "dive",
+   "why": "Джарван запирает, Галио падает на арену",
+   "how": "Джарван R по керри, Галио R на Джарвана",
+   "counteredBy": [
+    "Janna",
+    "Kalista",
+    "Xayah"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Galio",
+    "Nocturne"
+   ],
+   "type": "dive",
+   "why": "глобальный вход Ноктюрна + подброс Галио",
+   "how": "Ноктюрн R на керри, Галио R на Ноктюрна",
+   "counteredBy": [
+    "Lulu",
+    "Janna",
+    "Poppy"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Galio",
+    "Camille"
+   ],
+   "type": "dive",
+   "why": "клетка Камиллы держит цель под падением Галио",
+   "how": "Камилла R, Галио R на неё",
+   "counteredBy": [
+    "Morgana",
+    "Zilean",
+    "Fiora"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Diana",
+    "Lillia"
+   ],
+   "type": "wombo",
+   "why": "Диана стягивает, Лиллия метит и усыпляет всех",
+   "how": "Диана R, Лиллия Q/W по группе, R",
+   "counteredBy": [
+    "Olaf",
+    "Milio",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Diana",
+    "Orianna"
+   ],
+   "type": "wombo",
+   "why": "две стяжки по одной точке, чистый маг. берст",
+   "how": "Шар на Диану, Диана E+R, Орианна R",
+   "counteredBy": [
+    "Galio",
+    "Janna",
+    "Kassadin"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nunu",
+    "Orianna"
+   ],
+   "type": "wombo",
+   "why": "ком и R Нуну заставляют стоять или бежать в шар",
+   "how": "Шар на Нуну, ком, R в кустах, Орианна R",
+   "counteredBy": [
+    "Olaf",
+    "Janna",
+    "Poppy"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Xayah",
+    "Rakan"
+   ],
+   "type": "lane",
+   "why": "связанные усиления и очарование под перья",
+   "how": "Ракан R+W, Шая E корни по группе",
+   "counteredBy": [
+    "Morgana",
+    "Janna",
+    "Poppy"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Lucian",
+    "Braum"
+   ],
+   "type": "lane",
+   "why": "двойной выстрел Люциана быстро набирает стан Браума",
+   "how": "Браум Q или удар, Люциан E+Q+W добивают до 4 стаков",
+   "counteredBy": [
+    "Morgana",
+    "Ezreal",
+    "Caitlyn"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Lucian",
+    "Nami"
+   ],
+   "type": "lane",
+   "why": "E Нами усиливает двойные выстрелы Люциана",
+   "how": "Нами E на Люциана, короткий размен, Q по замедленному",
+   "counteredBy": [
+    "Morgana",
+    "Blitzcrank",
+    "Nautilus"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Draven",
+    "Nami"
+   ],
+   "type": "lane",
+   "why": "Нами замедляет и лечит, топоры догоняют",
+   "how": "Нами E на Дрейвена, размен от топоров",
+   "counteredBy": [
+    "Leona",
+    "Nautilus",
+    "Caitlyn"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Draven",
+    "Yuumi"
+   ],
+   "type": "protect",
+   "why": "Дрейвен бьёт, Юми добавляет хил и рут",
+   "how": "Юми на Дрейвене, R удерживает цель",
+   "counteredBy": [
+    "Blitzcrank",
+    "Nautilus",
+    "Katarina"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 1,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Jhin",
+    "Nami"
+   ],
+   "type": "lane",
+   "why": "пузырь Нами гарантирует W Джина",
+   "how": "Нами Q, Джин W издалека",
+   "counteredBy": [
+    "Sivir",
+    "Morgana",
+    "Ezreal"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Jhin",
+    "Lux"
+   ],
+   "type": "pick",
+   "why": "рут Люкс, следом рут Джина",
+   "how": "Люкс Q, Джин W, Люкс E+R",
+   "counteredBy": [
+    "Morgana",
+    "Sivir",
+    "Yasuo"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Jhin",
+    "Morgana"
+   ],
+   "type": "pick",
+   "why": "долгий рут Морганы под W и R Джина",
+   "how": "Моргана Q, Джин W, ловушки в кустах",
+   "counteredBy": [
+    "Sivir",
+    "Olaf"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "MissFortune",
+    "Lux"
+   ],
+   "type": "lane",
+   "why": "рут Люкс ставит двоих под R Мисс Фортуны",
+   "how": "Люкс Q, МФ E+R, Люкс R",
+   "counteredBy": [
+    "Morgana",
+    "Braum",
+    "Yasuo"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "MissFortune",
+    "Sona"
+   ],
+   "type": "wombo",
+   "why": "массовый стан Соны под полный R МФ",
+   "how": "Сона R, МФ R сразу",
+   "counteredBy": [
+    "Braum",
+    "Yasuo",
+    "Olaf",
+    "Milio"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "MissFortune",
+    "Leona"
+   ],
+   "type": "lane",
+   "why": "стан Леоны держит цель под R МФ",
+   "how": "Леона E+Q+R, МФ Q и R",
+   "counteredBy": [
+    "Janna",
+    "Morgana",
+    "Braum"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "MissFortune",
+    "Ashe"
+   ],
+   "type": "pick",
+   "why": "стрела Эш через карту, R МФ по застаненным",
+   "how": "Эш R, МФ R",
+   "counteredBy": [
+    "Sivir",
+    "Braum",
+    "Yasuo"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Ashe",
+    "Sona"
+   ],
+   "type": "pick",
+   "why": "две ультимейта-стана подряд",
+   "how": "Сона E, Эш R, Сона R следом",
+   "counteredBy": [
+    "Olaf",
+    "Sivir",
+    "Braum"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Ashe",
+    "Lux"
+   ],
+   "type": "poke",
+   "why": "дальний поук и двойной рут/замедление",
+   "how": "Держать дистанцию, W Эш + E Люкс, ульты по пойманному",
+   "counteredBy": [
+    "Leona",
+    "Nautilus",
+    "Soraka",
+    "Yasuo"
+   ],
+   "counterNotes": "Жёсткий вход до объекта, хил, фланг. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://www.pocketgamer.com/wild-rift/the-best-duo-champions-and-champion-synergies-in-league-of-legends-wild-rift",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Samira",
+    "Nautilus"
+   ],
+   "type": "lane",
+   "why": "три контроля Наутилуса включают рывок пассивки Самиры",
+   "how": "Наутилус Q + автоатака + R, Самира влетает",
+   "counteredBy": [
+    "Morgana",
+    "Janna",
+    "Xayah",
+    "Lulu"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Samira",
+    "Leona"
+   ],
+   "type": "lane",
+   "why": "цепочка контроля даёт Самире время набрать стиль",
+   "how": "Леона E+Q+R, Самира E, набор стиля, R",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Lulu",
+    "Morgana"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Samira",
+    "Alistar"
+   ],
+   "type": "lane",
+   "why": "Самира продлевает подброс Алистара",
+   "how": "Алистар W+Q, Самира влетает, R",
+   "counteredBy": [
+    "Janna",
+    "Lulu",
+    "Poppy"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nilah",
+    "Rakan"
+   ],
+   "type": "dive",
+   "why": "очарование Ракана приводит Нилу в ближний бой",
+   "how": "Ракан R+W, Нила E+R",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Caitlyn"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nilah",
+    "Sona"
+   ],
+   "type": "protect",
+   "why": "пассивка Нилы усиливает чужие хилы и щиты",
+   "how": "Сона держит ауры, Нила дерётся вплотную",
+   "counteredBy": [
+    "Blitzcrank",
+    "Leona",
+    "Caitlyn"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Kalista",
+    "Thresh"
+   ],
+   "type": "lane",
+   "why": "R Калисты бросает Треша в толпу или спасает его",
+   "how": "Треш Q/E, Калиста R для входа или отмены размена",
+   "counteredBy": [
+    "Morgana",
+    "Janna",
+    "Ezreal"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Kalista",
+    "Alistar"
+   ],
+   "type": "wombo",
+   "why": "Алистар снарядом влетает в группу с Q и W",
+   "how": "Калиста R, Алистар врезается, Q, W",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Morgana"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Caitlyn",
+    "Morgana"
+   ],
+   "type": "lane",
+   "why": "рут Морганы гарантирует ловушку Кейтлин",
+   "how": "Моргана Q, ловушка под цель, выстрел в голову",
+   "counteredBy": [
+    "Sivir",
+    "Samira"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Caitlyn",
+    "Lux"
+   ],
+   "type": "lane",
+   "why": "рут + ловушка + дальность, осада вышки",
+   "how": "Люкс Q, ловушка, давление на пластины",
+   "counteredBy": [
+    "Sivir",
+    "Yasuo",
+    "Leona",
+    "Nautilus"
+   ],
+   "counterNotes": "Не стоять у миньонов/в кустах под вход, размен на откате ключевого умения. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Varus",
+    "Karma"
+   ],
+   "type": "poke",
+   "why": "двойной дальний поук, линия всегда в давлении",
+   "how": "Карма R+Q, Варус Q до объекта",
+   "counteredBy": [
+    "Soraka",
+    "Leona",
+    "Nautilus",
+    "Yasuo"
+   ],
+   "counterNotes": "Жёсткий вход до объекта, хил, фланг. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Jayce",
+    "Karma"
+   ],
+   "type": "poke",
+   "why": "поук + ускорение для отхода",
+   "how": "Джейс E+Q, Карма E на отход",
+   "counteredBy": [
+    "Soraka",
+    "Malphite",
+    "Nocturne"
+   ],
+   "counterNotes": "Жёсткий вход до объекта, хил, фланг. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Ezreal",
+    "Karma"
+   ],
+   "type": "poke",
+   "why": "безопасный поук: оба держат дистанцию",
+   "how": "Q Эзреаля и R+Q Кармы перед драконом",
+   "counteredBy": [
+    "Soraka",
+    "Leona",
+    "Nocturne"
+   ],
+   "counterNotes": "Жёсткий вход до объекта, хил, фланг. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Jinx",
+    "Lulu"
+   ],
+   "type": "protect",
+   "why": "Лулу разгоняет и спасает гипер-керри",
+   "how": "Лулу W+E на Джинкс, R при входе врага",
+   "counteredBy": [
+    "Olaf",
+    "Nocturne",
+    "Zed",
+    "Blitzcrank"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Kogmaw",
+    "Lulu"
+   ],
+   "type": "protect",
+   "why": "самый сильный урон по танкам под защитой",
+   "how": "Вся команда держит зону вокруг Ког'Мао, Лулу R",
+   "counteredBy": [
+    "Nocturne",
+    "Zed",
+    "Malphite",
+    "Blitzcrank"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Kogmaw",
+    "Milio"
+   ],
+   "type": "protect",
+   "why": "W Милио даёт дальность, R снимает контроль",
+   "how": "Милио W под Ког'Мао, R на цепочку контроля",
+   "counteredBy": [
+    "Zed",
+    "Malphite",
+    "Diana"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Jinx",
+    "Thresh"
+   ],
+   "type": "protect",
+   "why": "фонарь и E Треша спасают керри без рывка",
+   "how": "Треш стоит рядом, E от дайва, фонарь как выход",
+   "counteredBy": [
+    "Morgana",
+    "Nocturne",
+    "Zed"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Twitch",
+    "Lulu"
+   ],
+   "type": "protect",
+   "why": "Твич из невидимости бьёт группу под баффами",
+   "how": "Твич заходит сбоку, Лулу W+E, R",
+   "counteredBy": [
+    "LeeSin",
+    "Nocturne",
+    "Rengar"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Twitch",
+    "Yuumi"
+   ],
+   "type": "protect",
+   "why": "Юми невидима вместе с хозяином, засада сбоку",
+   "how": "Юми на Твиче, вход с фланга",
+   "counteredBy": [
+    "LeeSin",
+    "Katarina",
+    "Blitzcrank"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Vayne",
+    "Yuumi"
+   ],
+   "type": "protect",
+   "why": "хил и скорость Вейн в невидимости",
+   "how": "Юми на Вейн, R удерживает цели под кувырки",
+   "counteredBy": [
+    "Caitlyn",
+    "Draven",
+    "Blitzcrank"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Vayne",
+    "Lulu"
+   ],
+   "type": "protect",
+   "why": "Лулу закрывает слабую линию и дайв",
+   "how": "Терпеть до двух предметов, Лулу R на Вейн",
+   "counteredBy": [
+    "Draven",
+    "Caitlyn",
+    "Nautilus"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "MasterYi",
+    "Lulu"
+   ],
+   "type": "protect",
+   "why": "Йи разгоняется, Лулу даёт R и щит",
+   "how": "Лулу едет за Йи, W+E, R когда его фокусят",
+   "counteredBy": [
+    "Rammus",
+    "Jax",
+    "Vayne",
+    "Annie"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "MasterYi",
+    "Kayle"
+   ],
+   "type": "protect",
+   "why": "неуязвимость R Кейл в момент фокуса Йи",
+   "how": "Йи входит, Кейл R когда летит контроль и берст",
+   "counteredBy": [
+    "Rammus",
+    "Jax",
+    "Poppy"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Olaf",
+    "Lulu"
+   ],
+   "type": "dive",
+   "why": "Олаф неостановим, Лулу даёт скорость и живучесть",
+   "how": "Олаф R бежит в керри, Лулу W+E+R на него",
+   "counteredBy": [
+    "Vayne",
+    "Kindred",
+    "Janna"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Olaf",
+    "Zilean"
+   ],
+   "type": "dive",
+   "why": "ускорение до цели и воскрешение после R Олафа",
+   "how": "Зилеан E на Олафа, он R, Зилеан R когда иммунитет кончится",
+   "counteredBy": [
+    "Kindred",
+    "Vayne",
+    "Tristana"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Hecarim",
+    "Yuumi"
+   ],
+   "type": "dive",
+   "why": "скорость и хил на быстром входе",
+   "how": "Юми на Гекариме, его R, её R следом",
+   "counteredBy": [
+    "Poppy",
+    "Vayne",
+    "Janna"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nocturne",
+    "Camille"
+   ],
+   "type": "dive",
+   "why": "два точечных входа на одного керри",
+   "how": "Ноктюрн R, Камилла R запирает ту же цель",
+   "counteredBy": [
+    "Lulu",
+    "Janna",
+    "Poppy",
+    "Zilean"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nocturne",
+    "Orianna"
+   ],
+   "type": "dive",
+   "why": "Ноктюрн несёт шар на заднюю линию через карту",
+   "how": "Шар на Ноктюрна, R, Орианна R у керри",
+   "counteredBy": [
+    "Janna",
+    "Lulu",
+    "Poppy"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nocturne",
+    "Shen"
+   ],
+   "type": "dive",
+   "why": "двойной глобальный вход с щитом и провокацией",
+   "how": "Ноктюрн R, Шен R на него, E по группе",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Lulu"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Zed",
+    "Shen"
+   ],
+   "type": "dive",
+   "why": "щит Шена на Зеде в глубоком входе",
+   "how": "Зед R на керри, Шен R на Зеда",
+   "counteredBy": [
+    "Lulu",
+    "Lissandra",
+    "Poppy"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "TwistedFate",
+    "Nocturne"
+   ],
+   "type": "pick",
+   "why": "две глобальные ульты на одиночку",
+   "how": "ТФ R открывает карту, Ноктюрн R, золотая карта",
+   "counteredBy": [
+    "Morgana",
+    "Sivir",
+    "Janna"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "TwistedFate",
+    "Shen"
+   ],
+   "type": "pick",
+   "why": "глобальное давление: численный перевес на линии",
+   "how": "ТФ R гань, Шен R прикрывает",
+   "counteredBy": [
+    "Kassadin",
+    "Ekko",
+    "Morgana"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Lux",
+    "Morgana"
+   ],
+   "type": "pick",
+   "why": "пойман одним рутом, получает второй",
+   "how": "Q в Q, затем E+R Люкс",
+   "counteredBy": [
+    "Sivir",
+    "Olaf"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Blitzcrank",
+    "Orianna"
+   ],
+   "type": "pick",
+   "why": "хук ставит цель под шар и стяжку",
+   "how": "Блиц Q, шар в своей толпе, R",
+   "counteredBy": [
+    "Morgana",
+    "Sivir",
+    "Alistar"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Thresh",
+    "Ahri"
+   ],
+   "type": "pick",
+   "why": "хук и очарование: длинный контроль на одного",
+   "how": "Треш Q, Ари E+Q+W",
+   "counteredBy": [
+    "Morgana",
+    "Sivir",
+    "Olaf"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "LeeSin",
+    "Ahri"
+   ],
+   "type": "pick",
+   "why": "Ли выбивает керри прямо в очарование",
+   "how": "Ли R врага в свою команду, Ари E",
+   "counteredBy": [
+    "Poppy",
+    "Morgana",
+    "Olaf"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Vi",
+    "Ahri"
+   ],
+   "type": "pick",
+   "why": "R Вай не остановить, Ари добивает пойманного",
+   "how": "Вай R на керри, Ари E+R",
+   "counteredBy": [
+    "Zilean",
+    "Lulu",
+    "Lissandra"
+   ],
+   "counterNotes": "Обзор, щит от умений, не ходить по одному. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Vi",
+    "Orianna"
+   ],
+   "type": "dive",
+   "why": "Вай неостановимо доставляет шар к керри",
+   "how": "Шар на Вай, R, Орианна R",
+   "counteredBy": [
+    "Janna",
+    "Lulu",
+    "Zilean"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Malphite",
+    "MissFortune"
+   ],
+   "type": "wombo",
+   "why": "подброс R Мальфита под полный R МФ",
+   "how": "Мальфит R, МФ R",
+   "counteredBy": [
+    "Braum",
+    "Yasuo",
+    "Olaf",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Leona",
+    "Kassadin"
+   ],
+   "type": "dive",
+   "why": "стан Леоны даёт прыжки по пойманному",
+   "how": "Леона R+E, Кассадин R+E+Q",
+   "counteredBy": [
+    "Janna",
+    "Morgana",
+    "Jax"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 1,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Nautilus",
+    "Viktor"
+   ],
+   "type": "wombo",
+   "why": "зона контроля Виктора под пойманной целью",
+   "how": "Наутилус Q+R, Виктор W+R на месте",
+   "counteredBy": [
+    "Morgana",
+    "Olaf",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Veigar",
+    "JarvanIV"
+   ],
+   "type": "wombo",
+   "why": "арена и клетка вместе: выхода нет",
+   "how": "Джарван R, Вейгар E по кромке, W+R",
+   "counteredBy": [
+    "Olaf",
+    "Morgana",
+    "Janna"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 2,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Sona",
+    "Seraphine"
+   ],
+   "type": "protect",
+   "why": "два набора аур: команда перехиливает поук",
+   "how": "Держаться кучей, две ульты по очереди",
+   "counteredBy": [
+    "Malphite",
+    "Katarina",
+    "Blitzcrank",
+    "Olaf"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "sourced",
+   "source": "https://gamersdecide.com/articles/lol-wild-rift-best-duos",
+   "sourceCovers": "сама связка; контры и сила — вывод"
+  },
+  {
+   "champs": [
+    "Yasuo",
+    "Malphite",
+    "Orianna"
+   ],
+   "type": "wombo",
+   "why": "шар, подброс, R Ясуо, стяжка: четыре шага",
+   "how": "Шар на Мальфита, он R, Ясуо R, Орианна R",
+   "counteredBy": [
+    "Janna",
+    "Olaf",
+    "Zilean",
+    "Morgana"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Amumu",
+    "MissFortune",
+    "Leona"
+   ],
+   "type": "wombo",
+   "why": "станы идут подряд, МФ бьёт всё время R",
+   "how": "Леона R, Амуму R в конце стана, МФ R",
+   "counteredBy": [
+    "Olaf",
+    "Morgana",
+    "Milio",
+    "Braum"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Rell",
+    "Samira",
+    "Yasuo"
+   ],
+   "type": "dive",
+   "why": "подбросы для двух керри ближнего боя",
+   "how": "Релл W, Ясуо R, Релл R, Самира R",
+   "counteredBy": [
+    "Janna",
+    "Poppy",
+    "Jax",
+    "Vex"
+   ],
+   "counterNotes": "Точечный пил у керри, кучная позиция, Песочные часы Жони. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "JarvanIV",
+    "Galio",
+    "MissFortune"
+   ],
+   "type": "wombo",
+   "why": "заперты на арене: падение Галио и R МФ",
+   "how": "Джарван R, Галио R, МФ R",
+   "counteredBy": [
+    "Janna",
+    "Braum",
+    "Yasuo",
+    "Kalista"
+   ],
+   "counterNotes": "Дизенгейдж в момент входа, расход по позициям, щит от умений у первой цели. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  },
+  {
+   "champs": [
+    "Kogmaw",
+    "Lulu",
+    "Braum"
+   ],
+   "type": "protect",
+   "why": "двойная защита гипер-керри от снарядов и входа",
+   "how": "Браум E спереди, Лулу на керри",
+   "counteredBy": [
+    "Malphite",
+    "Nocturne",
+    "Zed"
+   ],
+   "counterNotes": "Дайв с двух сторон, точечный контроль и берст по керри; или темп до его пика. Контры подобраны по механике (inferred).",
+   "strength": 3,
+   "basis": "inferred",
+   "source": "официальные тексты умений WR (abilities-en.json) + вывод"
+  }
+ ],
+ "setupCounters": [
+  {
+   "id": "cc_immune",
+   "against": [
+    "wombo",
+    "pick",
+    "dive"
+   ],
+   "name": "Иммунитет к контролю на себя",
+   "champs": [
+    "Olaf",
+    "Vi",
+    "Ksante",
+    "Nocturne",
+    "Ambessa",
+    "Ornn"
+   ],
+   "details": {
+    "Olaf": "R: иммунитет 4с, каждая атака или E по герою поднимает остаток до 2.5с; можно нажать уже в контроле",
+    "Vi": "R: иммунитет во время погони",
+    "Ksante": "W и R: неостановим на время каста",
+    "Nocturne": "R: неостановим в полёте",
+    "Ambessa": "R: неостановима во время подавления",
+    "Ornn": "W: неостановим на время каста"
+   },
+   "rule": "Только Олаф держит иммунитет весь бой. У остальных это окно на один вход: засчитывать как «вход не сорвут», а не как ответ на контроль-состав.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent)"
+  },
+  {
+   "id": "cleanse_self",
+   "against": [
+    "pick",
+    "wombo"
+   ],
+   "name": "Снять контроль с себя",
+   "champs": [
+    "Alistar",
+    "Rengar"
+   ],
+   "details": {
+    "Alistar": "R снимает контроль и даёт 55% снижения урона на 7с",
+    "Rengar": "W на полной ярости снимает контроль"
+   },
+   "rule": "Помогает после первого контроля; вторую волну цепочки надо пережить.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent)"
+  },
+  {
+   "id": "cleanse_ally",
+   "against": [
+    "pick",
+    "wombo"
+   ],
+   "name": "Снять или не пустить контроль на союзника",
+   "champs": [
+    "Milio",
+    "Morgana"
+   ],
+   "details": {
+    "Milio": "R снимает контроль со всех рядом, +65% стойкости на 3с",
+    "Morgana": "E: пока щит цел, контроль не проходит; ломается маг. уроном и анти-щитом"
+   },
+   "rule": "Ценность растёт, если у врага один ключевой контроль на вход. Против многих источников маг. урона щит Морганы падает раньше.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent) ; https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions"
+  },
+  {
+   "id": "spellshield",
+   "against": [
+    "pick",
+    "poke"
+   ],
+   "name": "Щит от одного умения",
+   "champs": [
+    "Sivir",
+    "Nocturne",
+    "Fiora"
+   ],
+   "details": {
+    "Sivir": "E 2с",
+    "Nocturne": "W 1.5с",
+    "Fiora": "W парирует и оглушает в ответ, если поймала контроль"
+   },
+   "rule": "Хорош против «одна кнопка решает бой» (Блицкранк, Эш, Мальфит), слаб против цепочки из 3+ умений.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent)"
+  },
+  {
+   "id": "disengage",
+   "against": [
+    "wombo",
+    "dive"
+   ],
+   "name": "Сбить вход",
+   "champs": [
+    "Janna",
+    "Gragas",
+    "Poppy",
+    "Thresh",
+    "Lulu",
+    "Alistar",
+    "Xayah"
+   ],
+   "rule": "Если у врага 2+ инициатора ближнего боя и нет поука, дизенгейдж в приоритете. Против поука ценность падает.",
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions (Janna, Lulu); local:data-pipeline/abilities.json (тексты умений WR, Tencent) (остальные, вывод)"
+  },
+  {
+   "id": "anti_dash",
+   "against": [
+    "dive",
+    "wombo"
+   ],
+   "name": "Запрет рывков",
+   "champs": [
+    "Poppy",
+    "Vex",
+    "Taliyah",
+    "Singed"
+   ],
+   "details": {
+    "Poppy": "W останавливает дэши и приземляет",
+    "Vex": "страх прерывает дэш",
+    "Taliyah": "мины E взрываются от дэша",
+    "Singed": "W приземляет"
+   },
+   "rule": "+1 за каждого врага, чей вход = дэш (Irelia, Yasuo, Riven, LeeSin, Camille, Akali). Телепорты и прыжки-ульты могут проходить: проверять по умению.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities-en.json"
+  },
+  {
+   "id": "projectile_block",
+   "against": [
+    "poke",
+    "pick"
+   ],
+   "name": "Стена от снарядов",
+   "champs": [
+    "Yasuo",
+    "Braum",
+    "Samira",
+    "Mel"
+   ],
+   "rule": "Считать долю ключевых снарядов у врага. Хуки, стрела Эш, R Мисс Фортуны, рут Люкс блокируются; лазеры и зоны на земле нет.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities-en.json"
+  },
+  {
+   "id": "save_target",
+   "against": [
+    "dive",
+    "pick"
+   ],
+   "name": "Спасти цель после входа",
+   "champs": [
+    "Zilean",
+    "Kayle",
+    "Kindred",
+    "Lulu",
+    "Shen"
+   ],
+   "rule": "Превращает потраченные врагом ульты в минус. Сильнее всего против дайва в одну цель.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities-en.json ; https://dignitas.gg/articles/countering-engages-a-quick-guide-on-countering-engage-champions (Zilean, Lulu)"
+  },
+  {
+   "id": "sustain_vs_poke",
+   "against": [
+    "poke"
+   ],
+   "name": "Хил против поука",
+   "champs": [
+    "Soraka",
+    "Nami",
+    "Sona",
+    "Milio",
+    "Yuumi"
+   ],
+   "rule": "Поук слабее, когда урон отхиливают; если враг уже взял антихил-носителя, бонус меньше.",
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=WIYuI8vEO0E ; https://www.youtube.com/watch?v=67redejnpPA (talanwr)"
+  },
+  {
+   "id": "hard_engage_vs_poke",
+   "against": [
+    "poke",
+    "protect"
+   ],
+   "name": "Жёсткий вход в поук",
+   "champs": [
+    "Malphite",
+    "Leona",
+    "Nautilus",
+    "Rell",
+    "JarvanIV",
+    "Nocturne",
+    "Hecarim",
+    "Amumu"
+   ],
+   "rule": "Поук без дизенгейджа разваливается от одного входа. Ценность ×0.5, если у поук-состава есть Жанна, Грагас или Поппи.",
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/the-five-team-compositions-of-league-of-legends ; https://boostroom.com/blog/how-to-draft-in-wild-rift-team-comps-that-win-more-games ; https://reddit.com/r/wildrift/comments/16l4ve6/"
+  },
+  {
+   "id": "cc_items",
+   "against": [
+    "pick",
+    "wombo"
+   ],
+   "name": "Предметы против контроля",
+   "champs": [],
+   "items": [
+    "Quicksilver Sash (2295)",
+    "Mercurial Scimitar (2297)",
+    "Mikael's Blessing (2387)",
+    "Mercury's Treads (2405)",
+    "Banshee's Veil (2186)",
+    "Edge of Night (2161)"
+   ],
+   "rule": "Живое серебро и Ятаган НЕЛЬЗЯ нажать в подбросе/отбрасывании; Микаэль не снимает подброс и подавление. Значит составы на ПОДБРОСАХ (Rell, Malphite, Yasuo, Alistar) предметами почти не контрятся, а на станах и рутах контрятся.",
+   "basis": "sourced",
+   "source": "local:data-pipeline/patch-snapshot/items.json"
+  },
+  {
+   "id": "RULE_cc_reliant_comp",
+   "type": "draftRule",
+   "name": "Олаф (и похожие) против состава на контроле",
+   "champs": [
+    "Olaf"
+   ],
+   "rule": "Для каждого врага: threatWithoutCC = урон и погоня, которые остаются, если его контроль не сработал (0..1). ccReliance = среднее (1 − threatWithoutCC) по врагам, которых Олаф встретит. Бонус Олафа = ccReliance × числу врагов, чей единственный ответ это контроль. Полный бонус при 3+ таких врагах, половина при 2.",
+   "why": "Nautilus + Nunu + Shen почти не наносят постоянного урона, их сила в контроле. Под R контроль не работает, E бьёт чистым уроном (броня танков не помогает), W лечит тем сильнее, чем меньше здоровья.",
+   "limits": [
+    "Иммунитет 4с и продлевается только попаданиями: если до цели не дойти, R потрачен впустую.",
+    "Зона W Шена блокирует автоатаки: отменяет часть урона и продления.",
+    "После R Олаф обычный ближний боец без рывка-побега: цепочка контроля убивает.",
+    "Не брать ради этого, если за танками стоят кайт и урон по % HP (Vayne, Kindred) или антихил.",
+    "1 на 2 против танков без урона реально; 1 на 3 это вывод по механике, подтверждения матчами или про-игроками не найдено."
+   ],
+   "generalize": "То же правило слабее для Milio, Morgana (E), Alistar, Sivir: они снимают ОДНУ волну контроля, вес 0.3–0.5 от Олафа.",
+   "basis": "inferred",
+   "source": "механика: local:data-pipeline/abilities.json (тексты умений WR, Tencent) ; идея из задания"
+  },
+  {
+   "id": "RULE_morde",
+   "type": "draftRule",
+   "name": "Ответы на R Мордекайзера",
+   "champs": [
+    "Olaf",
+    "Morgana"
+   ],
+   "rule": "Олаф под R и цель под Чёрным щитом в R Морде не уходят; щит-банши тоже спасает. Живое серебро и Очищение после попадания не работают.",
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=Bw06YAtNCBk (Горыныч)"
+  }
+ ],
+ "antiShield": {
+  "items": [
+   {
+    "id": 2274,
+    "name": "Serpent's Fang",
+    "kind": "antiShield",
+    "dmg": "AD",
+    "effect": "Damage reduces shields the target gains for 3s: melee 40% + 10% bonus AD, cap 60%; ranged 25% + 10% bonus AD, cap 45%. Also cuts shields already up when first applied.",
+    "stats": "+50 AD, +15 armor pen, +10 haste",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2170,
+    "name": "Oceanids Trident",
+    "kind": "antiShield",
+    "dmg": "AP",
+    "effect": "Ability damage reduces shields for 3s: AoE 25% + 5% AP, cap 45%; single target 40% + 5% AP, cap 60%. Also cuts shields already up when first applied.",
+    "stats": "+200 HP, +80 AP, +10 haste",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2229,
+    "name": "Executioner's Calling",
+    "kind": "antiHeal",
+    "dmg": "AD",
+    "effect": "40% Grievous Wounds 3s on physical damage (component)",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2249,
+    "name": "Mortal Reminder",
+    "kind": "antiHeal",
+    "dmg": "AD",
+    "effect": "50% Grievous Wounds 3s on physical damage; +30% armor pen, +25% crit",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2252,
+    "name": "Chempunk Chainsword",
+    "kind": "antiHeal",
+    "dmg": "AD",
+    "effect": "50% Grievous Wounds 3s on physical damage; +400 HP, +45 AD, +15 haste",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2153,
+    "name": "Oblivion Orb",
+    "kind": "antiHeal",
+    "dmg": "AP",
+    "effect": "40% Grievous Wounds 3s on magic damage (component)",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2149,
+    "name": "Morellonomicon",
+    "kind": "antiHeal",
+    "dmg": "AP",
+    "effect": "50% Grievous Wounds 3s on magic damage; +300 HP, +75 AP, +15 haste",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2325,
+    "name": "Bramble Vest",
+    "kind": "antiHeal",
+    "dmg": "tank",
+    "effect": "40% Grievous Wounds 3s when basic-attacked or when damaging a champion (component)",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": 2348,
+    "name": "Thornmail",
+    "kind": "antiHeal",
+    "dmg": "tank",
+    "effect": "50% Grievous Wounds 3s when basic-attacked or when damaging a champion; +75 armor",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   }
+  ],
+  "itemsNote": "Это все предметы WR с такими эффектами в нашем слепке (186 предметов). Анти-щит только два и без дешёвого компонента: надо собирать целиком. Анти-щит режет ЛЮБОЙ щит, включая Чёрный щит Морганы и пассивку Камиллы (Горыныч).",
+  "patch8": {
+   "what": "В обзоре 8.0 (PBE): Змеиный клык 2600 золота, +55 AD, БЕЗ ускорения умений; Шипованный доспех и Терновый жилет больше не вешают раны от своего урона, только когда бьют автоатакой. Riot хочет реже видеть антихил и анти-щит.",
+   "effect": "Танки станут слабым источником антихила против магов и дальних; щитовые и хилящие чемпионы дорожают в драфте.",
+   "caveat": "Видео снято по PBE; официальную заметку открыть не удалось. Наш слепок предметов ещё со старыми числами.",
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=rQMb0drzp8o (Ampersand-Amp)"
+  },
+  "buyers": {
+   "easy": [
+    "Zed",
+    "Talon",
+    "Khazix",
+    "Kayn",
+    "Rengar",
+    "Pyke",
+    "Senna",
+    "Pantheon",
+    "Jayce",
+    "Varus",
+    "Ahri",
+    "Akali",
+    "Annie",
+    "Aurora",
+    "Brand",
+    "Ekko",
+    "Evelynn",
+    "Fizz",
+    "Hwei",
+    "Katarina",
+    "Lissandra",
+    "Lux",
+    "Mel",
+    "Morgana",
+    "Norra",
+    "Orianna",
+    "Syndra",
+    "Velkoz",
+    "Vex",
+    "Viktor",
+    "Ziggs",
+    "Zoe",
+    "Zyra",
+    "Veigar",
+    "Heimerdinger",
+    "Diana",
+    "Taliyah",
+    "TwistedFate",
+    "Fiddlesticks",
+    "Lillia",
+    "Sylas",
+    "Nidalee",
+    "Rumble",
+    "Kennen",
+    "Teemo",
+    "AurelionSol",
+    "Swain",
+    "Vladimir"
+   ],
+   "hard": [
+    "Aatrox",
+    "Akshan",
+    "Ambessa",
+    "Camille",
+    "Chogath",
+    "Corki",
+    "Darius",
+    "Draven",
+    "Ezreal",
+    "Fiora",
+    "Galio",
+    "Garen",
+    "Gnar",
+    "Gragas",
+    "Graves",
+    "Gwen",
+    "Hecarim",
+    "Irelia",
+    "JarvanIV",
+    "Jax",
+    "Jhin",
+    "Kaisa",
+    "Karma",
+    "Kassadin",
+    "Kayle",
+    "Kindred",
+    "LeeSin",
+    "Lucian",
+    "MissFortune",
+    "MonkeyKing",
+    "Mordekaiser",
+    "Nasus",
+    "Nilah",
+    "Nocturne",
+    "Olaf",
+    "Reksai",
+    "Renekton",
+    "Riven",
+    "Ryze",
+    "Samira",
+    "Seraphine",
+    "Sett",
+    "Shyvana",
+    "Singed",
+    "Smolder",
+    "Urgot",
+    "Vi",
+    "Viego",
+    "Volibear",
+    "Warwick",
+    "Xayah",
+    "XinZhao",
+    "Yasuo",
+    "Yone"
+   ],
+   "no": [
+    "Alistar",
+    "Amumu",
+    "Blitzcrank",
+    "Braum",
+    "Leona",
+    "Malphite",
+    "Maokai",
+    "Nautilus",
+    "Ornn",
+    "Poppy",
+    "Rammus",
+    "Rell",
+    "Sion",
+    "Skarner",
+    "Shen",
+    "Thresh",
+    "Rakan",
+    "Ksante",
+    "DrMundo",
+    "Nunu",
+    "Janna",
+    "Lulu",
+    "Milio",
+    "Nami",
+    "Sona",
+    "Soraka",
+    "Yuumi",
+    "Zilean",
+    "Bard",
+    "Ashe",
+    "Caitlyn",
+    "Jinx",
+    "Kalista",
+    "Sivir",
+    "Tristana",
+    "Twitch",
+    "Vayne",
+    "Zeri",
+    "Yunara",
+    "Kogmaw",
+    "MasterYi",
+    "Tryndamere"
+   ]
+  },
+  "buyersMeaning": {
+   "easy": "предмет ложится в обычную сборку: ассасины на пробитии (Клык), маги и AP-ассасины (Трезубец)",
+   "hard": "может купить, но теряет ключевой предмет (бойцы, крит- и гибрид-керри, энчантер-маги)",
+   "no": "практически не может: танки, чистые энчантеры, стрелки на автоатаках/крите и on-hit"
+  },
+  "buyersBasis": "Классы подтверждены: Royal (Клык для ассасинов, не для крит-стрелков; Трезубец для магов), talanwr (Zed, Talon берут; Vi не любит), Reddit (Senna, бойцам не нужен). Раскладка остальных чемпионов по классам: inferred.",
+  "buyersSources": [
+   "https://www.youtube.com/watch?v=kRfyuCKkF7A",
+   "https://www.youtube.com/watch?v=WIYuI8vEO0E",
+   "https://reddit.com/r/wildrift/comments/1nr8v9x/",
+   "https://reddit.com/r/wildrift/comments/1paletk/",
+   "https://reddit.com/r/wildrift/comments/1o4y5rg/"
+  ],
+  "innate": {
+   "shieldBreak": {
+    "Rell": "Q ломает все щиты",
+    "Renekton": "W на ярости ломает щит"
+   },
+   "antiHeal": {
+    "Katarina": "R 60%",
+    "Singed": "R 40%",
+    "Varus": "E 40%"
+   },
+   "summoner": {
+    "Ignite": "60% (Горыныч)"
+   },
+   "basis": "sourced",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent) ; https://www.youtube.com/watch?v=Bw06YAtNCBk"
+  },
+  "shieldHeavy": {
+   "ally": [
+    "Lulu",
+    "Janna",
+    "Karma",
+    "Milio",
+    "Seraphine",
+    "Sona",
+    "Lux",
+    "Orianna",
+    "Morgana",
+    "Shen",
+    "Yuumi",
+    "Rakan",
+    "Galio",
+    "Zilean"
+   ],
+   "self": [
+    "Sett",
+    "Camille",
+    "Riven",
+    "Yasuo",
+    "Yone",
+    "Mordekaiser",
+    "Diana",
+    "Vi",
+    "Nautilus",
+    "Ksante",
+    "Volibear",
+    "Ambessa",
+    "Vex"
+   ],
+   "note": "ally важнее: щит получает керри, которого надо убить. self у танков обычно не повод покупать.",
+   "basis": "inferred",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent) ; Reddit 1nr8v9x (Janna, Seraphine, Milio, Lulu, Karma)"
+  },
+  "healHeavy": {
+   "ally": [
+    "Soraka",
+    "Sona",
+    "Nami",
+    "Yuumi",
+    "Milio",
+    "Seraphine"
+   ],
+   "self": [
+    "Aatrox",
+    "DrMundo",
+    "Vladimir",
+    "Swain",
+    "Olaf",
+    "Warwick",
+    "Sylas",
+    "Fiora",
+    "Nasus",
+    "Gwen",
+    "Volibear"
+   ],
+   "basis": "inferred",
+   "source": "local:data-pipeline/abilities.json (тексты умений WR, Tencent) ; https://reddit.com/r/wildrift/comments/1paletk/ ; https://reddit.com/r/wildrift/comments/pffy10/"
+  },
+  "rules": [
+   {
+    "id": "AS1",
+    "rule": "Нужен анти-щит, только если щит ложится на цель, которую НАДО убить (энчантер + гипер-керри). Один танк или Сетт со щитом не повод.",
+    "basis": "sourced",
+    "source": "https://www.youtube.com/watch?v=kRfyuCKkF7A (Royal)",
+    "conflict": "talanwr относит Сетта к щитовым, которых лучше брать, когда у врага нет покупателей анти-щита"
+   },
+   {
+    "id": "AS2",
+    "rule": "Берём щитового чемпиона, когда среди врагов мало buyers.easy. 0 easy: +; 1: 0; 2 и больше: −.",
+    "basis": "sourced",
+    "source": "https://www.youtube.com/watch?v=WIYuI8vEO0E (talanwr); шкала inferred"
+   },
+   {
+    "id": "AS3",
+    "rule": "Если враг взял 2+ shieldHeavy.ally, в нашей пятёрке нужен минимум один easy, лучше маг с уроном по площади: Трезубец режет щиты всей группе.",
+    "basis": "sourced",
+    "source": "https://www.youtube.com/watch?v=kRfyuCKkF7A (площадь); порог inferred"
+   },
+   {
+    "id": "AS4",
+    "rule": "Маг берёт Трезубец 3–4 предметом после Рабадона. До этого времени анти-щита почти нет: щитовая линия рано сильнее.",
+    "basis": "sourced",
+    "source": "https://www.youtube.com/watch?v=kRfyuCKkF7A"
+   },
+   {
+    "id": "AS5",
+    "rule": "Ассасин или керри, который убивает за одно комбо, теряет урон от покупки. Если щит только у одного врага, дешевле сменить цель или взять Rell/Renekton.",
+    "basis": "inferred",
+    "source": "идея из задания + тексты умений"
+   },
+   {
+    "id": "AH1",
+    "rule": "Антихил легче найти: он есть у AD, AP и танков и имеет дешёвые компоненты (40%). Значит хил-состав проще законтрить, чем щитовой.",
+    "basis": "sourced",
+    "source": "local:data-pipeline/patch-snapshot/items.json"
+   },
+   {
+    "id": "AH2",
+    "rule": "Берстовым магам антихил почти не нужен: цель умирает до отхила. Нести его должен тот, кто бьёт долго или по площади.",
+    "basis": "sourced",
+    "source": "https://www.youtube.com/watch?v=kRfyuCKkF7A"
+   },
+   {
+    "id": "AH3",
+    "rule": "Против Влада ранний антихил слабый ход: он лечится вне боя. Важнее точечный контроль и берст после лужи.",
+    "basis": "sourced",
+    "source": "https://reddit.com/r/wildrift/comments/1ybptv7/ (мнение игрока на Владе)"
+   },
+   {
+    "id": "AH4",
+    "rule": "Против Aatrox, DrMundo, Swain, Olaf нужен хотя бы один источник ран в составе; после 8.0 танк в Шипах закрывает это только против автоатакующих.",
+    "basis": "sourced",
+    "source": "https://reddit.com/r/wildrift/comments/1paletk/ ; https://www.youtube.com/watch?v=rQMb0drzp8o"
+   }
+  ]
+ },
+ "archetypes": [
+  {
+   "id": "engage",
+   "name": "Вход / вомбо",
+   "winCondition": "Первым начать бой 5 на 5 у объекта и попасть ультами по площади",
+   "needs": [
+    "2 инициатора или 1 надёжный + фланг",
+    "урон по площади, который успевает следом"
+   ],
+   "failsWhen": "вход сорван или урон не успел",
+   "beats": [
+    "poke",
+    "split",
+    "scaling"
+   ],
+   "losesTo": [
+    "disengage"
+   ],
+   "exampleChamps": [
+    "Malphite",
+    "Rell",
+    "Amumu",
+    "JarvanIV",
+    "Leona",
+    "Kennen",
+    "Orianna",
+    "MissFortune"
+   ],
+   "readSignals": [
+    "2+ ульты с контролем по площади",
+    "керри с ультой по площади"
+   ],
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/the-five-team-compositions-of-league-of-legends ; https://boostroom.com/blog/how-to-draft-in-wild-rift-team-comps-that-win-more-games",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "poke",
+   "name": "Поук / осада",
+   "winCondition": "Снять здоровье до объекта, забрать вышку или дракона без боя",
+   "needs": [
+    "2+ дальних источника",
+    "вейвклир",
+    "обязательно дизенгейдж"
+   ],
+   "failsWhen": "враг входит до поука или перехиливает",
+   "beats": [
+    "disengage",
+    "pick",
+    "protect"
+   ],
+   "losesTo": [
+    "engage",
+    "dive",
+    "split"
+   ],
+   "exampleChamps": [
+    "Ezreal",
+    "Jayce",
+    "Varus",
+    "Ziggs",
+    "Lux",
+    "Karma",
+    "Velkoz",
+    "Caitlyn"
+   ],
+   "readSignals": [
+    "2+ дальних мага/стрелка",
+    "нет фронтлайна"
+   ],
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/the-five-team-compositions-of-league-of-legends ; https://www.youtube.com/watch?v=WIYuI8vEO0E",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "pick",
+   "name": "Отлов",
+   "winCondition": "Поймать одного в тумане и забрать объект 5 на 4",
+   "needs": [
+    "2 надёжных точечных контроля",
+    "быстрый урон",
+    "обзор"
+   ],
+   "failsWhen": "бой начался 5 на 5 лицом к лицу",
+   "beats": [
+    "split",
+    "scaling"
+   ],
+   "losesTo": [
+    "disengage",
+    "poke"
+   ],
+   "exampleChamps": [
+    "Blitzcrank",
+    "Thresh",
+    "Pyke",
+    "Ahri",
+    "Morgana",
+    "Ashe",
+    "Vi",
+    "TwistedFate"
+   ],
+   "readSignals": [
+    "хук + точечный контроль",
+    "мало урона по площади"
+   ],
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/the-five-team-compositions-of-league-of-legends ; https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "disagree": "Dignitas: отлов бьёт вход; Reddit считает ответом на отлов щиты от умений и обзор",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "split",
+   "name": "Сплит-пуш",
+   "winCondition": "Боковая линия тянет двоих, остальные четверо меняют это на объект",
+   "needs": [
+    "дуэлянт 1 на 1",
+    "остальные умеют чистить волну и отходить"
+   ],
+   "failsWhen": "враг форсирует бой 5 на 4 у дракона или барона",
+   "beats": [
+    "poke",
+    "disengage"
+   ],
+   "losesTo": [
+    "pick",
+    "engage"
+   ],
+   "exampleChamps": [
+    "Fiora",
+    "Jax",
+    "Tryndamere",
+    "Camille",
+    "Nasus",
+    "Yone"
+   ],
+   "readSignals": [
+    "дуэлянт на Бароне + вейвклир в миде"
+   ],
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/the-five-team-compositions-of-league-of-legends ; https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "disagree": "В WR карта меньше и бои у объектов чаще: сплит обычно слабее, чем на ПК (inferred)",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "protect",
+   "name": "Защита керри / фронт-ту-бэк",
+   "winCondition": "Гипер-керри бьёт ближайшую цель весь бой",
+   "needs": [
+    "1 стабильный керри",
+    "1–2 фронтлайна",
+    "1–2 пила"
+   ],
+   "failsWhen": "керри убит первым или отстал по золоту",
+   "beats": [
+    "dive"
+   ],
+   "losesTo": [
+    "poke",
+    "pick"
+   ],
+   "exampleChamps": [
+    "Jinx",
+    "Kogmaw",
+    "Twitch",
+    "Vayne",
+    "Lulu",
+    "Milio",
+    "Braum",
+    "Ornn"
+   ],
+   "readSignals": [
+    "энчантер + керри без рывка",
+    "танк на Бароне"
+   ],
+   "basis": "sourced",
+   "source": "https://boostroom.com/blog/how-to-draft-in-wild-rift-team-comps-that-win-more-games ; https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "disagree": "Против дайва спорно: с двумя точечными спасениями выигрывает защита, без них дайв (inferred)",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "dive",
+   "name": "Дайв",
+   "winCondition": "Два входа в одного керри, он умирает за секунды",
+   "needs": [
+    "2+ дайвера",
+    "точечный контроль",
+    "способ выйти или ресет"
+   ],
+   "failsWhen": "входит один, остальные не успевают",
+   "beats": [
+    "poke",
+    "scaling"
+   ],
+   "losesTo": [
+    "protect",
+    "disengage"
+   ],
+   "exampleChamps": [
+    "Nocturne",
+    "Camille",
+    "Vi",
+    "Diana",
+    "Zed",
+    "Akali",
+    "Galio",
+    "Hecarim"
+   ],
+   "readSignals": [
+    "2+ чемпиона, достающих заднюю линию",
+    "глобальная ульта"
+   ],
+   "basis": "sourced",
+   "source": "https://boostroom.com/blog/how-to-draft-in-wild-rift-team-comps-that-win-more-games ; https://reddit.com/r/wildrift/comments/16l4ve6/",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "scaling",
+   "name": "Скейл",
+   "winCondition": "Дожить до 3 предметов и выиграть поздние бои",
+   "needs": [
+    "вейвклир",
+    "безопасные линии",
+    "один ранний стабилизатор"
+   ],
+   "failsWhen": "3+ поздних чемпиона: игру решают до пика",
+   "beats": [],
+   "losesTo": [
+    "engage",
+    "dive",
+    "pick"
+   ],
+   "exampleChamps": [
+    "Kayle",
+    "Vladimir",
+    "Kassadin",
+    "Smolder",
+    "Nasus",
+    "Veigar",
+    "AurelionSol",
+    "Jinx"
+   ],
+   "readSignals": [
+    "2+ поздних чемпиона",
+    "пассивные линии"
+   ],
+   "basis": "sourced",
+   "source": "https://www.youtube.com/watch?v=67redejnpPA ; https://reddit.com/r/wildrift/comments/1ybptv7/",
+   "examplesBasis": "inferred"
+  },
+  {
+   "id": "disengage",
+   "name": "Дизенгейдж / контратака",
+   "winCondition": "Сорвать вход и ответить, пока ульты врага на откате",
+   "needs": [
+    "2 инструмента отброса",
+    "хотя бы 2 источника урона"
+   ],
+   "failsWhen": "враг не входит, а поукает",
+   "beats": [
+    "engage",
+    "dive",
+    "pick"
+   ],
+   "losesTo": [
+    "poke",
+    "split"
+   ],
+   "exampleChamps": [
+    "Janna",
+    "Gragas",
+    "Poppy",
+    "Lulu",
+    "Thresh",
+    "Xayah",
+    "Morgana"
+   ],
+   "readSignals": [
+    "Janna или Gragas",
+    "нет своего инициатора"
+   ],
+   "basis": "sourced",
+   "source": "https://dignitas.gg/articles/the-five-team-compositions-of-league-of-legends",
+   "disagree": "Reddit 2022: поук бьёт дизенгейдж, вход бьёт поук, дизенгейдж бьёт вход: совпадает с Dignitas",
+   "examplesBasis": "inferred"
+  }
+ ]
+}

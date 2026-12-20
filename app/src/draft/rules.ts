@@ -28,9 +28,11 @@ export interface DraftState {
   actions: (string | null)[];
   /** Недоступны обеим командам (фирлес: сыграны в прошлых играх серии). */
   locked: string[];
+  /** Зерно партии: у ИИ-капитана в каждом драфте свои любимые чемпионы. */
+  seed: number;
 }
 
-export const newDraft = (locked: string[] = []): DraftState => ({ steps: TOURNAMENT, actions: [], locked });
+export const newDraft = (locked: string[] = []): DraftState => ({ steps: TOURNAMENT, actions: [], locked, seed: Math.floor(Math.random() * 1e9) });
 
 export const currentStep = (s: DraftState): Step | null => s.steps[s.actions.length] ?? null;
 export const isDone = (s: DraftState) => s.actions.length >= s.steps.length;

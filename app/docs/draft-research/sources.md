@@ -38,3 +38,35 @@
 - wr-meta.com — Wild Rift timing map — https://wr-meta.com/timing-map/
 - riftpatchnotes — Baron Nashor (WR) — https://www.riftpatchnotes.com/unit/baron-nashor
 - Yahoo — How to Wild Rift: team compositions — https://malaysia.news.yahoo.com/wild-rift-understanding-team-compositions-035506984.html
+
+---
+
+## Второй заход: теория драфта (файл draft-theory-pro.md)
+
+### Видео (прочитаны субтитры)
+15. Coach Chippys — *Pro Drafting At Worlds Explained In 10 Minutes* — https://www.youtube.com/watch?v=lcpQIFyyaHE
+16. Coach Chippys — *The INSANE World Finals Draft Gap Most People Missed* — https://www.youtube.com/watch?v=QV5qOULr2oQ
+17. Coach Chippys — *BEGINNERS DRAFTING GUIDE, How To Draft For Clash* — https://www.youtube.com/watch?v=82aMGky6szk
+18. perryjg — *The only DRAFTING GUIDE you'll ever need* — https://www.youtube.com/watch?v=hgCKCcCnvyo
+19. Trajan TC — *LoL Pick and Ban Explained* (2019, машинный перевод субтитров) — https://www.youtube.com/watch?v=rkh91cVb82o
+20. LS — *[Coaching] Picks and Bans thoughts/game-theory* (старое, 2014) — https://www.youtube.com/watch?v=BdvqIFzCRPY
+21. LS и Nemesis — *G2 vs XL Analysis* (ко-стрим) — https://www.youtube.com/watch?v=vLXDdON4qf0
+22. **[WR]** WCL — *The ULTIMATE Wild Rift SoloQ Guide, Rank 1 EU Legendary Queue* (прочитано частично) — https://www.youtube.com/watch?v=PktKgC6VQxs
+23. **[WR, RU]** personazh — *9 правил лесника* (прочитаны места про пул и драфт) — https://www.youtube.com/watch?v=CyX46haeqp0
+24. **[WR]** Strider — *The CORRECT WAY to ROAM THE MAP* (почти целиком) — https://www.youtube.com/watch?v=6Yy3laYCFjs
+
+### Статьи и Reddit
+- iTero — How to Win Draft in Pro Play — https://itero.gg/articles/draft-pro
+- iTero — The impact of lane counters — https://www.itero.gg/articles/counters
+- iTero — How to win your Solo Queue Draft, 1M+ games — https://www.itero.gg/articles/draft-sq
+- Dignitas — Draft Kingdom: lane matchups and counter picks — https://dignitas.gg/articles/draft-kingdom-understanding-lane-matchups-and-counter-picks-in-lol
+- LoL Esports — Season Start 2026 (First Selection) — https://lolesports.com/en-US/news/season-start-2026-lol-esports
+- r/wildrift — What very low and very high elos have in common — https://reddit.com/r/wildrift/comments/1y0figu/
+
+### Найдены, но не прочитаны
+- TheBritishPoro — *Complete Drafting Guide* (429) — https://www.youtube.com/watch?v=ohjVSB-WPjU
+- Caedrel — *World's Finals Draft Breakdown 2024* (обрыв сети) — https://www.youtube.com/watch?v=ypGGDNIn3P4
+- **[WR]** Akarenji — *Wild Rift Pro Review: Importance of Drafting and Dragon Setup* (обрыв сети) — https://www.youtube.com/watch?v=csYV8n4iq9A
+- Mobalytics — гайды по пикам и банам (403)
+- ESL — регламенты Wild Rift (домен не открылся)
+- Dotesports — тренеры о Fearless, копия на inkl (закрыта подпиской)
