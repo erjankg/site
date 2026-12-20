@@ -14,7 +14,7 @@ const threat = (c: ChampKb) => Math.max(tag(c, "burst"), tag(c, "dps"), tag(c, "
 
 /** Потребности состава: сколько нужно на пятерых, сколько стоит закрыть, как это назвать. */
 const NEEDS: { t: Tag; target: number; w: number; gives: string; lacks: string }[] = [
-  { t: "front", target: 4, w: 1.8, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
+  { t: "front", target: 4, w: 1.3, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
   { t: "engage", target: 4, w: 1.8, gives: "Даёт вход в бой", lacks: "нечем начать драку" },
   { t: "cc", target: 7, w: 1.6, gives: "Добавляет жёсткий контроль", lacks: "мало контроля" },
   { t: "dps", target: 4, w: 1.6, gives: "Даёт постоянный урон", lacks: "нет постоянного урона: танков и объекты бить нечем" },
@@ -35,7 +35,7 @@ export function apShare(cs: ChampKb[]): number | null {
 }
 
 /** Оценка состава самого по себе. Растёт по мере закрытия потребностей. */
-function teamNotes(cs: ChampKb[]): Map<string, number> {
+export function teamNotes(cs: ChampKb[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const n of NEEDS) m.set(n.t, n.w * Math.min(1, sum(cs, n.t) / n.target));
   const ap = apShare(cs);
@@ -83,10 +83,11 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   // Команда, которая живёт контролем, теряет смысл против того, кого контролем не удержать
   if (me.ccImmune) {
     const weakDmg = enemy.reduce((s, c) => s + threat(c), 0) / enemy.length < 2 ? 1.3 : 1;
-    add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 2.4 * over("cc", 3, 8) * weakDmg);
+    if (me.ccImmune === 2) add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 2.4 * over("cc", 3, 8) * weakDmg);
+    else add("ccImmune", "Гасит одно их умение контроля", 0.7 * over("cc", 3, 8));
   }
   if (tanks) {
-    if (me.shred) add("shred", "Убивает танков, а они их уже взяли", 0.7 * Math.min(3, tanks));
+    if (me.shred && tag(me, "dps") >= 2) add("shred", "Убивает танков, а они их уже взяли", 0.4 * Math.min(3, tanks));
     else if (tag(me, "burst") >= 3 && tag(me, "dps") <= 1 && tanks >= 2) add("burstTank", "Взрывной урон уйдёт в танков", -0.6 * tanks);
   }
   const soft = enemy.filter((c) => threat(c) >= 2 && tag(c, "front") <= 1 && tag(c, "mobility") <= 1).length;
@@ -96,6 +97,12 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   const sh = over("shield", 3, 7);
   if (sh && me.shieldBreak === "easy") add("antiShield", "Антищит ложится в его сборку, а у них много щитов", 1.2 * sh);
   return out;
+}
+
+/** Лес против леса: кто придёт к кому в лес в начале игры. */
+export function invadeNote(me: ChampKb, foe: ChampKb): Note | null {
+  const v = Math.max(0, tag(me, "invade") - 1) * Math.max(0, (foe.invadeRisk ?? 0) - 1) - Math.max(0, tag(foe, "invade") - 1) * Math.max(0, (me.invadeRisk ?? 0) - 1);
+  return v ? { id: "invade", label: v > 0 ? "Можно вторгаться в лес: их лесник слаб в начале" : "Наш лес слаб в начале, к нам придут вторжением", value: v * 0.4 } : null;
 }
 
 /** Каким способом состав хочет выигрывать. */

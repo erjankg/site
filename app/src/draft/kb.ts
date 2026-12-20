@@ -17,8 +17,12 @@ export interface ChampKb {
   skill: number;
   /** Лес: скорость зачистки 0–3 (если играется в лесу). */
   clear?: number;
-  /** Не держится контролем (Олаф R и подобные). */
-  ccImmune?: boolean;
+  /** 2 — не держится контролем всю драку (Олаф), 1 — гасит одно умение контроля. */
+  ccImmune?: 1 | 2;
+  /** Лес: насколько легко наказать вторжением в начале игры, 0–3. */
+  invadeRisk?: number;
+  /** Как чемпион выигрывает игру, одной фразой. */
+  win?: string;
   /** Убивает танков (урон от здоровья, чистый урон). */
   shred?: boolean;
   /** Антищит ложится в его сборку: easy — без потерь, hard — жертвует уроном, no — не может. */
@@ -46,7 +50,16 @@ export interface DraftKb {
   setups: Setup[];
   matchups: MatchRule[];
   /** Доля про-игр, где чемпиона взяли или забанили (0..1), и число игр в выборке. */
-  pro: { games: number; presence: Record<string, number> };
+  pro: {
+    /** Свежие игры (по ним частота) и все игры с 2024 года. */
+    games: number;
+    total: number;
+    presence: Record<string, number>;
+    /** На каких линиях чемпиона берут на турнирах (доли). */
+    roles: Record<string, Partial<Record<Lane, number>>>;
+    /** [a, b, игр вместе, во сколько раз чаще случайного, перевес в п.п.] */
+    duos: [string, string, number, number, number][];
+    /** [линия, a, b, игр, WR a, перевес a в п.п.] */
+    lanes: [Lane, string, string, number, number, number][];
+  };
 }
-
-export const EMPTY_KB: DraftKb = { champs: {}, setups: [], matchups: [], pro: { games: 0, presence: {} } };

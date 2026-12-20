@@ -123,7 +123,7 @@ export function DraftScreen() {
     <>
       <SectionHeader
         title="Драфт"
-        subtitle={`Тренировка капитана против ИИ · турнирный порядок · данные: ${RANK_LABEL[rank]}${date ? `, ${date}` : ""}`}
+        subtitle={`Тренировка капитана против ИИ · турнирный порядок · составы: ${kb?.pro.total ?? "…"} турнирных драфта (Liquipedia) · винрейты: ${RANK_LABEL[rank]}${date ? `, ${date}` : ""}`}
         actions={
           <>
             <Button variant="ghost" onClick={undo} disabled={!st.actions.some((_, i) => st.steps[i].side === mySide)}>
@@ -493,9 +493,10 @@ function CommentRow({ c, model, mine }: { c: Comment; model: DraftModel; mine: b
             {fmt(w.value)} · {w.label}
           </div>
         ))}
+        {c.win && <div className="text-txt-3">Как играть: {c.win}</div>}
         {better && c.better && (
           <div className="text-txt-3">
-            Лучше по данным: {ruName(better)} ({fmt(c.better.gain)} к оценке)
+            Сильнее для состава: {ruName(better)} ({fmt(c.better.gain)} к оценке)
           </div>
         )}
       </div>
@@ -509,7 +510,7 @@ function ForecastView({ fc, model, compact }: { fc: ReturnType<typeof forecast>;
     <div className={cn(compact ? "mb-3" : "")}>
       <div className="mb-1 flex items-baseline justify-between text-sm">
         <span className="font-bold text-blue">Синие ≈ {fc.blue.toFixed(0)}%</span>
-        <span className="text-txt-3">прикидка по составам и линиям</span>
+        <span className="text-txt-3">перевес драфта, не прогноз матча</span>
         <span className="font-bold text-red">{(100 - fc.blue).toFixed(0)}% Красные</span>
       </div>
       <div className="flex h-1.5 overflow-hidden rounded-pill bg-surface-3" aria-hidden="true">
