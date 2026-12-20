@@ -23,6 +23,8 @@ const num = (x, d = 0) => (Number.isFinite(+x) ? Math.max(0, Math.min(3, +x)) : 
 // Неуязвим к контролю всё время ульты (2). Остальные гасят одно умение — это слабее (1)
 const FULL_IMMUNE = new Set(["Olaf"]);
 // Начинают бой ПЕРВЫМИ (P73): заходят в пятерых сами. Braum, Galio, Akali, Graves — хороши, когда бой уже начат, сюда не входят
+// Глобальный вход (P110): прилетают в бой с любой точки карты — ответ на сплит
+const GLOBAL = new Set(["Shen", "TwistedFate", "Pantheon", "Galio", "Nocturne", "Karthus", "Soraka"].map((x) => canon.get(loose(x))).filter(Boolean));
 const INIT = new Set(["Malphite", "Alistar", "Amumu", "Nautilus", "Leona", "Rell", "Sejuani", "JarvanIV", "Vi", "Zac", "Ornn", "Rakan", "Nunu", "Hecarim", "MonkeyKing", "Gragas", "Maokai", "Diana", "Volibear", "XinZhao", "Thresh", "Blitzcrank", "Kennen", "Seraphine", "Annie", "Wukong", "Kled", "Sion", "Skarner"].map((x) => canon.get(loose(x))).filter(Boolean));
 const champs = {};
 for (const [k0, c] of Object.entries(read("champions-kb.json", {}))) {
@@ -40,6 +42,7 @@ for (const [k0, c] of Object.entries(read("champions-kb.json", {}))) {
     skill: num(c.skillcap, 2),
     ...(c.jungle?.clear != null ? { clear: num(c.jungle.clear) } : {}),
     ...(INIT.has(k) ? { init: 1 } : {}),
+    ...(GLOBAL.has(k) ? { global: 1 } : {}),
     ...(FULL_IMMUNE.has(k) ? { ccImmune: 2 } : c.ccImmune === true ? { ccImmune: 1 } : {}),
     ...(num(c.jungle?.invadeRisk) ? { invadeRisk: num(c.jungle.invadeRisk) } : {}),
     ...(c.winCondition ? { win: ru(c.winCondition) } : {}),

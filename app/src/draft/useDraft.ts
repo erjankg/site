@@ -7,6 +7,9 @@ import { type DraftState, type Side, currentStep, isDone, newDraft, picksOf } fr
 import { type BrainCtx, type Comment, aiMove, commentMove, forecast, rankMoves } from "./brain";
 
 export type Level = 1 | 2 | 3;
+/** Фирлес-серия: до 7 карт, сыгранные чемпионы недоступны обеим командам до конца серии. */
+export const MAX_MAPS = 7;
+export type PlayedMap = { blue: string[]; red: string[] };
 
 export function useDraft() {
   const [rank, setRank] = useState<TRank>("challenger");
@@ -18,6 +21,9 @@ export function useDraft() {
   const [game, setGame] = useState<{ st: DraftState; comments: Comment[] }>(() => ({ st: newDraft(), comments: [] }));
   const { st, comments } = game;
   const [sel, setSel] = useState<string | null>(null);
+  const [series, setSeries] = useState<PlayedMap[]>([]);
+  const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
+  const mapNo = series.length + 1;
 
   useEffect(() => {
     let live = true;
@@ -58,8 +64,23 @@ export function useDraft() {
     return () => clearTimeout(t);
   }, [ctx, aiTurn, done, st, level, apply]);
 
+  /** Заново эту карту: сыгранные на прошлых картах остаются недоступны. */
   const restart = (side = mySide) => {
     setMySide(side);
+    setGame({ st: newDraft(lockedAll), comments: [] });
+    setSel(null);
+  };
+  /** Следующая карта серии: пики этой карты уходят в сыгранные. */
+  const nextMap = () => {
+    if (!done || mapNo >= MAX_MAPS) return;
+    const played = { blue: picksOf(st, "blue"), red: picksOf(st, "red") };
+    setSeries((v) => [...v, played]);
+    setGame({ st: newDraft([...lockedAll, ...played.blue, ...played.red]), comments: [] });
+    setSel(null);
+  };
+  /** Новая серия с первой карты. */
+  const newSeries = () => {
+    setSeries([]);
     setGame({ st: newDraft(), comments: [] });
     setSel(null);
   };
@@ -80,5 +101,6 @@ export function useDraft() {
   return {
     rank, setRank, mySide, level, setLevel, model: data?.model ?? null, kb: data?.kb ?? null, err,
     st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc,
+    series, mapNo, nextMap, newSeries,
   };
 }

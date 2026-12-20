@@ -5,7 +5,7 @@ import type { TTier } from "@/live/types";
 import { LANE_LABEL } from "@/live/resolve";
 import type { DraftModel } from "./model";
 import type { ChampKb, DraftKb } from "./kb";
-import { compScore, fitNotes, holesOf, invadeNote, planOf, setupsOf, setupsWith, versusNotes } from "./comp";
+import { compScore, fitNotes, holesOf, invadeNote, planOf, setupsOf, setupsWith, tag, tempoOf, versusNotes } from "./comp";
 import { LANES, type DraftState, type Lane, type Side, currentStep, other, picksLeft, picksOf, unavailable } from "./rules";
 
 /** Игрок команды: линия, пул (null = играет всё), уровень 1..5 (3 = средний). */
@@ -323,6 +323,10 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     known += prob;
     muSum += prob * (muPts(ctx, lane, h, e) ?? 0);
   });
+  const midKb = lane === "Mid" ? ctx.kb.champs[ctx.model.keyOf[h]] : undefined;
+  const mage = !!midKb && midKb.dmg === "AP" && tag(midKb, "front") <= 1 && tag(midKb, "engage") <= 1;
+  const brawler = !!midKb && !mage && tag(midKb, "front") + tag(midKb, "engage") >= 3;
+  muSum *= mage ? 1.25 : brawler ? 0.8 : 1;
   if (known > 0.05 && Math.abs(muSum) >= 0.05) {
     const opp = [...p.enOdds.get(lane)!.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const rule = ruleOf(ctx, lane, h, opp);
@@ -367,7 +371,7 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   const links = setupsWith(ctx.kb, key, allies).sort((a, b) => b.w - a.w);
   links.slice(0, 2).forEach((s, i) => {
     const mates = s.champs.filter((c) => c !== key).map((c) => nameFn(c)).join(" и ");
-    parts.push({ label: `Связка + ${mates}: ${s.why}`, value: s.w * (i ? 0.3 : 0.75) });
+    parts.push({ label: `Связка + ${mates}: ${s.why}`, value: s.w * (i ? 0.3 : 0.75) * (mage ? 0.8 : brawler ? 1.25 : 1) });
   });
   for (const a of allies) {
     const d = proDuo(ctx, key, a);
@@ -419,7 +423,7 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
       const v = pickParts(ctx, ep, h, l).score;
       if (v > best) best = v;
     }
-    if (best > 0.6) parts.push({ label: "Забираем у соперника (он тоже его хочет)", value: best * 0.3 });
+    if (best > 0.6) parts.push({ label: "Забираем у соперника (он тоже его хочет)", value: best * (p.myPicks.length ? 0.3 : 0.15) });
   }
 
   return { score: parts.reduce((s, x) => s + x.value, 0), parts };
@@ -591,13 +595,18 @@ export function forecast(ctx: BrainCtx, st: DraftState): Forecast {
   // Проверка на ~12 000 турнирных игр: по одному драфту победителя не угадать (точность как у монетки).
   // Поэтому перевес держим в пределах ±8 и не выдаём за прогноз матча.
   const blue = 50 + 8 * Math.tanh(total / 12);
+  // P112: обе боковые линии проиграны — зажмут с краёв, общий бой не спасёт
+  const lv = (l: Lane) => lanes.find((x) => x.lane === l)?.value ?? 0;
+  const sidesLost = (side: Side) => (side === "blue" ? lv("Baron") <= -0.8 && lv("Dragon") <= -0.8 : lv("Baron") >= 0.8 && lv("Dragon") >= 0.8);
   const about = (side: Side) => {
     const ps = picksOf(st, side);
     const cs = kbOf(ctx, ps);
+    const plan = planOf(cs)?.text ?? null;
+    const tempo = tempoOf(cs);
     return {
-      plan: planOf(cs)?.text ?? null,
+      plan: plan && tempo ? `${plan} · сильнее ${tempo === "early" ? "рано" : "поздно"}` : plan,
       links: setupsOf(ctx.kb, keyed(ctx, ps)).sort((a, b) => b.w - a.w).slice(0, 3).map((l) => `${l.champs.map((c) => nameFn(c)).join(" + ")}: ${l.why}`),
-      holes: holesOf(cs),
+      holes: [...holesOf(cs), ...(ps.length === 5 && sidesLost(side) ? ["обе боковые линии проигрываются: зажмут с краёв"] : [])],
     };
   };
   return { blue: r1(blue), lanes, teams: { blue: about("blue"), red: about("red") } };

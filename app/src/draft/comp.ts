@@ -69,6 +69,8 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
     out.push({ id: "dmg", label: dmg > 0 ? `Выравнивает урон: он ${DMG_WORD(me)}, а его не хватает` : `Перекос урона: снова ${DMG_WORD(me)}, соперник соберёт одну защиту`, value: dmg });
   // Первичная инициация считается отдельно: четверо «догоняющих» не начнут ни одного боя
   if (me.init && mine.length && !mine.some((c) => c.init)) out.push({ id: "init", label: "Начинает бой первым — у вас такого ещё нет", value: mine.length >= 3 ? 1.3 : 0.6 });
+  // P115: два инициатора — врагу следить за двумя угрозами
+  else if (me.init && mine.filter((c) => c.init).length === 1) out.push({ id: "init2", label: "Второй, кто может начать бой: врагу следить за двумя", value: 0.35 });
   // Одно направление (разборы Worlds): хвалим того, кто сам тянет в сторону состава; штраф — только за прямое противоречие,
   // например защитный танк в составе на вход. Керри без тегов направления нейтральны
   if (mine.length >= 2) {
@@ -110,6 +112,13 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   if (soft && tag(me, "engage") + tag(me, "mobility") >= 4 && tag(me, "burst") >= 2) add("dive", "Достаёт их неподвижных керри", 0.5 * Math.min(3, soft));
   if (tag(me, "peel") >= 2) add("antiEngage", "Срывает их вход в бой", 1.1 * over("engage", 3, 8) * (tag(me, "peel") / 3));
   if (tag(me, "engage") >= 2) add("antiPoke", "Врывается в тех, кто бьёт издалека", 1.0 * over("poke", 4, 9) * (tag(me, "engage") / 3));
+  // P114: в сильный отход не заходи — встретят ультами в лицо
+  if (tag(me, "engage") >= 3 && tag(me, "peel") < 2) add("intoPeel", "Их отход встретит твой заход", -0.7 * over("peel", 4, 9));
+  // P136: урон врага одного типа — танк соберёт одну защиту
+  const eap = apShare(enemy);
+  if (enemy.length >= 3 && eap != null && (eap <= 0.15 || eap >= 0.85) && tag(me, "front") >= 3) add("oneDmg", "Их урон одного типа — танк соберёт одну защиту и станет непробиваемым", 0.6);
+  // P110: глобальный ульт отвечает на сплит
+  if (me.global && enemy.some((c) => tag(c, "split") >= 3)) add("global", "Прилетает в бой с любой точки — ответ на их сплит", 0.5);
   const sh = over("shield", 3, 7);
   if (sh && me.shieldBreak === "easy") add("antiShield", "Антищит ложится в его сборку, а у них много щитов", 1.2 * sh);
   return out;
@@ -164,10 +173,23 @@ export function holesOf(cs: ChampKb[]): string[] {
   const out = NEEDS.filter((n) => sum(cs, n.t) < n.target * 0.45).map((n) => n.lacks);
   if (!cs.some((c) => c.init) && sum(cs, "engage") >= 4 * 0.45) out.push("бой хорошо продолжают, но некому начать его первым");
   if (!planOf(cs)) out.push("нет понятного плана: ни входа, ни отхода, ни дальности");
+  // P97: вход и добивание должны совпадать по темпу
+  if (sum(cs, "engage") >= 6 && sum(cs, "burst") + sum(cs, "aoe") < 5 && sum(cs, "poke") >= 4) out.push("вход есть, а добить нечем: урон издалека не успеет за заходом");
+  // P95 / P94: ранний состав должен уметь закрыть игру, поздний — стоять под волнами
+  const t = tempoOf(cs);
+  if (t === "early" && sum(cs, "objective") < 3) out.push("ранний состав, но нечем быстро ломать башни и Барона");
+  if (t === "late" && sum(cs, "waveclear") < 5) out.push("поздний состав, но нечем чистить волны и меняться объектами");
   const ap = apShare(cs);
   if (ap != null && ap <= 0.15) out.push("почти весь урон физический");
   if (ap != null && ap >= 0.85) out.push("почти весь урон магический");
   return out;
+}
+
+/** Когда состав сильнее: рано или поздно (P93). null — ровно. */
+export function tempoOf(cs: ChampKb[]): "early" | "late" | null {
+  if (cs.length < 4) return null;
+  const d = cs.reduce((s, c) => s + c.curve[0] - c.curve[2], 0) / cs.length;
+  return d >= 0.6 ? "early" : d <= -0.6 ? "late" : null;
 }
 
 /** Сила состава: сам по себе + против соперника. */
