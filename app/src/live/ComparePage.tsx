@@ -8,6 +8,7 @@ import { SectionHeader as PageHeader } from "@/components/SectionHeader";
 import { LevelSlider } from "@/components/LevelSlider";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
+import { PatchBadge } from "@/components/PatchBadge";
 import { EntityPicker } from "@/components/EntityPicker";
 import { loadCalc } from "./baseStatsLive";
 import { loadHistory, loadPatches, loadSnapChampions, loadSnapItems, loadSnapRunes, useLoad, type HistoryFile, type SnapChampion, type SnapItem, type SnapRune } from "./patchLive";
@@ -48,12 +49,6 @@ const ruName = (x: { names?: Partial<Record<string, string>>; nameEN?: string; n
   x?.names?.ru || x?.names?.en || x?.nameEN || x?.nameCN || "—";
 
 type Tag = "buff" | "nerf" | "adjust" | "new";
-const TYPE_CLS: Record<Tag, string> = {
-  buff: "text-good ring-good/40",
-  nerf: "text-bad ring-bad/40",
-  adjust: "text-txt-2 ring-line",
-  new: "text-gold ring-gold/40",
-};
 const TYPE_LABEL: Record<Tag, string> = { buff: "баф", nerf: "нерф", adjust: "правка", new: "новое" };
 const VERDICT_CLS: Record<Verdict, string> = { better: "text-good", worse: "text-bad", same: "text-txt-3" };
 const MODES: { k: Kind; l: string }[] = [
@@ -207,18 +202,28 @@ export function ComparePage() {
           <p className="px-1 text-xs text-txt-3">
             Изменились с {from} до {to}: {changed.length}
           </p>
+          {/* Только иконки с меткой баф/нерф/правка/новое; имя — в подсказке */}
           <div className="flex flex-wrap gap-1.5">
-            {changed.map((e) => (
-              <button
-                key={e.id}
-                type="button"
-                onClick={() => pick(e.id)}
-                className={cn("press flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold ring-1", subjectId === e.id ? "bg-txt text-txt-inv ring-0" : cn("glass-ctl", TYPE_CLS[e.tag]))}
-              >
-                {e.name}
-                <span className="font-normal opacity-70">{TYPE_LABEL[e.tag]}</span>
-              </button>
-            ))}
+            {changed.map((e) => {
+              const ent = dict[mode]?.[e.id];
+              return (
+                <button
+                  key={e.id}
+                  type="button"
+                  onClick={() => pick(e.id)}
+                  title={`${e.name} — ${TYPE_LABEL[e.tag]}`}
+                  aria-label={`${e.name} — ${TYPE_LABEL[e.tag]}`}
+                  className={cn("press relative grid size-12 shrink-0 place-items-center rounded-md", subjectId === e.id ? "bg-txt" : "glass-ctl")}
+                >
+                  {mode === "champion" ? (
+                    <ChampAvatar id={(ent as SnapChampion | undefined)?.nameEN ?? ""} size={40} />
+                  ) : (
+                    <GameIcon kind={mode === "item" ? "items" : "runes"} name="" size={40} round={mode === "rune"} fallbackSrc={(ent as SnapItem | SnapRune | undefined)?.icon} />
+                  )}
+                  <PatchBadge type={e.tag} size={14} className="absolute right-1 top-1" />
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
