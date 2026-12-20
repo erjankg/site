@@ -344,7 +344,7 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   const links = setupsWith(ctx.kb, key, allies).sort((a, b) => b.w - a.w);
   links.slice(0, 2).forEach((s, i) => {
     const mates = s.champs.filter((c) => c !== key).map((c) => nameFn(c)).join(" и ");
-    parts.push({ label: `Связка + ${mates}: ${s.why}`, value: s.w * (i ? 0.4 : 0.9) });
+    parts.push({ label: `Связка + ${mates}: ${s.why}`, value: s.w * (i ? 0.3 : 0.75) });
   });
   for (const a of allies) {
     const d = proDuo(ctx, key, a);
@@ -387,6 +387,9 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   return { score: parts.reduce((s, x) => s + x.value, 0), parts };
 }
 
+/** Цена пятёрки, где кто-то стоит не на своей линии: никакая связка её не окупает. */
+const OFF_ROLE = 6;
+
 /** Варианты пика для стороны, лучшие сверху. */
 export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
   const p = pov(st, side, ctx);
@@ -408,7 +411,7 @@ export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
       const l = ctx.teams[side].players ? null : likelyLanes(ctx, side, [...p.myPicks, h])[h] ?? null;
       if (l) {
         const { score, parts } = pickParts(ctx, p, h, l);
-        best = { hero: h, score: score - 2.5, lane: l, flex: [], parts: [...parts, { label: "Кому-то из своих придётся играть не свою роль", value: -2.5 }] };
+        best = { hero: h, score: score - OFF_ROLE, lane: l, flex: [], parts: [...parts, { label: "Кому-то из своих придётся играть не свою роль", value: -OFF_ROLE }] };
       }
     }
     if (best) out.push(best);
@@ -468,9 +471,19 @@ export function rankMoves(ctx: BrainCtx, st: DraftState): Option[] {
 
 // ───────── Ход ИИ ─────────
 
+/** Вкус капитана: −1…+1 на чемпиона, один и тот же весь драфт. Подсказок игроку не касается. */
+function taste(seed: number, hero: string): number {
+  let x = seed ^ 0x9e3779b9;
+  for (const c of hero) x = Math.imul(x ^ c.charCodeAt(0), 0x5bd1e995) ^ (x >>> 13);
+  return ((x >>> 0) % 2001) / 1000 - 1;
+}
+
 /** Сила ИИ-соперника: 1 — новичок (часто ошибается), 2 — средний, 3 — сильный кэп. */
 export function aiMove(ctx: BrainCtx, st: DraftState, level: 1 | 2 | 3, rnd = Math.random): string | null {
-  const opts = rankMoves(ctx, st).slice(0, level === 3 ? 3 : level === 2 ? 6 : 12);
+  const opts = rankMoves(ctx, st)
+    .map((o) => ({ ...o, score: o.score + taste(st.seed, o.hero) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, level === 3 ? 3 : level === 2 ? 6 : 12);
   if (!opts.length) return null;
   const temp = level === 3 ? 0.25 : level === 2 ? 0.7 : 1.6;
   const w = opts.map((o) => Math.exp((o.score - opts[0].score) / temp));
