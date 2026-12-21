@@ -10,7 +10,7 @@ const index = process.argv[2]
   : await (await fetch("https://raw.githubusercontent.com/erjankg/site/data-hero-tech/index.json")).json();
 const loose = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
 const canon = new Map(index.champions.map((c) => [loose(c.nameEN), c.nameEN]));
-for (const [a, b] of [["wukong", "monkeyking"], ["monkeyking", "wukong"], ["nunuwillump", "nunu"]]) if (!canon.has(a) && canon.has(b)) canon.set(a, canon.get(b));
+for (const [a, b] of [["wukong", "monkeyking"], ["monkeyking", "wukong"], ["nunuwillump", "nunu"], ["nunuandwillump", "nunu"]]) if (!canon.has(a) && canon.has(b)) canon.set(a, canon.get(b));
 const bad = new Set();
 const key = (s) => canon.get(loose(s)) ?? (bad.add(s), null);
 
@@ -49,6 +49,14 @@ for (const [k0, c] of Object.entries(read("champions-kb.json", {}))) {
     ...(c.shred === true ? { shred: true } : {}),
     ...(["easy", "hard", "no"].includes(c.shieldBreak) ? { shieldBreak: c.shieldBreak } : {}),
   };
+}
+
+// Механики из официальных описаний умений (mechanics-tags.json): сколько умений замедляет, держит контролем и т.д.
+for (const [slug, t] of Object.entries(read("mechanics-tags.json", { champs: {} }).champs)) {
+  const k = canon.get(loose(slug));
+  if (!k || !champs[k]) continue;
+  const m = Object.fromEntries(Object.entries(t).map(([x, slots]) => [x, slots.length]));
+  if (Object.keys(m).length) champs[k].m = m;
 }
 
 const ms = read("matchups-setups.json", {});
@@ -107,4 +115,4 @@ const duos = st.duos.filter((d) => (d.n >= 30 && d.lift >= 1.35) || Math.abs(d.d
 const lanes = st.mus.filter((m) => Math.abs(m.d) >= 1).map((m) => [m.l, m.a, m.b, m.n, m.wr, m.d]);
 
 fs.writeFileSync(new URL("../src/draft/kb.json", import.meta.url), JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, roles: st.roles, duos, lanes } }) + "\n");
-console.log({ champs: Object.keys(champs).length, missing: index.champions.map((c) => c.nameEN).filter((k) => !champs[k]).length, setups: setups.length, matchups: matchups.length, counters: counters.length, init: Object.values(champs).filter((c) => c.init).length, proAll: list.length, proFresh: fresh.length, duos: duos.length, lanes: lanes.length, unknownKeys: [...bad] });
+console.log({ champs: Object.keys(champs).length, missing: index.champions.map((c) => c.nameEN).filter((k) => !champs[k]).length, setups: setups.length, matchups: matchups.length, counters: counters.length, init: Object.values(champs).filter((c) => c.init).length, mech: Object.values(champs).filter((c) => c.m).length, proAll: list.length, proFresh: fresh.length, duos: duos.length, lanes: lanes.length, unknownKeys: [...bad] });

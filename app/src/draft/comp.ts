@@ -10,6 +10,8 @@ export interface Note {
 
 export const tag = (c: ChampKb | undefined, t: Tag) => c?.t[t] ?? 0;
 const sum = (cs: ChampKb[], t: Tag) => cs.reduce((s, c) => s + tag(c, t), 0);
+const mech = (c: ChampKb | undefined, k: keyof NonNullable<ChampKb["m"]>) => c?.m?.[k] ?? 0;
+const mechSum = (cs: ChampKb[], k: keyof NonNullable<ChampKb["m"]>) => cs.reduce((s, c) => s + mech(c, k), 0);
 const threat = (c: ChampKb) => Math.max(tag(c, "burst"), tag(c, "dps"), tag(c, "poke"));
 
 /** Потребности состава: сколько нужно на пятерых, сколько стоит закрыть, как это назвать. */
@@ -85,6 +87,9 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
         out.push({ id: "plan", label: `Тянет в другую сторону: состав хочет ${PLAN_TEXT.engage}`, value: -0.6 * k });
     }
   }
+  // P113: брузеров держат на дистанции — нужны замедления, чтобы ближние дошли до цели
+  const brawlers = mine.filter((c) => tag(c, "front") >= 2 && tag(c, "dps") >= 2).length;
+  if (brawlers >= 2 && mechSum(mine, "slow") < 2 && mech(me, "slow") >= 2) out.push({ id: "slow", label: "Замедления: ближним дойти до цели", value: 0.4 });
   const curve = (after.get("curve") ?? 0) - (before.get("curve") ?? 0);
   if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
   return out;
@@ -105,11 +110,15 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
     else add("ccImmune", "Гасит одно их умение контроля", 0.7 * over("cc", 3, 8));
   }
   if (tanks) {
-    if (me.shred && tag(me, "dps") >= 2) add("shred", "Убивает танков, а они их уже взяли", 0.4 * Math.min(3, tanks));
+    if ((me.shred || mech(me, "pctHp") + mech(me, "trueDmg") >= 2) && tag(me, "dps") >= 2) add("shred", "Убивает танков, а они их уже взяли", 0.4 * Math.min(3, tanks));
     else if (tag(me, "burst") >= 3 && tag(me, "dps") <= 1 && tanks >= 2) add("burstTank", "Взрывной урон уйдёт в танков", -0.6 * tanks);
   }
   const soft = enemy.filter((c) => threat(c) >= 2 && tag(c, "front") <= 1 && tag(c, "mobility") <= 1).length;
   if (soft && tag(me, "engage") + tag(me, "mobility") >= 4 && tag(me, "burst") >= 2) add("dive", "Достаёт их неподвижных керри", 0.5 * Math.min(3, soft));
+  // P100: одно отталкивание гасит сразу несколько заходов
+  if (mech(me, "knockback")) add("knockback", "Отбрасывание ломает их заход", 0.5 * over("engage", 3, 8));
+  // Снимает с себя контроль, а у них его много (Олафа уже считает ccImmune)
+  if (!me.ccImmune && mech(me, "cleanse") + mech(me, "untarget") > 0) add("cleanse", "Уходит от их контроля (снятие или неуязвимость)", 0.4 * Math.max(0, Math.min(1, (mechSum(enemy, "hardcc") - 3) / 5)));
   if (tag(me, "peel") >= 2) add("antiEngage", "Срывает их вход в бой", 1.1 * over("engage", 3, 8) * (tag(me, "peel") / 3));
   if (tag(me, "engage") >= 2) add("antiPoke", "Врывается в тех, кто бьёт издалека", 1.0 * over("poke", 4, 9) * (tag(me, "engage") / 3));
   // P114: в сильный отход не заходи — встретят ультами в лицо

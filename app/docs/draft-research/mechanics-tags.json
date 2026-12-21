@@ -1,0 +1,1343 @@
+{
+ "_meta": {
+  "source": "Официальные описания умений Wild Rift (сайт Riot), data-pipeline/abilities-en.json",
+  "built": "2026-12-21",
+  "note": "Значение — умения, в тексте которых есть механика. Нет описаний: Chogath, Hwei, Reksai, Sylas, Yunara."
+ },
+ "champs": {
+  "aatrox": {
+   "pctHp": [
+    "passive"
+   ],
+   "dash": [
+    "e"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "ahri": {
+   "hardcc": [
+    "q",
+    "e"
+   ],
+   "trueDmg": [
+    "q"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "akali": {
+   "slow": [
+    "q"
+   ],
+   "dash": [
+    "e",
+    "r"
+   ]
+  },
+  "akshan": {},
+  "alistar": {
+   "hardcc": [
+    "passive",
+    "e"
+   ],
+   "cleanse": [
+    "r"
+   ]
+  },
+  "ambessa": {
+   "dash": [
+    "passive",
+    "e",
+    "r"
+   ],
+   "slow": [
+    "e"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "amumu": {
+   "trueDmg": [
+    "passive"
+   ],
+   "hardcc": [
+    "q"
+   ],
+   "pctHp": [
+    "w"
+   ]
+  },
+  "annie": {
+   "hardcc": [
+    "passive",
+    "r"
+   ]
+  },
+  "ashe": {
+   "slow": [
+    "passive",
+    "r"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "aurelion-sol": {
+   "hardcc": [
+    "e",
+    "r"
+   ],
+   "pctHp": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "aurora": {
+   "dash": [
+    "w",
+    "r"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ]
+  },
+  "bard": {
+   "slow": [
+    "passive",
+    "q"
+   ],
+   "hardcc": [
+    "q",
+    "r"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "blitzcrank": {
+   "slow": [
+    "w"
+   ]
+  },
+  "brand": {
+   "hardcc": [
+    "q"
+   ]
+  },
+  "braum": {
+   "hardcc": [
+    "passive",
+    "r"
+   ],
+   "slow": [
+    "q",
+    "r"
+   ],
+   "dash": [
+    "w"
+   ]
+  },
+  "caitlyn": {
+   "slow": [
+    "e"
+   ]
+  },
+  "camille": {
+   "pctHp": [
+    "passive"
+   ],
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "dash": [
+    "e",
+    "r"
+   ],
+   "knockback": [
+    "r"
+   ]
+  },
+  "corki": {
+   "slow": [
+    "w"
+   ],
+   "knockback": [
+    "w"
+   ]
+  },
+  "darius": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "dash": [
+    "r"
+   ],
+   "trueDmg": [
+    "r"
+   ]
+  },
+  "diana": {
+   "dash": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "dr-mundo": {
+   "slow": [
+    "q"
+   ],
+   "pctHp": [
+    "q",
+    "e",
+    "r"
+   ]
+  },
+  "draven": {
+   "slow": [
+    "e"
+   ],
+   "knockback": [
+    "e"
+   ]
+  },
+  "ekko": {
+   "slow": [
+    "q",
+    "w"
+   ],
+   "hardcc": [
+    "w"
+   ],
+   "dash": [
+    "e"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "evelynn": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "w",
+    "e"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "ezreal": {
+   "dash": [
+    "e"
+   ]
+  },
+  "fiddlesticks": {
+   "hardcc": [
+    "passive",
+    "q"
+   ],
+   "slow": [
+    "w",
+    "e"
+   ]
+  },
+  "fiora": {
+   "dash": [
+    "q"
+   ],
+   "slow": [
+    "w",
+    "e"
+   ],
+   "hardcc": [
+    "w"
+   ]
+  },
+  "fizz": {
+   "dash": [
+    "q"
+   ],
+   "untarget": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "galio": {
+   "hardcc": [
+    "w",
+    "e",
+    "r"
+   ]
+  },
+  "garen": {
+   "slow": [
+    "q"
+   ]
+  },
+  "gnar": {
+   "slow": [
+    "q",
+    "r"
+   ],
+   "hardcc": [
+    "w",
+    "r"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "gragas": {
+   "slow": [
+    "q"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "knockback": [
+    "r"
+   ]
+  },
+  "graves": {
+   "knockback": [
+    "passive"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "gwen": {
+   "trueDmg": [
+    "q"
+   ],
+   "dash": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "hecarim": {
+   "dash": [
+    "r"
+   ]
+  },
+  "heimerdinger": {},
+  "irelia": {
+   "dash": [
+    "q"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "janna": {
+   "hardcc": [
+    "q"
+   ],
+   "knockback": [
+    "r"
+   ]
+  },
+  "jarvan-iv": {
+   "pctHp": [
+    "passive"
+   ],
+   "hardcc": [
+    "q"
+   ],
+   "slow": [
+    "w"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "jax": {
+   "dash": [
+    "q"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "jayce": {
+   "slow": [
+    "q"
+   ],
+   "dash": [
+    "q"
+   ],
+   "knockback": [
+    "e"
+   ]
+  },
+  "jhin": {
+   "hardcc": [
+    "w"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ]
+  },
+  "jinx": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "pctHp": [
+    "r"
+   ]
+  },
+  "kaisa": {
+   "dash": [
+    "r"
+   ]
+  },
+  "kalista": {
+   "dash": [
+    "passive",
+    "r"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "karma": {
+   "hardcc": [
+    "w",
+    "r"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "kassadin": {
+   "slow": [
+    "e"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "katarina": {
+   "dash": [
+    "e"
+   ]
+  },
+  "kayle": {
+   "slow": [
+    "q"
+   ],
+   "pctHp": [
+    "e"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "kayn": {
+   "dash": [
+    "q"
+   ],
+   "slow": [
+    "w"
+   ]
+  },
+  "kennen": {
+   "hardcc": [
+    "passive"
+   ]
+  },
+  "khazix": {
+   "slow": [
+    "passive",
+    "w"
+   ],
+   "hardcc": [
+    "q"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "kindred": {
+   "slow": [
+    "e"
+   ]
+  },
+  "kogmaw": {
+   "trueDmg": [
+    "passive"
+   ],
+   "pctHp": [
+    "w"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "ksante": {
+   "slow": [
+    "q"
+   ],
+   "hardcc": [
+    "q",
+    "w"
+   ],
+   "knockback": [
+    "w"
+   ],
+   "dash": [
+    "w",
+    "e",
+    "r"
+   ],
+   "pctHp": [
+    "r"
+   ]
+  },
+  "lee-sin": {
+   "dash": [
+    "q"
+   ],
+   "pctHp": [
+    "q"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "leona": {
+   "hardcc": [
+    "q",
+    "e",
+    "r"
+   ],
+   "dash": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "lillia": {
+   "pctHp": [
+    "passive"
+   ],
+   "trueDmg": [
+    "q"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "lissandra": {
+   "slow": [
+    "passive",
+    "q",
+    "r"
+   ],
+   "hardcc": [
+    "w",
+    "r"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "lucian": {
+   "dash": [
+    "e"
+   ]
+  },
+  "lulu": {
+   "slow": [
+    "q",
+    "r"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "lux": {
+   "slow": [
+    "e"
+   ]
+  },
+  "malphite": {
+   "pctHp": [
+    "passive"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "maokai": {
+   "slow": [
+    "q"
+   ],
+   "knockback": [
+    "q"
+   ],
+   "hardcc": [
+    "w",
+    "r"
+   ],
+   "dash": [
+    "w"
+   ],
+   "untarget": [
+    "w"
+   ]
+  },
+  "master-yi": {
+   "dash": [
+    "q"
+   ],
+   "untarget": [
+    "q"
+   ],
+   "trueDmg": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "mel": {
+   "slow": [
+    "e"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "milio": {
+   "slow": [
+    "q"
+   ],
+   "knockback": [
+    "q"
+   ],
+   "cleanse": [
+    "r"
+   ]
+  },
+  "miss-fortune": {
+   "slow": [
+    "e"
+   ]
+  },
+  "mordekaiser": {
+   "hardcc": [
+    "e"
+   ]
+  },
+  "morgana": {
+   "slow": [
+    "r"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "nami": {
+   "hardcc": [
+    "q",
+    "r"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ]
+  },
+  "nasus": {},
+  "nautilus": {
+   "hardcc": [
+    "passive",
+    "q",
+    "r"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "nidalee": {
+   "dash": [
+    "w"
+   ]
+  },
+  "nilah": {
+   "dash": [
+    "e"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "nocturne": {
+   "hardcc": [
+    "e"
+   ]
+  },
+  "norra": {
+   "slow": [
+    "q",
+    "w",
+    "e"
+   ],
+   "untarget": [
+    "w"
+   ]
+  },
+  "nunu-and-willump": {
+   "hardcc": [
+    "w",
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "olaf": {
+   "slow": [
+    "q"
+   ],
+   "dash": [
+    "e"
+   ],
+   "trueDmg": [
+    "e"
+   ],
+   "cleanse": [
+    "r"
+   ]
+  },
+  "orianna": {
+   "slow": [
+    "w"
+   ]
+  },
+  "ornn": {
+   "slow": [
+    "q",
+    "r"
+   ],
+   "hardcc": [
+    "e",
+    "r"
+   ]
+  },
+  "pantheon": {
+   "hardcc": [
+    "w"
+   ],
+   "dash": [
+    "w",
+    "r"
+   ],
+   "untarget": [
+    "e"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "poppy": {
+   "slow": [
+    "q",
+    "w"
+   ],
+   "dash": [
+    "w",
+    "e"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "pyke": {
+   "pctHp": [
+    "passive"
+   ],
+   "hardcc": [
+    "q",
+    "e"
+   ],
+   "dash": [
+    "e",
+    "r"
+   ]
+  },
+  "rakan": {
+   "dash": [
+    "passive",
+    "w"
+   ],
+   "hardcc": [
+    "w",
+    "r"
+   ]
+  },
+  "rammus": {
+   "slow": [
+    "q",
+    "w",
+    "r"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "rell": {
+   "hardcc": [
+    "q",
+    "w",
+    "r"
+   ],
+   "slow": [
+    "w"
+   ],
+   "dash": [
+    "w"
+   ]
+  },
+  "renekton": {
+   "hardcc": [
+    "w"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "rengar": {
+   "dash": [
+    "passive"
+   ],
+   "cleanse": [
+    "w"
+   ],
+   "slow": [
+    "e"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "riven": {
+   "knockback": [
+    "q"
+   ],
+   "hardcc": [
+    "w"
+   ]
+  },
+  "rumble": {
+   "hardcc": [
+    "w"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ]
+  },
+  "ryze": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "w"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "samira": {
+   "hardcc": [
+    "passive"
+   ],
+   "dash": [
+    "passive",
+    "e"
+   ]
+  },
+  "senna": {
+   "hardcc": [
+    "w"
+   ]
+  },
+  "seraphine": {
+   "pctHp": [
+    "q"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ],
+   "hardcc": [
+    "e",
+    "r"
+   ]
+  },
+  "sett": {
+   "pctHp": [
+    "passive",
+    "q"
+   ],
+   "trueDmg": [
+    "w"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "shen": {
+   "slow": [
+    "q"
+   ],
+   "pctHp": [
+    "q"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "dash": [
+    "e",
+    "r"
+   ]
+  },
+  "shyvana": {
+   "slow": [
+    "q"
+   ],
+   "pctHp": [
+    "e"
+   ],
+   "trueDmg": [
+    "e"
+   ]
+  },
+  "singed": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "sion": {
+   "pctHp": [
+    "passive",
+    "w"
+   ],
+   "hardcc": [
+    "q",
+    "r"
+   ],
+   "slow": [
+    "e"
+   ],
+   "knockback": [
+    "e"
+   ]
+  },
+  "sivir": {},
+  "skarner": {
+   "pctHp": [
+    "passive"
+   ],
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "e",
+    "r"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "smolder": {
+   "trueDmg": [
+    "q"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "sona": {
+   "hardcc": [
+    "passive",
+    "r"
+   ]
+  },
+  "soraka": {
+   "slow": [
+    "q"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "swain": {
+   "pctHp": [
+    "passive"
+   ],
+   "slow": [
+    "w",
+    "r"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "syndra": {
+   "slow": [
+    "w"
+   ],
+   "trueDmg": [
+    "w"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "knockback": [
+    "e"
+   ]
+  },
+  "taliyah": {
+   "slow": [
+    "q",
+    "e"
+   ],
+   "dash": [
+    "e"
+   ],
+   "knockback": [
+    "r"
+   ]
+  },
+  "talon": {
+   "dash": [
+    "q"
+   ],
+   "slow": [
+    "w"
+   ]
+  },
+  "teemo": {
+   "slow": [
+    "r"
+   ]
+  },
+  "thresh": {
+   "hardcc": [
+    "q",
+    "w"
+   ],
+   "slow": [
+    "r"
+   ]
+  },
+  "tristana": {
+   "slow": [
+    "w"
+   ]
+  },
+  "tryndamere": {},
+  "twisted-fate": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "w"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "twitch": {
+   "trueDmg": [
+    "passive"
+   ],
+   "slow": [
+    "w"
+   ]
+  },
+  "urgot": {
+   "slow": [
+    "q",
+    "w"
+   ]
+  },
+  "varus": {
+   "pctHp": [
+    "w"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "vayne": {
+   "pctHp": [
+    "w"
+   ],
+   "trueDmg": [
+    "w"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "knockback": [
+    "e"
+   ]
+  },
+  "veigar": {
+   "hardcc": [
+    "e"
+   ],
+   "pctHp": [
+    "r"
+   ]
+  },
+  "velkoz": {
+   "trueDmg": [
+    "passive",
+    "r"
+   ],
+   "slow": [
+    "q",
+    "r"
+   ],
+   "hardcc": [
+    "e"
+   ]
+  },
+  "vex": {
+   "hardcc": [
+    "passive"
+   ],
+   "dash": [
+    "passive",
+    "r"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "vi": {
+   "pctHp": [
+    "passive"
+   ],
+   "knockback": [
+    "q",
+    "r"
+   ]
+  },
+  "viego": {
+   "pctHp": [
+    "passive",
+    "q"
+   ],
+   "hardcc": [
+    "w"
+   ],
+   "dash": [
+    "w",
+    "r"
+   ],
+   "knockback": [
+    "r"
+   ]
+  },
+  "viktor": {
+   "slow": [
+    "w"
+   ],
+   "hardcc": [
+    "w"
+   ]
+  },
+  "vladimir": {
+   "slow": [
+    "w"
+   ],
+   "untarget": [
+    "w"
+   ]
+  },
+  "volibear": {
+   "hardcc": [
+    "q"
+   ],
+   "slow": [
+    "e",
+    "r"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "warwick": {
+   "dash": [
+    "q",
+    "r"
+   ],
+   "pctHp": [
+    "q"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "wukong": {
+   "dash": [
+    "w",
+    "e"
+   ],
+   "hardcc": [
+    "r"
+   ]
+  },
+  "xayah": {
+   "dash": [
+    "passive",
+    "r"
+   ],
+   "hardcc": [
+    "e"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "xin-zhao": {
+   "slow": [
+    "w",
+    "e"
+   ],
+   "pctHp": [
+    "r"
+   ]
+  },
+  "yasuo": {
+   "hardcc": [
+    "q",
+    "r"
+   ],
+   "dash": [
+    "e",
+    "r"
+   ]
+  },
+  "yone": {
+   "hardcc": [
+    "q",
+    "r"
+   ],
+   "dash": [
+    "q",
+    "r"
+   ]
+  },
+  "yuumi": {
+   "slow": [
+    "q",
+    "r"
+   ],
+   "dash": [
+    "w"
+   ],
+   "untarget": [
+    "w"
+   ]
+  },
+  "zed": {
+   "dash": [
+    "w",
+    "r"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "zeri": {
+   "slow": [
+    "q",
+    "w"
+   ],
+   "dash": [
+    "e"
+   ]
+  },
+  "ziggs": {
+   "knockback": [
+    "w"
+   ],
+   "slow": [
+    "e"
+   ]
+  },
+  "zilean": {
+   "hardcc": [
+    "q"
+   ],
+   "slow": [
+    "e"
+   ],
+   "dash": [
+    "r"
+   ],
+   "untarget": [
+    "r"
+   ]
+  },
+  "zoe": {
+   "hardcc": [
+    "e"
+   ],
+   "dash": [
+    "r"
+   ]
+  },
+  "zyra": {
+   "hardcc": [
+    "passive",
+    "e",
+    "r"
+   ]
+  }
+ }
+}
