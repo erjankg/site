@@ -41,6 +41,8 @@ export interface BrainCtx {
 export interface Part {
   label: string;
   value: number; // п.п.
+  /** Какой факт описывает пункт: одинаковые засчитываются один раз (dedupe). */
+  k?: string;
 }
 export interface Option {
   hero: string;
@@ -97,6 +99,10 @@ function proDuo(ctx: BrainCtx, ka: string, kb: string): Part | null {
   return { label, value };
 }
 const PRO_LANE = 0.25;
+/** Штраф чемпиону, которого профи не берут (компет ≠ соло-очередь). */
+const NO_PRO = 0.7;
+/** Турнирная частота = компет-мета, пока нет тир-листа компета: 40% игр ≈ тир S. */
+const PRO_K = 5, PRO_CAP = 2.2;
 
 /** Вклад матчапа a против b на линии: правило механики, потом турниры, потом (слабо) ранкед. */
 function muPts(ctx: BrainCtx, lane: Lane, a: string, b: string): number | null {
@@ -337,7 +343,8 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     const opp = [...p.enOdds.get(lane)!.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const rule = ruleOf(ctx, lane, h, opp);
     const pl = proLane(ctx, lane, ctx.model.keyOf[h], ctx.model.keyOf[opp]);
-    parts.push({ label: `Линия против ${name(ctx, opp)}${known < 0.95 ? " (если он туда встанет)" : ""}${rule ? `: ${rule.why}` : pl && muSum * (pl.wr - 50) > 0 && Math.abs(pl.wr - 50) >= 3 ? `: на турнирах ${pl.wr.toFixed(0)}% побед (игр: ${pl.n})` : ""}`, value: muSum });
+    const laneImm = !!rule && !!ctx.kb.champs[ctx.model.keyOf[h]]?.ccImmune && /контрол/.test(rule.why);
+    parts.push({ ...(laneImm ? { k: "ccImmune" } : {}), label: `Линия против ${name(ctx, opp)}${known < 0.95 ? " (если он туда встанет)" : ""}${rule ? `: ${rule.why}` : pl && muSum * (pl.wr - 50) > 0 && Math.abs(pl.wr - 50) >= 3 ? `: на турнирах ${pl.wr.toFixed(0)}% побед (игр: ${pl.n})` : ""}`, value: muSum });
   }
 
   if (lane === "Jungle") {
@@ -346,6 +353,11 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     const foeJ = foe ? ctx.kb.champs[ctx.model.keyOf[foe]] : undefined;
     const n = meJ && foeJ && prob! >= 0.5 ? invadeNote(meJ, foeJ) : null;
     if (n) parts.push({ label: n.label, value: n.value });
+    // P162: свои линии сильны рано и всё время бьются — им нужен гангающий лесник, а не фермер
+    const lanesEarly = kbOf(ctx, p.myPicks).filter((c) => !c.clear);
+    const early = lanesEarly.length >= 2 ? lanesEarly.reduce((s, c) => s + c.curve[0], 0) / lanesEarly.length : 0;
+    const g = (meJ?.v?.ganker ?? 0) - (meJ?.v?.farmer ?? 0);
+    if (g && early >= 2.3) parts.push({ label: g > 0 ? "Ганкер под агрессивные линии: враги часто стоят без здоровья" : "Фермер, а линии агрессивные: ганги, которые они готовят, некому забрать", value: 0.45 * g });
   }
 
   // Слепой пик: соперник ещё может законтрить на этой линии
@@ -390,13 +402,25 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
       if (c.a === key && c.b === f) parts.push({ label: `Против ${nameFn(f)}: ${c.why}`, value: c.w * 0.7 });
       else if (c.a === f && c.b === key) parts.push({ label: `${nameFn(f)} у них: ${c.why}`, value: -c.w * 0.7 });
     }
-  if (broken) parts.push({ label: `Ломает их связку ${broken.champs.map((c) => nameFn(c)).join(" + ")}`, value: broken.w * 0.6 });
+  if (broken) parts.push({ ...(meKb?.ccImmune === 2 ? { k: "ccImmune" } : {}), label: `Ломает их связку ${broken.champs.map((c) => nameFn(c)).join(" + ")}`, value: broken.w * 0.6 });
   if (meKb) {
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
-    for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ label: n.label, value: n.value });
+    for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ ...(n.id === "ccImmune" ? { k: "ccImmune" } : {}), label: n.label, value: n.value });
   }
-  const pres = ctx.kb.pro.games >= 20 ? ctx.kb.pro.presence[key] ?? 0 : 0;
-  if (pres >= 0.1) parts.push({ label: `Турниры: в ${Math.round(pres * 100)}% игр взят или забанен`, value: Math.min(1.5, pres * 2) });
+  // Компет-мета по турнирам — пока нет тир-листа компета (капитана или сайта): его оценка главнее
+  if (!m?.label.startsWith("Тир-лист")) {
+    const games = ctx.kb.pro.games;
+    const pres = games >= 20 ? ctx.kb.pro.presence[key] ?? 0 : 0;
+    if (pres >= 0.1) parts.push({ label: `Турниры: в ${Math.round(pres * 100)}% игр взят или забанен`, value: Math.min(PRO_CAP, pres * PRO_K) });
+    // Профи его почти не трогают: сила в ранкеде не значит силу в компете
+    else if (games >= 100 && pres < 0.03) {
+      // Не брали сейчас ≠ не компетный: если его брали в 2020–2023, он просто вне меты патча
+      const was = (ctx.kb.pro.old?.games ?? 0) >= 1000 ? ctx.kb.pro.old!.presence[key] ?? 0 : null;
+      const sure = Math.min(1, games / 300);
+      if (was != null && was >= 0.05) parts.push({ label: `Компетный, но сейчас вне меты турниров (в 2020–2023 — ${Math.round(was * 100)}% игр)`, value: -NO_PRO * 0.35 * sure });
+      else parts.push({ label: `Турниры: почти не берут ни сейчас, ни в 2020–2023${was == null ? "" : " (или он новый в игре)"}`, value: -NO_PRO * sure });
+    }
+  }
 
   // Флекс: может встать на 2+ свободные линии и соперник ещё будет пикать
   const flexLanes = flexOf(ctx, p, h);
@@ -432,7 +456,14 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     if (best > 0.6) parts.push({ label: "Забираем у соперника (он тоже его хочет)", value: best * (p.myPicks.length ? 0.3 : 0.15) });
   }
 
-  return { score: parts.reduce((s, x) => s + x.value, 0), parts };
+  return { score: parts.reduce((s, x) => s + x.value, 0), parts: dedupe(parts) };
+}
+
+/** Один факт — один зачёт: пункты про одно и то же (k) идут целиком только у сильнейшего, повторы ×0.3. */
+function dedupe(parts: Part[]): Part[] {
+  const best = new Map<string, Part>();
+  for (const x of parts) if (x.k && x.value > 0 && (!best.has(x.k) || x.value > best.get(x.k)!.value)) best.set(x.k, x);
+  return best.size ? parts.map((x) => (x.k && x.value > 0 && best.get(x.k) !== x ? { ...x, value: x.value * 0.3 } : x)) : parts;
 }
 
 /** Цена пятёрки, где кто-то стоит не на своей линии: никакая связка её не окупает. */
@@ -510,7 +541,8 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
     if (!best) continue;
     // Мета-давление: часто банят и часто берут на высоком ранге = соперник почти наверняка готов на нём играть
     const st0 = best.lane ? ctx.model.stat(h, best.lane) : undefined;
-    if (st0 && st0.br + st0.pr > 15 && !enTeam) best.parts.push({ label: `Частый пик/бан: PR ${st0.pr.toFixed(1)}% · BR ${st0.br.toFixed(1)}%`, value: Math.min(1.2, (st0.br + st0.pr - 15) / 20) });
+    // Ранкед: часто берут и банят — это соло-мета, вес как у всего ранкеда (SOLO)
+    if (st0 && st0.br + st0.pr > 15 && !enTeam) best.parts.push({ label: `Ранкед: часто берут/банят (PR ${st0.pr.toFixed(1)}% · BR ${st0.br.toFixed(1)}%)`, value: Math.min(1.2, (st0.br + st0.pr - 15) / 20) * SOLO });
     const sh = shield.get(h);
     if (sh) best.parts.push({ label: `Прикрывает нашего ${name(ctx, sh.of)} от контрпика`, value: sh.d * 0.6 });
     // Целевой бан: комфорт конкретного игрока соперника

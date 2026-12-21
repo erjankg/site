@@ -8,7 +8,9 @@ export interface Note {
   value: number;
 }
 
-export const tag = (c: ChampKb | undefined, t: Tag) => c?.t[t] ?? 0;
+// P156: брузер (Jax, Rengar) — не танк, передовой не считается
+export const tag = (c: ChampKb | undefined, t: Tag) => (t === "front" && c?.v?.bruiser && !c.v.tank ? Math.min(1, c.t.front ?? 0) : c?.t[t] ?? 0);
+const vt = (c: ChampKb | undefined, k: NonNullable<keyof NonNullable<ChampKb["v"]>>) => c?.v?.[k] ?? 0;
 const sum = (cs: ChampKb[], t: Tag) => cs.reduce((s, c) => s + tag(c, t), 0);
 const mech = (c: ChampKb | undefined, k: keyof NonNullable<ChampKb["m"]>) => c?.m?.[k] ?? 0;
 const mechSum = (cs: ChampKb[], k: keyof NonNullable<ChampKb["m"]>) => cs.reduce((s, c) => s + mech(c, k), 0);
@@ -87,6 +89,9 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
         out.push({ id: "plan", label: `Тянет в другую сторону: состав хочет ${PLAN_TEXT.engage}`, value: -0.6 * k });
     }
   }
+  // P209: ныряльщик без того, кто зайдёт первым, ждёт ошибки врага и почти не ныряет
+  if (vt(me, "diver") && mine.length >= 2 && !me.init && !mine.some((c) => c.init || vt(c, "diver")))
+    out.push({ id: "diver1", label: "Ныряльщик-одиночка: первым никто не зайдёт, он будет ждать ошибки врага", value: -0.6 * vt(me, "diver") * (mine.length >= 3 ? 1 : 0.6) });
   // P113: брузеров держат на дистанции — нужны замедления, чтобы ближние дошли до цели
   const brawlers = mine.filter((c) => tag(c, "front") >= 2 && tag(c, "dps") >= 2).length;
   if (brawlers >= 2 && mechSum(mine, "slow") < 2 && mech(me, "slow") >= 2) out.push({ id: "slow", label: "Замедления: ближним дойти до цели", value: 0.4 });
@@ -119,6 +124,11 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   if (mech(me, "knockback")) add("knockback", "Отбрасывание ломает их заход", 0.5 * over("engage", 3, 8));
   // Снимает с себя контроль, а у них его много (Олафа уже считает ccImmune)
   if (!me.ccImmune && mech(me, "cleanse") + mech(me, "untarget") > 0) add("cleanse", "Уходит от их контроля (снятие или неуязвимость)", 0.4 * Math.max(0, Math.min(1, (mechSum(enemy, "hardcc") - 3) / 5)));
+  // P190: к нему надо подбегать — неудобная цель для состава на вход (это не отход: он никого не отбрасывает)
+  const inits = enemy.filter((c) => c.init).length;
+  if (vt(me, "anti_engage") && inits >= 2) add("standGround", "Им придётся к нему подбегать, а их план — заход", 0.5 * vt(me, "anti_engage") * Math.min(1.5, inits - 1));
+  // P191: их вход держится на рывках — тот, кто ломает рывки, гасит сразу несколько заходов
+  if (vt(me, "anti_dash") && enemy.filter((c) => c.init && mech(c, "dash")).length >= 2) add("antiDash", "Ломает рывки, а их вход держится на рывках", 0.6 * vt(me, "anti_dash"));
   if (tag(me, "peel") >= 2) add("antiEngage", "Срывает их вход в бой", 1.1 * over("engage", 3, 8) * (tag(me, "peel") / 3));
   if (tag(me, "engage") >= 2) add("antiPoke", "Врывается в тех, кто бьёт издалека", 1.0 * over("poke", 4, 9) * (tag(me, "engage") / 3));
   // P114: в сильный отход не заходи — встретят ультами в лицо

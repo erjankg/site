@@ -73,6 +73,7 @@ const matchups = (ms.matchups ?? []).flatMap((m) => {
 // Разборы видео (video-setups.json): WR весит полностью, ПК-лига — меньше. Матчап без линии = «против кого работает» в драке
 const LANE_OF = { top: "Baron", baron: "Baron", jungle: "Jungle", mid: "Mid", bot: "Dragon", adc: "Dragon", dragon: "Dragon", support: "Support" };
 const counters = [];
+const VTAGS = new Set(["tank", "bruiser", "diver", "ganker", "farmer", "anti_engage", "anti_dash", "unstoppable_engage", "zone_control", "disengage", "follow_up"]);
 for (const v of read("video-setups.json", [])) {
   const w = v.game === "WR" ? 1 : 0.6;
   if (v.type === "setup") {
@@ -80,6 +81,10 @@ for (const v of read("video-setups.json", [])) {
     if (cs.length < 2 || cs.includes(null) || !v.why) continue;
     const same = setups.find((s) => s.champs.length === cs.length && cs.every((c) => s.champs.includes(c)));
     if (!same) setups.push({ champs: cs, why: ru(v.why), by: [], w });
+  } else if (v.type === "tag" && VTAGS.has(v.tag)) {
+    // Метки из разборов (танк/брузер, ныряльщик, против входа…): WR весит 1, ПК 0.6
+    const k = key(v.champ);
+    if (k && champs[k]) champs[k].v = { ...champs[k].v, [v.tag]: Math.max(champs[k].v?.[v.tag] ?? 0, w) };
   } else if (v.type === "matchup") {
     const [a, b, fav] = [key(v.a), key(v.b), key(v.favored)];
     if (!a || !b || (fav !== a && fav !== b) || !v.why) continue;
@@ -107,12 +112,22 @@ for (const g of fresh) {
   s.delete(null);
   for (const k of s) seen[k] = (seen[k] ?? 0) + 1;
 }
-const presence = Object.fromEntries(Object.entries(seen).map(([k, n]) => [k, Math.round((n / fresh.length) * 1000) / 1000]).filter(([, p]) => p >= 0.05).sort((a, b) => b[1] - a[1]));
+const presence = Object.fromEntries(Object.entries(seen).map(([k, n]) => [k, Math.round((n / fresh.length) * 1000) / 1000]).filter(([, p]) => p >= 0.003).sort((a, b) => b[1] - a[1]));
 
-const st = list.length ? proStats(list, JSON.parse(gunzipSync(fs.readFileSync(new URL("pro-drafts-archive-2020-2023.json.gz", dir)))), key) : { duos: [], mus: [], roles: {} };
+const archive = JSON.parse(gunzipSync(fs.readFileSync(new URL("pro-drafts-archive-2020-2023.json.gz", dir))));
+// Турниры 2020–2023: чемпион компетный, но мог выпасть из меты патча (Шен, Мальфит, Олаф)
+const oldSeen = {};
+for (const g of archive) {
+  const s = new Set();
+  for (const t of [g.blue, g.red]) for (const x of [...(t?.bans ?? []), ...(t?.picks ?? []).map((p) => p?.champ)]) if (x) s.add(key(x));
+  s.delete(null);
+  for (const k of s) oldSeen[k] = (oldSeen[k] ?? 0) + 1;
+}
+const old = Object.fromEntries(Object.entries(oldSeen).map(([k, n]) => [k, Math.round((n / archive.length) * 1000) / 1000]).filter(([, p]) => p >= 0.003));
+const st = list.length ? proStats(list, archive, key) : { duos: [], mus: [], roles: {} };
 // Короткие записи: [чемпион, чемпион, игр, во сколько раз чаще случайного, перевес в п.п.] и [линия, a, b, игр, WR a, перевес a]
 const duos = st.duos.filter((d) => (d.n >= 30 && d.lift >= 1.35) || Math.abs(d.d) >= 3).map((d) => [d.a, d.b, d.n, d.lift, d.d]);
 const lanes = st.mus.filter((m) => Math.abs(m.d) >= 1).map((m) => [m.l, m.a, m.b, m.n, m.wr, m.d]);
 
-fs.writeFileSync(new URL("../src/draft/kb.json", import.meta.url), JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, roles: st.roles, duos, lanes } }) + "\n");
+fs.writeFileSync(new URL("../src/draft/kb.json", import.meta.url), JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, old: { games: archive.length, presence: old }, roles: st.roles, duos, lanes } }) + "\n");
 console.log({ champs: Object.keys(champs).length, missing: index.champions.map((c) => c.nameEN).filter((k) => !champs[k]).length, setups: setups.length, matchups: matchups.length, counters: counters.length, init: Object.values(champs).filter((c) => c.init).length, mech: Object.values(champs).filter((c) => c.m).length, proAll: list.length, proFresh: fresh.length, duos: duos.length, lanes: lanes.length, unknownKeys: [...bad] });

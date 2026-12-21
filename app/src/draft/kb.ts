@@ -7,6 +7,7 @@ export type Tag =
   | "front" | "engage" | "peel" | "cc" | "knockup" | "poke" | "burst" | "dps" | "aoe" | "pick"
   | "split" | "mobility" | "heal" | "shield" | "waveclear" | "objective" | "invade";
 
+export type VTag = "tank" | "bruiser" | "diver" | "ganker" | "farmer" | "anti_engage" | "anti_dash" | "unstoppable_engage" | "zone_control" | "disengage" | "follow_up";
 export interface ChampKb {
   roles: Lane[];
   dmg: "AP" | "AD" | "mix";
@@ -25,6 +26,8 @@ export interface ChampKb {
   m?: Partial<Record<"slow" | "hardcc" | "knockback" | "dash" | "pctHp" | "trueDmg" | "untarget" | "cleanse", number>>;
   /** 2 — не держится контролем всю драку (Олаф), 1 — гасит одно умение контроля. */
   ccImmune?: 1 | 2;
+  /** Метки из разборов видео (docs/draft-research/video-setups.json): 1 — WR, 0.6 — ПК-лига. */
+  v?: Partial<Record<VTag, number>>;
   /** Лес: насколько легко наказать вторжением в начале игры, 0–3. */
   invadeRisk?: number;
   /** Как чемпион выигрывает игру, одной фразой. */
@@ -69,6 +72,8 @@ export interface DraftKb {
     games: number;
     total: number;
     presence: Record<string, number>;
+    /** Турниры 2020–2023: был ли чемпион компетным раньше (мета меняется, тип чемпиона — нет). */
+    old?: { games: number; presence: Record<string, number> };
     /** На каких линиях чемпиона берут на турнирах (доли). */
     roles: Record<string, Partial<Record<Lane, number>>>;
     /** [a, b, игр вместе, во сколько раз чаще случайного, перевес в п.п.] */
