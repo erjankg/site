@@ -23,13 +23,16 @@ export interface Team {
   name: string;
   players: Player[] | null; // null — состав не задан: любой чемпион, любая линия
 }
-/** Свой тир-лист капитана по линиям: heroId → тир. Заменяет мету сайта. */
-export type CaptainTiers = Partial<Record<Lane, Record<string, TTier>>>;
+/** Тир-лист компета: heroId → тир по линиям, или "any" — один тир на все линии. Компет-мета ≠ мета соло-очереди. */
+export type CaptainTiers = Partial<Record<Lane | "any", Record<string, TTier>>>;
 
 export interface BrainCtx {
   model: DraftModel;
   teams: Record<Side, Team>;
+  /** Свой тир-лист капитана стороны (если капитан выбрал «мой тир-лист»). */
   tiers?: Partial<Record<Side, CaptainTiers>>;
+  /** Тир-лист компета сайта — по умолчанию, когда своего нет. Пока сайт его не выпустил, мета = ранкед (слабый вес) + турниры. */
+  siteTiers?: CaptainTiers;
   kb: DraftKb;
   /** Линии, которые капитан назначил своим чемпионам сам. Соперник их не видит. */
   pins?: Partial<Record<Side, Record<string, Lane>>>;
@@ -251,8 +254,11 @@ function pov(st: DraftState, side: Side, ctx: BrainCtx): Pov {
 
 /** Мета-сила чемпиона на линии: тир-лист капитана, если задан, иначе WR ранкеда с поправкой на число игр. */
 function metaPts(ctx: BrainCtx, side: Side, h: string, lane: Lane): Part | null {
-  const t = ctx.tiers?.[side]?.[lane]?.[h];
+  const own = ctx.tiers?.[side];
+  const t = own?.[lane]?.[h] ?? own?.any?.[h];
   if (t) return { label: `Тир-лист капитана: ${t}`, value: TIER_PTS[t] };
+  const site = ctx.siteTiers?.[lane]?.[h] ?? ctx.siteTiers?.any?.[h];
+  if (site) return { label: `Тир-лист компета: ${site}`, value: TIER_PTS[site] };
   const s = ctx.model.stat(h, lane);
   if (!s) return null;
   return { label: `Ранкед: WR ${s.wr.toFixed(1)}% на линии`, value: (s.wr - 50) * trust(s.pr, 1.5) * SOLO };
@@ -431,6 +437,8 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
 
 /** Цена пятёрки, где кто-то стоит не на своей линии: никакая связка её не окупает. */
 const OFF_ROLE = 6;
+/** Цена чемпиона не из пула игрока: играть можно, но хуже. */
+const OUT_OF_POOL = 3;
 
 /** Варианты пика для стороны, лучшие сверху. */
 export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
@@ -457,6 +465,11 @@ export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
       }
     }
     if (best) out.push(best);
+  }
+  // Пул выбит банами (пинч): пропустить пик нельзя — игрок возьмёт чемпиона не из пула
+  if (!out.length && ctx.teams[side].players) {
+    const loose = { ...ctx, teams: { ...ctx.teams, [side]: { ...ctx.teams[side], players: null } } };
+    return rankPicks(loose, st, side).map((o) => ({ ...o, score: o.score - OUT_OF_POOL, parts: [...o.parts, { label: "Не из пула: его пул выбит банами", value: -OUT_OF_POOL }] }));
   }
   return out.sort((a, b) => b.score - a.score);
 }
@@ -510,6 +523,8 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
     best.score = best.parts.reduce((s, x) => s + x.value, 0);
     out.push(best);
   }
+  // Все чемпионы из пулов соперника уже разобраны — баним сильнейших вне пула, бан не пропадает
+  if (!out.length && enTeam) return rankBans({ ...ctx, teams: { ...ctx.teams, [en]: { ...ctx.teams[en], players: null } } }, st, side);
   return out.sort((a, b) => b.score - a.score);
 }
 

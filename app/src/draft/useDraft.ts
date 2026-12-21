@@ -4,12 +4,33 @@ import type { TRank } from "@/live/types";
 import type { DraftKb } from "./kb";
 import { loadDraftKb, loadDraftModel, type DraftModel } from "./model";
 import { type DraftState, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
-import { type BrainCtx, type Comment, type Player, aiMove, commentMove, forecast, rankMoves } from "./brain";
+import { type BrainCtx, type CaptainTiers, type Comment, type Player, aiMove, commentMove, forecast, rankMoves } from "./brain";
 
 export type Level = 1 | 2 | 3;
 /** Фирлес-серия: до 7 карт, сыгранные чемпионы недоступны обеим командам до конца серии. */
 export const MAX_MAPS = 7;
 export type PlayedMap = { blue: string[]; red: string[] };
+
+/** Подготовка капитана: пулы игроков (своих и, если разведал, соперника) и свой тир-лист компета. Хранится в браузере. */
+export interface CaptainSetup {
+  mine: Player[] | null;
+  enemy: Player[] | null;
+  tiers: CaptainTiers | null;
+  /** Чей тир-лист слушает ИИ: свой капитанский или сайта (по умолчанию). */
+  tierSource: "site" | "captain";
+}
+const SETUP_KEY = "wr-draft-captain-v1";
+const EMPTY_SETUP: CaptainSetup = { mine: null, enemy: null, tiers: null, tierSource: "site" };
+function loadSetup(): CaptainSetup {
+  try {
+    const v = JSON.parse(localStorage.getItem(SETUP_KEY) ?? "null");
+    if (!v || typeof v !== "object") return EMPTY_SETUP;
+    const list = (x: unknown) => (Array.isArray(x) ? (x as Player[]) : null);
+    return { mine: list(v.mine), enemy: list(v.enemy), tiers: v.tiers && typeof v.tiers === "object" ? v.tiers : null, tierSource: v.tierSource === "captain" ? "captain" : "site" };
+  } catch {
+    return EMPTY_SETUP;
+  }
+}
 
 export function useDraft() {
   const [rank, setRank] = useState<TRank>("challenger");
@@ -22,8 +43,19 @@ export function useDraft() {
   const { st, comments } = game;
   const [sel, setSel] = useState<string | null>(null);
   const [series, setSeries] = useState<PlayedMap[]>([]);
-  // Игроки своей команды (null — не заданы: ИИ советует любого чемпиона на любую линию)
-  const [players, setPlayers] = useState<Player[] | null>(null);
+  // Подготовка капитана: null у пулов — не заданы (ИИ советует любого чемпиона на любую линию)
+  const [setup, setSetupRaw] = useState<CaptainSetup>(loadSetup);
+  const setSetup = useCallback((next: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => {
+    setSetupRaw((s) => {
+      const v = typeof next === "function" ? next(s) : next;
+      try {
+        localStorage.setItem(SETUP_KEY, JSON.stringify(v));
+      } catch {
+        /* хранилище недоступно — настройка живёт до закрытия вкладки */
+      }
+      return v;
+    });
+  }, []);
   const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
   const mapNo = series.length + 1;
 
@@ -42,9 +74,16 @@ export function useDraft() {
   const ctx = useMemo<BrainCtx | null>(
     () =>
       data
-        ? { ...data, teams: { blue: { name: "Синие", players: mySide === "blue" ? players : null }, red: { name: "Красные", players: mySide === "red" ? players : null } } }
+        ? {
+            ...data,
+            teams: {
+              blue: { name: "Синие", players: mySide === "blue" ? setup.mine : setup.enemy },
+              red: { name: "Красные", players: mySide === "red" ? setup.mine : setup.enemy },
+            },
+            ...(setup.tierSource === "captain" && setup.tiers ? { tiers: { [mySide]: setup.tiers } } : {}),
+          }
         : null,
-    [data, players, mySide],
+    [data, setup, mySide],
   );
   const step = currentStep(st);
   const done = isDone(st);
@@ -106,6 +145,6 @@ export function useDraft() {
   return {
     rank, setRank, mySide, level, setLevel, model: data?.model ?? null, kb: data?.kb ?? null, err,
     st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc,
-    series, mapNo, nextMap, newSeries, players, setPlayers,
+    series, mapNo, nextMap, newSeries, setup, setSetup,
   };
 }
