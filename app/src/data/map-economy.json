@@ -17,30 +17,23 @@
   "unresolved": [
    "Опыт миньонов и золото дальнего миньона (Riot писал только о ближнем 60 и пушке 80, патч 4.2).",
    "Сколько малых остроклювов в лагере сейчас.",
-   "Первое появление лагерей (0:20–0:22) и первой волны.",
-   "Точное число баффа Облачного дракона."
+   "Первое появление лагерей (0:20–0:22) и первой волны."
   ],
   "patchVerified": null,
   "verifiedNote": "2026-12-19: сверено с ПОЛНЫМ архивом патч-нотов Riot (152 патча, data-patches → mechanics.json). Патч последней записи каждой цифры — в _meta.official. Чего Riot не писал — в unresolved.",
   "official": {
-   "jungleCamps.blueSentinel.gold": "3.5",
    "jungleCamps.blueSentinel.hp": "7.3",
    "jungleCamps.blueSentinel.evolved": "6.2",
-   "jungleCamps.redBrambleback.gold": "3.5",
    "jungleCamps.redBrambleback.hp": "7.3",
    "jungleCamps.redBrambleback.evolved": "6.2",
-   "jungleCamps.gromp.gold": "3.5",
    "jungleCamps.gromp.hp": "7.3",
    "jungleCamps.gromp.respawn": "3.5",
-   "jungleCamps.murkWolves.gold": "3.5",
    "jungleCamps.murkWolves.hp": "7.3",
    "jungleCamps.murkWolves.respawn": "3.5",
    "jungleCamps.raptors.hp": "7.3b",
    "jungleCamps.raptors.respawn": "3.5",
-   "jungleCamps.scuttleCrab.gold": "3.5",
    "jungleCamps.scuttleCrab.spawn": "7.3",
    "jungleCamps.scuttleCrab.hp": "7.3",
-   "jungleCamps.krugs.gold": "3.5",
    "jungleCamps.krugs.hp": "7.3",
    "jungleCamps.krugs.respawn": "3.5",
    "epicMonsters.elementalDragons.gold": "4.2",
@@ -51,7 +44,6 @@
    "epicMonsters.elderDragon.respawn": "3.3",
    "epicMonsters.elderDragon.hp": "7.3",
    "epicMonsters.elderDragon.hp.levels": "11–15",
-   "epicMonsters.riftHerald.gold": "4.2",
    "epicMonsters.riftHerald.hp": "7.3",
    "epicMonsters.riftHerald.hp.levels": "5–15",
    "epicMonsters.baronNashor.buff.duration": "6.2",
@@ -75,10 +67,11 @@
    "scaling.goldOverTime.passiveGoldPerSec": "4.2",
    "scaling.deathTimer.table": "4.2",
    "turrets": "7.3"
-  }
+  },
+  "checked": "2026-12-22: сверено с официальными патчноутами 7.0–7.3h. Золото лагерей и Герольда переведено в «не подтверждено», Облачный дракон удалён, добавлены правила 7.3 и Душа дракона 7.2c."
  },
  "jungleCamps": {
-  "_notes": "Лагеря Wild Rift: Синий страж, Красный огнедрев, Громп, Волки, Остроклювы, КРАГИ (есть в Wild Rift) и Краб. Малые лагеря и баффы: спаун ~0:20–0:22 (не из патч-нотов). Громп, волки, остроклювы и краги возрождаются через 110 сек (1:50) (Riot, патч 3.5), не 1:30. Здоровье — уровни 1–15 (патчи 7.3 и 7.3b). Золото мелких монстров — +1 за уровень (3.5).",
+  "_notes": "Лагеря Wild Rift: Синий страж, Красный огнедрев, Громп, Волки, Остроклювы, КРАГИ (есть в Wild Rift) и Краб. Малые лагеря и баффы: спаун ~0:20–0:22 (не из патч-нотов). Громп, волки, остроклювы и краги возрождаются через 110 сек (1:50) (Riot, патч 3.5), не 1:30. Здоровье — уровни 1–15 (патчи 7.3 и 7.3b). Золото лагерей после 7.3 не опубликовано (рост по уровню убран).",
   "blueSentinel": {
    "ru": "Синий страж",
    "buff": {
@@ -88,14 +81,9 @@
     "sourced": true
    },
    "gold": {
-    "value": 100,
-    "perLevel": 3,
-    "sourced": true,
-    "note": "100 + 3 за уровень монстра; новее записей Riot нет",
-    "evolved": {
-     "value": 135,
-     "perLevel": 4
-    }
+    "value": null,
+    "demo": true,
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": 1800,
@@ -126,14 +114,9 @@
     "sourced": true
    },
    "gold": {
-    "value": 100,
-    "perLevel": 3,
-    "sourced": true,
-    "note": "100 + 3 за уровень монстра; новее записей Riot нет",
-    "evolved": {
-     "value": 135,
-     "perLevel": 4
-    }
+    "value": null,
+    "demo": true,
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": 1800,
@@ -159,10 +142,9 @@
    "ru": "Громп",
    "buff": null,
    "gold": {
-    "value": 100,
-    "perLevel": 4,
-    "sourced": true,
-    "note": "100 + 4 за уровень монстра; новее записей Riot нет"
+    "value": null,
+    "demo": true,
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": 1800,
@@ -184,7 +166,6 @@
    "units": [
     {
      "name": "Greater Murk Wolf (большой)",
-     "gold": 65,
      "hp": [
       1200,
       3230
@@ -196,7 +177,6 @@
     },
     {
      "name": "Murk Wolf (малый)",
-     "gold": 20,
      "hp": [
       600,
       1510
@@ -208,7 +188,6 @@
     },
     {
      "name": "Murk Wolf (малый)",
-     "gold": 20,
      "hp": [
       600,
       1510
@@ -220,9 +199,9 @@
     }
    ],
    "gold": {
-    "total": 105,
-    "sourced": true,
-    "note": "сумма лагеря без прибавки за уровень"
+    "value": null,
+    "demo": true,
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": null,
@@ -243,7 +222,6 @@
    "units": [
     {
      "name": "Crimson Raptor (большой)",
-     "gold": 45,
      "hp": [
       1100,
       2850
@@ -255,7 +233,6 @@
     },
     {
      "name": "Raptor (малый)",
-     "gold": 20,
      "hp": [
       550,
       1460
@@ -268,9 +245,9 @@
     }
    ],
    "gold": {
-    "total": null,
+    "value": null,
     "demo": true,
-    "note": "сумма лагеря не подтверждена; по монстрам — в units (патч 3.5)"
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": null,
@@ -292,10 +269,9 @@
     "sourced": true
    },
    "gold": {
-    "value": 85,
-    "perLevel": 3,
-    "sourced": true,
-    "note": "85 + 3 за уровень монстра; новее записей Riot нет"
+    "value": null,
+    "demo": true,
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": 1000,
@@ -318,7 +294,6 @@
    "units": [
     {
      "name": "Krug (большой)",
-     "gold": 45,
      "hp": [
       1300,
       3050
@@ -330,7 +305,6 @@
     },
     {
      "name": "Mini Krug (малый)",
-     "gold": 22,
      "hp": [
       550,
       1560
@@ -342,9 +316,9 @@
     }
    ],
    "gold": {
-    "total": 67,
-    "sourced": true,
-    "note": "большой + один малый, без прибавки за уровень"
+    "value": null,
+    "demo": true,
+    "note": "Патч 7.3: Riot убрал рост золота монстров («[Removed] Monster gold scaling»), прежние числа (патч 3.5) больше не годятся. Новых чисел Riot не дал — нужен замер в игре."
    },
    "xp": {
     "value": null,
@@ -388,8 +362,10 @@
     "ru": "ближний (воин)",
     "gold": {
      "value": 60,
-     "demo": true,
-     "note": "СТАРАЯ ЗАПИСЬ (4.2, май 2023) — золото за ближнего миньона: примерно 60; новее записей Riot нет"
+     "sourced": true,
+     "patch": "4.2",
+     "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/",
+     "note": "последняя официальная запись; позже не менялось"
     },
     "xp": {
      "value": null,
@@ -414,12 +390,17 @@
     "ru": "осадный (пушка/cannon)",
     "gold": {
      "value": 80,
-     "demo": true,
-     "note": "СТАРАЯ ЗАПИСЬ (4.2, май 2023) — золото за пушку: примерно 80; новее записей Riot нет"
+     "sourced": true,
+     "patch": "4.2",
+     "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/",
+     "note": "это ПУШЕЧНЫЙ миньон (идёт с 0:50 до 12:05 с патча 5.0); золото настоящего осадного после 12:05 не опубликовано"
     },
     "xp": {
-     "value": null,
-     "demo": true
+     "value": 1800,
+     "sourced": true,
+     "patch": "4.2",
+     "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/",
+     "note": "пушечный миньон, до деления между чемпионами"
     },
     "note": "золото осадного растёт с минутой игры"
    },
@@ -487,12 +468,6 @@
      "buff": "+Реген здоровья",
      "sourced": true,
      "rift": "новые кусты и доп. медовые фрукты"
-    },
-    "cloud": {
-     "ru": "Облачный",
-     "buff": "+Скорость передвижения",
-     "demo": true,
-     "note": "число/точная формулировка не расписаны в офиц. Elemental Rift Overview"
     }
    },
    "dragonSlayer": {
@@ -510,7 +485,15 @@
    "hp": [
     4900,
     10900
-   ]
+   ],
+   "dragonSoul": {
+    "sourced": true,
+    "patch": "7.2c",
+    "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+    "adaptiveDamage": "180 + 35% бонусной силы атаки + 15% силы умений",
+    "shield": 350,
+    "heal": "250 + 48% бонусной силы атаки + 25% силы умений + 10% бонусного здоровья"
+   }
   },
   "elderDragon": {
    "ru": "Старший дракон",
@@ -535,9 +518,10 @@
   "riftHerald": {
    "ru": "Предвестник Рифта (Герольд)",
    "gold": {
-    "individual": 40,
-    "team": 40,
-    "sourced": true
+    "individual": null,
+    "team": null,
+    "demo": true,
+    "note": "Герольд вернулся в 7.0 другим; награду за него Riot не публиковал. Подтверждено только золото за таран призванного Герольда — 50 (7.3)."
    },
    "xp": {
     "value": null,
@@ -597,18 +581,6 @@
  "scaling": {
   "_notes": "Ядро ползунка «минута игры»: как золото и дез-таймер растут со временем.",
   "goldOverTime": {
-   "buffCamps": {
-    "perLevel": {
-     "base": 100,
-     "add": 3
-    },
-    "evolved": {
-     "base": 135,
-     "add": 4
-    },
-    "sourced": true,
-    "note": "золото баффа растёт с уровнем монстра, не по минутам"
-   },
    "siegeMinion": {
     "demo": true,
     "note": "осадный миньон дорожает с минутой; точные ступени для WR не подтверждены"
@@ -622,41 +594,7 @@
   "deathTimer": {
    "demo": true,
    "maxLevel": 15,
-   "note": "table — официальная: время возрождения зависит от МИНУТЫ игры (Riot, 4.2; новее записей нет). approxTableDemo — старая прикидка по уровням, не использовать.",
-   "approxTableDemo": [
-    {
-     "level": 1,
-     "baseRespawn_s": 6
-    },
-    {
-     "level": 3,
-     "baseRespawn_s": 8
-    },
-    {
-     "level": 5,
-     "baseRespawn_s": 12
-    },
-    {
-     "level": 7,
-     "baseRespawn_s": 18
-    },
-    {
-     "level": 9,
-     "baseRespawn_s": 26
-    },
-    {
-     "level": 11,
-     "baseRespawn_s": 34
-    },
-    {
-     "level": 13,
-     "baseRespawn_s": 42
-    },
-    {
-     "level": 15,
-     "baseRespawn_s": 50
-    }
-   ],
+   "note": "Таблица — последняя официальная запись для Ущелья (Riot, 4.2). Правки 7.0a–7.2a относятся к ARAM. Сверить в игре.",
    "table": [
     {
      "from_s": 0,
@@ -797,5 +735,40 @@
    "armorMr": -15,
    "armorMrMin": 0
   }
+ },
+ "rules7_3": {
+  "sourced": true,
+  "patch": "7.3",
+  "src": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+  "jungle": {
+   "smiteStackEvery_s": 20,
+   "smiteStackGold": 45,
+   "smiteStacksMax": 3,
+   "catchUpGold": 70,
+   "catchUp": "своя команда < 90% золота врага и у тебя ≤ 95% среднего по команде",
+   "junglerLaneXpPct": [
+    30,
+    100
+   ],
+   "junglerLaneXpFullAt_s": 900,
+   "junglerLanePenalty": "если золото с линий > 40% от золота с леса — −50% золота и опыта с линий (до 12:00)",
+   "laneJungleXpPct": [
+    50,
+    80
+   ],
+   "laneJungleXpFullAt_s": 720,
+   "monsterLevel": "уровень монстров = средний уровень чемпионов на карте, а не время"
+  },
+  "minions": {
+   "damageToChampionsPct": 60,
+   "speedEvery_s": 150,
+   "speedFrom_s": 330,
+   "speedAdd": 25,
+   "speedStepsMax": 6,
+   "superHp": 1100,
+   "cannonStructureDmgPct": 84,
+   "xpRange": 10
+  },
+  "scuttleFirstSpawn_s": 90
  }
 }
