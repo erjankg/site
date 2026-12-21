@@ -99,9 +99,9 @@ function proDuo(ctx: BrainCtx, ka: string, kb: string): Part | null {
   return { label, value };
 }
 const PRO_LANE = 0.25;
-/** Штраф чемпиону, которого профи не берут (компет ≠ соло-очередь). */
-const NO_PRO = 0.7;
-/** Турнирная частота = компет-мета, пока нет тир-листа компета: 40% игр ≈ тир S. */
+/** Минус за «сейчас не берут на турнирах»: мета патча, не приговор чемпиону. */
+const NO_META = 0.3;
+/** Турнирная частота = компет-мета (свежие турниры), пока тир-листа компета нет: 40% игр ≈ тир S. */
 const PRO_K = 5, PRO_CAP = 2.2;
 
 /** Вклад матчапа a против b на линии: правило механики, потом турниры, потом (слабо) ранкед. */
@@ -413,13 +413,8 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     const pres = games >= 20 ? ctx.kb.pro.presence[key] ?? 0 : 0;
     if (pres >= 0.1) parts.push({ label: `Турниры: в ${Math.round(pres * 100)}% игр взят или забанен`, value: Math.min(PRO_CAP, pres * PRO_K) });
     // Профи его почти не трогают: сила в ранкеде не значит силу в компете
-    else if (games >= 100 && pres < 0.03) {
-      // Не брали сейчас ≠ не компетный: если его брали в 2020–2023, он просто вне меты патча
-      const was = (ctx.kb.pro.old?.games ?? 0) >= 1000 ? ctx.kb.pro.old!.presence[key] ?? 0 : null;
-      const sure = Math.min(1, games / 300);
-      if (was != null && was >= 0.05) parts.push({ label: `Компетный, но сейчас вне меты турниров (в 2020–2023 — ${Math.round(was * 100)}% игр)`, value: -NO_PRO * 0.35 * sure });
-      else parts.push({ label: `Турниры: почти не берут ни сейчас, ни в 2020–2023${was == null ? "" : " (или он новый в игре)"}`, value: -NO_PRO * sure });
-    }
+    // Не берут сейчас — это мета патча, а не «не компетный»: минус маленький
+    else if (games >= 100 && pres < 0.03) parts.push({ label: "Сейчас на турнирах почти не берут (мета)", value: -NO_META * Math.min(1, games / 300) });
   }
 
   // Флекс: может встать на 2+ свободные линии и соперник ещё будет пикать

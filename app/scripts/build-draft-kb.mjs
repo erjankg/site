@@ -1,7 +1,6 @@
 // Собирает src/draft/kb.json из docs/draft-research: чемпионы, связки, матчапы, про-драфты.
 // Запуск: node scripts/build-draft-kb.mjs [index.json] — без аргумента список чемпионов берётся из ветки data-hero-tech.
 import fs from "node:fs";
-import { gunzipSync } from "node:zlib";
 import { proStats } from "./pro-stats.mjs";
 const dir = new URL("../docs/draft-research/", import.meta.url);
 const read = (f, d) => (fs.existsSync(new URL(f, dir)) ? JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")) : d);
@@ -114,20 +113,10 @@ for (const g of fresh) {
 }
 const presence = Object.fromEntries(Object.entries(seen).map(([k, n]) => [k, Math.round((n / fresh.length) * 1000) / 1000]).filter(([, p]) => p >= 0.003).sort((a, b) => b[1] - a[1]));
 
-const archive = JSON.parse(gunzipSync(fs.readFileSync(new URL("pro-drafts-archive-2020-2023.json.gz", dir))));
-// Турниры 2020–2023: чемпион компетный, но мог выпасть из меты патча (Шен, Мальфит, Олаф)
-const oldSeen = {};
-for (const g of archive) {
-  const s = new Set();
-  for (const t of [g.blue, g.red]) for (const x of [...(t?.bans ?? []), ...(t?.picks ?? []).map((p) => p?.champ)]) if (x) s.add(key(x));
-  s.delete(null);
-  for (const k of s) oldSeen[k] = (oldSeen[k] ?? 0) + 1;
-}
-const old = Object.fromEntries(Object.entries(oldSeen).map(([k, n]) => [k, Math.round((n / archive.length) * 1000) / 1000]).filter(([, p]) => p >= 0.003));
-const st = list.length ? proStats(list, archive, key) : { duos: [], mus: [], roles: {} };
+const st = list.length ? proStats(list, key) : { duos: [], mus: [], roles: {} };
 // Короткие записи: [чемпион, чемпион, игр, во сколько раз чаще случайного, перевес в п.п.] и [линия, a, b, игр, WR a, перевес a]
 const duos = st.duos.filter((d) => (d.n >= 30 && d.lift >= 1.35) || Math.abs(d.d) >= 3).map((d) => [d.a, d.b, d.n, d.lift, d.d]);
 const lanes = st.mus.filter((m) => Math.abs(m.d) >= 1).map((m) => [m.l, m.a, m.b, m.n, m.wr, m.d]);
 
-fs.writeFileSync(new URL("../src/draft/kb.json", import.meta.url), JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, old: { games: archive.length, presence: old }, roles: st.roles, duos, lanes } }) + "\n");
+fs.writeFileSync(new URL("../src/draft/kb.json", import.meta.url), JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, roles: st.roles, duos, lanes } }) + "\n");
 console.log({ champs: Object.keys(champs).length, missing: index.champions.map((c) => c.nameEN).filter((k) => !champs[k]).length, setups: setups.length, matchups: matchups.length, counters: counters.length, init: Object.values(champs).filter((c) => c.init).length, mech: Object.values(champs).filter((c) => c.m).length, proAll: list.length, proFresh: fresh.length, duos: duos.length, lanes: lanes.length, unknownKeys: [...bad] });

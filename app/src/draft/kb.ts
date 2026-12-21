@@ -72,8 +72,6 @@ export interface DraftKb {
     games: number;
     total: number;
     presence: Record<string, number>;
-    /** Турниры 2020–2023: был ли чемпион компетным раньше (мета меняется, тип чемпиона — нет). */
-    old?: { games: number; presence: Record<string, number> };
     /** На каких линиях чемпиона берут на турнирах (доли). */
     roles: Record<string, Partial<Record<Lane, number>>>;
     /** [a, b, игр вместе, во сколько раз чаще случайного, перевес в п.п.] */

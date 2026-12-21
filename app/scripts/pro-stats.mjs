@@ -1,10 +1,9 @@
 // Считает про-связки, про-матчапы и про-роли по турнирным драфтам (Liquipedia, CC-BY-SA).
-// Архив 2020–2023 идёт с половинным весом: связки механик живут долго, но чемпионов переделывали.
 // WR пары сравнивается с ожидаемым по отдельным WR чемпионов и сжимается к нулю: мало игр = почти нет вклада.
 const LANE = { top: "Baron", jungle: "Jungle", mid: "Mid", adc: "Dragon", support: "Support" };
 const r = (x, n = 1) => Math.round(x * 10 ** n) / 10 ** n;
 
-export function proStats(recent, archive, key, today = Date.now()) {
+export function proStats(recent, key, today = Date.now()) {
   const champ = new Map(), duo = new Map(), mu = new Map();
   const rolesN = new Map();
   // Ожидаемая частота пары считается внутри полугодия: иначе два новых чемпиона выглядят «связкой» просто потому, что вышли вместе
@@ -15,7 +14,7 @@ export function proStats(recent, archive, key, today = Date.now()) {
     t[1] += win ? w : 0;
     m.set(k, t);
   };
-  const rows = [...recent.map((g) => [g, 1]), ...archive.map((g) => [g, 0.5])].filter(([g]) => g.winner === "blue" || g.winner === "red");
+  const rows = recent.map((g) => [g, 1]).filter(([g]) => g.winner === "blue" || g.winner === "red");
   const parsed = rows.map(([g, w]) => ({
     g, w,
     t: ["blue", "red"].map((s) => ({ win: g.winner === s, p: (g[s]?.picks ?? []).map((p) => ({ k: p.champ ? key(p.champ) : null, l: LANE[p.role] ?? null })).filter((p) => p.k) })),
