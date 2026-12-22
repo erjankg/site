@@ -1,12 +1,36 @@
-// Логика экрана драфта: партия, ход ИИ, линии капитана, подсказки, итог. Вид — в DraftScreen.tsx (Claude Design).
+// Логика экрана драфта: партия, ход ИИ, подсказки, итог. Вид — в DraftScreen.tsx (Claude Design).
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { TRank } from "@/live/types";
 import type { DraftKb } from "./kb";
 import { loadDraftKb, loadDraftModel, type DraftModel } from "./model";
-import { type DraftState, type Lane, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
-import { type BrainCtx, type Comment, aiMove, commentMove, forecast, likelyLanes, rankMoves } from "./brain";
+import { type DraftState, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
+import { type BrainCtx, type CaptainTiers, type Comment, type Player, aiMove, commentMove, forecast, rankMoves } from "./brain";
 
 export type Level = 1 | 2 | 3;
+/** Фирлес-серия: до 7 карт, сыгранные чемпионы недоступны обеим командам до конца серии. */
+export const MAX_MAPS = 7;
+export type PlayedMap = { blue: string[]; red: string[] };
+
+/** Подготовка капитана: пулы игроков (своих и, если разведал, соперника) и свой тир-лист компета. Хранится в браузере. */
+export interface CaptainSetup {
+  mine: Player[] | null;
+  enemy: Player[] | null;
+  tiers: CaptainTiers | null;
+  /** Чей тир-лист слушает ИИ: свой капитанский или сайта (по умолчанию). */
+  tierSource: "site" | "captain";
+}
+const SETUP_KEY = "wr-draft-captain-v1";
+const EMPTY_SETUP: CaptainSetup = { mine: null, enemy: null, tiers: null, tierSource: "site" };
+function loadSetup(): CaptainSetup {
+  try {
+    const v = JSON.parse(localStorage.getItem(SETUP_KEY) ?? "null");
+    if (!v || typeof v !== "object") return EMPTY_SETUP;
+    const list = (x: unknown) => (Array.isArray(x) ? (x as Player[]) : null);
+    return { mine: list(v.mine), enemy: list(v.enemy), tiers: v.tiers && typeof v.tiers === "object" ? v.tiers : null, tierSource: v.tierSource === "captain" ? "captain" : "site" };
+  } catch {
+    return EMPTY_SETUP;
+  }
+}
 
 export function useDraft() {
   const [rank, setRank] = useState<TRank>("challenger");
@@ -18,8 +42,22 @@ export function useDraft() {
   const [game, setGame] = useState<{ st: DraftState; comments: Comment[] }>(() => ({ st: newDraft(), comments: [] }));
   const { st, comments } = game;
   const [sel, setSel] = useState<string | null>(null);
-  // Линии, которые капитан назначил своим чемпионам
-  const [pins, setPins] = useState<Record<string, Lane>>({});
+  const [series, setSeries] = useState<PlayedMap[]>([]);
+  // Подготовка капитана: null у пулов — не заданы (ИИ советует любого чемпиона на любую линию)
+  const [setup, setSetupRaw] = useState<CaptainSetup>(loadSetup);
+  const setSetup = useCallback((next: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => {
+    setSetupRaw((s) => {
+      const v = typeof next === "function" ? next(s) : next;
+      try {
+        localStorage.setItem(SETUP_KEY, JSON.stringify(v));
+      } catch {
+        /* хранилище недоступно — настройка живёт до закрытия вкладки */
+      }
+      return v;
+    });
+  }, []);
+  const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
+  const mapNo = series.length + 1;
 
   useEffect(() => {
     let live = true;
@@ -34,8 +72,18 @@ export function useDraft() {
   }, [rank]);
 
   const ctx = useMemo<BrainCtx | null>(
-    () => (data ? { ...data, pins: { [mySide]: pins }, teams: { blue: { name: "Синие", players: null }, red: { name: "Красные", players: null } } } : null),
-    [data, pins, mySide],
+    () =>
+      data
+        ? {
+            ...data,
+            teams: {
+              blue: { name: "Синие", players: mySide === "blue" ? setup.mine : setup.enemy },
+              red: { name: "Красные", players: mySide === "red" ? setup.mine : setup.enemy },
+            },
+            ...(setup.tierSource === "captain" && setup.tiers ? { tiers: { [mySide]: setup.tiers } } : {}),
+          }
+        : null,
+    [data, setup, mySide],
   );
   const step = currentStep(st);
   const done = isDone(st);
@@ -60,10 +108,24 @@ export function useDraft() {
     return () => clearTimeout(t);
   }, [ctx, aiTurn, done, st, level, apply]);
 
+  /** Заново эту карту: сыгранные на прошлых картах остаются недоступны. */
   const restart = (side = mySide) => {
     setMySide(side);
+    setGame({ st: newDraft(lockedAll), comments: [] });
+    setSel(null);
+  };
+  /** Следующая карта серии: пики этой карты уходят в сыгранные. */
+  const nextMap = () => {
+    if (!done || mapNo >= MAX_MAPS) return;
+    const played = { blue: picksOf(st, "blue"), red: picksOf(st, "red") };
+    setSeries((v) => [...v, played]);
+    setGame({ st: newDraft([...lockedAll, ...played.blue, ...played.red]), comments: [] });
+    setSel(null);
+  };
+  /** Новая серия с первой карты. */
+  const newSeries = () => {
+    setSeries([]);
     setGame({ st: newDraft(), comments: [] });
-    setPins({});
     setSel(null);
   };
   const canUndo = st.actions.some((_, i) => st.steps[i].side === mySide);
@@ -73,24 +135,16 @@ export function useDraft() {
     while (n > 0 && st.steps[n - 1].side !== mySide) n--;
     if (n === 0) return;
     n--;
-    const kept = new Set(st.actions.slice(0, n));
     setGame((g) => ({ st: { ...g.st, actions: g.st.actions.slice(0, n) }, comments: g.comments.filter((c) => c.step < n) }));
-    setPins((p) => Object.fromEntries(Object.entries(p).filter(([h]) => kept.has(h))));
     setSel(null);
   };
 
   const options = useMemo(() => (ctx && step && !aiTurn ? rankMoves(ctx, st) : []), [ctx, st, step, aiTurn]);
   const fc = useMemo(() => (ctx && picksOf(st, "blue").length + picksOf(st, "red").length ? forecast(ctx, st) : null), [ctx, st]);
-  const lanesOf = useMemo(() => (ctx ? { blue: likelyLanes(ctx, "blue", picksOf(st, "blue")), red: likelyLanes(ctx, "red", picksOf(st, "red")) } : null), [ctx, st]);
-  /** Назначить линию своему чемпиону. Если она занята другим своим — они меняются местами. Соперник линий не видит. */
-  const setLane = (hero: string, lane: Lane) => {
-    const cur = lanesOf?.[mySide] ?? {};
-    const swap = Object.keys(cur).find((h) => h !== hero && cur[h] === lane);
-    setPins((p) => ({ ...p, [hero]: lane, ...(swap && cur[hero] ? { [swap]: cur[hero] } : {}) }));
-  };
 
   return {
     rank, setRank, mySide, level, setLevel, model: data?.model ?? null, kb: data?.kb ?? null, err,
-    st, comments, sel, setSel, pins, setLane, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, lanesOf,
+    st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc,
+    series, mapNo, nextMap, newSeries, setup, setSetup,
   };
 }

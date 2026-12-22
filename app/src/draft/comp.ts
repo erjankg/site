@@ -8,13 +8,17 @@ export interface Note {
   value: number;
 }
 
-export const tag = (c: ChampKb | undefined, t: Tag) => c?.t[t] ?? 0;
+// P156: брузер (Jax, Rengar) — не танк, передовой не считается
+export const tag = (c: ChampKb | undefined, t: Tag) => (t === "front" && c?.v?.bruiser && !c.v.tank ? Math.min(1, c.t.front ?? 0) : c?.t[t] ?? 0);
+const vt = (c: ChampKb | undefined, k: NonNullable<keyof NonNullable<ChampKb["v"]>>) => c?.v?.[k] ?? 0;
 const sum = (cs: ChampKb[], t: Tag) => cs.reduce((s, c) => s + tag(c, t), 0);
+const mech = (c: ChampKb | undefined, k: keyof NonNullable<ChampKb["m"]>) => c?.m?.[k] ?? 0;
+const mechSum = (cs: ChampKb[], k: keyof NonNullable<ChampKb["m"]>) => cs.reduce((s, c) => s + mech(c, k), 0);
 const threat = (c: ChampKb) => Math.max(tag(c, "burst"), tag(c, "dps"), tag(c, "poke"));
 
 /** Потребности состава: сколько нужно на пятерых, сколько стоит закрыть, как это назвать. */
 const NEEDS: { t: Tag; target: number; w: number; gives: string; lacks: string }[] = [
-  { t: "front", target: 4, w: 1.3, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
+  { t: "front", target: 4, w: 1.0, gives: "Даёт передовую", lacks: "нет передовой: некому стоять впереди" },
   { t: "engage", target: 4, w: 1.8, gives: "Даёт вход в бой", lacks: "нечем начать драку" },
   { t: "cc", target: 7, w: 1.6, gives: "Добавляет жёсткий контроль", lacks: "мало контроля" },
   { t: "dps", target: 4, w: 1.6, gives: "Даёт постоянный урон", lacks: "нет постоянного урона: танков и объекты бить нечем" },
@@ -67,6 +71,30 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
   const dmg = (after.get("dmg") ?? 0) - (before.get("dmg") ?? 0);
   if (Math.abs(dmg) >= 0.15)
     out.push({ id: "dmg", label: dmg > 0 ? `Выравнивает урон: он ${DMG_WORD(me)}, а его не хватает` : `Перекос урона: снова ${DMG_WORD(me)}, соперник соберёт одну защиту`, value: dmg });
+  // Первичная инициация считается отдельно: четверо «догоняющих» не начнут ни одного боя
+  if (me.init && mine.length && !mine.some((c) => c.init)) out.push({ id: "init", label: "Начинает бой первым — у вас такого ещё нет", value: mine.length >= 3 ? 1.3 : 0.6 });
+  // P115: два инициатора — врагу следить за двумя угрозами
+  else if (me.init && mine.filter((c) => c.init).length === 1) out.push({ id: "init2", label: "Второй, кто может начать бой: врагу следить за двумя", value: 0.35 });
+  // Одно направление (разборы Worlds): хвалим того, кто сам тянет в сторону состава; штраф — только за прямое противоречие,
+  // например защитный танк в составе на вход. Керри без тегов направления нейтральны
+  if (mine.length >= 2) {
+    const s0 = planScores(mine);
+    const id = topPlan(s0);
+    if (s0[id] >= 0.7) {
+      const own = planScores([me]);
+      const mine1 = topPlan(own);
+      const k = mine.length >= 3 ? 1 : 0.6;
+      if (own[id] >= 2 && (id !== "protect" || tag(me, "peel") >= 2)) out.push({ id: "plan", label: `Усиливает план: ${PLAN_TEXT[id]}`, value: 0.5 * k * Math.min(1.5, own[id] / 2) });
+      else if (id === "engage" && (mine1 === "protect" || mine1 === "poke") && own[mine1] >= 2.5 && own.engage < 1.5)
+        out.push({ id: "plan", label: `Тянет в другую сторону: состав хочет ${PLAN_TEXT.engage}`, value: -0.6 * k });
+    }
+  }
+  // P209: ныряльщик без того, кто зайдёт первым, ждёт ошибки врага и почти не ныряет
+  if (vt(me, "diver") && mine.length >= 2 && !me.init && !mine.some((c) => c.init || vt(c, "diver")))
+    out.push({ id: "diver1", label: "Ныряльщик-одиночка: первым никто не зайдёт, он будет ждать ошибки врага", value: -0.6 * vt(me, "diver") * (mine.length >= 3 ? 1 : 0.6) });
+  // P113: брузеров держат на дистанции — нужны замедления, чтобы ближние дошли до цели
+  const brawlers = mine.filter((c) => tag(c, "front") >= 2 && tag(c, "dps") >= 2).length;
+  if (brawlers >= 2 && mechSum(mine, "slow") < 2 && mech(me, "slow") >= 2) out.push({ id: "slow", label: "Замедления: ближним дойти до цели", value: 0.4 });
   const curve = (after.get("curve") ?? 0) - (before.get("curve") ?? 0);
   if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
   return out;
@@ -83,17 +111,33 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   // Команда, которая живёт контролем, теряет смысл против того, кого контролем не удержать
   if (me.ccImmune) {
     const weakDmg = enemy.reduce((s, c) => s + threat(c), 0) / enemy.length < 2 ? 1.3 : 1;
-    if (me.ccImmune === 2) add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 2.4 * over("cc", 3, 8) * weakDmg);
+    if (me.ccImmune === 2) add("ccImmune", "Его не удержать контролем, а у них ставка на контроль", 1.8 * over("cc", 3, 8) * weakDmg);
     else add("ccImmune", "Гасит одно их умение контроля", 0.7 * over("cc", 3, 8));
   }
   if (tanks) {
-    if (me.shred && tag(me, "dps") >= 2) add("shred", "Убивает танков, а они их уже взяли", 0.4 * Math.min(3, tanks));
+    if ((me.shred || mech(me, "pctHp") + mech(me, "trueDmg") >= 2) && tag(me, "dps") >= 2) add("shred", "Убивает танков, а они их уже взяли", 0.4 * Math.min(3, tanks));
     else if (tag(me, "burst") >= 3 && tag(me, "dps") <= 1 && tanks >= 2) add("burstTank", "Взрывной урон уйдёт в танков", -0.6 * tanks);
   }
   const soft = enemy.filter((c) => threat(c) >= 2 && tag(c, "front") <= 1 && tag(c, "mobility") <= 1).length;
   if (soft && tag(me, "engage") + tag(me, "mobility") >= 4 && tag(me, "burst") >= 2) add("dive", "Достаёт их неподвижных керри", 0.5 * Math.min(3, soft));
+  // P100: одно отталкивание гасит сразу несколько заходов
+  if (mech(me, "knockback")) add("knockback", "Отбрасывание ломает их заход", 0.5 * over("engage", 3, 8));
+  // Снимает с себя контроль, а у них его много (Олафа уже считает ccImmune)
+  if (!me.ccImmune && mech(me, "cleanse") + mech(me, "untarget") > 0) add("cleanse", "Уходит от их контроля (снятие или неуязвимость)", 0.4 * Math.max(0, Math.min(1, (mechSum(enemy, "hardcc") - 3) / 5)));
+  // P190: к нему надо подбегать — неудобная цель для состава на вход (это не отход: он никого не отбрасывает)
+  const inits = enemy.filter((c) => c.init).length;
+  if (vt(me, "anti_engage") && inits >= 2) add("standGround", "Им придётся к нему подбегать, а их план — заход", 0.5 * vt(me, "anti_engage") * Math.min(1.5, inits - 1));
+  // P191: их вход держится на рывках — тот, кто ломает рывки, гасит сразу несколько заходов
+  if (vt(me, "anti_dash") && enemy.filter((c) => c.init && mech(c, "dash")).length >= 2) add("antiDash", "Ломает рывки, а их вход держится на рывках", 0.6 * vt(me, "anti_dash"));
   if (tag(me, "peel") >= 2) add("antiEngage", "Срывает их вход в бой", 1.1 * over("engage", 3, 8) * (tag(me, "peel") / 3));
   if (tag(me, "engage") >= 2) add("antiPoke", "Врывается в тех, кто бьёт издалека", 1.0 * over("poke", 4, 9) * (tag(me, "engage") / 3));
+  // P114: в сильный отход не заходи — встретят ультами в лицо
+  if (tag(me, "engage") >= 3 && tag(me, "peel") < 2) add("intoPeel", "Их отход встретит твой заход", -0.7 * over("peel", 4, 9));
+  // P136: урон врага одного типа — танк соберёт одну защиту
+  const eap = apShare(enemy);
+  if (enemy.length >= 3 && eap != null && (eap <= 0.15 || eap >= 0.85) && tag(me, "front") >= 3) add("oneDmg", "Их урон одного типа — танк соберёт одну защиту и станет непробиваемым", 0.6);
+  // P110: глобальный ульт отвечает на сплит
+  if (me.global && enemy.some((c) => tag(c, "split") >= 3)) add("global", "Прилетает в бой с любой точки — ответ на их сплит", 0.5);
   const sh = over("shield", 3, 7);
   if (sh && me.shieldBreak === "easy") add("antiShield", "Антищит ложится в его сборку, а у них много щитов", 1.2 * sh);
   return out;
@@ -115,35 +159,56 @@ const PLAN_TEXT: Record<Plan["id"], string> = {
   poke: "изматывать издалека и забирать объекты без драки",
   pick: "ловить одиночек и драться в большинстве",
   split: "давить боковую линию и растягивать карту",
-  protect: "беречь керри и дожить до его предметов",
+  protect: "отход: дать им зайти, сорвать вход и наказать",
 };
-export function planOf(cs: ChampKb[]): Plan | null {
-  if (cs.length < 3) return null;
-  const n = cs.length;
-  const hyper = Math.max(...cs.map((c) => (tag(c, "dps") >= 3 && c.curve[2] >= 3 ? 1 : 0)));
-  const s: Record<Plan["id"], number> = {
+/** Насколько состав тянет в каждую сторону. Три главных: вход, отход, поук; вылов и сплит — реже. */
+export function planScores(cs: ChampKb[]): Record<Plan["id"], number> {
+  const n = Math.max(1, cs.length);
+  const hyper = cs.some((c) => tag(c, "dps") >= 3 && c.curve[2] >= 3) ? 0.3 : 0;
+  return {
     engage: (sum(cs, "engage") + sum(cs, "aoe") * 0.7) / n,
     poke: (sum(cs, "poke") * 1.5) / n,
     pick: (sum(cs, "pick") * 1.3) / n,
-    split: Math.max(...cs.map((c) => tag(c, "split"))) >= 3 ? (sum(cs, "split") * 1.3) / n : 0,
-    protect: hyper ? ((sum(cs, "peel") + sum(cs, "shield") + sum(cs, "heal")) * 0.9) / n + 0.3 : 0,
+    split: Math.max(0, ...cs.map((c) => tag(c, "split"))) >= 3 ? (sum(cs, "split") * 1.3) / n : 0,
+    protect: ((sum(cs, "peel") * 1.2 + sum(cs, "shield") + sum(cs, "heal") * 0.5) * 0.9) / n + hyper,
   };
-  const id = (Object.keys(s) as Plan["id"][]).sort((a, b) => s[b] - s[a])[0];
+}
+const topPlan = (s: Record<Plan["id"], number>) => (Object.keys(s) as Plan["id"][]).sort((a, b) => s[b] - s[a])[0];
+export function planOf(cs: ChampKb[]): Plan | null {
+  if (cs.length < 3) return null;
+  const s = planScores(cs);
+  const id = topPlan(s);
   return s[id] >= 0.8 ? { id, text: PLAN_TEXT[id] } : null;
 }
 
 // Кто чей план ломает. Источники расходятся, поэтому вес маленький.
-const BEATS: Partial<Record<Plan["id"], Plan["id"][]>> = { engage: ["poke", "split"], poke: ["protect"], pick: ["split"], split: ["protect"] };
+// Круг тем (P77): отход бьёт вход, издалека бьёт отход, вход бьёт издалека
+const BEATS: Partial<Record<Plan["id"], Plan["id"][]>> = { engage: ["poke", "split"], poke: ["protect"], pick: ["split"], split: ["protect"], protect: ["engage"] };
 export const planEdge = (a: Plan | null, b: Plan | null) => (!a || !b ? 0 : BEATS[a.id]?.includes(b.id) ? 1 : BEATS[b.id]?.includes(a.id) ? -1 : 0);
 
 /** Дыры готового (или почти готового) состава — словами. */
 export function holesOf(cs: ChampKb[]): string[] {
   if (cs.length < 4) return [];
   const out = NEEDS.filter((n) => sum(cs, n.t) < n.target * 0.45).map((n) => n.lacks);
+  if (!cs.some((c) => c.init) && sum(cs, "engage") >= 4 * 0.45) out.push("бой хорошо продолжают, но некому начать его первым");
+  if (!planOf(cs)) out.push("нет понятного плана: ни входа, ни отхода, ни дальности");
+  // P97: вход и добивание должны совпадать по темпу
+  if (sum(cs, "engage") >= 6 && sum(cs, "burst") + sum(cs, "aoe") < 5 && sum(cs, "poke") >= 4) out.push("вход есть, а добить нечем: урон издалека не успеет за заходом");
+  // P95 / P94: ранний состав должен уметь закрыть игру, поздний — стоять под волнами
+  const t = tempoOf(cs);
+  if (t === "early" && sum(cs, "objective") < 3) out.push("ранний состав, но нечем быстро ломать башни и Барона");
+  if (t === "late" && sum(cs, "waveclear") < 5) out.push("поздний состав, но нечем чистить волны и меняться объектами");
   const ap = apShare(cs);
   if (ap != null && ap <= 0.15) out.push("почти весь урон физический");
   if (ap != null && ap >= 0.85) out.push("почти весь урон магический");
   return out;
+}
+
+/** Когда состав сильнее: рано или поздно (P93). null — ровно. */
+export function tempoOf(cs: ChampKb[]): "early" | "late" | null {
+  if (cs.length < 4) return null;
+  const d = cs.reduce((s, c) => s + c.curve[0] - c.curve[2], 0) / cs.length;
+  return d >= 0.6 ? "early" : d <= -0.6 ? "late" : null;
 }
 
 /** Сила состава: сам по себе + против соперника. */

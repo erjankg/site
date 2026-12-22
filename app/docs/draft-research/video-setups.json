@@ -1,0 +1,3195 @@
+[
+ {
+  "type": "setup",
+  "champs": [
+   "Ezreal",
+   "Braum"
+  ],
+  "why": "Braum попал Q — Ezreal безопасно добавляет урон",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "5:36",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Janna",
+  "b": "Braum",
+  "lane": "support",
+  "favored": "Janna",
+  "why": "Бьёт издалека, Braum рано тратит щит и ману",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "7:37",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Lulu",
+  "b": "Braum",
+  "lane": "support",
+  "favored": "Lulu",
+  "why": "Дальний саппорт давит Braum на линии",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "8:08",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Seraphine",
+  "b": "Braum",
+  "lane": "support",
+  "favored": "Seraphine",
+  "why": "Дальний саппорт давит Braum на линии",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "8:08",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Braum",
+  "b": "Camille",
+  "lane": "any",
+  "favored": "Braum",
+  "why": "Braum не даёт Camille прыгнуть в заднюю линию",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "1:30",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Braum",
+  "b": "Gragas",
+  "lane": "any",
+  "favored": "Braum",
+  "why": "Щит Braum может заблокировать ульт Gragas",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "2:32",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Gragas",
+  "b": "Galio",
+  "lane": "top",
+  "favored": "Gragas",
+  "why": "Galio держится, но размен за Gragas",
+  "source": "https://www.youtube.com/watch?v=csYV8n4iq9A",
+  "timestamp": "12:12",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Swain",
+   "Poppy",
+   "Kled"
+  ],
+  "why": "Kled разгоняет короткий состав на дальних керри",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "17:49",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Nautilus",
+   "Kai'Sa"
+  ],
+  "why": "Nautilus начинает, Kai'Sa влетает ультом",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "3:32",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Malphite",
+   "Yasuo"
+  ],
+  "why": "Ульт Malphite подбрасывает — Yasuo жмёт свой",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "15:47",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Olaf",
+   "Karma"
+  ],
+  "why": "Усиления Karma дают Olaf жить дольше в игре",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "8:07",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Sylas",
+  "b": "Maokai",
+  "lane": "top",
+  "favored": "Sylas",
+  "why": "Крадёт ульт Maokai, а на топе ещё и держит линию",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "12:12",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Aphelios",
+  "b": "Kalista",
+  "lane": "bot",
+  "favored": "Aphelios",
+  "why": "Замедления режут прыжки и темп Kalista",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "13:43",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Gwen",
+  "b": "Maokai",
+  "lane": "top",
+  "favored": "Gwen",
+  "why": "Сильная линия, W спасает от добивания",
+  "source": "https://www.youtube.com/watch?v=ohjVSB-WPjU",
+  "timestamp": "24:54",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Kalista",
+   "Renata"
+  ],
+  "why": "Сильная линия, пару берут в ранней ротации",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "16:46",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ashe",
+   "Renata"
+  ],
+  "why": "Вылов и осада, ранняя ротация T1",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "16:46",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Xayah",
+   "Rakan"
+  ],
+  "why": "Классическая пара: вход и безопасный отход",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "16:46",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ashe",
+   "Vi"
+  ],
+  "why": "Два одиночных контроля — состав на вылов",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Kindred",
+   "Galio",
+   "Rakan"
+  ],
+  "why": "Контроль союзников даёт Kindred время бить",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "19:49",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Rumble",
+   "Maokai"
+  ],
+  "why": "Maokai держит врагов в огне Rumble",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "8:39",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Sejuani",
+   "Sylas"
+  ],
+  "why": "Жёсткий вход и мид, который вливается следом",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "12:14",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Gragas",
+  "b": "Jax",
+  "lane": "top",
+  "favored": "Gragas",
+  "why": "Не выигрывает, но гасит Jax (по мнению Caedrel)",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "9:09",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jax",
+  "b": "Yone",
+  "lane": "top",
+  "favored": "Jax",
+  "why": "Лучший ответ Bin на Yone топ",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "10:12",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Xin Zhao",
+  "b": "Skarner",
+  "lane": "jungle",
+  "favored": "Xin Zhao",
+  "why": "Привычный ответ лесников на Skarner",
+  "source": "https://www.youtube.com/watch?v=ypGGDNIn3P4",
+  "timestamp": "12:14",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jarvan IV",
+  "b": "Olaf",
+  "lane": "any",
+  "favored": "Jarvan IV",
+  "why": "Ульт-стена держит Olaf даже под его ультом",
+  "source": "https://www.youtube.com/watch?v=Z7XRNyW0lWg",
+  "timestamp": "0:33",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Riven",
+  "b": "Garen",
+  "lane": "any",
+  "favored": "Riven",
+  "why": "Щит Riven гасит добивание ультом Garen",
+  "source": "https://www.youtube.com/watch?v=_prX6tQi64U",
+  "timestamp": "15:28",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Riven",
+  "b": "Olaf",
+  "lane": "any",
+  "favored": "Riven",
+  "why": "По словам ведущего, Riven хороша в Olaf",
+  "source": "https://www.youtube.com/watch?v=Z7XRNyW0lWg",
+  "timestamp": "0:00",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Brand",
+  "b": "Garen",
+  "lane": "any",
+  "favored": "Brand",
+  "why": "Долгий урон огнём прожигает танка",
+  "source": "https://www.youtube.com/watch?v=Z7XRNyW0lWg",
+  "timestamp": "0:33",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Brand",
+  "b": "Olaf",
+  "lane": "any",
+  "favored": "Brand",
+  "why": "Долгий урон огнём прожигает переднюю линию",
+  "source": "https://www.youtube.com/watch?v=Z7XRNyW0lWg",
+  "timestamp": "0:33",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Camille",
+   "Galio"
+  ],
+  "why": "Camille ловит цель, Galio прилетает ультом",
+  "source": "https://www.youtube.com/watch?v=TtGAunl_32g",
+  "timestamp": "1:36",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Camille",
+   "Renekton"
+  ],
+  "why": "Camille ловит одного, Renekton добивает",
+  "source": "https://www.youtube.com/watch?v=TtGAunl_32g",
+  "timestamp": "1:05",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Xin Zhao",
+  "b": "Camille",
+  "lane": "any",
+  "favored": "Xin Zhao",
+  "why": "Ульт выбивает Camille из её ульта",
+  "source": "https://www.youtube.com/watch?v=_prX6tQi64U",
+  "timestamp": "2:03",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Xin Zhao",
+  "b": "Fiora",
+  "lane": "any",
+  "favored": "Xin Zhao",
+  "why": "Ульт отодвигает Fiora от цели",
+  "source": "https://www.youtube.com/watch?v=_prX6tQi64U",
+  "timestamp": "2:03",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Xin Zhao",
+  "b": "Garen",
+  "lane": "any",
+  "favored": "Xin Zhao",
+  "why": "Отбрасывает Garen до его молчания",
+  "source": "https://www.youtube.com/watch?v=_prX6tQi64U",
+  "timestamp": "2:03",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Xin Zhao",
+  "b": "Rakan",
+  "lane": "any",
+  "favored": "Xin Zhao",
+  "why": "Отбрасывает вход Rakan",
+  "source": "https://www.youtube.com/watch?v=_prX6tQi64U",
+  "timestamp": "2:33",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ashe",
+   "Ahri"
+  ],
+  "why": "Стрела глушит — Ahri гарантированно добивает",
+  "source": "https://www.youtube.com/watch?v=ERL5DrRqpgk",
+  "timestamp": "3:45",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Gragas",
+   "Nasus"
+  ],
+  "why": "Лечатся от Font of Life, почти не умирают",
+  "source": "https://www.youtube.com/watch?v=QVA3V6R24uk",
+  "timestamp": "1:00",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Olaf",
+  "b": "Shyvana",
+  "lane": "any",
+  "favored": "Olaf",
+  "why": "Чистый урон Olaf режет толстый состав",
+  "source": "https://www.youtube.com/watch?v=QVA3V6R24uk",
+  "timestamp": "2:05",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Singed",
+  "b": "Riven",
+  "lane": "any",
+  "favored": "Singed",
+  "why": "Чем позже, тем труднее ближним его убить",
+  "source": "https://www.youtube.com/watch?v=oj_vMKArD6g",
+  "timestamp": "1:02",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Singed",
+  "b": "Wukong",
+  "lane": "any",
+  "favored": "Singed",
+  "why": "Замедляет ближних, поздно почти не умирает",
+  "source": "https://www.youtube.com/watch?v=oj_vMKArD6g",
+  "timestamp": "1:02",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Sett",
+  "b": "Braum",
+  "lane": "any",
+  "favored": "Sett",
+  "why": "Ульт Sett сильнее, чем толще цель",
+  "source": "https://www.youtube.com/watch?v=oj_vMKArD6g",
+  "timestamp": "14:02",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Akali",
+  "b": "Vayne",
+  "lane": "any",
+  "favored": "Akali",
+  "why": "Ведущий называет Akali контрой Vayne",
+  "source": "https://www.youtube.com/watch?v=gc8qvRBxSKs",
+  "timestamp": "1:01",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Lulu",
+  "b": "Vayne",
+  "lane": "any",
+  "favored": "Lulu",
+  "why": "Ведущий называет Lulu контрой Vayne",
+  "source": "https://www.youtube.com/watch?v=gc8qvRBxSKs",
+  "timestamp": "1:01",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Corki",
+  "b": "Vayne",
+  "lane": "dragon",
+  "favored": "Corki",
+  "why": "Ведущий называет Corki контрой Vayne",
+  "source": "https://www.youtube.com/watch?v=gc8qvRBxSKs",
+  "timestamp": "1:01",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Olaf",
+   "Lulu"
+  ],
+  "why": "Lulu сохраняет угрозу Olaf в поздней игре",
+  "source": "https://www.youtube.com/watch?v=gc8qvRBxSKs",
+  "timestamp": "10:19",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Gragas",
+  "b": "Kassadin",
+  "lane": "mid",
+  "favored": "Gragas",
+  "why": "Отбрасывает Kassadin к своей команде",
+  "source": "https://www.youtube.com/watch?v=9E5D6AsMWuA",
+  "timestamp": "4:08",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Shen",
+   "Kassadin"
+  ],
+  "why": "Kassadin влетает, Shen спасает его ультом издалека",
+  "source": "https://www.youtube.com/watch?v=9E5D6AsMWuA",
+  "timestamp": "12:35",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Zed",
+  "b": "Ziggs",
+  "lane": "any",
+  "favored": "Zed",
+  "why": "Частый ульт сжигает Ziggs Flash и Stasis",
+  "source": "https://www.youtube.com/watch?v=MNu5lCHFdME",
+  "timestamp": "1:03",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Galio",
+   "Fiora"
+  ],
+  "why": "Galio отрезает помощь, Fiora добивает зашедшего",
+  "source": "https://www.youtube.com/watch?v=MNu5lCHFdME",
+  "timestamp": "13:32",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ahri",
+   "Vi"
+  ],
+  "why": "Начать может любая, вторая легко поддержит",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "39:23",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Pantheon",
+   "Galio"
+  ],
+  "why": "Pantheon падает со станом, следом летит Galio",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "38:22",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Draven",
+   "Renata"
+  ],
+  "why": "Renata спасает Draven и ломает чужой вход",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "31:14",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jax",
+  "b": "Gangplank",
+  "lane": "top",
+  "favored": "Jax",
+  "why": "Контрпик, но решает, собьёт ли Jax бочки",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "8:17",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Kennen",
+  "b": "Camille",
+  "lane": "top",
+  "favored": "Kennen",
+  "why": "Давит на линии, пока не пришёл гангер",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "32:15",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Galio",
+  "b": "Ahri",
+  "lane": "any",
+  "favored": "Galio",
+  "why": "Слишком толстый, чтобы убить его с наскока",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "39:54",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Pantheon",
+  "b": "Vi",
+  "lane": "jungle",
+  "favored": "Pantheon",
+  "why": "Щит E закрывает от захода Vi",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "30:44",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Xayah",
+  "b": "Pantheon",
+  "lane": "any",
+  "favored": "Xayah",
+  "why": "Ульт Xayah спасает от прилёта Pantheon",
+  "source": "https://www.youtube.com/watch?v=YWZTioHOjbU",
+  "timestamp": "37:51",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Zyra",
+  "b": "Jarvan IV",
+  "lane": "any",
+  "favored": "Zyra",
+  "why": "Корни и зона наказывают вход ближних",
+  "source": "https://www.youtube.com/watch?v=T5MFmezx5ow",
+  "timestamp": "8:41",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Lissandra",
+   "Nidalee"
+  ],
+  "why": "Lissandra держит цель — копьё Nidalee попадает",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "9:06",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Orianna",
+   "Hecarim"
+  ],
+  "why": "Мид держит линию, Hecarim спокойно фармит",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "15:45",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Orianna",
+   "Ornn"
+  ],
+  "why": "Ornn создаёт место, Orianna бьёт из-за спины",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "19:20",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ahri",
+   "Pantheon"
+  ],
+  "why": "Обе хотят раннюю драку; выигрыш до скейла врага",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "20:51",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ahri",
+   "Jarvan IV"
+  ],
+  "why": "Вдвоём легко ловят неподвижных",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "25:53",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Galio",
+   "Jarvan IV"
+  ],
+  "why": "Ловят неподвижных: стена и провокация",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "30:33",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Galio",
+   "Taliyah"
+  ],
+  "why": "Galio держит, Taliyah бросает под урон",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "46:17",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Galio",
+   "Camille"
+  ],
+  "why": "Camille запирает одного, Galio летит ультом",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "47:50",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ahri",
+   "Warwick"
+  ],
+  "why": "Обе ищут ранние стычки 2 на 2",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "54:57",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Syndra",
+  "b": "Brand",
+  "lane": "mid",
+  "favored": "Syndra",
+  "why": "Давит Brand дальностью и уроном на линии",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "5:04",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Orianna",
+  "b": "Talon",
+  "lane": "mid",
+  "favored": "Orianna",
+  "why": "Линия удобна Orianna, если играть аккуратно",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "15:13",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Orianna",
+  "b": "Ahri",
+  "lane": "mid",
+  "favored": "Orianna",
+  "why": "Один на один Ahri страдает, ей нужен лесник",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "20:21",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Darius",
+  "b": "Ornn",
+  "lane": "top",
+  "favored": "Darius",
+  "why": "Давит всю линию, но обязан выйти вперёд",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "57:05",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Renekton",
+  "b": "Riven",
+  "lane": "top",
+  "favored": "Renekton",
+  "why": "Силён рано, Riven растёт позже",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "43:14",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Pyke",
+  "b": "Tahm Kench",
+  "lane": "support",
+  "favored": "Pyke",
+  "why": "Легко цепляет крупную неподвижную цель",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "69:22",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "LeBlanc",
+  "b": "Syndra",
+  "lane": "mid",
+  "favored": "LeBlanc",
+  "why": "Рано выигрывает размены при хорошей игре",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "37:37",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "K'Sante",
+  "b": "Naafiri",
+  "lane": "any",
+  "favored": "K'Sante",
+  "why": "Броня гасит полностью физический урон",
+  "source": "https://www.youtube.com/watch?v=Kz2XSYBpFYY",
+  "timestamp": "80:04",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Anivia",
+  "b": "K'Sante",
+  "lane": "top",
+  "favored": "Anivia",
+  "why": "Спокойно фармит и держит его на расстоянии",
+  "source": "https://www.youtube.com/watch?v=AlHiRUPu1Bc",
+  "timestamp": "14:10",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Malphite",
+  "tag": "init",
+  "why": "Назван жёстким инициатором для состава на вход; минус — состав ждёт его ульт",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "5:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Wukong",
+  "tag": "init",
+  "why": "Назван жёстким инициатором для состава на вход",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "5:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Braum",
+  "tag": "init",
+  "why": "Назван жёстким инициатором (hard engage) для состава на вход; в P73 другой автор считал его вторичным",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "5:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Nami",
+  "tag": "init",
+  "why": "Не танк, но может быть жёстким инициатором своим ультом",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "5:45",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Orianna",
+  "tag": "teamfight",
+  "why": "Пример чемпа с уроном по площади для состава на вход",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "6:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Ahri",
+  "tag": "pick",
+  "why": "Пример чемпа для состава на вылов: взрыв по одной цели, контроль, подвижность",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "7:50",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Evelynn",
+  "tag": "assassin",
+  "why": "Пример убийцы для вылова; в отставании не убивает даже стрелка",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "7:50",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Akali",
+  "tag": "assassin",
+  "why": "Пример убийцы для состава на вылов",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "7:50",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Zed",
+  "tag": "assassin",
+  "why": "Пример убийцы для состава на вылов",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "7:50",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Karma",
+  "tag": "peel",
+  "why": "Пример полезного чемпа для состава «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Lulu",
+  "tag": "peel",
+  "why": "Пример полезного чемпа для состава «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Yuumi",
+  "tag": "peel",
+  "why": "Пример полезного чемпа для состава «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Morgana",
+  "tag": "peel",
+  "why": "Пример полезного чемпа для состава «защита» (контроль, отход)",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Nautilus",
+  "tag": "peel",
+  "why": "Назван среди чемпов с контролем для состава «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Galio",
+  "tag": "peel",
+  "why": "Назван среди чемпов с контролем для состава «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Ziggs",
+  "tag": "waveclear",
+  "why": "Поук-чемп с огромной чисткой волн и уроном по башням, сам себе даёт отход",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "24:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Caitlyn",
+  "tag": "poke",
+  "why": "Самая большая дальность атаки среди стрелков; ловушки и сеть — отход",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "24:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Jayce",
+  "tag": "poke",
+  "why": "Поук с дальности, чистка волн и свой отход (молот)",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "25:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Seraphine",
+  "tag": "waveclear",
+  "why": "Чистка волн, лечение, щит, ускорение команды, сильный ульт в бою",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "24:50",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Morgana",
+  "tag": "flex",
+  "why": "Подходит в защиту, поук и вход; играет мид, лес и саппорт",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "26:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Jax",
+  "tag": "splitpush",
+  "why": "Пример сплитера: силён 1 на 1; жёстко бьёт состав «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "16:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Fiora",
+  "tag": "splitpush",
+  "why": "Пример сплитера; рекомендован как разворот против состава «защита»",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "30:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Shen",
+  "tag": "global",
+  "why": "Сплитует и ультом прилетает на любую сторону карты",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "28:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Twisted Fate",
+  "tag": "global",
+  "why": "Боковой в 1-3-1, ультом прилетает через всю карту или убегает",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "28:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Kai'Sa",
+  "tag": "duelist",
+  "why": "Автор: сильнейший стрелок 1 на 1 за счёт урона по одиночной цели; годится в вылов",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "21:31",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Darius",
+   "Nautilus",
+   "Katarina",
+   "Wukong",
+   "Miss Fortune"
+  ],
+  "why": "Пример состава на вход: притяжение Darius, крюк и ульт Nautilus, ульт Wukong, потом ульты Katarina и Miss Fortune по площади",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "20:00",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Evelynn",
+   "Ahri",
+   "Kai'Sa",
+   "Blitzcrank",
+   "Riven"
+  ],
+  "why": "Пример состава на вылов: убийцы ищут одиночек, Blitzcrank ловит и стоит впереди, Riven гибкая",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "20:42",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Tristana",
+   "Darius",
+   "Galio",
+   "Morgana",
+   "Yuumi"
+  ],
+  "why": "Пример состава «защита»: двое керри (Tristana, Darius), трое дают контроль, щиты и лечение",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "22:30",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Caitlyn",
+   "Ziggs",
+   "Seraphine",
+   "Jayce",
+   "Morgana"
+  ],
+  "why": "Пример поука: у всех дальность, чистка волн и свой отход",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "24:31",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Shen",
+   "Twisted Fate",
+   "Karma",
+   "Gragas"
+  ],
+  "why": "Пример 1-3-1: Shen и TF на боках с глобальным возвратом, Karma и Gragas в центре чистят волны и дают отход (пятый чемп в субтитрах неразборчив)",
+  "source": "https://www.youtube.com/watch?v=9fnKK2HveXo",
+  "timestamp": "26:30",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Fiora",
+  "b": "Rengar",
+  "lane": "any",
+  "favored": "Fiora",
+  "why": "«Fiora уничтожает Rengar, Rengar никогда её не убьёт»",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "3:00",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Xin Zhao",
+  "b": "Rengar",
+  "lane": "any",
+  "favored": "Xin Zhao",
+  "why": "Xin Zhao отталкивает Rengar своим ультом",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "3:05",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Kassadin",
+  "b": "Rengar",
+  "lane": "any",
+  "favored": "Kassadin",
+  "why": "Молчание Kassadin в момент прыжка Rengar даёт уйти; Rengar может его поймать, но Kassadin «довольно хорош» против него",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "3:15",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Varus",
+  "b": "Rengar",
+  "lane": "any",
+  "favored": "Varus",
+  "why": "Ульт Varus (Chains of Corruption) останавливает заход Rengar — «жёстко контрит»",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "3:30",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Galio",
+  "b": "Rengar",
+  "lane": "any",
+  "favored": "Galio",
+  "why": "Ведущий: «Galio — пожалуй, главная контра этому Rengar»",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "3:35",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Rengar",
+  "tag": "snowball",
+  "why": "Пассивка растит урон за каждое уникальное убийство/помощь — должен постоянно гангать боковые линии, а не ждать боёв",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "3:40",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Jayce",
+  "b": "Kassadin",
+  "lane": "mid",
+  "favored": "Jayce",
+  "why": "Jayce обязан давить Kassadin рано (толкать под башню, бродить); если не давит, Kassadin спокойно выходит на 5 уровень",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "0:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Galio",
+  "tag": "tank",
+  "why": "«Настоящий танк»; против полного AD-состава с бронёй становится неубиваемым",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "17:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Garen",
+  "tag": "tank",
+  "why": "Назван примером настоящего танка",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "17:45",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Nautilus",
+  "tag": "tank",
+  "why": "Назван примером настоящего танка",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "17:45",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Shen",
+  "tag": "tank",
+  "why": "Назван примером настоящего танка",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "17:45",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Jax",
+  "tag": "bruiser",
+  "why": "«Jax — не настоящий танк»; сильное давление на боковой линии",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "17:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Rengar",
+  "tag": "bruiser",
+  "why": "«Rengar — не настоящий танк»",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "17:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Jayce",
+  "tag": "splitpush",
+  "why": "Не танк; сильный 1 на 1 и должен сплитовать, в поздних командных боях даёт мало",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "8:00",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Fiora",
+  "b": "Jax",
+  "lane": "top",
+  "favored": "Fiora",
+  "why": "В поздней игре Fiora должна выигрывать 1 на 1: её чистый урон пробивает ульт Jax",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "15:01",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Nami",
+  "tag": "sustain",
+  "why": "С лечением даёт составу преимущество в долгих боях — «перехилит» взрывной состав в затяжке",
+  "source": "https://www.youtube.com/watch?v=yhlKd7HcfDo",
+  "timestamp": "15:30",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Darius",
+   "Riven"
+  ],
+  "why": "Ранняя ротация «двое на топ»: оба быстро сносят волну, Riven успевает вернуться на мид",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "3:00",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Garen",
+  "b": "Darius",
+  "lane": "top",
+  "favored": "Garen",
+  "why": "«Darius обычно мучается против Garen в начале»; ровный размен до 5 уровня уже считается победой Darius",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "2:00",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Galio",
+  "b": "Gragas",
+  "lane": "any",
+  "favored": "Galio",
+  "why": "Gragas — ближний AP-чемп, Galio его контрит",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "3:35",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Morgana",
+  "b": "Gragas",
+  "lane": "any",
+  "favored": "Morgana",
+  "why": "Чёрный щит Morgana хорош против Gragas",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "3:35",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Riven",
+  "b": "Zed",
+  "lane": "mid",
+  "favored": "Riven",
+  "why": "Рывки Riven уворачивают сюрикены Zed; Zed не может её убить в начале",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "6:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Zed",
+  "tag": "early",
+  "why": "Назван сильным ранним чемпом; к поздней игре против брони «почти бесполезен»",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "5:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Garen",
+  "tag": "early",
+  "why": "Назван среди «невероятно сильных ранних» чемпов Nova",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "5:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Thresh",
+  "tag": "early",
+  "why": "Назван среди сильных ранних чемпов Nova",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "5:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Varus",
+  "tag": "early",
+  "why": "Назван среди сильных ранних чемпов Nova; поздно «стрелы уже не ранят»",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "5:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Riven",
+  "tag": "late",
+  "why": "Названа чемпом, который скейлится в позднюю игру",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "5:45",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Jax",
+  "tag": "late",
+  "why": "Назван чемпом, который скейлится в позднюю игру; сильный пик на 13 уровне (ульт прокачан)",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "5:45",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Darius",
+  "tag": "late",
+  "why": "На 13 уровне прокачан ульт — сильный пик для командных боёв",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "14:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Morgana",
+  "tag": "anti-baron",
+  "why": "Её лужа бьёт всех, кто берёт Барона; врагу трудно брать Барона рядом с ней",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "16:01",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Gragas",
+  "tag": "carry",
+  "why": "Полный AP Gragas вытащил игру против состава, собравшего только броню",
+  "source": "https://www.youtube.com/watch?v=vL4ixO2BAJE",
+  "timestamp": "12:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Xin Zhao",
+  "tag": "ganker",
+  "why": "Ранняя сила, контроль, толщина; взят под агрессивные линии, чтобы гангать после их разменов",
+  "source": "https://www.youtube.com/watch?v=X9Qm0pDnCVU",
+  "timestamp": "0:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Shyvana",
+  "tag": "farmer",
+  "why": "Медленно набирает силу, мало ганков — плохо под агрессивные линии",
+  "source": "https://www.youtube.com/watch?v=X9Qm0pDnCVU",
+  "timestamp": "1:20",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Olaf",
+  "tag": "farmer",
+  "why": "«С ним не погангаешь» — плохо под агрессивные линии",
+  "source": "https://www.youtube.com/watch?v=X9Qm0pDnCVU",
+  "timestamp": "1:25",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Blitzcrank",
+  "tag": "snowball",
+  "why": "Если его линия выигрывает — «сломанный» чемп; если отстаёт — почти бесполезен",
+  "source": "https://www.youtube.com/watch?v=X9Qm0pDnCVU",
+  "timestamp": "7:01",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Yuumi",
+  "tag": "init",
+  "why": "Ульт обездвиживает издалека и запускает цепочку контроля — «бесплатный старт боя»",
+  "source": "https://www.youtube.com/watch?v=X9Qm0pDnCVU",
+  "timestamp": "9:30",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Jinx",
+   "Lulu"
+  ],
+  "why": "Автор: «сильнейшая поздняя связка в игре» — баффы Lulu делают Jinx неубиваемой (мнение автора)",
+  "source": "https://www.youtube.com/watch?v=jSvHyetBDOY",
+  "timestamp": "10:33",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Gwen",
+  "tag": "late",
+  "why": "Автор: «один из сильнейших поздних чемпов»",
+  "source": "https://www.youtube.com/watch?v=jSvHyetBDOY",
+  "timestamp": "10:40",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Malphite",
+   "Rammus",
+   "Renekton"
+  ],
+  "why": "Автор: с ними Vayne и Katarina врага мало что сделали бы в командных боях, если бы не отставание (мнение автора)",
+  "source": "https://www.youtube.com/watch?v=jSvHyetBDOY",
+  "timestamp": "19:02",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Garen",
+  "tag": "splitpush",
+  "why": "Пример сплитера: выигрывает 1 на 1 у одиночного защитника и быстро сносит башни",
+  "source": "https://www.youtube.com/watch?v=MKgdsHBc_UM",
+  "timestamp": "13:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Sion",
+  "tag": "splitpush",
+  "why": "Сплитующий Sion дошёл до нексуса, когда защищать пошёл один стрелок",
+  "source": "https://www.youtube.com/watch?v=MKgdsHBc_UM",
+  "timestamp": "7:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Sion",
+  "tag": "init",
+  "why": "У врага «очень хороший вход с Malphite и Sion»",
+  "source": "https://www.youtube.com/watch?v=MKgdsHBc_UM",
+  "timestamp": "11:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Pantheon",
+  "tag": "global",
+  "why": "Ультом прилетает на сплитера — автор заранее отступает от его ульта",
+  "source": "https://www.youtube.com/watch?v=MKgdsHBc_UM",
+  "timestamp": "21:06",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Gangplank",
+  "tag": "anti_engage",
+  "why": "hard to engage into barrels",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gragas",
+  "tag": "anti_engage",
+  "why": "great disengage",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Darius",
+  "tag": "anti_engage",
+  "why": "kills you if you have to run at him",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Illaoi",
+  "tag": "anti_engage",
+  "why": "strong when enemies run at her",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gwen",
+  "tag": "anti_engage",
+  "why": "strong when enemies run at her",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Urgot",
+  "tag": "anti_engage",
+  "why": "strong when enemies run at him",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Mordekaiser",
+  "tag": "anti_engage",
+  "why": "ult has disengage value, AoE damage, hard to run into",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Kennen",
+  "tag": "anti_engage",
+  "why": "built full damage stands on carries and ults defensively",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=91s",
+  "timestamp": "1:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Kindred",
+  "tag": "anti_engage",
+  "why": "ult as disengage",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Morgana",
+  "tag": "anti_engage",
+  "why": "anti-engage, flex",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Maokai",
+  "tag": "anti_engage",
+  "why": "very hard to engage into: knockback, root, ult roots whole team (subtitles: \"Mal Chi\")",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Poppy",
+  "tag": "anti_engage",
+  "why": "premier disengage: most engages rely on dashes",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Xin Zhao",
+  "tag": "anti_engage",
+  "why": "knockback on ult, like Poppy",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Graves",
+  "tag": "anti_engage",
+  "why": "likes when you have to run at him",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Anivia",
+  "tag": "anti_engage",
+  "why": "loves people running at her, wall",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Ezreal",
+  "tag": "anti_engage",
+  "why": "strong when enemies run at him",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Cassiopeia",
+  "tag": "anti_engage",
+  "why": "makes dash-reliant engage comps a pain",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Heimerdinger",
+  "tag": "anti_engage",
+  "why": "painful for melee to run into",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Lissandra",
+  "tag": "anti_engage",
+  "why": "lots of CC, mitigates being dove",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Malzahar",
+  "tag": "anti_engage",
+  "why": "CC, silence, suppress, AoE",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Swain",
+  "tag": "anti_engage",
+  "why": "wants you to run into his ult",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=181s",
+  "timestamp": "3:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Veigar",
+  "tag": "anti_engage",
+  "why": "cage",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=181s",
+  "timestamp": "3:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Taliyah",
+  "tag": "anti_engage",
+  "why": "rocks (wall)",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=181s",
+  "timestamp": "3:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Vladimir",
+  "tag": "anti_engage",
+  "why": "happy when you have to run at him",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=181s",
+  "timestamp": "3:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Xayah",
+  "tag": "anti_engage",
+  "why": "premier disengage kite-back ADC",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=181s",
+  "timestamp": "3:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Nilah",
+  "tag": "anti_engage",
+  "why": "good vs melee-heavy engage comps",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Aphelios",
+  "tag": "anti_engage",
+  "why": "very good if you have to run at him (countered by range)",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Vayne",
+  "tag": "anti_engage",
+  "why": "angle vs tanky engage comps",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Tristana",
+  "tag": "anti_engage",
+  "why": "best self-peel, buffers CC with W",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Renata Glasc",
+  "tag": "anti_engage",
+  "why": "ult cancels head-on engages",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Soraka",
+  "tag": "anti_engage",
+  "why": "silence, healing",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Yuumi",
+  "tag": "anti_engage",
+  "why": "untargetable, enemies must engage her teammates",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Braum",
+  "tag": "anti_engage",
+  "why": "anti-engage support",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Lulu",
+  "tag": "anti_engage",
+  "why": "polymorph, knock-up, shields",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Tahm Kench",
+  "tag": "anti_engage",
+  "why": "can eat the ADC",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Bard",
+  "tag": "anti_engage",
+  "why": "anti-engage support",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Janna",
+  "tag": "anti_engage",
+  "why": "knockback ult and Q, like Xin Zhao",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Sylas",
+  "tag": "anti_engage",
+  "why": "engage champs have powerful defined ults to steal",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Poppy",
+  "tag": "anti_dash",
+  "why": "W stops dashes: Sejuani Q, Kalista passive, Leona E",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=480s",
+  "timestamp": "8:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Cassiopeia",
+  "tag": "anti_dash",
+  "why": "pick vs comps with lots of dashes and engage",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=541s",
+  "timestamp": "9:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Hecarim",
+  "tag": "unstoppable_engage",
+  "why": "avoids disengage by being unstoppable during R; ban vs disengage backline",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=511s",
+  "timestamp": "8:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Malphite",
+  "tag": "unstoppable_engage",
+  "why": "named alongside Hecarim as avoiding disengage",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=511s",
+  "timestamp": "8:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Renata Glasc",
+  "tag": "blind_safe",
+  "why": "\"really good blind champion\", rarely terrible, good with all ADCs listed",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=360s",
+  "timestamp": "6:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Sejuani",
+  "tag": "flex",
+  "why": "jungle/top, fits engage, good B1",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=301s",
+  "timestamp": "5:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gragas",
+  "tag": "flex",
+  "why": "jungle/top flex",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=331s",
+  "timestamp": "5:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Cassiopeia",
+  "tag": "flex",
+  "why": "mid/top flex, lets Gragas go jungle",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=541s",
+  "timestamp": "9:01",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Gragas",
+  "b": "Sejuani",
+  "lane": "top",
+  "favored": "Gragas",
+  "why": "out-sustains tank vs tank with % damage W",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=331s",
+  "timestamp": "5:31",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Aphelios",
+  "b": "Kalista",
+  "lane": "dragon",
+  "favored": "Aphelios",
+  "why": "author: \"Aphelios into Kalista as well, really nice\"",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=451s",
+  "timestamp": "7:31",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Orianna",
+  "b": "Cassiopeia",
+  "lane": "mid",
+  "favored": "Orianna",
+  "why": "author believes Orianna is a decent matchup into Cassio",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=601s",
+  "timestamp": "10:01",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Kalista",
+   "Leona"
+  ],
+  "why": "typical engage-first bot package",
+  "source": "https://www.youtube.com/watch?v=9DG8zWPLmlo&t=421s",
+  "timestamp": "7:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Fiddlesticks",
+  "tag": "init",
+  "why": "engages from any angle without vision; insane vs poke",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=60s",
+  "timestamp": "1:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Maokai",
+  "tag": "flexible_poke",
+  "why": "poke champ that is flexible, not committed to poke only",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=211s",
+  "timestamp": "3:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Ezreal",
+  "tag": "flexible_poke",
+  "why": "poke champ that is flexible",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=211s",
+  "timestamp": "3:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Karma",
+  "tag": "flexible_poke",
+  "why": "poke champ that is flexible",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=211s",
+  "timestamp": "3:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Kindred",
+  "tag": "disengage",
+  "why": "only disengage tool; unreliable: needs perfect position, long cooldown, enemy engaging how she expects",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=180s",
+  "timestamp": "3:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Irelia",
+  "tag": "assassin",
+  "why": "destroys immobile poke mids (Seraphine/Soraka); flex mid/top",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=90s",
+  "timestamp": "1:30",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Maokai",
+   "Fiddlesticks"
+  ],
+  "why": "snap engage vs poke comp",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=60s",
+  "timestamp": "1:00",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Gragas",
+   "Yasuo"
+  ],
+  "why": "snap engage combo vs poke",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=152s",
+  "timestamp": "2:32",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Jarvan IV",
+   "Orianna"
+  ],
+  "why": "J4 EQ walks in with the ball, Shockwave",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Jarvan IV",
+   "Rumble"
+  ],
+  "why": "snap engage combo vs poke",
+  "source": "https://www.youtube.com/watch?v=bYZIZ0IGdRQ&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jayce",
+  "b": "Sylas",
+  "lane": "mid",
+  "favored": "Jayce",
+  "why": "Jayce smacks Sylas in lane; standard answer when you B1 Maokai",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=30s",
+  "timestamp": "0:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Sylas",
+  "tag": "ult_steal",
+  "why": "potent with stolen Maokai ult; watch for Sylas on R3 after B1 Maokai",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=30s",
+  "timestamp": "0:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Ashe",
+  "b": "Braum",
+  "lane": "dragon",
+  "favored": "Ashe",
+  "why": "Ashe+Milio vs Braum: Braum cannot interact with ranged champions; never pick Braum into a double-ranged lane",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=61s",
+  "timestamp": "1:01",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Ashe",
+  "b": "Kog'Maw",
+  "lane": "dragon",
+  "favored": "Ashe",
+  "why": "with Milio Ashe outranges Kog'Maw even with his W active (PC numbers)",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Braum",
+  "tag": "melee_contact",
+  "why": "needs contact; useless into double-ranged bot lanes",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=390s",
+  "timestamp": "6:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Jarvan IV",
+  "tag": "disengage",
+  "why": "EQ still works while rooted (Maokai): can face-tank engage and take team to safety",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Orianna",
+  "tag": "zone_control",
+  "why": "outranges, controls space, stops a melee comp from walking in; ban when you must walk up",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=180s",
+  "timestamp": "3:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Anivia",
+  "tag": "zone_control",
+  "why": "outranges, controls space, stops a melee comp from walking in; ban when you must walk up",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=180s",
+  "timestamp": "3:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Syndra",
+  "tag": "zone_control",
+  "why": "outranges, controls space, stops a melee comp from walking in; ban when you must walk up",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=180s",
+  "timestamp": "3:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Viktor",
+  "tag": "zone_control",
+  "why": "outranges, controls space, stops a melee comp from walking in; ban when you must walk up",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=180s",
+  "timestamp": "3:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gragas",
+  "tag": "zone_control",
+  "why": "barrels in chokes, Q ~800 range, keeps people away",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Syndra",
+  "tag": "poke",
+  "why": "outranges Tristana with ult for the entire game; 1300 E range (PC numbers)",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=330s",
+  "timestamp": "5:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Gragas",
+  "b": "Karma",
+  "lane": "top",
+  "favored": "none",
+  "why": "\"completely neutral lane, nothing is going to happen\"",
+  "source": "https://www.youtube.com/watch?v=dzdwqWyz8zw&t=300s",
+  "timestamp": "5:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Cassiopeia",
+  "tag": "sustained",
+  "why": "plays fights slow with sustained damage",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2341s",
+  "timestamp": "39:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Ryze",
+  "tag": "sustained",
+  "why": "plays fights slow with sustained damage",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2341s",
+  "timestamp": "39:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Viktor",
+  "tag": "sustained",
+  "why": "good in extended fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Heimerdinger",
+  "tag": "sustained",
+  "why": "good in extended fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Thresh",
+  "tag": "sustained",
+  "why": "can go in and out of fights with lantern and hook",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Elise",
+  "tag": "burst",
+  "why": "comp very ultimate-focused and burst-heavy: wants short fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Warwick",
+  "tag": "burst",
+  "why": "comp very ultimate-focused and burst-heavy: wants short fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Miss Fortune",
+  "tag": "burst",
+  "why": "comp very ultimate-focused and burst-heavy: wants short fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Rumble",
+  "tag": "burst",
+  "why": "comp very ultimate-focused and burst-heavy: wants short fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2611s",
+  "timestamp": "43:31",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Rumble",
+  "tag": "choke",
+  "why": "wants to fight in choke points",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2370s",
+  "timestamp": "39:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Miss Fortune",
+  "tag": "choke",
+  "why": "wants choke points around objectives",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2670s",
+  "timestamp": "44:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Ezreal",
+  "tag": "open_terrain",
+  "why": "wants to fight in the open to poke",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2370s",
+  "timestamp": "39:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Ornn",
+  "tag": "init",
+  "why": "one of the hardest forms of engage; immobile enemy team cannot split vs him",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2491s",
+  "timestamp": "41:31",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Olaf",
+  "b": "Thresh",
+  "lane": "any",
+  "favored": "Olaf",
+  "why": "Olaf ult disables Thresh hook (ability interaction)",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2370s",
+  "timestamp": "39:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Olaf",
+  "b": "Blitzcrank",
+  "lane": "any",
+  "favored": "Olaf",
+  "why": "Olaf ult disables Blitzcrank hook",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2700s",
+  "timestamp": "45:00",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Heimerdinger",
+  "b": "Blitzcrank",
+  "lane": "support",
+  "favored": "Heimerdinger",
+  "why": "Heimer turret blocks Blitzcrank hook",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2700s",
+  "timestamp": "45:00",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Fizz",
+  "b": "Zed",
+  "lane": "mid",
+  "favored": "Fizz",
+  "why": "named as ability micro-interaction \"Fizz countering Zed\"",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=2401s",
+  "timestamp": "40:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Twisted Fate",
+  "tag": "roam",
+  "why": "roam-centric mid; wants side lanes with kill setup",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=720s",
+  "timestamp": "12:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Qiyana",
+  "tag": "roam",
+  "why": "roam-centric mid; wants side lanes with kill setup",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=720s",
+  "timestamp": "12:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Rumble",
+  "tag": "roam",
+  "why": "roam-centric mid; wants side lanes with kill setup",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=720s",
+  "timestamp": "12:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Taliyah",
+  "tag": "roam",
+  "why": "roam-centric mid; wants side lanes with kill setup",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=720s",
+  "timestamp": "12:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Camille",
+  "tag": "ganker",
+  "why": "level 6 Camille has extremely good gank setup (top lane, for mid/jungle ganks)",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=960s",
+  "timestamp": "16:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Camille",
+  "tag": "snowball",
+  "why": "very snowball-heavy; 1-3 kills and she takes over the game",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=990s",
+  "timestamp": "16:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Tryndamere",
+  "b": "Irelia",
+  "lane": "top",
+  "favored": "none",
+  "why": "incredibly snowbally: two kills for either side can turn it into a stomp",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=780s",
+  "timestamp": "13:00",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Ornn",
+  "b": "Maokai",
+  "lane": "top",
+  "favored": "none",
+  "why": "low snowball: a kill for either side does not change the game",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=810s",
+  "timestamp": "13:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Pantheon",
+  "b": "Kayle",
+  "lane": "top",
+  "favored": "Pantheon",
+  "why": "level 3 Pantheon > level 3 Kayle for early river/scuttle fights",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=690s",
+  "timestamp": "11:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Graves",
+  "b": "Zac",
+  "lane": "jungle",
+  "favored": "Graves",
+  "why": "Graves stronger in early river skirmishes and clears faster; Zac weak levels 1-4",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=901s",
+  "timestamp": "15:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Zac",
+  "tag": "farmer",
+  "why": "full clear, not strong levels 1-4",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=901s",
+  "timestamp": "15:01",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Jarvan IV",
+   "Zoe"
+  ],
+  "why": "Jarvan has a lot of kill threat on Kassadin: mid pushes waves to set up ganks (example Zoe+J4 vs Kassadin)",
+  "source": "https://www.youtube.com/watch?v=Vh7vTIG_Cjo&t=421s",
+  "timestamp": "7:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Cassiopeia",
+  "tag": "choke",
+  "why": "thrives in choke points: miasma/ult cover the entrance",
+  "source": "https://www.youtube.com/watch?v=-W1d8p1mOeo&t=1410s",
+  "timestamp": "23:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Orianna",
+  "tag": "choke",
+  "why": "choke points super important for this champion",
+  "source": "https://www.youtube.com/watch?v=-W1d8p1mOeo&t=1470s",
+  "timestamp": "24:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Jarvan IV",
+  "tag": "choke",
+  "why": "choke points super important for this champion",
+  "source": "https://www.youtube.com/watch?v=-W1d8p1mOeo&t=1470s",
+  "timestamp": "24:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Akali",
+  "tag": "flanker",
+  "why": "comes in from the side, Shroud + Zhonya buy time for team",
+  "source": "https://www.youtube.com/watch?v=-W1d8p1mOeo&t=1170s",
+  "timestamp": "19:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Twisted Fate",
+  "tag": "front_to_back",
+  "why": "with no follow-up plays around gold card, front to back",
+  "source": "https://www.youtube.com/watch?v=-W1d8p1mOeo&t=570s",
+  "timestamp": "9:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "K'Sante",
+  "tag": "front_to_back",
+  "why": "default teamfight identity: front to back",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=62s",
+  "timestamp": "1:02",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Darius",
+  "tag": "front_to_back",
+  "why": "default teamfight identity: front to back",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=62s",
+  "timestamp": "1:02",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gwen",
+  "tag": "front_to_back",
+  "why": "default teamfight identity: front to back",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=62s",
+  "timestamp": "1:02",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Olaf",
+  "tag": "diver",
+  "why": "default identity: dive the backline",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=62s",
+  "timestamp": "1:02",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Malphite",
+  "tag": "diver",
+  "why": "default identity: dive the backline",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=62s",
+  "timestamp": "1:02",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Aatrox",
+  "tag": "flanker",
+  "why": "default identity: flank from a creative angle",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=90s",
+  "timestamp": "1:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Kennen",
+  "tag": "flanker",
+  "why": "default identity: flank from a creative angle",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=90s",
+  "timestamp": "1:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Riven",
+  "tag": "flanker",
+  "why": "default identity: flank from a creative angle",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=90s",
+  "timestamp": "1:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Jayce",
+  "tag": "front_to_back",
+  "why": "range/zone-control champion, mainly front to back; diving gets him one-shot",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=121s",
+  "timestamp": "2:01",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Alistar",
+  "tag": "init",
+  "why": "dives first and takes damage so a second diver can follow",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=420s",
+  "timestamp": "7:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Rakan",
+  "tag": "init",
+  "why": "dives first and takes damage so a second diver can follow",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=420s",
+  "timestamp": "7:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Vi",
+  "tag": "init",
+  "why": "dives first and takes damage so a second diver can follow",
+  "source": "https://www.youtube.com/watch?v=9fPNuziDEAI&t=420s",
+  "timestamp": "7:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Katarina",
+  "tag": "assassin",
+  "why": "1v9s if nobody saves CC for her ult; instant CC on ult makes her useless",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=271s",
+  "timestamp": "4:31",
+  "game": "WR"
+ },
+ {
+  "type": "matchup",
+  "a": "Vex",
+  "b": "Katarina",
+  "lane": "any",
+  "favored": "Vex",
+  "why": "held Vex fear on Katarina ult cancels her damage",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=271s",
+  "timestamp": "4:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Renekton",
+  "tag": "peel",
+  "why": "late game tanky Renekton becomes front line protecting carries",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=450s",
+  "timestamp": "7:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Wukong",
+  "tag": "peel",
+  "why": "tanks Vex ult to protect carry",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=480s",
+  "timestamp": "8:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Pantheon",
+  "tag": "diver",
+  "why": "can jump onto carries: enemy should peel instead of engaging",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=480s",
+  "timestamp": "8:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Vex",
+  "tag": "diver",
+  "why": "can jump onto carries: enemy should peel instead of engaging",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=480s",
+  "timestamp": "8:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Kai'Sa",
+  "tag": "diver",
+  "why": "can jump onto carries: enemy should peel instead of engaging",
+  "source": "https://www.youtube.com/watch?v=Ek1y-qbk2jE&t=480s",
+  "timestamp": "8:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Dr. Mundo",
+  "tag": "tank",
+  "why": "epitome of frontline tank, soaks damage in the middle of enemy team",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=90s",
+  "timestamp": "1:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Jarvan IV",
+  "tag": "init",
+  "why": "knock-up combo + Cataclysm locks multiple enemies",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=210s",
+  "timestamp": "3:30",
+  "game": "WR"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Jarvan IV",
+   "Kai'Sa"
+  ],
+  "why": "Kai'Sa ult dashes to a target marked by ally CC: follows up on Jarvan engages",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=301s",
+  "timestamp": "5:01",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Kai'Sa",
+  "tag": "follow_up",
+  "why": "ult needs ally CC to dash in",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=301s",
+  "timestamp": "5:01",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Katarina",
+  "tag": "follow_up",
+  "why": "most functional when coordinating with team lockdown; vulnerable to CC",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=360s",
+  "timestamp": "6:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Galio",
+  "tag": "global",
+  "why": "ult flies to ally and knocks up: number advantage in fights",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=450s",
+  "timestamp": "7:30",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Galio",
+  "tag": "init",
+  "why": "E knock-up + taunt W; tank + AP damage",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=391s",
+  "timestamp": "6:31",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Gragas",
+  "tag": "init",
+  "why": "E body slam stun + R knockback; engage + damage without self-sacrifice",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=470s",
+  "timestamp": "7:50",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Janna",
+  "tag": "anti_dash",
+  "why": "Q tornado interrupts nearly all dashes",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=540s",
+  "timestamp": "9:00",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Janna",
+  "tag": "disengage",
+  "why": "ult knocks back all enemies and heals allies",
+  "source": "https://www.youtube.com/watch?v=G_8i8GIWm6E&t=560s",
+  "timestamp": "9:20",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Pyke",
+  "tag": "overbanned",
+  "why": "Самый банимый в соло-очереди Emerald+ (больше чем в 1 игре из 3), но как саппорт выигрывает 50,7% — монетка; бан оправдан только против мейна (до ~3 побед на 1000)",
+  "source": "https://www.youtube.com/watch?v=yOgiASZtlus&t=0s",
+  "timestamp": "0:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Ahri",
+  "tag": "topban-mid",
+  "why": "Лучший бан по тир-листу для мидера: враг-мид берёт её ~1 из 19 игр, винрейт 52,3% → ~1,2 победы на 1000",
+  "source": "https://www.youtube.com/watch?v=yOgiASZtlus&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jhin",
+  "b": "Kai'Sa",
+  "lane": "dragon",
+  "favored": "Kai'Sa",
+  "why": "Jhin против Kai'Sa теряет ~2 п.п.; встречает её в 1 игре из 7 → бан Kai'Sa для игрока на Jhin ~3 победы на 1000",
+  "source": "https://www.youtube.com/watch?v=yOgiASZtlus&t=270s",
+  "timestamp": "4:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Aurelion Sol",
+  "b": "Yone",
+  "lane": "mid",
+  "favored": "Yone",
+  "why": "Aurelion Sol выигрывает на 11 п.п. меньше против Yone; всего 1872 игры — «сильный намёк, не факт»",
+  "source": "https://www.youtube.com/watch?v=yOgiASZtlus&t=300s",
+  "timestamp": "5:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Teemo",
+  "tag": "weak-in-coordinated",
+  "why": "95 про-пиков за всю историю, 46% побед; набор держится на невидимости, а варды и чистка его снимают; единственный контроль — ослепление одной цели",
+  "source": "https://www.youtube.com/watch?v=lmRTm0TnUSg&t=60s",
+  "timestamp": "1:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Master Yi",
+  "tag": "no-cc-locked-down",
+  "why": "154 про-пика, 40% — худший винрейт среди чемпов со 100+ про-играми; нет своего контроля, должен дойти до цели; ульт снимает замедления, но не оглушения",
+  "source": "https://www.youtube.com/watch?v=lmRTm0TnUSg&t=150s",
+  "timestamp": "2:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Shaco",
+  "tag": "surprise-once",
+  "why": "Сила во внезапности; против команды, которая всё вардит и ходит вместе, удивлять некого; работает, пока соперник его не видел",
+  "source": "https://www.youtube.com/watch?v=lmRTm0TnUSg&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Warwick",
+  "tag": "finisher-not-init",
+  "why": "Создан добивать, а не начинать бой; ульт хватает одного и блокируется, в отличие от ульта Jarvan IV на всю команду",
+  "source": "https://www.youtube.com/watch?v=lmRTm0TnUSg&t=330s",
+  "timestamp": "5:30",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Garen",
+   "Yuumi"
+  ],
+  "why": "Yuumi даёт Garen скорость и способ прилипнуть к цели, Garen даёт ей тело, которое не умирает; без Yuumi его выталкивают дальние",
+  "source": "https://www.youtube.com/watch?v=lmRTm0TnUSg&t=390s",
+  "timestamp": "6:30",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Ashe",
+   "Renata Glasc"
+  ],
+  "why": "Пару почти идеально брать вместе, как Kalista + Renata, но Ashe хорошо сочетается и с другими",
+  "source": "https://www.youtube.com/watch?v=A1HFnxVYwGw&t=90s",
+  "timestamp": "1:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Sylas",
+  "tag": "ult-steal-deterrent",
+  "why": "Повторяет сильные ульты врага → трудно брать Rumble, Nocturne, Vi; нормальные линии против популярных мидеров",
+  "source": "https://www.youtube.com/watch?v=A1HFnxVYwGw&t=120s",
+  "timestamp": "2:00",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Vi",
+   "Gragas"
+  ],
+  "why": "Gragas обычно лучше как защитник против оборонительных составов; против Ziggs это плохо, но с гарантированным входом Vi — очень хорошо",
+  "source": "https://www.youtube.com/watch?v=A1HFnxVYwGw&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Akali",
+   "Vi"
+  ],
+  "why": "Ответ на Ezreal на R4: при Vi Ezreal «каждые несколько минут умирает»; T1 наказали так Gen.G",
+  "source": "https://www.youtube.com/watch?v=A1HFnxVYwGw&t=540s",
+  "timestamp": "9:00",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Pantheon",
+  "b": "Miss Fortune",
+  "lane": "dragon",
+  "favored": "Pantheon",
+  "why": "Pantheon против MF прерывает её ульт, даёт нужный темп и выигранную линию («Braum подешевле»)",
+  "source": "https://www.youtube.com/watch?v=CXcmYApMPNQ&t=840s",
+  "timestamp": "14:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Jayce",
+  "tag": "blindsafe",
+  "why": "Хорош против дальних, драчунов, дуэлянтов и танков; «нет ситуации, где он плох»; не любит полный состав на вход. На B1 может уйти в дальность или в танка",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=60s",
+  "timestamp": "1:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Warwick",
+  "tag": "blindsafe-top",
+  "why": "Даже против дальнего топа нормален: живёт за счёт лечения, может идти вровень по фарму",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=90s",
+  "timestamp": "1:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gragas",
+  "tag": "blindsafe-top",
+  "why": "Хорош против дальних и ближних; не самый полезный с любым своим составом, но всё равно высоко в списке слепых",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=240s",
+  "timestamp": "4:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Karma",
+  "tag": "bad-blind-top",
+  "why": "Хороший разброс матчапов, но бесполезна против большинства составов и с большинством своих",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=210s",
+  "timestamp": "3:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Darius",
+  "tag": "good-into-melee-forward",
+  "why": "Силён, когда враг ближний и идёт на тебя (ближний лес и мид); плох против дальних (Zyra-лес) и контрпика Jace/Kennen",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=300s",
+  "timestamp": "5:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Olaf",
+  "tag": "good-into-high-cc-low-dmg",
+  "why": "Лучший против состава с большим контролем и малым уроном (танк-лес, мид с низким DPS, Nautilus)",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=360s",
+  "timestamp": "6:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Jax",
+  "tag": "good-into-autoattackers",
+  "why": "Полезен против леса и мида на автоатаках (Graves, Viego, Jarvan IV); плох против многих танков (Gragas, Malphite) и дальних топов (Kennen, Aurora, Jace)",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=390s",
+  "timestamp": "6:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jax",
+  "b": "Camille",
+  "lane": "top",
+  "favored": "Jax",
+  "why": "Jax назван частым контрпиком Camille; при лесе на автоатаках это делает Jax вдвойне полезным",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=780s",
+  "timestamp": "13:00",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Jax",
+  "b": "Kayle",
+  "lane": "top",
+  "favored": "Jax",
+  "why": "Jax назван частым контрпиком Kayle",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=780s",
+  "timestamp": "13:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Gwen",
+  "tag": "good-into-melee-tanks",
+  "why": "Хороша против толстых ближних, идущих вперёд (Sejuani, Zac, Jarvan, Vi); плоха против дальности и отхода (Brand)",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=420s",
+  "timestamp": "7:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Irelia",
+  "tag": "good-into-low-cc",
+  "why": "Главная слабость — её держат контролем; против состава с малым контролем полезна даже в плохой линии",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=450s",
+  "timestamp": "7:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Dr. Mundo",
+  "tag": "good-into-low-dps",
+  "why": "Против состава без постоянного урона (Jhin, Ezreal) танкует всех; против мида и леса с постоянным уроном его пробивают",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=480s",
+  "timestamp": "8:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Poppy",
+  "tag": "good-into-engage-dashes",
+  "why": "Полезна против рывков-входов (Jarvan IV, Lee Sin, Rakan) больше, чем против рывков-отходов (Tristana)",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=570s",
+  "timestamp": "9:30",
+  "game": "PC"
+ },
+ {
+  "type": "setup",
+  "champs": [
+   "Renekton",
+   "Nidalee"
+  ],
+  "why": "Renekton хорош с AP-лесником со скиллшотами (Nidalee, Brand, Zyra): готовит ганки, и с ранними союзниками ускоряет игру",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=660s",
+  "timestamp": "11:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Kayle",
+  "tag": "needs-early-partner",
+  "why": "Плохо брать при скейловом своём лесе; главная опасность — не линия, а вражеский лесник-дайвер (Elise, Rek'Sai)",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=840s",
+  "timestamp": "14:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Sett",
+  "tag": "bad-into-range-disengage",
+  "why": "Не любит дальность и отход (Zyra, Braum); хорош против ближних леса и мида",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=930s",
+  "timestamp": "15:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Mordekaiser",
+  "tag": "good-into-enchanter-bot",
+  "why": "Ультом выдёргивает одного из пары, чья сила в связке (Jinx + Lulu, Kalista, Rakan)",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=960s",
+  "timestamp": "16:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Yone",
+  "tag": "needs-engage-team",
+  "why": "Сильное продолжение входа: с Zac и Leona хорош даже в плохой линии; против отхода и без входа своих — плохо",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1050s",
+  "timestamp": "17:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Malphite",
+  "tag": "good-into-heavy-ad",
+  "why": "Брать вслепую, только если Sylas забанен; против тяжёлого и подвижного AD очень силён; Rumble и Gragas для него тяжёлые",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1110s",
+  "timestamp": "18:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Rumble",
+  "b": "Malphite",
+  "lane": "top",
+  "favored": "Rumble",
+  "why": "Назван «очень тяжёлым матчапом» для Malphite",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1110s",
+  "timestamp": "18:30",
+  "game": "PC"
+ },
+ {
+  "type": "matchup",
+  "a": "Gragas",
+  "b": "Malphite",
+  "lane": "top",
+  "favored": "Gragas",
+  "why": "Назван «очень тяжёлым матчапом» для Malphite",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1110s",
+  "timestamp": "18:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Sion",
+  "tag": "tank-wants-dps-team",
+  "why": "Танк: полезен с высоким DPS своих (Jinx, Aphelios, мид с уроном), бесполезен рядом с маловато бьющими",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1170s",
+  "timestamp": "19:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Nasus",
+  "tag": "blindsafe-top",
+  "why": "Очень стабильный слепой; W нейтрализует лесников на автоатаках (Kindred, Graves); не любит дальность и Elise",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1200s",
+  "timestamp": "20:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Fiora",
+  "tag": "bad-into-lillia",
+  "why": "Почти всегда на боковой; против Viego/Jarvan/Vi легко, против Lillia и Brand очень тяжело",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1290s",
+  "timestamp": "21:30",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Riven",
+  "tag": "good-into-low-cc",
+  "why": "Как Irelia: против состава с малым контролем (Jhin + Soraka, Zed) тащит даже в тяжёлой линии",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1320s",
+  "timestamp": "22:00",
+  "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Urgot",
+  "tag": "bad-into-range",
+  "why": "Ненавидит дальних магов с зонами (Zyra, Brand); хорош против тех, кто обязан подходить",
+  "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1350s",
+  "timestamp": "22:30",
+  "game": "PC"
+ }
+]
