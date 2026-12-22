@@ -337,11 +337,14 @@ function Trend({ t }: { t: number }) {
   );
 }
 
-function WrPr({ wr, pr }: { wr: number; pr: number }) {
+// Две колонки цифр. Отсортированная колонка подсвечена полосой во всю высоту строки (как в таблице «Винрейт»).
+// Какая колонка отсортирована — берётся из data-sort у обёртки списка (group/tb), без лишних пропсов.
+function WrPr({ wr, pr, tight }: { wr: number; pr: number; tight?: boolean }) {
+  const band = tight ? "-my-1.5 py-1.5" : "-my-2 py-2";
   return (
-    <span className="flex shrink-0 items-center gap-2">
-      <span className="tnum w-14 text-right text-sm font-bold">{pct(wr)}</span>
-      <span className="tnum w-12 text-right text-xs text-txt-3">{pct(pr)}</span>
+    <span className="flex shrink-0 items-stretch gap-1 self-stretch">
+      <span className={cn("tnum flex w-16 items-center justify-end px-1.5 text-sm font-bold", band, "group-data-[sort=wr]/tb:bg-txt/[0.06]")}>{pct(wr)}</span>
+      <span className={cn("tnum flex w-14 items-center justify-end px-1.5 text-xs text-txt-3", band, "group-data-[sort=pr]/tb:bg-txt/[0.06] group-data-[sort=pr]/tb:text-txt")}>{pct(pr)}</span>
     </span>
   );
 }
@@ -543,19 +546,29 @@ export function TabBody({
   const sortRows = <T extends { wr: number; pr: number }>(rows: T[]) => [...rows].sort((a, b) => (a[by] - b[by]) * (asc ? 1 : -1));
 
   const Header = ({ label, date }: { label: string; date?: string }) => (
-    <div className="flex items-center justify-between gap-2 px-1 pb-1.5 text-[11px] text-txt-3">
-      <span className="min-w-0 truncate">{label}</span>
-      <span className="flex shrink-0 items-center gap-3">
-        {date && <span className="hidden sm:inline">данные {date}</span>}
+    <div className="flex items-stretch gap-2 border-b border-line/50 px-1 text-[11px] text-txt-3">
+      <span className="flex min-w-0 flex-1 items-center gap-2 py-1.5">
+        <span className="truncate">{label}</span>
+        {date && <span className="hidden shrink-0 opacity-80 sm:inline">· данные {date}</span>}
+      </span>
+      {/* колонки — ровно над цифрами; наведение и сортировка подсвечивают столбец */}
+      <span className="flex shrink-0 items-stretch gap-1">
         {(["wr", "pr"] as const).map((k) => (
           <button
             key={k}
             type="button"
             onClick={() => (k === by ? setAsc((v) => !v) : (setBy(k), setAsc(false)))}
-            className={cn("uppercase", by === k && "font-bold text-txt-2")}
+            title={k === "wr" ? "Win rate" : "Pick rate"}
+            className={cn(
+              "flex items-center justify-end rounded-t-md px-1.5 py-1.5 font-semibold uppercase transition-colors hover:bg-txt/[0.06] hover:text-txt",
+              k === "wr" ? "w-16" : "w-14",
+              by === k && "bg-txt/[0.06] text-txt",
+            )}
           >
-            {k === "wr" ? "WR" : "Пик"}
-            {by === k ? (asc ? " ↑" : " ↓") : ""}
+            <span className="relative">
+              {by === k && <span className="absolute right-full mr-0.5">{asc ? "↑" : "↓"}</span>}
+              {k === "wr" ? "WR" : "Пик"}
+            </span>
           </button>
         ))}
       </span>
@@ -566,7 +579,7 @@ export function TabBody({
   if (tab === "partners") {
     const rows = sortRows((hero.partners ?? []).filter((p) => (p.pr ?? 0) >= 1));
     return (
-      <div className={bare ? "" : "surface rounded-xl p-2"}>
+      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("hero.partnersSub")} date={dataDate(src.partners)} />
         <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
@@ -579,7 +592,7 @@ export function TabBody({
     const rows = sortRows(rk.matchups ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div className={bare ? "" : "surface rounded-xl p-2"}>
+      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("hero.matchupsSub")} date={dataDate(src.matchups)} />
         <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
@@ -590,10 +603,10 @@ export function TabBody({
     const rows = sortRows(rk.core ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div className={bare ? "" : "surface rounded-xl p-2"}>
+      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("tab.items")} date={dataDate(src.core)} />
         {rows.map((r: CoreRow, i) => (
-          <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
+          <div key={i} className="flex items-center gap-2 border-t border-line/50 px-1 py-2 transition-colors first:border-t-0 hover:bg-txt/[0.06]">
             <span className="flex flex-1 flex-wrap items-center gap-1.5">
               {r.items.map((it, k) => (
                 <IdIcon key={k} kind="items" id={it} map={map} size={34} go={go} />
@@ -610,10 +623,10 @@ export function TabBody({
     const rows = sortRows(rk.boots ?? []);
     if (!rows.length) return <Empty note="Tencent не обновлял ботинки с июля — данных сейчас нет." />;
     return (
-      <div className={bare ? "" : "surface rounded-xl p-2"}>
+      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("tab.boots")} date={dataDate(src.boots)} />
         {rows.map((r: BootRow, i) => (
-          <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
+          <div key={i} className="flex items-center gap-2 border-t border-line/50 px-1 py-2 transition-colors first:border-t-0 hover:bg-txt/[0.06]">
             <span className="flex flex-1 items-center gap-2">
               <IdIcon kind="items" id={r.item} map={map} size={34} go={go} />
               <span className="truncate text-sm">{nameOf(map.items[r.item])}</span>
@@ -629,10 +642,10 @@ export function TabBody({
     const rows = sortRows(rk.runes ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div className={bare ? "" : "surface rounded-xl p-2"}>
+      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("tab.runes")} date={dataDate(src.runes)} />
         {rows.map((r: RuneRow, i) => (
-          <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
+          <div key={i} className="flex items-center gap-2 border-t border-line/50 px-1 py-2 transition-colors first:border-t-0 hover:bg-txt/[0.06]">
             <span className="flex flex-1 flex-wrap items-center gap-1">
               {r.runes.map((it, k) => (
                 <IdIcon key={k} kind="runes" id={it} map={map} size={26} go={go} />
@@ -648,10 +661,10 @@ export function TabBody({
   const rows = sortRows(rk.spells ?? []);
   if (!rows.length) return <Empty />;
   return (
-    <div className={bare ? "" : "surface rounded-xl p-2"}>
+    <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
       <Header label="Пары заклинаний" date={dataDate(src.spells)} />
       {rows.map((r: SpellRow, i) => (
-        <div key={i} className="flex items-center gap-2 border-t border-line/50 py-2 first:border-t-0">
+        <div key={i} className="flex items-center gap-2 border-t border-line/50 px-1 py-2 transition-colors first:border-t-0 hover:bg-txt/[0.06]">
           <span className="flex flex-1 items-center gap-1.5">
             {r.spells.map((it, k) => (
               <IdIcon key={k} kind="spells" id={it} map={map} size={28} go={go} />
@@ -670,11 +683,11 @@ function ChampRow({ row, map, go }: { row: MatchupRow; map: TencentMap; go: (r: 
     <button
       type="button"
       onClick={() => go(`hero-${row.heroId}`)}
-      className="flex w-full items-center gap-2 border-t border-line/50 py-1.5 text-left transition-colors first:border-t-0 hover:bg-txt/[0.06]"
+      className="flex w-full items-center gap-2 border-t border-line/50 px-1 py-1.5 text-left transition-colors first:border-t-0 hover:bg-txt/[0.06]"
     >
       <ChampAvatar id={h?.en ?? ""} size={30} />
       <span className="min-w-0 flex-1 truncate text-sm font-medium">{nameOf(h, row.heroId)}</span>
-      <WrPr wr={row.wr} pr={row.pr} />
+      <WrPr wr={row.wr} pr={row.pr} tight />
     </button>
   );
 }
