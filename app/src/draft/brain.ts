@@ -18,7 +18,22 @@ export interface Player {
   level: number;
   /** Механика 1–3: 1 — слабые руки (сложных чемпионов не даём), 3 — потянет любого. Макро тут ни при чём. */
   mech?: 1 | 2 | 3;
+  /** Буквы капитана: макро (понимание игры) и микро (руки). level/mech выводятся из них. */
+  macro?: Grade;
+  micro?: Grade;
+  /** Личный тир-лист игрока: чемпион → буква. Пул = все чемпионы отсюда. */
+  grades?: Record<string, Grade>;
 }
+export type Grade = "S" | "A+" | "A" | "B";
+/** Буква чемпиона у игрока: из его тир-листа, иначе звёздочка = S, просто пул = A. */
+export function gradeOf(pl: Player, h: string): Grade | undefined {
+  return pl.grades?.[h] ?? (pl.comfort?.includes(h) ? "S" : poolOf(pl)?.includes(h) ? "A" : undefined);
+}
+/** Пул игрока: его тир-лист, иначе старый список; null — любой чемпион. */
+export const poolOf = (pl?: Player | null): string[] | null => (pl?.grades && Object.keys(pl.grades).length ? Object.keys(pl.grades) : pl?.pool ?? null);
+const TOP = (g?: Grade) => g === "S" || g === "A+";
+/** S-игрок: S и в макро, и в микро — вокруг него строим драфт. */
+export const isStar = (pl: Player) => (pl.macro ?? (pl.level >= 5 ? "S" : "")) === "S" && (pl.micro ?? (pl.mech === 3 ? "S" : "")) === "S";
 export interface Team {
   name: string;
   players: Player[] | null; // null — состав не задан: любой чемпион, любая линия
@@ -130,8 +145,9 @@ function roleShare(ctx: BrainCtx, h: string, lane: Lane): number {
 /** Кому из игроков стороны можно отдать чемпиона на этой линии. */
 function canPlay(ctx: BrainCtx, side: Side, h: string, lane: Lane): boolean {
   const pl = ctx.teams[side].players?.find((p) => p.lane === lane);
-  if (pl && pl.pool && !pl.pool.includes(h)) return false;
-  return roleShare(ctx, h, lane) > 0 || !!(pl?.pool && pl.pool.includes(h));
+  const pool = poolOf(pl);
+  if (pool && !pool.includes(h)) return false;
+  return roleShare(ctx, h, lane) > 0 || !!pool?.includes(h);
 }
 
 /** Вес чемпиона не на своей линии: почти ноль, но не ноль — чтобы пятёрка без стрелка не ломала всю раскладку. */
@@ -142,7 +158,7 @@ function laneWeight(ctx: BrainCtx, side: Side, h: string, lane: Lane): number {
   if (!canPlay(ctx, side, h, lane)) return 0;
   const pl = ctx.teams[side].players?.find((p) => p.lane === lane);
   const share = roleShare(ctx, h, lane);
-  return pl?.pool ? Math.max(share, 0.35) : share;
+  return poolOf(pl) ? Math.max(share, 0.35) : share;
 }
 
 /**
@@ -363,10 +379,12 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   // Слепой пик: соперник ещё может законтрить на этой линии
   const enLeft = picksLeft(p.st, en, p.st.actions.length + 1);
   const open = 1 - Math.min(1, known);
+  let counterAvg = 0;
   if (open > 0.05 && enLeft > 0) {
     const c = bestCounters(ctx, p, h, lane);
     if (c.length) {
       const avg = c.reduce((s, x) => s + x.d, 0) / c.length;
+      counterAvg = Math.max(0, avg);
       // Чем меньше пиков у соперника осталось, тем выше шанс, что контрпик он прибережёт на эту линию
       const risk = -Math.max(0, avg) * open * (enLeft >= 3 ? 0.45 : enLeft === 2 ? 0.6 : 0.8);
       if (risk <= -0.05) parts.push({ label: `Риск контрпика (${c.map((x) => name(ctx, x.hero)).join(", ")})`, value: risk });
@@ -442,17 +460,27 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   if (all >= 4 && left <= Math.max(2, all * 0.4) && p.myPicks.length < 4 && STRONG(ctx, h, lane))
     parts.push({ label: `Роль «${laneRu(lane)}»: сильных осталось ${left} из ${all} — бери сейчас, потом не будет`, value: 0.7 });
 
-  // Комфорт игрока
+  // Игрок: буква чемпиона в его личном тир-листе (пул), общий уровень, руки
   const pl = ctx.teams[p.side].players?.find((x) => x.lane === lane);
   if (pl) {
     const lvl = (pl.level - 3) * 0.5;
-    if (pl.comfort?.includes(h)) parts.push({ label: `Комфорт ${pl.nick}`, value: 0.8 + Math.max(0, lvl) });
+    const g = gradeOf(pl, h);
+    if (g && g !== "B") parts.push({ label: `${pl.nick}: ${g} в его тир-листе`, value: GRADE_PTS[g] + (TOP(g) ? Math.max(0, lvl) : 0) });
     else if (Math.abs(lvl) >= 0.25) parts.push({ label: `Уровень ${pl.nick}`, value: lvl * 0.5 });
+    // «Флип»: буква S/A+ на этом чемпе важнее общих рук — на нём игрок тянет механику
     const sk = ctx.kb.champs[ctx.model.keyOf[h]]?.skill;
-    if (pl.mech && sk != null && sk > pl.mech && !pl.comfort?.includes(h)) parts.push({ label: `Сложный для ${pl.nick}: механически не вытянет`, value: -(sk - pl.mech) * 1.2 });
+    if (pl.mech && sk != null && sk > pl.mech && !TOP(g)) parts.push({ label: `Сложный для ${pl.nick}: механически не вытянет`, value: -(sk - pl.mech) * 1.2 });
+    // S-игрок (S в макро и микро): строим вокруг него — мета-пики из его S, ласт-пик или сразу, если контрпика нет
+    if (isStar(pl) && TOP(g)) {
+      const meta = STRONG(ctx, h, lane);
+      parts.push({ label: `Строим вокруг ${pl.nick}: S-игрок${meta ? " на мета-чемпе" : ""}`, value: meta ? 0.6 : 0.3 });
+      const early = p.free.size >= 3 && enLeft > 0 && open > 0.05;
+      if (early && counterAvg >= 0.8) parts.push({ label: `Оставь ${pl.nick} ласт-пик: этого чемпа законтрят`, value: -0.5 });
+      else if (early && counterAvg < 0.4 && meta) parts.push({ label: `Контрпика нет — ${pl.nick} можно брать сразу`, value: 0.4 });
+    }
   }
 
-  // Отказ сопернику: этот чемпион нужен и им
+  // Отказ сопернику: этот чемпион нужен и им — по их составу и по их пулам
   if (opts.deny) {
     const ep = opts.deny;
     let best = 0;
@@ -461,7 +489,9 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
       const v = pickParts(ctx, ep, h, l).score;
       if (v > best) best = v;
     }
-    if (best > 0.6) parts.push({ label: "Забираем у соперника (он тоже его хочет)", value: best * (p.myPicks.length ? 0.3 : 0.15) });
+    const owner = ctx.teams[en].players?.find((x) => TOP(gradeOf(x, h)));
+    if (owner && best > 0.3) parts.push({ label: `Забираем у соперника: у ${owner.nick} он в ${gradeOf(owner, h)}`, value: best * (p.myPicks.length ? 0.4 : 0.25) });
+    else if (best > 0.6) parts.push({ label: "Забираем у соперника (он тоже его хочет)", value: best * (p.myPicks.length ? 0.3 : 0.15) });
   }
 
   return { score: parts.reduce((s, x) => s + x.value, 0), parts: dedupe(parts) };
@@ -478,6 +508,8 @@ function dedupe(parts: Part[]): Part[] {
 const OFF_ROLE = 6;
 /** Цена чемпиона не из пула игрока: играть можно, но хуже. */
 const OUT_OF_POOL = 3;
+/** Буква в тир-листе игрока → очки (S ≈ прежний «комфорт»). B — играет, но без бонуса. */
+const GRADE_PTS: Record<Grade, number> = { S: 0.8, "A+": 0.55, A: 0.3, B: 0 };
 
 /** Варианты пика для стороны, лучшие сверху. */
 export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
@@ -535,7 +567,7 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
   }
   for (const h of ctx.model.heroes) {
     if (ep.taken.has(h)) continue;
-    if (enTeam && !enTeam.some((pl) => !pl.pool || pl.pool.includes(h))) {
+    if (enTeam && !enTeam.some((pl) => { const pool = poolOf(pl); return !pool || pool.includes(h); })) {
       continue; // ни у кого из соперников нет в пуле — бан впустую
     }
     let best: Option | null = null;
@@ -584,8 +616,11 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
       else if (hk.init && (plan === "poke" || plan === "protect")) best.parts.push({ label: "Защищает наш план: убирает их гарантированный вход", value: 0.5 });
     }
     // Целевой бан: комфорт конкретного игрока соперника
-    const target = enTeam?.find((pl) => pl.comfort?.includes(h));
-    if (target) best.parts.push({ label: `Целевой бан: комфорт ${target.nick}`, value: 1 + Math.max(0, (target.level - 3) * 0.5) });
+    const target = enTeam?.find((pl) => TOP(gradeOf(pl, h)));
+    if (target) {
+      const tg = gradeOf(target, h)!;
+      best.parts.push({ label: `Целевой бан: у ${target.nick} он в ${tg}${isStar(target) ? " (S-игрок)" : ""}`, value: (tg === "S" ? 1 : 0.7) + Math.max(0, (target.level - 3) * 0.5) + (isStar(target) ? 0.3 : 0) });
+    }
     // Не баним своё: если чемпион нужен нам больше, чем им, лучше его взять
     let ownV = 0;
     for (const l of LANES) if (mine.free.has(l) && canPlay(ctx, side, h, l)) ownV = Math.max(ownV, pickParts(ctx, mine, h, l).score);
