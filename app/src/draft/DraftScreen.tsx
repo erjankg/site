@@ -712,12 +712,19 @@ function FearlessPool({ series, model }: { series: PlayedMap[]; model: DraftMode
 const TIERS = ["S+", "S", "A", "B", "C", "D"] as const;
 type Tier = (typeof TIERS)[number];
 const TIER_CLS: Record<Tier, string> = { "S+": "text-[#ff7a59]", S: "text-gold", A: "text-good", B: "text-blue", C: "text-txt-2", D: "text-txt-3" };
-const MECH: { v: 1 | 2 | 3; l: string }[] = [
-  { v: 1, l: "Слабые" },
-  { v: 2, l: "Норм" },
-  { v: 3, l: "Любой" },
-];
-const newTeam = (): Player[] => LANES.map((lane, i) => ({ nick: `Игрок ${i + 1}`, lane, pool: null, comfort: [], level: 3, mech: 2 }));
+// Два уровня игрока одной шкалой S / A+ / A / B:
+//  • Макро (понимание игры) → Player.level: S=5, A+=4, A=3, B=2;
+//  • Микро (механика, руки) → Player.mech: S и A+ = 3 (потянет любого), A = 2, B = 1 (сложных не даём).
+// Сами буквы храним рядом (macro / micro), чтобы S и A+ не путались при показе. TODO Claude Code: формально в типе Player.
+const GRADES = ["S", "A+", "A", "B"] as const;
+type Grade = (typeof GRADES)[number];
+type PlayerUI = Player & { macro?: Grade; micro?: Grade };
+const MACRO_LEVEL: Record<Grade, number> = { S: 5, "A+": 4, A: 3, B: 2 };
+const MICRO_MECH: Record<Grade, 1 | 2 | 3> = { S: 3, "A+": 3, A: 2, B: 1 };
+const macroOf = (p: PlayerUI): Grade => p.macro ?? (p.level >= 5 ? "S" : p.level >= 4 ? "A+" : p.level >= 3 ? "A" : "B");
+const microOf = (p: PlayerUI): Grade => p.micro ?? (p.mech === 3 ? "A+" : p.mech === 1 ? "B" : "A");
+const GRADE_OPTS = GRADES.map((g) => ({ v: g, l: g }));
+const newTeam = (): Player[] => LANES.map((lane, i) => ({ nick: `Игрок ${i + 1}`, lane, pool: null, comfort: [], level: 3, mech: 2, macro: "A", micro: "A" }) as PlayerUI);
 
 function CaptainPrep({ setup, setSetup, model, onDone }: { setup: CaptainSetup; setSetup: (s: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => void; model: DraftModel; onDone: () => void }) {
   const [tab, setTab] = useState<"mine" | "enemy" | "tiers">("mine");
@@ -802,12 +809,12 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
               ))}
             </div>
             <div className="grid gap-1">
-              <span className="text-[11px] text-txt-3">Уровень игрока</span>
-              <Seg label="Уровень" value={p.level} onChange={(v) => upd(i, { level: v })} options={[1, 2, 3, 4, 5].map((v) => ({ v, l: String(v) }))} />
+              <span className="text-[11px] text-txt-3">Макро — понимание игры</span>
+              <Seg label="Макро" value={macroOf(p)} onChange={(v) => upd(i, { level: MACRO_LEVEL[v], macro: v } as Partial<PlayerUI>)} options={GRADE_OPTS} />
             </div>
             <div className="grid gap-1">
-              <span className="text-[11px] text-txt-3">Руки (механика)</span>
-              <Seg label="Механика" value={p.mech ?? 2} onChange={(v) => upd(i, { mech: v })} options={MECH} />
+              <span className="text-[11px] text-txt-3">Микро — механика, руки</span>
+              <Seg label="Микро" value={microOf(p)} onChange={(v) => upd(i, { mech: MICRO_MECH[v], micro: v } as Partial<PlayerUI>)} options={GRADE_OPTS} />
             </div>
             <button type="button" onClick={() => setEdit(i)} className="press glass-inset flex min-h-[4.5rem] flex-col gap-1.5 rounded-md p-2 text-left">
               <span className="flex items-center justify-between text-[11px] text-txt-3">
@@ -828,7 +835,7 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
         ))}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 text-[11px] text-txt-3">★ — любимые (комфорт). Руки «Слабые» — сложных чемпионов ИИ не даст. Сохраняется в этом браузере.</p>
+        <p className="min-w-0 flex-1 text-[11px] text-txt-3">★ — любимые (комфорт). Микро B — сложных чемпионов ИИ не даст; макро выше — ИИ больше доверяет комфорту игрока. Сохраняется в этом браузере.</p>
         <button type="button" onClick={() => onChange(null)} className="press glass-ctl flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-semibold text-txt-2">
           <Trash2 className="size-3.5" /> Убрать пулы
         </button>
