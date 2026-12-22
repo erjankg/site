@@ -1,0 +1,24 @@
+// Пометка «фан-проект» по правилу Riot «Legal Jibber Jabber» (п. 6, riotgames.com/en/legal).
+// Английский текст Riot — дословно, как требует правило; рядом перевод на язык сайта (только для русского).
+import { cn } from "@/lib/utils";
+import { useLang } from "@/i18n";
+
+export const RIOT_NOTICE =
+  "PRO-WILDRIFT was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.";
+const RU =
+  "Фан-проект: PRO-WILDRIFT сделан по правилам Riot Games «Legal Jibber Jabber» с использованием материалов Riot Games. Riot Games не одобряет и не спонсирует этот проект.";
+
+export function RiotNotice({ className }: { className?: string }) {
+  const lang = useLang();
+  return (
+    <footer className={cn("text-[11px] leading-relaxed text-txt-3", className)}>
+      <p>
+        {RIOT_NOTICE}{" "}
+        <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+          riotgames.com/en/legal
+        </a>
+      </p>
+      {lang === "ru" && <p>{RU}</p>}
+    </footer>
+  );
+}

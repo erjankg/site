@@ -40,11 +40,6 @@ export function SettingsPage() {
         />
       </label>
 
-      <p className="px-1 text-xs leading-relaxed text-txt-3">
-        PRO-WILDRIFT isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in
-        producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot
-        Games, Inc. Фан-сайт: не одобрен Riot Games и не выражает мнение компании.
-      </p>
       {peek && <BgPeek close={closePeek} />}
     </section>
   );
