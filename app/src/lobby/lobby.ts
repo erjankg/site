@@ -35,15 +35,19 @@ export interface Room {
 export type LobbyError =
   | "not_signed_in" | "no_profile" | "bad_args" | "room_not_found" | "not_drafting" | "not_your_turn"
   | "pick_required" | "unknown_hero" | "hero_taken" | "not_member" | "cannot_close" | "network";
-const CODES = new Set<string>(["not_signed_in", "no_profile", "bad_args", "room_not_found", "not_drafting", "not_your_turn", "pick_required", "unknown_hero", "hero_taken", "not_member", "cannot_close"]);
+/** Ошибки оценок ИИ: те же + «драфт ещё не окончен». */
+export type ReviewError = LobbyError | "not_done";
+const CODES = new Set<string>(["not_signed_in", "no_profile", "bad_args", "room_not_found", "not_drafting", "not_your_turn", "pick_required", "unknown_hero", "hero_taken", "not_member", "cannot_close", "not_done"]);
+/** Код ошибки для экранов лобби (не-лобби коды → «нет связи», их там не бывает). */
+export const lobbyCode = (e: unknown): LobbyError => (e instanceof LobbyFail && e.code !== "not_done" ? e.code : "network");
 export class LobbyFail extends Error {
-  constructor(public code: LobbyError, detail?: string) {
+  constructor(public code: ReviewError, detail?: string) {
     super(detail ?? code);
   }
 }
 const fail = (e: { message?: string } | null): never => {
   const m = e?.message ?? "";
-  throw new LobbyFail(CODES.has(m) ? (m as LobbyError) : "network", m);
+  throw new LobbyFail(CODES.has(m) ? (m as ReviewError) : "network", m);
 };
 
 // Клиент создаётся один раз и только когда лобби реально открыли (библиотека грузится отдельным куском).
@@ -139,6 +143,31 @@ export async function roleIn(roomId: string, userId: string): Promise<Role | nul
   const r = await (await sb()).from("room_members").select("role").eq("room_id", roomId).eq("user_id", userId).maybeSingle();
   if (r.error) fail(r.error);
   return (r.data?.role as Role | undefined) ?? null;
+}
+
+// ── Оценки ответов ИИ после драфта ──
+
+/** Что оцениваем: overall — быстрая общая оценка; summary — «Итог»; move:N — разбор хода N (1–20). */
+export type RateTarget = "overall" | "summary" | `move:${number}`;
+export interface Rating {
+  target: RateTarget;
+  score: number; // 1–10
+  comment: string | null;
+}
+
+/** Оценить (или переоценить) ответ ИИ. aiText — что ИИ сказал (сохраняется рядом, мозг со временем меняется). */
+export async function rateAi(roomId: string, target: RateTarget, score: number, comment?: string | null, aiText?: string): Promise<Rating> {
+  const r = await (await sb()).rpc("rate_ai", { p_room: roomId, p_target: target, p_score: score, p_comment: comment ?? null, p_ai_text: aiText ?? null });
+  if (r.error) fail(r.error);
+  const d = r.data as Rating;
+  return { target: d.target, score: d.score, comment: d.comment };
+}
+
+/** Мои оценки в этой комнате (чужие сервер не отдаёт). */
+export async function myRatings(roomId: string): Promise<Rating[]> {
+  const r = await (await sb()).from("ai_ratings").select("target,score,comment").eq("room_id", roomId);
+  if (r.error) fail(r.error);
+  return r.data as Rating[];
 }
 
 // ── Состояние комнаты для экрана ──

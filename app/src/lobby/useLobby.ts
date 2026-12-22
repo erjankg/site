@@ -85,7 +85,7 @@ export function useLobby(code: string | null) {
       try {
         return await fn();
       } catch (e) {
-        patch({ error: e instanceof L.LobbyFail ? e.code : "network" });
+        patch({ error: L.lobbyCode(e) });
         return null;
       } finally {
         patch({ busy: false });
@@ -108,7 +108,7 @@ export function useLobby(code: string | null) {
           if (!dead) await enter(room, me);
         } else patch({ phase: "home" });
       } catch (e) {
-        if (!dead) patch({ phase: code && e instanceof L.LobbyFail && e.code === "room_not_found" ? "home" : "error", error: e instanceof L.LobbyFail ? e.code : "network" });
+        if (!dead) patch({ phase: code && e instanceof L.LobbyFail && e.code === "room_not_found" ? "home" : "error", error: L.lobbyCode(e) });
       }
     })();
     return () => {
