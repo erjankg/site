@@ -6,6 +6,11 @@ import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { t, pct, useLang } from "@/i18n";
+import { RoleIcon } from "@/components/RoleIcon";
+import { RankIcon } from "@/components/RankIcon";
+import { legQClass, textOnlyRank } from "@/components/rankOption";
+import type { RankKey } from "@/data/tierStats";
+import { LANE_ROLE } from "./resolve";
 import { useHero, useMap } from "./hooks";
 import { IdIcon, TabBody, type Tab } from "./HeroPage";
 import { nameOf } from "./resolve";
@@ -61,6 +66,9 @@ export function ChampWinrates({
   const roles = d?.roles ?? [];
   const roleObj = roles.find((r) => r.role === lane) ?? roles[0];
   const rk = roleObj?.ranks[rank];
+  // Чемп не играет на выбранной слева линии — показываем его основную и честно об этом пишем
+  const otherLane = !!roleObj && roleObj.role !== lane;
+  const RANK_TKEY: Record<TRank, string> = { diamond_plus: "diamond", master_plus: "master", challenger: "challenger", apex: "apex", all: "all" };
   const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || d?.nameEN || heroId;
   const shown = rk && !rk.notInRating;
 
@@ -70,7 +78,18 @@ export function ChampWinrates({
       <header className="flex items-center gap-2.5">
         <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
         <div className="min-w-0 flex-1">
-          <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>
+          <div className="flex min-w-0 items-center gap-2">
+            <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>
+            {/* за какую линию и ранг эти цифры */}
+            {roleObj && (
+              <span className="glass-ctl flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-txt-2" title="Цифры — за эту линию и ранг">
+                <RoleIcon role={LANE_ROLE[roleObj.role]} className="size-3.5" />
+                {t("role." + LANE_ROLE[roleObj.role])}
+                <span className="text-txt-3">·</span>
+                {textOnlyRank(rank) ? <span className={legQClass(rank)}>{t("rank." + RANK_TKEY[rank])}</span> : <RankIcon rank={rank as RankKey} size={14} />}
+              </span>
+            )}
+          </div>
           <p className="truncate text-xs tabular-nums text-txt-2">
             {place ? <span className="font-bold text-gold">#{place} · </span> : null}
             {shown ? (
@@ -81,6 +100,11 @@ export function ChampWinrates({
               "мало данных"
             )}
           </p>
+          {otherLane && (
+            <p className="truncate text-[11px] text-gold">
+              На линии «{t("role." + LANE_ROLE[lane])}» не играет — показано «{t("role." + LANE_ROLE[roleObj!.role])}»
+            </p>
+          )}
         </div>
         <button type="button" onClick={() => go(`hero-${heroId}`)} title="Открыть страницу чемпиона" className="press glass-ctl flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold text-txt-2">
           <span className="hidden sm:inline">Страница</span>
