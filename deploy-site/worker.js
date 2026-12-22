@@ -3,6 +3,7 @@
 //   • страницы для Google /<lang>/… (seo.js), /sitemap.xml, /robots.txt;
 //   • старые адреса старого сайта → постоянное перенаправление (301), чтобы не потерять позиции в Google.
 import { render, sitemap, ROBOTS, base } from './seo.js';
+import { setToken, ghRaw } from './gh.js';
 
 const OLD_LANE = { top: 'top', jungle: 'jungle', mid: 'mid', bot: 'adc', adc: 'adc', support: 'support' };
 const OLD_TOOLS = ['/drafter/', '/damage-calculator/', '/map-strategy/', '/coaching/'];
@@ -34,12 +35,12 @@ async function oldUrl(url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    setToken(env.GH_TOKEN);
     const url = new URL(request.url);
     const p = url.pathname;
     try {
-      // Данные сайта через свой домен: из ящика data-hero-tech (GitHub), кэш Cloudflare 1 ч.
-      // Свежее jsDelivr (тот держит файлы чемпионов до 12 ч) и без чужого адреса в сайте.
+      // Данные сайта через свой домен: из ящика data-hero-tech (GitHub, по ключу — gh.js), кэш Cloudflare до 1 ч.
       if (p.startsWith('/data/')) {
         const file = p.slice(6);
         // Слепки патчей (история, сравнение «до/после») — ветка data-patches: /data/patches.json, /data/patches/7.3/items.json
@@ -49,8 +50,7 @@ export default {
         const branch = isPatch ? 'data-patches' : 'data-hero-tech';
         // Списки — 5 минут: иначе новая версия сайта до часа получает старый список без новых полей. Ошибки не храним.
         const ttl = isPatch || ['patches.json', 'index.json', 'ratings.json', 'builds.json', 'wr-calc.mjs'].includes(file) ? 300 : 3600;
-        // ?t= — номер отрезка времени: Cloudflare держал старую копию дольше срока, теперь новый отрезок = новый запрос.
-        const r = await fetch(`https://raw.githubusercontent.com/erjankg/site/${branch}/${file}?t=${Math.floor(Date.now() / 1000 / ttl)}`, { cf: { cacheTtlByStatus: { '200-299': ttl, '300-599': 0 }, cacheEverything: true } });
+        const r = await ghRaw(branch, file, ttl, ctx);
         return new Response(r.body, { status: r.status, headers: { 'Content-Type': type, 'Cache-Control': r.ok ? `public, max-age=${Math.min(ttl, 900)}` : 'no-store' } });
       }
       // Свои иконки: имя файла = адрес картинки у Tencent/Riot, содержимое не меняется — браузер хранит неделю

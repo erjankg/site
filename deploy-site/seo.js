@@ -1,3 +1,4 @@
+import { ghRaw } from './gh.js';
 // Страницы для Google на 5 языках. Каждая собирается при заходе из ящика данных (свежие цифры
 // каждый день, пересборка не нужна) и кэшируется Cloudflare на час.
 //   /<lang>/                      главная: лучшие чемпионы по линиям
@@ -8,7 +9,6 @@
 // Одни и те же страницы видят и люди, и Google (никакого «отдельного текста для роботов»).
 // Прямо из GitHub (свежая копия через ~5 мин после публикации), а не jsDelivr: тот держит файлы
 // чемпионов до 12 ч, и цифры на странице расходились бы с рейтингом. Cloudflare кэширует на час.
-export const DATA = 'https://raw.githubusercontent.com/erjankg/site/data-hero-tech/';
 export const ORIGIN = 'https://pro-wildrift.com';
 export const LANGS = ['en', 'ru', 'es', 'tr', 'pt'];
 const HREFLANG = { en: 'en', ru: 'ru', es: 'es', tr: 'tr', pt: 'pt-BR' };
@@ -173,7 +173,7 @@ const mem = new Map();
 async function data(path) {
   const hit = mem.get(path);
   if (hit && Date.now() - hit.t < 10 * 60 * 1000) return hit.v;
-  const r = await fetch(DATA + path, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  const r = await ghRaw('data-hero-tech', path, 3600);
   if (!r.ok) throw new Error(`${path}: ${r.status}`);
   const v = await r.json();
   mem.set(path, { t: Date.now(), v });
