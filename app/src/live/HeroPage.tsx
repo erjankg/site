@@ -160,7 +160,7 @@ export function HeroPage({
       </div>
 
       {/* Линия + ранг — один ряд, без горизонтальной прокрутки (если не влезет — перенос). Телефон: у рангов только иконки. Для «Статов» не нужен */}
-      {main !== "stats" && main !== "patch" && (
+      {main === "wr" && (
       <div className="flex flex-wrap items-center gap-1.5">
         {roles.map((r) => (
           <button
