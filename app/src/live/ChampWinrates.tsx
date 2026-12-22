@@ -218,7 +218,7 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
   return (
     // Шапка колонки стоит на месте (вне прокрутки, без своей подложки), прокручивается только список под ней
     <div className={cn("flex min-w-0 flex-col", fill && "min-h-0")}>
-      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3", fill && "mr-1")}>
+      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3")}>
         <span />
         <span className="truncate py-1.5">{title}</span>
         <button
@@ -230,7 +230,8 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
           {asc ? "↑" : "↓"} WR · пик
         </button>
       </div>
-      <div className={cn("min-w-0", fill && "scroll-thin min-h-0 flex-1 overflow-y-auto pr-1")}>
+      {/* Полоса прокрутки скрыта (колёсико/палец работают): так столбец WR в шапке и в строках совпадает по ширине до пикселя */}
+      <div className={cn("min-w-0", fill && "min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
       {list.length === 0 ? (
         <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
       ) : (
