@@ -1,17 +1,12 @@
 // Винрейт выбранного чемпиона на главной «Винрейт»: вкладки по виду (матчапы, дуэты, предметы, ботинки, руны, заклинания)
-// + свой переключатель рангов. Открыта всегда ОДНА вкладка; её список прокручивается целиком (на ПК — внутри панели).
+// Линия и ранг — те же фильтры, что у таблицы (общие, стоят на одном месте). Открыта всегда ОДНА вкладка; её список прокручивается целиком (на ПК — внутри панели).
 // Другой вид — только сменой вкладки, никаких лент «всё друг под другом».
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
-import { RoleIcon } from "@/components/RoleIcon";
-import { RankIcon } from "@/components/RankIcon";
-import { legQClass, textOnlyRank } from "@/components/rankOption";
-import type { RankKey } from "@/data/tierStats";
 import { t, pct, useLang } from "@/i18n";
 import { useHero, useMap } from "./hooks";
-import { LANE_ROLE, RANKS } from "./resolve";
 import { TabBody, type Tab } from "./HeroPage";
 import type { IndexChampion, TRank, TRole } from "./types";
 
@@ -23,7 +18,6 @@ const VIEWS: { key: Tab; label: string }[] = [
   { key: "runes", label: "tab.runes" },
   { key: "spells", label: "tab.spells" },
 ];
-const RANK_TKEY: Record<TRank, string> = { diamond_plus: "diamond", master_plus: "master", challenger: "challenger", apex: "apex", all: "all" };
 
 export function ChampWinrates({
   heroId,
@@ -47,15 +41,12 @@ export function ChampWinrates({
   const hero = useHero(heroId);
   const map = useMap();
   const [view, setView] = useState<Tab>("matchups");
-  const [rank, setRank] = useState<TRank>(pageRank);
-  const [laneSel, setLaneSel] = useState<TRole>(lane);
-  // Сменили ранг/линию в таблице или выбрали другого чемпа — панель подстраивается под таблицу
-  useEffect(() => setRank(pageRank), [pageRank, heroId]);
-  useEffect(() => setLaneSel(lane), [lane, heroId]);
+  // Линия и ранг — общие с таблицей: одни фильтры на одном месте для обоих видов
+  const rank = pageRank;
 
   const d = hero.data;
   const roles = d?.roles ?? [];
-  const roleObj = roles.find((r) => r.role === laneSel) ?? roles[0];
+  const roleObj = roles.find((r) => r.role === lane) ?? roles[0];
   const rk = roleObj?.ranks[rank];
   const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || d?.nameEN || heroId;
   const shown = rk && !rk.notInRating;
@@ -98,46 +89,6 @@ export function ChampWinrates({
             {t(v.label)}
           </button>
         ))}
-      </div>
-
-      {/* Ранги (как на странице чемпа) + линия, если чемп играется на нескольких */}
-      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-        {roles.length > 1 && (
-          <div className="flex gap-1" role="group" aria-label="Линия">
-            {roles.map((r) => (
-              <button
-                key={r.role}
-                type="button"
-                aria-pressed={roleObj?.role === r.role}
-                title={t("role." + LANE_ROLE[r.role])}
-                onClick={() => setLaneSel(r.role)}
-                className={cn("press grid size-9 place-items-center rounded-md", roleObj?.role === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-              >
-                <RoleIcon role={LANE_ROLE[r.role]} className="size-4" />
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="flex min-w-0 flex-1 gap-1" role="group" aria-label="Ранг">
-          {RANKS.map((r) => {
-            const on = rank === r.key;
-            const has = !!roleObj?.ranks[r.key];
-            return (
-              <button
-                key={r.key}
-                type="button"
-                aria-pressed={on}
-                disabled={!has}
-                title={t("rank." + RANK_TKEY[r.key])}
-                aria-label={t("rank." + RANK_TKEY[r.key])}
-                onClick={() => setRank(r.key)}
-                className={cn("press flex h-9 min-w-0 flex-1 items-center justify-center rounded-md px-1 text-xs font-semibold disabled:opacity-30", on ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-              >
-                {textOnlyRank(r.key) ? <span className={legQClass(r.key, on)}>{t("rank." + RANK_TKEY[r.key])}</span> : <RankIcon rank={r.key as RankKey} size={18} />}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {/* Открытая вкладка — единственный список; на ПК прокручивается внутри панели */}
