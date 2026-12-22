@@ -19,7 +19,7 @@ export type Role = "player" | "spectator";
 export interface Room {
   id: string;
   code: string;
-  host: string;
+  host: string | null; // null — создатель удалил аккаунт
   blue: string | null;
   red: string | null;
   visibility: Visibility;
@@ -107,6 +107,15 @@ export async function linkGoogle(): Promise<void> {
 export async function switchToGoogle(): Promise<void> {
   const r = await (await sb()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: backHere() } });
   if (r.error) fail(r.error);
+}
+
+/** Удалить свой аккаунт навсегда: ник, привязку Google, оценки, приглашения. Драфты остаются у соперников (место пустое).
+ * После — выход на этом устройстве; следующий вход = новый гость. */
+export async function deleteMe(): Promise<void> {
+  const c = await sb();
+  const r = await c.rpc("delete_me");
+  if (r.error) fail(r.error);
+  await c.auth.signOut({ scope: "local" });
 }
 
 export async function setNick(nick: string): Promise<string> {

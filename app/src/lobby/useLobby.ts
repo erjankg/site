@@ -242,6 +242,21 @@ export function useLobby(code: string | null) {
   /** Этот Google уже привязан к другому аккаунту (me.googleTaken) — войти в тот аккаунт. */
   const switchToGoogle = useCallback(() => act(() => L.switchToGoogle()), [act]);
 
+  /** Удалить аккаунт навсегда → сразу новый гость без ника (экран ввода ника). */
+  const deleteAccount = useCallback(
+    () =>
+      run(async () => {
+        gen.current++;
+        watch.current?.stop();
+        watch.current = null;
+        await L.deleteMe();
+        const me = await L.signIn();
+        history.replaceState(history.state, "", "#lobby");
+        patch({ me, phase: me.nick ? "home" : "need-nick", room: null, role: null, mySide: null, turn: null, myTurn: false, viewers: 0, links: null, history: [] });
+      }),
+    [run, patch],
+  );
+
   const refreshOpen = useCallback(() => run(async () => patch({ open: await L.openRooms() })), [run, patch]);
 
   const leave = useCallback(
@@ -259,7 +274,7 @@ export function useLobby(code: string | null) {
   );
 
   const draft = useMemo(() => (v.room ? L.toDraft(v.room) : null), [v.room]);
-  return { ...v, saveNick, create, join, pick, refreshOpen, leave, saveSettings, loadHistory, openHistory, sendInvite, acceptInvite, declineInvite, linkGoogle, switchToGoogle, inviteLink: v.room ? L.inviteLink(v.room.code) : null, draft };
+  return { ...v, saveNick, create, join, pick, refreshOpen, leave, saveSettings, loadHistory, openHistory, sendInvite, acceptInvite, declineInvite, linkGoogle, switchToGoogle, deleteAccount, inviteLink: v.room ? L.inviteLink(v.room.code) : null, draft };
 }
 
 /** Секунды до конца хода — отдельный хук: тикает только компонент таймера. */
