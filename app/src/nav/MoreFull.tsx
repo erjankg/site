@@ -14,7 +14,7 @@ const DESC: Record<string, string> = {
   draft: "Подбор пиков",
   users: "Игроки и лобби",
   tournaments: "Расписание и сетки",
-  profile: "Избранное и настройки",
+  profile: "Ник, роль, ранг, история",
   settings: "Фон, язык, вид",
   drafts: "Сохранённые драфты",
   sitemap: "Все разделы сайта",

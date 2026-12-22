@@ -34,5 +34,6 @@ const ALL_SECTIONS: Section[] = [
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },
   { key: "draft", label: "Драфт", icon: Swords, group: "tools" },
   { key: "patch", label: "Патч", icon: ScrollText, group: "social" },
+  { key: "users", label: "Пользователи", icon: UserPlus, group: "social" },
 ];
 export const SECTIONS: Section[] = visible(ALL_SECTIONS, (s) => s.key);
