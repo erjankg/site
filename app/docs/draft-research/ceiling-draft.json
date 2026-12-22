@@ -1,0 +1,1210 @@
+{
+  "_meta": {
+    "created": "2026-12-22",
+    "status": "ЧЕРНОВИК — ждёт проверки Эржана, в ИИ не подключать",
+    "labels": {
+      "high_ceiling": "сложный механически, раскрывается в умелых руках",
+      "easy_strong": "лёгкий, но сильный"
+    },
+    "confidence": {
+      "high": "≥2 независимых WR-источника, есть свежий сильный",
+      "medium": "1 сильный свежий или несколько старых/с одобренным",
+      "low": "один или только слабые/старые источники",
+      "disputed": "источники противоречат",
+      "pc_only": "только ПК-LoL",
+      "not_found": "подтверждения не найдено",
+      "strength_only": "найдено только «сильный», без «лёгкий»"
+    },
+    "official_difficulty_source": "data-pipeline/champion-qualities.json (поле difficult 1–3; по README ry2x — из китайского API Wild Rift, т.е. игровая оценка сложности, не винрейт)",
+    "not_used": "Tencent винрейт по рангам — не использован (Эржан отверг)"
+  },
+  "entries": [
+    {
+      "champion": "Lulu",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 2,
+      "pc_sources": 0,
+      "confidence": "disputed",
+      "strength_claimed": true,
+      "notes": "СПОРНО: Talon (Challenger, 2023) — лёгкая и сильная; ProGuides (слабый, 2021) — самая сложная поддержка. «Best support» — про силу в патче 2023, сейчас не проверено.",
+      "sources": [
+        {
+          "source_key": "talan_draft",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=67redejnpPA&t=296s",
+          "timestamp": "4:56",
+          "video_title": "How To Draft In Wild Rift: Challenger guide",
+          "date": "2023-06-25",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "Lulu is extremely annoying extremely easy to play um probably the best support in the game in my opinion right now and just overall really broken",
+          "lang": "en"
+        },
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=121s",
+          "timestamp": "2:01",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "the mechanics on these Champs are very very easy in a lot of ways Lulu uh you know you and me [Yuumi] a lot of these enchanters",
+          "lang": "en"
+        },
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=599s",
+          "timestamp": "9:59",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "lulu is the most mechanically intensive support champion in the game by far",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Garen",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 1,
+      "independent_wr_sources": 2,
+      "pc_sources": 1,
+      "confidence": "high",
+      "strength_claimed": true,
+      "notes": "Самый чистый пример «лёгкий, но сильный». Talon 2026 — свежий. Важно для логики ИИ: Talon прямо говорит, что в сильных руках Гарен становится ещё сильнее, то есть «лёгкий» ≠ «низкий потолок».",
+      "sources": [
+        {
+          "source_key": "talan_garen",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=w7qK0NAp2kw&t=5s",
+          "timestamp": "0:05",
+          "video_title": "This is The Easiest Champion For Climbing in Wild Rift",
+          "date": "2026-04-17",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана",
+          "quote": "the easiest champion to climb with, which is Garen. This champion, in my opinion, is the best top laner in the game and is also like the easiest top laner in the game",
+          "lang": "en"
+        },
+        {
+          "source_key": "talan_garen",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=w7qK0NAp2kw&t=351s",
+          "timestamp": "5:51",
+          "video_title": "This is The Easiest Champion For Climbing in Wild Rift",
+          "date": "2026-04-17",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана",
+          "quote": "if you're good at the game, you know, Garen becomes even more OP than if you suck. But if you suck, he's still pretty good... you can really climb far beyond your real skill with a champion like this",
+          "lang": "en"
+        },
+        {
+          "source_key": "royal_beg",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=a8uP2AvOTq8&t=20s",
+          "timestamp": "0:20",
+          "video_title": "Wild Rift BEST Beginner Champions for EVERY ROLE",
+          "date": "2023-12-16",
+          "speaker": "Royal",
+          "speaker_qualification": "Royal в одобренном списке («норм»); видео 2023",
+          "quote": "they're easy to play yet they're very effective",
+          "lang": "en"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=156s",
+          "timestamp": "2:36",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "mastering him may be slightly more difficult than the likes of Garen, Nasus, or Mundo. However, we still think it's relatively easy",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Malphite",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 1,
+      "independent_wr_sources": 1,
+      "pc_sources": 1,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Pompey слабый (тир-лист по винрейту). Skill Capped (ПК) — только «лёгкий», про силу не говорит.",
+      "sources": [
+        {
+          "source_key": "pompey",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=BG0V-Ofq6X0&t=201s",
+          "timestamp": "3:21",
+          "video_title": "Тир лист Wild Rift 7.3b",
+          "date": "2026-10-18",
+          "speaker": "Pompey",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; сам говорит, что тир-лист = статистика винрейта Master+ (такой подход Эржан отверг)",
+          "quote": "Мальфит это автопик. Если ты не знаешь, кого взять на топ или саппорт, бери его. Он простой, надёжный и ломает вражеские драфты.",
+          "lang": "ru"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=141s",
+          "timestamp": "2:21",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "You could argue that Malphite may deserve a slightly higher difficulty ranking ... However, we still think it's relatively easy compared to the majority of top lane picks.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Xin Zhao",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 1,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один источник (Royal, 2023), общий список «для новичков до Мастера», сила не по текущему патчу.",
+      "sources": [
+        {
+          "source_key": "royal_beg",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=a8uP2AvOTq8&t=20s",
+          "timestamp": "0:20",
+          "video_title": "Wild Rift BEST Beginner Champions for EVERY ROLE",
+          "date": "2023-12-16",
+          "speaker": "Royal",
+          "speaker_qualification": "Royal в одобренном списке («норм»); видео 2023",
+          "quote": "if you're below Master tier these Champions will be great for you to pick up ... because they're easy to play yet they're very effective",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Annie",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 1,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один источник (Royal, 2023), общий список «для новичков до Мастера», сила не по текущему патчу.",
+      "sources": [
+        {
+          "source_key": "royal_beg",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=a8uP2AvOTq8&t=20s",
+          "timestamp": "0:20",
+          "video_title": "Wild Rift BEST Beginner Champions for EVERY ROLE",
+          "date": "2023-12-16",
+          "speaker": "Royal",
+          "speaker_qualification": "Royal в одобренном списке («норм»); видео 2023",
+          "quote": "if you're below Master tier these Champions will be great for you to pick up ... because they're easy to play yet they're very effective",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Caitlyn",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 1,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один источник (Royal, 2023), общий список «для новичков до Мастера», сила не по текущему патчу.",
+      "sources": [
+        {
+          "source_key": "royal_beg",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=a8uP2AvOTq8&t=20s",
+          "timestamp": "0:20",
+          "video_title": "Wild Rift BEST Beginner Champions for EVERY ROLE",
+          "date": "2023-12-16",
+          "speaker": "Royal",
+          "speaker_qualification": "Royal в одобренном списке («норм»); видео 2023",
+          "quote": "if you're below Master tier these Champions will be great for you to pick up ... because they're easy to play yet they're very effective",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Nautilus",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один источник (Royal, 2023), общий список «для новичков до Мастера», сила не по текущему патчу. Skill Capped (ПК) тоже называет Наутилуса самой лёгкой поддержкой с хуком (17:30).",
+      "sources": [
+        {
+          "source_key": "royal_beg",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=a8uP2AvOTq8&t=20s",
+          "timestamp": "0:20",
+          "video_title": "Wild Rift BEST Beginner Champions for EVERY ROLE",
+          "date": "2023-12-16",
+          "speaker": "Royal",
+          "speaker_qualification": "Royal в одобренном списке («норм»); видео 2023",
+          "quote": "if you're below Master tier these Champions will be great for you to pick up ... because they're easy to play yet they're very effective",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Skarner",
+      "label": "easy_strong",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "strength_only",
+      "strength_claimed": true,
+      "notes": "Пример Эржана. Найдено только «сильный» (NiuNiu, ранг 1 Китая, 2026-12) — слов «лёгкий» нет. Видео Royal «THIS IS WHY SKARNER IS ONE OF THE BEST JUNGLERS THIS SEASON» (ineCm1_kJpg, 2026-10-14) не скачалось (YouTube 429). Официальная сложность WR = 2 (средняя). Таймкод цитаты NiuNiu не определён (субтитры без разметки).",
+      "sources": [
+        {
+          "source_key": "niuniu",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=QZNCuCjgZ14",
+          "timestamp": "",
+          "video_title": "Wild Rift China Rank 1 Server | SoloQ Jungle Guide",
+          "date": "2026-12-16",
+          "speaker": "NiuNiu ovo (перевод Legends Esports)",
+          "speaker_qualification": "игрок ранга 1 китайского сервера (по заголовку); одобренный источник",
+          "quote": "Damn, this SKARNER champion is so broken. Clamped me down. I have no way out at all.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Lee Sin",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 5,
+      "pc_sources": 0,
+      "confidence": "high",
+      "strength_claimed": true,
+      "notes": "Оговорка: Royal в том же видео (2:47) называет комбо Ли Сина «no skill needed one shot combo» после того как он впереди. Pompey (слабый источник, по винрейту) считает его сейчас слабым — это о силе в патче, не о потолке. Субтитры Valhalla автоматические — проверить дословность.",
+      "sources": [
+        {
+          "source_key": "royal_jg",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=YI4j837gBuE&t=185s",
+          "timestamp": "3:05",
+          "video_title": "Best Junglers to SOLO CARRY in Ranked - Wild Rift",
+          "date": "2024-02-20",
+          "speaker": "Royal",
+          "speaker_qualification": "в видео: «I'm rank one Wild Rift»; Royal в одобренном списке («норм»)",
+          "quote": "you have a lot of options which is what makes leing [Lee Sin] hard to play but also the strongest champion in the game right now",
+          "lang": "en"
+        },
+        {
+          "source_key": "royal_lee",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=mmVcTqKHYbs&t=0s",
+          "timestamp": "0:00",
+          "video_title": "Wild Rift Lee Sin Guide - Beginner to Pro",
+          "date": "2024-12-19",
+          "speaker": "Royal",
+          "speaker_qualification": "Royal в одобренном списке («норм»); субтитры похожи на машинный перевод/озвучку — дословность проверить в видео",
+          "quote": "Lee Sin is one of the most difficult, yet most rewarding champions in Wild Rift. It has one of the highest skill levels in the game, and if you take the time to master it, you will become truly unstoppable.",
+          "lang": "en"
+        },
+        {
+          "source_key": "valh_lee",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=Zzlohj-aCE8&t=78s",
+          "timestamp": "1:18",
+          "video_title": "ОБНОВЛЕННЫЙ ГАЙД НА ЛИ СИНА ОТ СУВЕРЕНА!",
+          "date": "2024-11-04",
+          "speaker": "Valhalla",
+          "speaker_qualification": "суверен; в видео: «являлся топ-10 сервера Лисина, сейчас топ-50»; Valhalla в одобренном списке",
+          "quote": "он является на протяжении всего существования вал дрифта метовый и сильным чемпионом в соку [соло] ... все комбинации которые я вам покажу сейчас здесь они будут очень сложные для некоторых",
+          "lang": "ru"
+        },
+        {
+          "source_key": "valh_lee",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=Zzlohj-aCE8&t=785s",
+          "timestamp": "13:05",
+          "video_title": "ОБНОВЛЕННЫЙ ГАЙД НА ЛИ СИНА ОТ СУВЕРЕНА!",
+          "date": "2024-11-04",
+          "speaker": "Valhalla",
+          "speaker_qualification": "суверен; в видео: «являлся топ-10 сервера Лисина, сейчас топ-50»; Valhalla в одобренном списке",
+          "quote": "в хороших руках эти спады не особо чувствуются",
+          "lang": "ru"
+        },
+        {
+          "source_key": "wcl_guide",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=PktKgC6VQxs&t=1497s",
+          "timestamp": "24:57",
+          "video_title": "The ULTIMATE Wild Rift SoloQ Guide | How to 1v9 EVERY Game",
+          "date": "не проверена",
+          "speaker": "канал WCL (Rank 1 EU Legendary Queue)",
+          "speaker_qualification": "одобренный источник Эржана; в заголовке Rank 1 EU Legendary Queue",
+          "quote": "what I call the assassin play style, which is really rare and really the hardest to master in the jungle. For example, Kha'Zix, Lee Sin.",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov2",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=MFhhfHnfNpc&t=53s",
+          "timestamp": "0:53",
+          "video_title": "ТОП самых СЛОЖНЫХ чемпионов [ЧАСТЬ 2]",
+          "date": "2022-07-12",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; видео 2022",
+          "quote": "оплата за это высокая сложность в отыгровке в руках человека который отыграл немало игр на нем может тащить катки",
+          "lang": "ru"
+        },
+        {
+          "source_key": "pompey",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=BG0V-Ofq6X0&t=87s",
+          "timestamp": "1:27",
+          "video_title": "Тир лист Wild Rift 7.3b",
+          "date": "2026-10-18",
+          "speaker": "Pompey",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; сам говорит, что тир-лист = статистика винрейта Master+ (такой подход Эржан отверг)",
+          "quote": "Лисин в C тире. Винрейт у него ниже плинтуса. Если ты не топ-100 Лисин, не бери его в ранкед",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Nidalee",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 1,
+      "confidence": "medium",
+      "strength_claimed": true,
+      "notes": "Один сильный и свежий источник по WR (патч 7.3) + ПК. Видео Valhalla «Why I'm the Best Nidalee in the World» (6ZTunom0hD0, 2026-10-20) — субтитров нет, не прочитано.",
+      "sources": [
+        {
+          "source_key": "wcl_nid",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=7fqGCUqt_qs&t=975s",
+          "timestamp": "16:15",
+          "video_title": "Nidalee Is the ULTIMATE 1v9 Carry | Wild Rift Patch 7.3",
+          "date": "2026-09-27",
+          "speaker": "PPG, канал WCL",
+          "speaker_qualification": "в видео: «I was rank one in Wild Rift in Legendary Queue last season»; канал WCL в одобренном списке Эржана",
+          "quote": "You need some training on Italy [Nidalee] right it's one of the champions that hard to master but really rewarding",
+          "lang": "en"
+        },
+        {
+          "source_key": "wcl_nid",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=7fqGCUqt_qs&t=568s",
+          "timestamp": "9:28",
+          "video_title": "Nidalee Is the ULTIMATE 1v9 Carry | Wild Rift Patch 7.3",
+          "date": "2026-09-27",
+          "speaker": "PPG, канал WCL",
+          "speaker_qualification": "в видео: «I was rank one in Wild Rift in Legendary Queue last season»; канал WCL в одобренном списке Эржана",
+          "quote": "you need to master it until you get really good on her because she's so strong. She's insanely strong and you can outplay even the best players in the server",
+          "lang": "en"
+        },
+        {
+          "source_key": "wcl_nid",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=7fqGCUqt_qs&t=63s",
+          "timestamp": "1:03",
+          "video_title": "Nidalee Is the ULTIMATE 1v9 Carry | Wild Rift Patch 7.3",
+          "date": "2026-09-27",
+          "speaker": "PPG, канал WCL",
+          "speaker_qualification": "в видео: «I was rank one in Wild Rift in Legendary Queue last season»; канал WCL в одобренном списке Эржана",
+          "quote": "I advise you to play Netherly [Nidalee] because she's extremely strong, but you also need to be good on her",
+          "lang": "en"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=559s",
+          "timestamp": "9:19",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "For Nidalee, the fact that she is so reliant on landing a skill shot to be most effective makes her really difficult to master.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Akali",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 3,
+      "pc_sources": 0,
+      "confidence": "medium",
+      "strength_claimed": true,
+      "notes": "Источники 2021–2023, свежего подтверждения нет.",
+      "sources": [
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=388s",
+          "timestamp": "6:28",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "you have the really difficult assassins like the uh akali uh Zed Katarina you know these really really difficult High mechanical Champions",
+          "lang": "en"
+        },
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=60s",
+          "timestamp": "1:00",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "she's a very strong champion in the wild rift especially in the right hands",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=21s",
+          "timestamp": "0:21",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "первооткрыватель это а коли [Акали] то что у нас сложно имеет кучи комбинации и нет прописанного сценария",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Zed",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 3,
+      "pc_sources": 0,
+      "confidence": "medium",
+      "strength_claimed": false,
+      "notes": "Источники 2021–2023. О силе «в умелых руках» прямо не сказано — только о сложности.",
+      "sources": [
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=388s",
+          "timestamp": "6:28",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "you have the really difficult assassins like the uh akali uh Zed Katarina you know these really really difficult High mechanical Champions",
+          "lang": "en"
+        },
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=435s",
+          "timestamp": "7:15",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "zed is another assassin with an incredibly high skill cap",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=140s",
+          "timestamp": "2:20",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "если ты думаешь что умеешь играть на зайдёт [Зеде] то я могу тебя огорчить потому что ты точно не играешь на лимитах",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Katarina",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 2,
+      "pc_sources": 0,
+      "confidence": "medium",
+      "strength_claimed": false,
+      "notes": "Довиеро говорит, что сложность Катарины не в механике, а в чтении боя. Источники 2022–2023.",
+      "sources": [
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=388s",
+          "timestamp": "6:28",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "you have the really difficult assassins like the uh akali uh Zed Katarina you know these really really difficult High mechanical Champions",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=353s",
+          "timestamp": "5:53",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "катька не сложна в исполнении а в том что она не всегда заходит если много станов ... в общем нужно очень хорошо чувствовать игру вот поэтому она сложная",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Fiora",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 2,
+      "pc_sources": 1,
+      "confidence": "medium",
+      "strength_claimed": true,
+      "notes": "Источники 2021–2023 + ПК.",
+      "sources": [
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=306s",
+          "timestamp": "5:06",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "a lot of the Champions are pretty hard in the role I would say Champions like Fiora Riven Camille",
+          "lang": "en"
+        },
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=199s",
+          "timestamp": "3:19",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "fjor's [Fiora's] kit is one of the most satisfying yet hard to master in the game",
+          "lang": "en"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=278s",
+          "timestamp": "4:38",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "picks like Irelia, Riven, or Fiora, who have so much outplay potential due to the many ways in which they can approach fights",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Riven",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 2,
+      "pc_sources": 1,
+      "confidence": "medium",
+      "strength_claimed": true,
+      "notes": "Источники 2022–2023 + ПК. Официальная сложность WR у Ривен = 2 (средняя) — расходится с мнением игроков.",
+      "sources": [
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=306s",
+          "timestamp": "5:06",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "a lot of the Champions are pretty hard in the role I would say Champions like Fiora Riven Camille",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=95s",
+          "timestamp": "1:35",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "не менее сложно чемпион это реван [Ривен] когда встречаешь ее в команде противника и человек который на ней играет знает свое дело и его команда помогает ему то реван в салон [соло] может затаскивать катки",
+          "lang": "ru"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=278s",
+          "timestamp": "4:38",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "picks like Irelia, Riven, or Fiora, who have so much outplay potential due to the many ways in which they can approach fights",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Camille",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Одно упоминание, 2023.",
+      "sources": [
+        {
+          "source_key": "talan_roles",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=UvVoGThzmZA&t=306s",
+          "timestamp": "5:06",
+          "video_title": "Challenger ranks the hardest roles to master in wild rift",
+          "date": "2023-07-14",
+          "speaker": "Talon (talanwr)",
+          "speaker_qualification": "Challenger, одобренный источник Эржана; видео старое (2023)",
+          "quote": "a lot of the Champions are pretty hard in the role I would say Champions like Fiora Riven Camille",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Yasuo",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 2,
+      "pc_sources": 1,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Только слабые/старые WR-источники + ПК. Сильных про-источников по WR не нашёл.",
+      "sources": [
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=370s",
+          "timestamp": "6:10",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "as one of the most mechanically demanding champions in the entire game yasuo can provide massive benefits for the allied team",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=403s",
+          "timestamp": "6:43",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "если углубляться в самые недра и играть на полных лимитах чемпиона и использовать все техники и фишки то можно просто чокнуться",
+          "lang": "ru"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=788s",
+          "timestamp": "13:08",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Purely from a mechanical standpoint, Yasuo is one of the most difficult champions to master in League.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Draven",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 2,
+      "pc_sources": 1,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Слабые/старые WR-источники + ПК.",
+      "sources": [
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=484s",
+          "timestamp": "8:04",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "draven is probably the hardest ad carry to play in the game right now ... under the right hands draven can snowball out of control",
+          "lang": "en"
+        },
+        {
+          "source_key": "dov2",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=MFhhfHnfNpc&t=176s",
+          "timestamp": "2:56",
+          "video_title": "ТОП самых СЛОЖНЫХ чемпионов [ЧАСТЬ 2]",
+          "date": "2022-07-12",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; видео 2022",
+          "quote": "ну и сложность у него не маленькая надрыва не нужно будет практиковаться чтобы понять его лимиты",
+          "lang": "ru"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=1030s",
+          "timestamp": "17:10",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Draven, with his axe mechanic, has a very steep mastery curve.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Evelynn",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один слабый источник (2021). Сложность тут скорее в чтении карты, а не в механике.",
+      "sources": [
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=277s",
+          "timestamp": "4:37",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "her mechanics and skills are incredibly unique which also just makes her difficult to play but in the hands of an experienced player she is extremely oppressive",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Kha'Zix",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Речь о стиле игры (агрессивный ассасин-лесник), не о самом чемпионе.",
+      "sources": [
+        {
+          "source_key": "wcl_guide",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=PktKgC6VQxs&t=1497s",
+          "timestamp": "24:57",
+          "video_title": "The ULTIMATE Wild Rift SoloQ Guide | How to 1v9 EVERY Game",
+          "date": "не проверена",
+          "speaker": "канал WCL (Rank 1 EU Legendary Queue)",
+          "speaker_qualification": "одобренный источник Эржана; в заголовке Rank 1 EU Legendary Queue",
+          "quote": "what I call the assassin play style, which is really rare and really the hardest to master in the jungle. For example, Kha'Zix, Lee Sin.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Ekko",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Один слабый источник 2022; автосубтитры, второй чемпион в паре неразборчив (по дальнейшему тексту, вероятно, Физ) — Физа в черновик не вношу.",
+      "sources": [
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=273s",
+          "timestamp": "4:33",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "если тебе нравится убийцы с большой мобильностью тогда эко [Экко] и киска [второй чемпион неразборчив — Физ?] твоим услугам ... кто то может сказать что один что другой чемпион несложный но могу уверить что не каждый имеет хорошая макро",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Akshan",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 1,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Слабый WR-источник 2022 + ПК.",
+      "sources": [
+        {
+          "source_key": "dov1",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=uz3bheWom5Q&t=467s",
+          "timestamp": "7:47",
+          "video_title": "Топ САМЫХ СЛОЖНЫХ чемпионов [ЧАСТЬ 1]",
+          "date": "2022-07-09",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён (сам говорит: 80 игр на Акали с винрейтом 38%); видео 2022",
+          "quote": "ещё включен в этот список оксана цыган [Акшан] сложен в отыгровке",
+          "lang": "ru"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=760s",
+          "timestamp": "12:40",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "For Akshan, what makes his skill ceiling incredibly high is his E.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Aurelion Sol",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один слабый источник 2022.",
+      "sources": [
+        {
+          "source_key": "dov2",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=MFhhfHnfNpc&t=115s",
+          "timestamp": "1:55",
+          "video_title": "ТОП самых СЛОЖНЫХ чемпионов [ЧАСТЬ 2]",
+          "date": "2022-07-12",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; видео 2022",
+          "quote": "сложность его оправдывается высоким уроном но чтобы его вносит нужно будет научиться контролировать звезды",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 1,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Слабый WR-источник 2022 + ПК.",
+      "sources": [
+        {
+          "source_key": "dov2",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=MFhhfHnfNpc&t=244s",
+          "timestamp": "4:04",
+          "video_title": "ТОП самых СЛОЖНЫХ чемпионов [ЧАСТЬ 2]",
+          "date": "2022-07-12",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; видео 2022",
+          "quote": "в принципе каждый сможет на нем отыграть но отыграть с умом единицы хуком попасть полбеды но вот правильно дать фонарь это высшее искусство",
+          "lang": "ru"
+        },
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=1260s",
+          "timestamp": "21:00",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "For Thresh, he's a support who has so many ways in which he can approach fights.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Jayce",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Один слабый источник 2022.",
+      "sources": [
+        {
+          "source_key": "dov2",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=MFhhfHnfNpc&t=310s",
+          "timestamp": "5:10",
+          "video_title": "ТОП самых СЛОЖНЫХ чемпионов [ЧАСТЬ 2]",
+          "date": "2022-07-12",
+          "speaker": "Довиеро",
+          "speaker_qualification": "СЛАБО: ранг не подтверждён; видео 2022",
+          "quote": "его сложность в том что нужно будет понять на что способен Джейс и сколько урона он может внести за кратчайший срок",
+          "lang": "ru"
+        }
+      ]
+    },
+    {
+      "champion": "Graves",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": false,
+      "notes": "Один слабый источник 2021.",
+      "sources": [
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=293s",
+          "timestamp": "4:53",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "this makes him much harder to play for beginner junglers",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Corki",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 1,
+      "pc_sources": 0,
+      "confidence": "low",
+      "strength_claimed": true,
+      "notes": "Один слабый источник 2021.",
+      "sources": [
+        {
+          "source_key": "pg_adv",
+          "scope": "WR",
+          "url": "https://www.youtube.com/watch?v=KyxVJRw0qF4&t=591s",
+          "timestamp": "9:51",
+          "video_title": "10 BEST Champions for Advanced Players in Wild Rift",
+          "date": "2021-02-19",
+          "speaker": "ведущий «Kangas», канал ProGuides Wild Rift",
+          "speaker_qualification": "СЛАБО: ранг ведущего не назван (Challenger — только в названии канала); видео 2021, старая версия игры",
+          "quote": "balancing his kiting range and knowing how to maximize his damage output is incredibly rewarding but risky",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Talon",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 0,
+      "pc_sources": 0,
+      "confidence": "not_found",
+      "strength_claimed": true,
+      "notes": "Пример Эржана. В прочитанных видео прямых слов о потолке Талона НЕТ. Видео Exilun «How I Make Talon Work In Challenger» (SK2CG0_YvGg, 2026-11-16) — без субтитров. Официальная сложность WR = 2 (средняя). Нужна ручная проверка.",
+      "sources": []
+    },
+    {
+      "champion": "Viego",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=599s",
+          "timestamp": "9:59",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Viego may have the highest skill ceiling for any champion in the entire game because of his passive.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Ezreal",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=999s",
+          "timestamp": "16:39",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Ezreal being entirely skill shot reliant for the majority of his DPS ... makes him a champ that is nearly impossible to master.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Kalista",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=1017s",
+          "timestamp": "16:57",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Kalista, with her passive hop mechanic, is always going to have an extremely high skill ceiling.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Vel'Koz",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=770s",
+          "timestamp": "12:50",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Vel'Koz's Q is one of the highest skill gap spells in the entire game.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Bard",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=1233s",
+          "timestamp": "20:33",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Bard with his R and even his Q provide a massive ceiling",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Twisted Fate",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 2,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=738s",
+          "timestamp": "12:18",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "Twisted Fate is a champion who has a pretty low skill floor but a very high skill ceiling.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "champion": "Irelia",
+      "label": "high_ceiling",
+      "official_difficulty_1to3": 3,
+      "independent_wr_sources": 0,
+      "pc_sources": 1,
+      "confidence": "pc_only",
+      "strength_claimed": false,
+      "notes": "Только ПК-LoL (Skill Capped, сезон 16). Для WR не проверено.",
+      "sources": [
+        {
+          "source_key": "sc_pc",
+          "scope": "PC",
+          "url": "https://www.youtube.com/watch?v=7g-pxqk6euE&t=278s",
+          "timestamp": "4:38",
+          "video_title": "Ranking EVERY CHAMPION From EASIEST To HARDEST - Season 16 - League of Legends",
+          "date": "2026-02-11",
+          "speaker": "Skill Capped",
+          "speaker_qualification": "ПК-LoL (не Wild Rift); коуч-сервис с Challenger-тренерами; это рейтинг СЛОЖНОСТИ освоения, а не силы",
+          "quote": "picks like Irelia, Riven, or Fiora, who have so much outplay potential due to the many ways in which they can approach fights",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
