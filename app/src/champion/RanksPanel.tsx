@@ -6,7 +6,8 @@ import { Panel } from "@/components/Panel"; // min: q
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
 import { WinRateValue } from "@/components/WinRateValue"; // min: Lt
 import { RoleIcon } from "@/components/RoleIcon"; // min: qa
-import { legQClass } from "@/components/rankOption";
+import { legQClass, textOnlyRank } from "@/components/rankOption";
+import { cn } from "@/lib/utils";
 import { RankIcon } from "@/components/RankIcon"; // min: hc
 import { ROLE_LABEL } from "@/data/roles"; // min: Ha
 import { RANKS, getWinrateRows as tierRows } from "@/data/winrates"; // min: Cr, po
@@ -51,9 +52,10 @@ export function RanksPanel({ id: e, role: a, go: n }: { id: string; role?: strin
       <ul className="flex flex-col">
         {t.map(({ r: s, row: o }) => (
           <li key={s.key} className="flex h-11 items-center gap-3 border-t border-line first:border-t-0">
-            <span className="flex flex-1 items-center gap-2 text-sm text-txt-2">
+            <span className="flex flex-1 items-center gap-2 text-sm text-txt-2" title={s.label}>
               {s.key !== "all" && <RankIcon rank={s.key} size={22} />}
-              <span className={legQClass(s.key)}>{s.label}</span>
+              {/* у рангов с иконкой подпись не нужна (только для экранного диктора); Leg Q и «Все» — текстом */}
+              <span className={cn(legQClass(s.key), s.key !== "all" && !textOnlyRank(s.key) && "sr-only")}>{s.label}</span>
             </span>
             {o ? (
               <>

@@ -6,6 +6,11 @@ import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { t, pct, useLang } from "@/i18n";
+import { RoleIcon } from "@/components/RoleIcon";
+import { RankIcon } from "@/components/RankIcon";
+import { legQClass, textOnlyRank } from "@/components/rankOption";
+import type { RankKey } from "@/data/tierStats";
+import { LANE_ROLE } from "./resolve";
 import { useHero, useMap } from "./hooks";
 import { IdIcon, TabBody, type Tab } from "./HeroPage";
 import { nameOf } from "./resolve";
@@ -61,6 +66,9 @@ export function ChampWinrates({
   const roles = d?.roles ?? [];
   const roleObj = roles.find((r) => r.role === lane) ?? roles[0];
   const rk = roleObj?.ranks[rank];
+  // Чемп не играет на выбранной слева линии — показываем его основную и честно об этом пишем
+  const otherLane = !!roleObj && roleObj.role !== lane;
+  const RANK_TKEY: Record<TRank, string> = { diamond_plus: "diamond", master_plus: "master", challenger: "challenger", apex: "apex", all: "all" };
   const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || d?.nameEN || heroId;
   const shown = rk && !rk.notInRating;
 
@@ -70,7 +78,18 @@ export function ChampWinrates({
       <header className="flex items-center gap-2.5">
         <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
         <div className="min-w-0 flex-1">
-          <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>
+          <div className="flex min-w-0 items-center gap-2">
+            <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>
+            {/* за какую линию и ранг эти цифры */}
+            {roleObj && (
+              <span className="glass-ctl flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-txt-2" title="Цифры — за эту линию и ранг">
+                <RoleIcon role={LANE_ROLE[roleObj.role]} className="size-3.5" />
+                {t("role." + LANE_ROLE[roleObj.role])}
+                <span className="text-txt-3">·</span>
+                {textOnlyRank(rank) ? <span className={legQClass(rank)}>{t("rank." + RANK_TKEY[rank])}</span> : <RankIcon rank={rank as RankKey} size={14} />}
+              </span>
+            )}
+          </div>
           <p className="truncate text-xs tabular-nums text-txt-2">
             {place ? <span className="font-bold text-gold">#{place} · </span> : null}
             {shown ? (
@@ -81,6 +100,11 @@ export function ChampWinrates({
               "мало данных"
             )}
           </p>
+          {otherLane && (
+            <p className="truncate text-[11px] text-gold">
+              На линии «{t("role." + LANE_ROLE[lane])}» не играет — показано «{t("role." + LANE_ROLE[roleObj!.role])}»
+            </p>
+          )}
         </div>
         <button type="button" onClick={() => go(`hero-${heroId}`)} title="Открыть страницу чемпиона" className="press glass-ctl flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold text-txt-2">
           <span className="hidden sm:inline">Страница</span>
@@ -105,7 +129,8 @@ export function ChampWinrates({
       </div>
 
       {/* Открытая вкладка — единственный список; на ПК прокручивается внутри панели */}
-      <div className={cn("min-w-0", fill && "scroll-thin -mr-1.5 min-h-0 flex-1 overflow-y-auto pr-1.5")}>
+      {/* Две колонки (матчапы | дуэты, сборки | ботинки) на ПК прокручиваются каждая сама по себе */}
+      <div className={cn("min-w-0", fill && (view === "champs" || view === "build" ? "min-h-0 flex-1" : "scroll-thin -mr-1.5 min-h-0 flex-1 overflow-y-auto pr-1.5"))}>
         {hero.loading || map.loading ? (
           <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
         ) : !d || !map.data ? (
@@ -116,6 +141,7 @@ export function ChampWinrates({
               left={{ title: "Против кого (матчапы)", rows: [...(rk?.matchups ?? [])].sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               right={{ title: "С кем (дуэты)", rows: [...(d.partners ?? [])].filter((p) => (p.pr ?? 0) >= 1).sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               lang={lang}
+              fill={fill}
             />
           ) : view === "build" ? (
             <TwoCols
@@ -149,6 +175,7 @@ export function ChampWinrates({
                 })),
               }}
               lang={lang}
+              fill={fill}
             />
           ) : (
             <TabBody key={view + rank + (roleObj?.role ?? "")} tab={view} rk={rk} hero={d} map={map.data} go={go} src={d.sources ?? {}} bare all />
@@ -175,33 +202,50 @@ function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Lin
     ),
   };
 }
-function TwoCols({ left, right, lang }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang }) {
-  const col = ({ title, rows }: { title: string; rows: Line[] }) => (
-    <div className="flex min-w-0 flex-col">
-      <div className="flex items-center justify-between gap-1 border-b border-line/50 px-1 pb-1.5 text-[11px] text-txt-3">
-        <span className="truncate">{title}</span>
-        <span className="shrink-0 font-semibold">WR · пик</span>
+function TwoCols({ left, right, lang, fill }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang; fill?: boolean }) {
+  return (
+    <div className={cn("grid grid-cols-2 gap-3", fill && "h-full min-h-0")}>
+      <Col {...left} lang={lang} fill={fill} />
+      <Col {...right} lang={lang} fill={fill} />
+    </div>
+  );
+}
+// Одна колонка «WR · пик» — как в главной таблице: шапка с наведением (скруглена сверху), полоса через все строки
+// (скруглена снизу на последней), нажатие на шапку — сортировка ↓/↑.
+function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: import("@/i18n").Lang; fill?: boolean }) {
+  const [asc, setAsc] = useState(false);
+  const list = asc ? [...rows].reverse() : rows;
+  return (
+    // Шапка колонки стоит на месте (вне прокрутки, без своей подложки), прокручивается только список под ней
+    <div className={cn("flex min-w-0 flex-col", fill && "min-h-0")}>
+      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3", fill && "mr-1")}>
+        <span />
+        <span className="truncate py-1.5">{title}</span>
+        <button
+          type="button"
+          onClick={() => setAsc((v) => !v)}
+          title="Win rate · pick rate"
+          className="flex items-center justify-end gap-0.5 whitespace-nowrap rounded-t-md bg-txt/[0.06] px-1.5 py-1.5 font-semibold text-txt transition-colors hover:bg-txt/[0.1]"
+        >
+          {asc ? "↑" : "↓"} WR · пик
+        </button>
       </div>
-      {rows.length === 0 ? (
+      <div className={cn("min-w-0", fill && "scroll-thin min-h-0 flex-1 overflow-y-auto pr-1")}>
+      {list.length === 0 ? (
         <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
       ) : (
-        rows.map((r, i) => (
-          <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_auto] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors hover:bg-txt/[0.06]">
+        list.map((r, i) => (
+          <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors last:border-b-0 hover:bg-txt/[0.06] [&:last-child>[data-band]]:rounded-b-md">
             <span className={cn("tnum text-center text-[11px] font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
             {r.node}
-            <span className="flex flex-col items-end leading-tight">
+            <span data-band="" className="-my-1.5 flex flex-col items-end justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
               <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
               <span className="tnum text-[10px] text-txt-3">{pct(r.pr, lang)}</span>
             </span>
           </div>
         ))
       )}
-    </div>
-  );
-  return (
-    <div className="grid grid-cols-2 gap-3">
-      {col(left)}
-      {col(right)}
+      </div>
     </div>
   );
 }

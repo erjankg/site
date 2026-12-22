@@ -50,6 +50,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   const wide = useWide();
   const [sel, setSel] = useState<string | null>(null);
   const [mode, setMode] = useState<"table" | "champ">("table"); // телефон/планшет: таблица или винрейт чемпа
+  const champMode = !wide && mode === "champ";
+  // В винрейте чемпа «Все ранги» нет — если был выбран, переключаем на Алмаз+
+  useEffect(() => {
+    if (champMode && rank === "all") setRank("diamond_plus");
+  }, [champMode, rank]);
 
   const byId = useMemo(() => {
     const m: Record<string, IndexChampion> = {};
@@ -93,7 +98,17 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   }, [ratings.data, lane, rank]);
 
   // Выбранный в карточке: если его нет в видимом списке — первый в списке.
-  const selRow = visible.find((r) => r.heroId === sel) ?? visible[0];
+  // Выбранный чемп справа не уходит при смене линии/ранга/сортировки. Не выбран — первый в списке (и он «закрепляется»).
+  useEffect(() => {
+    if (!sel && visible[0]) setSel(visible[0].heroId);
+  }, [sel, visible]);
+  const selId = sel ?? visible[0]?.heroId ?? null;
+  const selRow = selId ? { heroId: selId } : undefined;
+  // Линии выбранного чемпа — только в режиме «Винрейт чемпа» (телефон/планшет); в таблице доступны все линии
+  const champRoles = champMode && selId ? byId[selId]?.roles ?? null : null;
+  useEffect(() => {
+    if (champRoles?.length && !champRoles.includes(lane)) setLane(champRoles[0]);
+  }, [champRoles, lane]);
   const pick = (id: string) => {
     setSel(id);
     if (!wide) {
@@ -127,8 +142,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 type="button"
                 onClick={() => setLane(l.key)}
                 aria-pressed={lane === l.key}
+                // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются
+                disabled={!!champRoles && !champRoles.includes(l.key)}
+                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : undefined}
                 className={cn(
-                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
+                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
                   lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                 )}
               >
@@ -142,7 +160,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             {/* без горизонтальной прокрутки; телефон — только иконки рангов («Все» — текстом) */}
             <div className="flex min-w-0 flex-wrap gap-1.5">
-              {RANKS.map((r) => (
+              {/* В «Винрейт чемпа» (телефон/планшет) ранга «Все ранги» нет: по чемпу данные только по рангам */}
+              {RANKS.filter((r) => !(champMode && r.key === "all")).map((r) => (
                 <button
                   key={r.key}
                   type="button"
@@ -156,7 +175,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 >
                   <span className="flex items-center justify-center gap-1">
                     {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
-                    <span className={cn(textOnlyRank(r.key) ? "text-xs sm:text-sm" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
+                    <span className={cn(textOnlyRank(r.key) ? "text-xs sm:text-sm" : "sr-only", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
                   </span>
                 </button>
               ))}
@@ -190,7 +209,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 {visible.length === 0 ? (
                   <p className="py-10 text-center text-sm text-txt-3">{q.trim() ? t("common.notfound") : t("wr.empty")}</p>
                 ) : (
-                  <ol>
+                  <ol className="[&>li:last-child_[data-band]]:rounded-b-md">
                     {visible.map((x) => (
                       <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
                     ))}
@@ -366,13 +385,13 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
         </span>
         {/* Столбцы цифр: блок фиксированной ширины по центру столбца, цифры в нём выровнены вправо —
             одинаковые поля слева и справа от подсветки, и цифры стоят ровно одна под другой. */}
-        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "wr" && "bg-txt/[0.06]")}>
+        <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "wr" && "bg-txt/[0.06]")}>
           <span className="tnum w-[2.9rem] text-right text-[12px] font-semibold sm:w-[3.4rem] sm:text-sm">{num(x.wr)}</span>
         </span>
-        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
+        <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
           <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "pr" && "text-txt")}>{num(x.pr)}</span>
         </span>
-        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "br" && "bg-txt/[0.06]")}>
+        <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "br" && "bg-txt/[0.06]")}>
           <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "br" && "text-txt")}>{num(x.br)}</span>
         </span>
       </button>

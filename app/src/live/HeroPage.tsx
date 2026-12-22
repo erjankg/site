@@ -192,7 +192,7 @@ export function HeroPage({
           >
             <span className="flex items-center gap-1">
               {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
-              <span className={cn(textOnlyRank(r.key) ? "" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
+              <span className={cn(textOnlyRank(r.key) ? "" : "sr-only", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
             </span>
           </button>
         ))}
@@ -348,8 +348,8 @@ function WrPr({ wr, pr, tight }: { wr: number; pr: number; tight?: boolean }) {
   const band = tight ? "-my-1.5 py-1.5" : "-my-2 py-2";
   return (
     <>
-      <span className={cn("tnum flex items-center justify-end self-stretch px-1.5 text-sm font-bold", band, "group-data-[sort=wr]/tb:bg-txt/[0.06]")}>{pct(wr)}</span>
-      <span className={cn("tnum flex items-center justify-end self-stretch px-1.5 text-xs text-txt-3", band, "group-data-[sort=pr]/tb:bg-txt/[0.06] group-data-[sort=pr]/tb:text-txt")}>{pct(pr)}</span>
+      <span data-band="" className={cn("tnum flex items-center justify-end self-stretch px-1.5 text-sm font-bold", band, "group-data-[sort=wr]/tb:bg-txt/[0.06]")}>{pct(wr)}</span>
+      <span data-band="" className={cn("tnum flex items-center justify-end self-stretch px-1.5 text-xs text-txt-3", band, "group-data-[sort=pr]/tb:bg-txt/[0.06] group-data-[sort=pr]/tb:text-txt")}>{pct(pr)}</span>
     </>
   );
 }
@@ -583,7 +583,7 @@ export function TabBody({
   if (tab === "partners") {
     const rows = sortRows((hero.partners ?? []).filter((p) => (p.pr ?? 0) >= 1));
     return (
-      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
+      <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("hero.partnersSub")} date={dataDate(src.partners)} />
         <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
@@ -596,7 +596,7 @@ export function TabBody({
     const rows = sortRows(rk.matchups ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
+      <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("hero.matchupsSub")} date={dataDate(src.matchups)} />
         <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
@@ -607,7 +607,7 @@ export function TabBody({
     const rows = sortRows(rk.core ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
+      <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("tab.items")} date={dataDate(src.core)} />
         {rows.map((r: CoreRow, i) => (
           <div key={i} className={cn(ROW, "border-t border-line/50 px-1 py-2 transition-colors hover:bg-txt/[0.06]")}>
@@ -628,7 +628,7 @@ export function TabBody({
     const rows = sortRows(rk.boots ?? []);
     if (!rows.length) return <Empty note="Tencent не обновлял ботинки с июля — данных сейчас нет." />;
     return (
-      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
+      <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("tab.boots")} date={dataDate(src.boots)} />
         {rows.map((r: BootRow, i) => (
           <div key={i} className={cn(ROW, "border-t border-line/50 px-1 py-2 transition-colors hover:bg-txt/[0.06]")}>
@@ -648,7 +648,7 @@ export function TabBody({
     const rows = sortRows(rk.runes ?? []);
     if (!rows.length) return <Empty />;
     return (
-      <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
+      <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
         <Header label={t("tab.runes")} date={dataDate(src.runes)} />
         {rows.map((r: RuneRow, i) => (
           <div key={i} className={cn(ROW, "border-t border-line/50 px-1 py-2 transition-colors hover:bg-txt/[0.06]")}>
@@ -668,7 +668,7 @@ export function TabBody({
   const rows = sortRows(rk.spells ?? []);
   if (!rows.length) return <Empty />;
   return (
-    <div data-sort={by} className={cn("group/tb", bare ? "" : "surface rounded-xl p-2")}>
+    <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
       <Header label="Пары заклинаний" date={dataDate(src.spells)} />
       {rows.map((r: SpellRow, i) => (
         <div key={i} className={cn(ROW, "border-t border-line/50 px-1 py-2 transition-colors hover:bg-txt/[0.06]")}>

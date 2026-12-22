@@ -25,6 +25,7 @@ import { DamageCalculator as CalcPage } from "@/calc/DamageCalculator"; // min: 
 import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage";
 import { PageErrorBoundary } from "./PageErrorBoundary";
+import { RiotNotice } from "@/components/RiotNotice";
 import { ComparePage } from "@/live/ComparePage";
 import { GoldPage } from "@/pages/GoldPage";
 import { CompareHost } from "@/components/compare/CompareHost";
@@ -113,10 +114,14 @@ export function Shell() {
     return (
       <>
         <BackgroundArt champ={champ} />
-        <div className="relative z-[1] min-h-dvh lg:h-dvh lg:overflow-hidden">
-          <PageErrorBoundary key="draft">
-            <DraftScreen onExit={() => go(beforeDraft.current)} />
-          </PageErrorBoundary>
+        <div className="relative z-[1] flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
+          <div className="min-h-0 flex-1">
+            <PageErrorBoundary key="draft">
+              <DraftScreen onExit={() => go(beforeDraft.current)} />
+            </PageErrorBoundary>
+          </div>
+          {/* Пометка Riot «фан-проект» — на всех страницах; в драфте одной строкой внизу */}
+          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-[10px] leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
         </div>
         <CompareHost />
       </>
@@ -209,6 +214,8 @@ export function Shell() {
                   />
                 )}
                 </PageErrorBoundary>
+                {/* Подвал: пометка Riot «фан-проект» — на всех страницах */}
+                <RiotNotice className="border-t border-line/50 pt-3" />
               </main>
               {v.ads === "side" && (
                 <aside className="hidden xl:block">
