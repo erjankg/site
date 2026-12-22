@@ -93,7 +93,12 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   }, [ratings.data, lane, rank]);
 
   // Выбранный в карточке: если его нет в видимом списке — первый в списке.
-  const selRow = visible.find((r) => r.heroId === sel) ?? visible[0];
+  // Выбранный чемп справа не уходит при смене линии/ранга/сортировки. Не выбран — первый в списке (и он «закрепляется»).
+  useEffect(() => {
+    if (!sel && visible[0]) setSel(visible[0].heroId);
+  }, [sel, visible]);
+  const selId = sel ?? visible[0]?.heroId ?? null;
+  const selRow = selId ? { heroId: selId } : undefined;
   const pick = (id: string) => {
     setSel(id);
     if (!wide) {
