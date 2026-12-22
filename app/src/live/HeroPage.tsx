@@ -160,7 +160,7 @@ export function HeroPage({
       </div>
 
       {/* Линия + ранг — один ряд, без горизонтальной прокрутки (если не влезет — перенос). Телефон: у рангов только иконки. Для «Статов» не нужен */}
-      {main !== "stats" && main !== "patch" && (
+      {main === "wr" && (
       <div className="flex flex-wrap items-center gap-1.5">
         {roles.map((r) => (
           <button
@@ -431,7 +431,7 @@ function SkillIcon({ src, letter }: { src?: string; letter: string }) {
 }
 
 // Иконка предмета/руны/заклинания по id Tencent (через словарь → имя), клик ведёт на карточку.
-function IdIcon({ kind, id, map, size = 32, go }: { kind: "items" | "runes" | "spells"; id: string; map: TencentMap; size?: number; go?: (r: string) => void }) {
+export function IdIcon({ kind, id, map, size = 32, go }: { kind: "items" | "runes" | "spells"; id: string; map: TencentMap; size?: number; go?: (r: string) => void }) {
   const e = kind === "items" ? map.items[id] : kind === "runes" ? map.runes[id] : map.spells[id];
   const en = e?.en ?? "";
   const slug = e?.slug;

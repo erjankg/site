@@ -256,15 +256,21 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             </div>
           </div>
         ) : (
-          <>
+          <div className="flex w-full flex-col gap-3">
             {title}
+            {/* Фильтры одни на оба вида и стоят на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают */}
             {modeNode}
+            <div className="min-w-0">{lanesNode}</div>
+            <div className="min-w-0">{ranksNode}</div>
             {mode === "champ" && selRow ? (
               <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} />
             ) : (
-              layout
+              <>
+                <div className="min-w-0">{listNode}</div>
+                <div className="min-w-0">{moversNode}</div>
+              </>
             )}
-          </>
+          </div>
         );
       })()}
     </section>
