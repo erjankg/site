@@ -19,6 +19,12 @@ export function RiotNotice({ className }: { className?: string }) {
         </a>
       </p>
       {lang === "ru" && <p>{RU}</p>}
+      {/* Правило Google: на главной видимая ссылка на политику. Обычная ссылка — отдельная HTML-страница, не экран приложения */}
+      <p className="mt-1">
+        <a href="/privacy/" className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+          {lang === "ru" ? "Политика конфиденциальности" : "Privacy Policy"}
+        </a>
+      </p>
     </footer>
   );
 }
