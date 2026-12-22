@@ -876,15 +876,6 @@
   html[data-density=compact] [data-metrics] dd > * {
     font-size: 1.05rem !important;
   }
-
-  html[data-density=compact] [data-map] {
-    margin-left: -10px;
-    margin-right: -10px;
-    width: calc(100% + 20px);
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
-  }
 }
 
 /* Nested glass: controls inside an already-blurred surface don't blur again */

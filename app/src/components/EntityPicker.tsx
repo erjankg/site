@@ -1,6 +1,7 @@
 // Выбор чемпиона / предмета / руны. Правило сайта: НИКОГДА не выпадающий текстовый список.
 // Нажал на поле → открывается окно (на телефоне — на весь экран) с иконками и фильтром → выбрал → окно закрылось.
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
@@ -86,6 +87,12 @@ export function EntityPicker({
   );
 }
 
+/** То же окно без поля: открывает сама страница (например, по нажатию на фишку). onClear — кнопка «Убрать». */
+export function EntityPickerDialog({ kind, title, value, ids, onPick, onClose, onClear }: { kind: PickKind; title: string; value: string | null; ids?: string[]; onPick: (id: string) => void; onClose: () => void; onClear?: () => void }) {
+  const { opts, filters } = useOptions(kind, ids);
+  return createPortal(<PickerSheet kind={kind} title={title} opts={opts} filters={filters} value={value} onClose={onClose} onPick={onPick} onClear={onClear} />, document.body);
+}
+
 function Icon({ kind, o, size }: { kind: PickKind; o: Opt; size: number }) {
   if (kind === "champion") return <ChampAvatar id={o.en} size={size} />;
   return <GameIcon kind={kind === "item" ? "items" : "runes"} name={o.en} size={size} round={kind === "rune"} />;
@@ -100,6 +107,7 @@ function PickerSheet({
   mark,
   onClose,
   onPick,
+  onClear,
 }: {
   kind: PickKind;
   title: string;
@@ -109,6 +117,7 @@ function PickerSheet({
   mark?: (id: string) => boolean;
   onClose: () => void;
   onPick: (id: string) => void;
+  onClear?: () => void;
 }) {
   const [f, setF] = useState<string | null>(null);
   const list = useMemo(
@@ -126,6 +135,11 @@ function PickerSheet({
       >
         <div className="flex items-center gap-2">
           <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
+          {onClear && (
+            <button type="button" onClick={onClear} className="press glass-ctl h-9 rounded-md px-3 text-sm font-semibold text-txt-2">
+              Убрать
+            </button>
+          )}
           <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-9 place-items-center rounded-md">
             <X className="size-4" />
           </button>

@@ -1,7 +1,7 @@
 // Board ↔ URL-safe string for share links (`#coach?b=<code>`).
 // "z" + base64url(deflate-raw(JSON)) when CompressionStream exists, else "j" + base64url(JSON).
 // Bundle line ~1754.
-import { type Board } from "./boardConfig";
+import { type Board } from "./model";
 
 // min: fS
 export async function encodeBoard(e: Board): Promise<string> {
