@@ -417,6 +417,19 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     else if (games >= 100 && pres < 0.03) parts.push({ label: "Сейчас на турнирах почти не берут (мета)", value: -NO_META * Math.min(1, games / 300) });
   }
 
+  // Сайлас крадёт ульты (P350, P192): решающая ульта вслепую — риск, а сам Сайлас ценнее против таких ульт
+  const sylas = ctx.model.idOfKey?.Sylas;
+  if (sylas && h !== sylas && meKb?.init && enLeft > 0 && !p.taken.has(sylas)) {
+    // Риск = насколько Сайлас в ходу: турниры, иначе ранкед (вышел в 7.3, турнирных данных по нему ещё нет)
+    const pr = Math.max(0, ...LANES.filter((l) => canPlay(ctx, en, sylas, l)).map((l) => ctx.model.stat(sylas, l)?.pr ?? 0));
+    const odds = Math.min(1, Math.max((ctx.kb.pro.presence.Sylas ?? 0) / 0.2, pr / 8));
+    if (odds >= 0.2) parts.push({ label: "Сайлас у них ещё свободен: украдёт решающую ульту", value: -0.35 * odds });
+  }
+  if (h === sylas) {
+    const ults = kbOf(ctx, p.enPicks).filter((c) => c.init).length;
+    if (ults) parts.push({ label: `Украдёт их решающие ульты (${ults})`, value: 0.3 * Math.min(2, ults) });
+  }
+
   // Флекс: может встать на 2+ свободные линии и соперник ещё будет пикать
   const flexLanes = flexOf(ctx, p, h);
   // Флекс дороже в первых пиках: пока роли не раскрыты, сопернику не на что отвечать (P75)
@@ -539,7 +552,37 @@ export function rankBans(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
     // Ранкед: часто берут и банят — это соло-мета, вес как у всего ранкеда (SOLO)
     if (st0 && st0.br + st0.pr > 15 && !enTeam) best.parts.push({ label: `Ранкед: часто берут/банят (PR ${st0.pr.toFixed(1)}% · BR ${st0.br.toFixed(1)}%)`, value: Math.min(1.2, (st0.br + st0.pr - 15) / 20) * SOLO });
     const sh = shield.get(h);
-    if (sh) best.parts.push({ label: `Прикрывает нашего ${name(ctx, sh.of)} от контрпика`, value: sh.d * 0.6 });
+    // P231: контр-бан = насколько бьёт × как часто его берут
+    if (sh) {
+      const often = 0.6 + 0.8 * Math.min(1, (ctx.kb.pro.presence[ctx.model.keyOf[h]] ?? 0) / 0.3);
+      best.parts.push({ label: `Прикрывает нашего ${name(ctx, sh.of)} от контрпика`, value: sh.d * 0.6 * often });
+    }
+    const phase1 = st.actions.length < 6;
+    const key = ctx.model.keyOf[h];
+    const hk = ctx.kb.champs[key];
+    // P241: бан добивает роль соперника — останется ≤2 сильных, раскрывать её придётся рано
+    if (phase1 && best.lane && ep.free.has(best.lane) && STRONG(ctx, h, best.lane)) {
+      const [left, all] = scarcity(ctx, ep).get(best.lane)!;
+      if (all >= 4 && left - 1 <= 2) best.parts.push({ label: `Выжимает их роль «${laneRu(best.lane)}»: сильных останется ${left - 1} — придётся раскрыть её рано`, value: 0.4 });
+    }
+    // P255: у красных R1–R2 подряд — синие баны разбивают их самую частую турнирную пару
+    if (phase1 && side === "blue") {
+      let pair: string | null = null;
+      for (const d of ctx.kb.pro.duos) {
+        if (d[2] < 5 || d[3] < 1.5 || (d[0] !== key && d[1] !== key)) continue;
+        const mate = ctx.model.idOfKey?.[d[0] === key ? d[1] : d[0]];
+        if (mate && !ep.taken.has(mate)) { pair = d[0] === key ? d[1] : d[0]; break; }
+      }
+      if (pair) best.parts.push({ label: `Разбивает их пару ${name(ctx, h)} + ${nameFn(pair)}: у красных два пика подряд`, value: 0.3 });
+    }
+    // P242 / P193: вторая фаза — защищаем свой план: составу на отход и дальность опасен гарантированный вход
+    if (!phase1 && hk && mine.myPicks.length >= 3) {
+      const ours = kbOf(ctx, mine.myPicks);
+      const plan = planOf(ours)?.id;
+      const stand = ours.filter((c) => (c.v?.anti_engage ?? 0) + (c.v?.disengage ?? 0) > 0 || tag(c, "peel") >= 2).length;
+      if (hk.v?.unstoppable_engage && stand >= 2) best.parts.push({ label: "Его вход не остановить отходом, а наш состав держится на отходе", value: 0.6 });
+      else if (hk.init && (plan === "poke" || plan === "protect")) best.parts.push({ label: "Защищает наш план: убирает их гарантированный вход", value: 0.5 });
+    }
     // Целевой бан: комфорт конкретного игрока соперника
     const target = enTeam?.find((pl) => pl.comfort?.includes(h));
     if (target) best.parts.push({ label: `Целевой бан: комфорт ${target.nick}`, value: 1 + Math.max(0, (target.level - 3) * 0.5) });
