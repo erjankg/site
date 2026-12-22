@@ -89,6 +89,13 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   }, [ratings.data, byId, lane, rank, q, sort, asc]);
 
   // «Движения за сутки»: кто больше всего поднялся/опустился в рейтинге WR (wrTrend) на этой линии/ранге.
+  // Сколько чемпов на каждой линии при текущем ранге — число рядом с иконкой линии
+  const laneCount = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const x of ratings.data?.rows ?? []) if (x.rank === rank) c[x.role] = (c[x.role] ?? 0) + 1;
+    return c;
+  }, [ratings.data, rank]);
+
   const movers = useMemo(() => {
     if (!ratings.data) return { up: [] as RatingRow[], down: [] as RatingRow[] };
     const base = ratings.data.rows.filter((x) => x.role === lane && x.rank === rank && x.wrTrend);
@@ -144,14 +151,18 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 aria-pressed={lane === l.key}
                 // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются
                 disabled={!!champRoles && !champRoles.includes(l.key)}
-                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : undefined}
+                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : t("role." + l.role)}
                 className={cn(
-                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
+                  "press flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-1 text-sm disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:px-2.5",
                   lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                 )}
               >
+                {/* Везде только иконка линии и число чемпов рядом; название — для читалок и в подсказке */}
                 <RoleIcon role={l.role} className="size-4 shrink-0" />
-                <span className="max-w-full truncate">{t("role." + l.role)}</span>
+                <span className="sr-only">{t("role." + l.role)}</span>
+                {laneCount[l.key] !== undefined && (
+                  <span className={cn("tnum text-sm", lane === l.key ? "opacity-60" : "text-txt-3")}>{laneCount[l.key]}</span>
+                )}
               </button>
             ))}
           </div>

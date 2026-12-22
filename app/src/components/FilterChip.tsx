@@ -10,12 +10,14 @@ interface FilterChipProps {
   children?: React.ReactNode;
   count?: number;
   collapse?: boolean;
+  /** Подпись только для читалок: видно иконку и число. */
+  iconOnly?: boolean;
   title?: string;
   className?: string;
 }
 
 // min: Ad
-export function FilterChip({ active, onClick, icon, children, count, collapse, title, className }: FilterChipProps) {
+export function FilterChip({ active, onClick, icon, children, count, collapse, iconOnly, title, className }: FilterChipProps) {
   return (
     <button
       type="button"
@@ -24,13 +26,13 @@ export function FilterChip({ active, onClick, icon, children, count, collapse, t
       title={title}
       className={cn(
         "press inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-sm border text-base [--press-r:var(--r-sm)]",
-        collapse && icon ? "w-10 px-0 @[36rem]:w-auto @[36rem]:px-3" : "px-3",
+        iconOnly ? "px-2.5" : collapse && icon ? "w-10 px-0 @[36rem]:w-auto @[36rem]:px-3" : "px-3",
         active ? "border-transparent bg-txt text-txt-inv" : "glass-ctl border-line-strong text-txt-2 hover:text-txt",
         className,
       )}
     >
       {icon}
-      <span className={cn(collapse && icon && "sr-only @[36rem]:not-sr-only")}>{children}</span>
+      <span className={cn(iconOnly ? "sr-only" : collapse && icon && "sr-only @[36rem]:not-sr-only")}>{children}</span>
       {count !== undefined && (
         <span
           className={cn(
