@@ -129,7 +129,8 @@ export function ChampWinrates({
       </div>
 
       {/* Открытая вкладка — единственный список; на ПК прокручивается внутри панели */}
-      <div className={cn("min-w-0", fill && "scroll-thin -mr-1.5 min-h-0 flex-1 overflow-y-auto pr-1.5")}>
+      {/* Две колонки (матчапы | дуэты, сборки | ботинки) на ПК прокручиваются каждая сама по себе */}
+      <div className={cn("min-w-0", fill && (view === "champs" || view === "build" ? "min-h-0 flex-1" : "scroll-thin -mr-1.5 min-h-0 flex-1 overflow-y-auto pr-1.5"))}>
         {hero.loading || map.loading ? (
           <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
         ) : !d || !map.data ? (
@@ -140,6 +141,7 @@ export function ChampWinrates({
               left={{ title: "Против кого (матчапы)", rows: [...(rk?.matchups ?? [])].sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               right={{ title: "С кем (дуэты)", rows: [...(d.partners ?? [])].filter((p) => (p.pr ?? 0) >= 1).sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               lang={lang}
+              fill={fill}
             />
           ) : view === "build" ? (
             <TwoCols
@@ -173,6 +175,7 @@ export function ChampWinrates({
                 })),
               }}
               lang={lang}
+              fill={fill}
             />
           ) : (
             <TabBody key={view + rank + (roleObj?.role ?? "")} tab={view} rk={rk} hero={d} map={map.data} go={go} src={d.sources ?? {}} bare all />
@@ -199,9 +202,9 @@ function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Lin
     ),
   };
 }
-function TwoCols({ left, right, lang }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang }) {
+function TwoCols({ left, right, lang, fill }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang; fill?: boolean }) {
   const col = ({ title, rows }: { title: string; rows: Line[] }) => (
-    <div className="flex min-w-0 flex-col">
+    <div className={cn("flex min-w-0 flex-col", fill && "scroll-thin min-h-0 overflow-y-auto pr-1 [&>div:first-child]:sticky [&>div:first-child]:top-0 [&>div:first-child]:z-[1] [&>div:first-child]:bg-[#0d1014]")}>
       <div className="flex items-center justify-between gap-1 border-b border-line/50 px-1 pb-1.5 text-[11px] text-txt-3">
         <span className="truncate">{title}</span>
         <span className="shrink-0 font-semibold">WR · пик</span>
@@ -223,7 +226,7 @@ function TwoCols({ left, right, lang }: { left: { title: string; rows: Line[] };
     </div>
   );
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className={cn("grid grid-cols-2 gap-3", fill && "h-full min-h-0")}>
       {col(left)}
       {col(right)}
     </div>
