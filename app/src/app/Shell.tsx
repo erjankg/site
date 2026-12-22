@@ -48,7 +48,9 @@ import { StatsPage } from "./StatsPage";
 import { WinRatePage } from "@/live/WinRatePage";
 import { HeroPage } from "@/live/HeroPage";
 import { CoachBoard } from "@/coach/CoachBoard";
-import { UsersPage } from "./UsersPage";
+import { PlayersPage } from "@/profile/PlayersPage";
+import { ProfilePage } from "@/profile/ProfilePage";
+import { CurvesPage } from "@/curves/CurvesPage";
 import { DraftPage } from "./DraftPage";
 import { Placeholder } from "./Placeholder";
 
@@ -208,7 +210,11 @@ export function Shell() {
                 ) : active === "coach" ? (
                   <CoachBoard />
                 ) : active === "users" ? (
-                  <UsersPage go={go} />
+                  <PlayersPage go={go} />
+                ) : active === "curves" ? (
+                  <CurvesPage />
+                ) : active === "profile" ? (
+                  <ProfilePage go={go} />
                 ) : active === "tiers" ? (
                   <TiersPage go={go} />
                 ) : active === "items" ? (

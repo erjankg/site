@@ -48,13 +48,13 @@ const ALL_MORE_GROUPS: { title: string; items: NavItem[] }[] = [
       ["draft", "Драфт", DraftIcon],
       ["users", "Пользователи", UsersIcon],
       ["tournaments", "Турниры", TournamentsIcon],
-      ["profile", "Профиль", ProfileIcon],
     ],
   },
 ];
 export const MORE_GROUPS = ALL_MORE_GROUPS.map((g) => ({ ...g, items: visible(g.items, (i) => i[0]) })).filter((g) => g.items.length);
 // min: q9 — служебные ссылки внизу листа
 const ALL_MORE_FOOTER: [string, string, LucideIcon][] = [
+  ["profile", "Профиль", ProfileIcon],
   ["settings", "Настройки", SettingsIcon],
   ["drafts", "Черновики", DraftsIcon],
   ["sitemap", "Карта сайта", SitemapIcon],

@@ -5,19 +5,15 @@
 //  • фирлес-серия до 7 карт: сыгранные чемпионы полоской сверху, после драфта — «Карта N →»;
 //  • «Подготовка капитана» (кнопка с людьми): пулы своих игроков и соперника, свой тир-лист компета.
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
-import { memo, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check, Sparkles } from "lucide-react";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { CHAMPIONS, CHAMPION_BY_ID } from "@/data/champions";
 import { normalizeSearch } from "@/lib/normalizeSearch";
 import { cn } from "@/lib/utils";
-import { LANE_LABEL, LANE_ROLE, RANK_LABEL } from "@/live/resolve";
-import { legQClass, textOnlyRank } from "@/components/rankOption";
-import { RankIcon } from "@/components/RankIcon";
-import type { RankKey } from "@/data/tierStats";
-import type { TRank } from "@/live/types";
-import { useDraft, MAX_MAPS, type Level, type PlayedMap, type CaptainSetup } from "./useDraft";
+import { LANE_LABEL, LANE_ROLE } from "@/live/resolve";
+import { useDraft, MAX_MAPS, type PlayedMap, type CaptainSetup } from "./useDraft";
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
@@ -28,12 +24,6 @@ const champOf = (key: string) => CHAMPION_BY_ID[key] ?? BY_LOOSE[loose(key)];
 const ruName = (key: string) => champOf(key)?.ru ?? key;
 setNameFn(ruName);
 
-const RANK_OPTS: TRank[] = ["challenger", "master_plus", "diamond_plus", "apex"];
-const LEVELS: { v: Level; l: string }[] = [
-  { v: 1, l: "Новичок" },
-  { v: 2, l: "Средний" },
-  { v: 3, l: "Сильный кэп" },
-];
 const VERDICT: Record<Comment["verdict"], string> = { best: "Лучший ход", good: "Хороший ход", ok: "Нормально", weak: "Слабый ход" };
 const fmt = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
 const SIDE_RU: Record<Side, string> = { blue: "Синие", red: "Красные" };
@@ -95,6 +85,12 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
 //       "ai"  — против ИИ без помощника, в конце только оценка ИИ («Итог»).
 export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mode?: "ai" | "cap" }) {
   const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup } = useDraft();
+  // Всегда максимум: данные «Челленджер», ИИ «Сильный кэп» (выбора на экране нет).
+  // Claude Code: можно сделать это значениями по умолчанию в useDraft и убрать эффект.
+  useEffect(() => {
+    if (level !== 3) setLevel(3);
+    if (rank !== "challenger") setRank("challenger");
+  }, [level, setLevel, rank, setRank]);
   const [showSettings, setShowSettings] = useState(false);
   const [prep, setPrep] = useState(false); // экран «Подготовка капитана» вместо доски
   const cap = mode === "cap";
@@ -113,7 +109,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
         <p className="truncate text-[11px] text-txt-3">
-          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ · {LEVELS.find((x) => x.v === level)?.l} · <span className={legQClass(rank)}>{RANK_LABEL[rank]}</span>
+          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ
           {date ? ` · данные ${date}` : ""}
         </p>
       </div>
@@ -159,10 +155,9 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
   );
 
   const settings = showSettings && (
-    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr_auto]">
+    // Эржан: выбора ранга и силы ИИ нет — всегда максимум (данные «Челленджер», ИИ «Сильный кэп»)
+    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-[1fr_auto] sm:items-end">
       <Seg label="Моя сторона" value={mySide} onChange={(v) => restart(v)} options={[{ v: "blue", l: "Я за синих", cls: "text-blue" }, { v: "red", l: "Я за красных", cls: "text-red" }]} />
-      <Seg label="Сила ИИ" value={level} onChange={setLevel} options={LEVELS.map((x) => ({ v: x.v, l: x.l }))} />
-      <Seg label="Чьи данные" value={rank} onChange={setRank} options={RANK_OPTS.map((r) => ({ v: r, l: textOnlyRank(r) ? RANK_LABEL[r] : <RankIcon rank={r as RankKey} size={18} />, cls: legQClass(r) }))} />
       <button
         type="button"
         onClick={() => {

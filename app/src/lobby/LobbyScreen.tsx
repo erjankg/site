@@ -22,7 +22,7 @@ import * as L from "./lobby";
 const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
 const RANK: TRank = "challenger";
 
-const ERR_RU: Record<string, string> = {
+export const ERR_RU: Record<string, string> = {
   room_not_found: "Комната не найдена — проверь ссылку или код.",
   not_your_turn: "Сейчас не твой ход.",
   hero_taken: "Этого чемпиона уже взяли, забанили или он в глобал-бане.",
@@ -175,6 +175,10 @@ function Account({ lb }: { lb: Lobby }) {
             <p className="text-xs text-txt-3">
               {me.guest ? "Ник и история драфтов хранятся только в этом браузере." : "Вход через Google: история драфтов с тобой на любом устройстве."}
             </p>
+            <a href="#profile" className="press flex h-10 items-center justify-center gap-1.5 rounded-md bg-txt text-sm font-bold text-txt-inv">
+              <UserRound className="size-4" />
+              Мой профиль
+            </a>
             <button
               type="button"
               disabled={lb.busy}
@@ -190,14 +194,13 @@ function Account({ lb }: { lb: Lobby }) {
           </div>
         </>
       )}
-      {confirm && <DeleteConfirm lb={lb} onClose={() => setConfirm(false)} />}
+      {confirm && <DeleteConfirm nick={me.nick ?? ""} google={!me.guest} onDelete={lb.deleteAccount} onClose={() => setConfirm(false)} />}
     </span>
   );
 }
 
 // Подтверждение: удаление навсегда. Безопасная кнопка — белая, удаление — красная.
-function DeleteConfirm({ lb, onClose }: { lb: Lobby; onClose: () => void }) {
-  const me = lb.me!;
+export function DeleteConfirm({ nick, google, onDelete, onClose }: { nick: string; google: boolean; onDelete: () => Promise<unknown>; onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && !busy && onClose();
@@ -214,7 +217,7 @@ function DeleteConfirm({ lb, onClose }: { lb: Lobby; onClose: () => void }) {
           </IconBtn>
         </div>
         <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-txt-2">
-          <li>Сотрутся ник <b className="text-txt">{me.nick}</b>, история драфтов, оценки и приглашения{me.guest ? "" : ", вход через Google"}.</li>
+          <li>Сотрутся ник <b className="text-txt">{nick}</b>, профиль, история драфтов, оценки и приглашения{google ? ", вход через Google и тир-листы в аккаунте" : ""}.</li>
           <li>Начатые и ждущие комнаты закроются.</li>
           <li>У соперников драфты останутся, но без твоего ника.</li>
         </ul>
@@ -229,7 +232,7 @@ function DeleteConfirm({ lb, onClose }: { lb: Lobby; onClose: () => void }) {
             onClick={async () => {
               setBusy(true);
               try {
-                await lb.deleteAccount();
+                await onDelete();
               } finally {
                 setBusy(false);
                 onClose();
@@ -251,7 +254,11 @@ function GoogleButton({ lb, compact }: { lb: Lobby; compact?: boolean }) {
     <button
       type="button"
       disabled={lb.busy}
-      onClick={lb.linkGoogle}
+      // Решение Эржана: «Войти через Google» в лобби ведёт в «Профиль» (там Google и One Tap)
+      onClick={() => {
+        void lb;
+        location.hash = "profile";
+      }}
       title="Ник, история и оценки останутся и будут видны с любого устройства"
       className={cn("press flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-txt font-bold text-txt-inv disabled:opacity-40", compact ? "h-10 px-3 text-sm" : "h-11 px-4 text-sm")}
     >
@@ -273,7 +280,7 @@ function Center({ children }: { children: React.ReactNode }) {
 }
 
 // ── Ник гостя (2–24 символа) ──
-function NickForm({ busy, onSave, google }: { busy: boolean; onSave: (n: string) => void; google?: React.ReactNode }) {
+export function NickForm({ busy, onSave, google }: { busy: boolean; onSave: (n: string) => void; google?: React.ReactNode }) {
   const [nick, setNick] = useState("");
   const ok = nick.trim().length >= 2 && nick.trim().length <= 24;
   return (
@@ -503,7 +510,12 @@ function OpenRooms({ lb }: { lb: Lobby }) {
 
 // История: только драфты, где я играл. Пики обеих команд маленькими иконками; «Открыть» — доска и разбор ИИ
 function HistoryList({ lb, model }: { lb: Lobby; model: DraftModel | null }) {
-  if (lb.history.length === 0) return <p className="py-8 text-center text-sm text-txt-3">Здесь будут драфты, которые ты сыграл против игроков.</p>;
+  return <HistoryRows items={lb.history} model={model} busy={lb.busy} onOpen={lb.openHistory} />;
+}
+
+// История драфтов против игроков — общая для лобби и «Профиля»
+export function HistoryRows({ items, model, busy, onOpen }: { items: L.HistoryItem[]; model: DraftModel | null; busy?: boolean; onOpen: (h: L.HistoryItem) => void }) {
+  if (items.length === 0) return <p className="py-8 text-center text-sm text-txt-3">Здесь будут драфты, которые ты сыграл против игроков.</p>;
   const icons = (hs: string[], side: Side) =>
     model && (
       <span className="flex gap-0.5">
@@ -516,7 +528,7 @@ function HistoryList({ lb, model }: { lb: Lobby; model: DraftModel | null }) {
     );
   return (
     <ul className="scroll-thin flex min-h-0 flex-col gap-1.5 overflow-y-auto">
-      {lb.history.map((h) => {
+      {items.map((h) => {
         const st = L.historyDraft(h);
         const other: Side = h.mySide === "blue" ? "red" : "blue";
         return (
@@ -534,7 +546,7 @@ function HistoryList({ lb, model }: { lb: Lobby; model: DraftModel | null }) {
               {icons(picksOf(st, h.mySide), h.mySide)}
               {icons(picksOf(st, other), other)}
             </span>
-            <button type="button" disabled={lb.busy} onClick={() => lb.openHistory(h)} className="press glass-ctl h-9 shrink-0 rounded-md px-3 text-sm font-semibold text-txt-2">
+            <button type="button" disabled={busy} onClick={() => onOpen(h)} className="press glass-ctl h-9 shrink-0 rounded-md px-3 text-sm font-semibold text-txt-2">
               Открыть
             </button>
           </li>

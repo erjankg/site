@@ -2,7 +2,7 @@
 // Lucide mapping (span-956-1352/lucide-used.txt): yt=Users, Yg=Percent, Jp=ChartColumn, Vg=ListOrdered,
 // Wp=Package, Jg=Hexagon, Up=Calculator, Ka=Swords, Og=Map, Ni=Radio, Yp=ScrollText, Kg=Trophy, pl=UserPlus.
 import { type LucideIcon } from "lucide-react";
-import { Calculator, ChartColumn, Coins, GitCompare, Hexagon, ListOrdered, Map, Package, Percent, Radio, ScrollText, Swords, Trophy, UserPlus, Users } from "lucide-react";
+import { Activity, Calculator, ChartColumn, Coins, GitCompare, Hexagon, ListOrdered, Map, Package, Percent, Radio, ScrollText, Swords, Trophy, UserPlus, Users } from "lucide-react";
 
 export type SectionGroup = "main" | "tools" | "social";
 export interface Section {
@@ -33,6 +33,9 @@ const ALL_SECTIONS: Section[] = [
   { key: "map", label: "Карта", icon: Map, group: "tools" },
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },
   { key: "draft", label: "Драфт", icon: Swords, group: "tools" },
+  // «Кривые» — только для Эржана: в меню видны лишь в макете и с ?edit=1 (в nav/hidden.ts)
+  { key: "curves", label: "Кривые", icon: Activity, group: "tools" },
   { key: "patch", label: "Патч", icon: ScrollText, group: "social" },
+  { key: "users", label: "Пользователи", icon: UserPlus, group: "social" },
 ];
 export const SECTIONS: Section[] = visible(ALL_SECTIONS, (s) => s.key);

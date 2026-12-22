@@ -180,7 +180,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                   title={t("rank." + RANK_TKEY[r.key])}
                   aria-label={t("rank." + RANK_TKEY[r.key])}
                   className={cn(
-                    "press h-9 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:flex-none sm:px-3",
+                    "press h-9 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:flex-none sm:px-3 lg:px-2.5",
                     rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                   )}
                 >
@@ -240,8 +240,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         const title = <h1 className="hidden font-display text-2xl font-extrabold tracking-tight sm:block sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
           <div className="relative flex w-full flex-col gap-3">
-            <div className="min-w-0">{lanesNode}</div>
-            <div className="min-w-0">{ranksNode}</div>
+            {/* ПК: ранги справа от линий в один ряд (Эржан); не влезут — перенесутся строкой ниже */}
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2">
+              <div className="min-w-0">{lanesNode}</div>
+              <div className="min-w-0">{ranksNode}</div>
+            </div>
             <div className="min-w-0">{listNode}</div>
             <div className="min-w-0">{moversNode}</div>
           </div>
@@ -281,7 +284,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {/* Панель на высоту экрана: вкладки и ранги стоят, прокручивается только открытая вкладка */}
             <div className="sticky top-14 mt-12 h-[calc(100dvh-4.5rem)] min-h-[420px]">
               {selRow && (
-                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill />
+                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill onChangeChamp={setSel} />
               )}
             </div>
           </div>
@@ -290,10 +293,13 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {title}
             {/* Фильтры одни на оба вида и стоят на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают */}
             {modeNode}
-            <div className="min-w-0">{lanesNode}</div>
-            <div className="min-w-0">{ranksNode}</div>
+            {/* С 600 px — ранги справа от линий, если влезают; телефон — двумя строками, как было */}
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-3">
+              <div className="w-full min-w-0 sm:w-auto">{lanesNode}</div>
+              <div className="w-full min-w-0 sm:w-auto">{ranksNode}</div>
+            </div>
             {mode === "champ" && selRow ? (
-              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} />
+              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} onChangeChamp={setSel} />
             ) : (
               <>
                 <div className="min-w-0">{listNode}</div>
