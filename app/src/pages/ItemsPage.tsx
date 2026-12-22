@@ -26,12 +26,16 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
     const sel = items.filter((d) =>
       l ? normalizeSearch(d.ru).includes(l) || normalizeSearch(d.en).includes(l) : (d.cat === "Чары" ? "AP" : d.cat) === cat,
     );
-    return [...sel].sort((a, b) => {
+    const byPrice = (a: (typeof sel)[number], b: (typeof sel)[number]) => {
       if (a.price == null && b.price == null) return 0;
       if (a.price == null) return 1;
       if (b.price == null) return -1;
       return desc ? b.price - a.price : a.price - b.price;
-    });
+    };
+    // Сначала всегда полноценные предметы, ниже разделитель и компоненты (кусочки: basic/epic).
+    // Сортировка «дорогие ↓ / дешёвые ↑» работает внутри каждой группы отдельно.
+    const isComp = (d: (typeof sel)[number]) => d.tier === "basic" || d.tier === "epic";
+    return { full: sel.filter((d) => !isComp(d)).sort(byPrice), comps: sel.filter(isComp).sort(byPrice) };
   }, [cat, query, desc]);
   const tip = useRef<ItemTooltipHandle>(null);
 
@@ -62,7 +66,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
         </div>
       </div>
       <Card>
-        {list.length ? (
+        {list.full.length + list.comps.length ? (
           <div
             data-item-grid=""
             className="grid grid-cols-4 gap-x-2 gap-y-3 min-[420px]:grid-cols-5 sm:grid-cols-[repeat(auto-fill,minmax(72px,1fr))]"
@@ -74,7 +78,16 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
             }}
             onPointerLeave={() => tip.current?.hide()}
           >
-            {list.map((l) => (
+            {list.full.map((l) => (
+              <ItemCell key={l.id} it={l} go={e} />
+            ))}
+            {list.comps.length > 0 && (
+              <div role="separator" className={"col-span-full flex items-center gap-3 " + (list.full.length ? "pt-3" : "")}>
+                <span className="shrink-0 text-xs font-semibold text-txt-3">Компоненты · {list.comps.length}</span>
+                <span className="h-px flex-1 bg-line" />
+              </div>
+            )}
+            {list.comps.map((l) => (
               <ItemCell key={l.id} it={l} go={e} />
             ))}
           </div>
