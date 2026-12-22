@@ -37,7 +37,7 @@ const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
 // Временно скрываем рекомендуемую сборку (просьба Эржана) — поставить true, чтобы вернуть.
 const SHOW_RECOMMENDED = false;
 
-type Tab = "matchups" | "partners" | "core" | "boots" | "runes" | "spells";
+export type Tab = "matchups" | "partners" | "core" | "boots" | "runes" | "spells";
 // Левая колонка — тумблер Матчапы/Дуэты. Правая — остальное. Заклинания убраны (не нужны).
 const TABS: { key: Tab; label: string }[] = [
   { key: "core", label: "Предметы" },
@@ -518,7 +518,7 @@ function CappedRows({ rows, map, go, limit = 15 }: { rows: MatchupRow[]; map: Te
   );
 }
 
-function TabBody({
+export function TabBody({
   tab,
   rk,
   hero,
@@ -526,6 +526,7 @@ function TabBody({
   go,
   src,
   bare,
+  all,
 }: {
   tab: Tab;
   rk: HeroRankData | undefined;
@@ -534,6 +535,8 @@ function TabBody({
   go: (r: string) => void;
   src: Record<string, string>;
   bare?: boolean;
+  /** показать все строки сразу (без «Показать все») — для панели на главной, где список прокручивается внутри */
+  all?: boolean;
 }) {
   const [asc, setAsc] = useState(false);
   const [by, setBy] = useState<"wr" | "pr">("wr");
@@ -565,7 +568,7 @@ function TabBody({
     return (
       <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("hero.partnersSub")} date={dataDate(src.partners)} />
-        <CappedRows rows={rows} map={map} go={go} />
+        <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
     );
   }
@@ -578,7 +581,7 @@ function TabBody({
     return (
       <div className={bare ? "" : "surface rounded-xl p-2"}>
         <Header label={t("hero.matchupsSub")} date={dataDate(src.matchups)} />
-        <CappedRows rows={rows} map={map} go={go} />
+        <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
     );
   }

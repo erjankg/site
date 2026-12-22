@@ -6,7 +6,7 @@
 //  • «Подготовка капитана» (кнопка с людьми): пулы своих игроков и соперника, свой тир-лист компета.
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
 import { memo, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check, Sparkles } from "lucide-react";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { CHAMPIONS, CHAMPION_BY_ID } from "@/data/champions";
@@ -37,6 +37,29 @@ const fmt = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
 const SIDE_RU: Record<Side, string> = { blue: "Синие", red: "Красные" };
 const LIQUIPEDIA = "https://liquipedia.net/wildrift";
 const sideText = (s: Side) => (s === "blue" ? "text-blue" : "text-red");
+
+// Тумблер ИИ-помощника (Совет ИИ / Разбор / Итог). Выключен — панели нет, драфт без подсказок; ИИ-соперник играет как обычно.
+// Пока хранится здесь, в браузере (ключ ниже). Логику (подписка, пробный период) Claude Code подключит позже —
+// можно перенести в useDraft() как aiOn / setAiOn, вид менять не нужно.
+const AI_KEY = "wr-draft-ai-v1";
+function useAiHelper() {
+  const [on, setOn] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(AI_KEY) !== "0";
+    } catch {
+      return true;
+    }
+  });
+  const set = (v: boolean) => {
+    setOn(v);
+    try {
+      localStorage.setItem(AI_KEY, v ? "1" : "0");
+    } catch {
+      /* хранилище недоступно — живёт до закрытия вкладки */
+    }
+  };
+  return [on, set] as const;
+}
 
 // ── маленькие общие кусочки ──
 function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { v: T; l: React.ReactNode; cls?: string }[]; onChange: (v: T) => void; label: string }) {
@@ -70,9 +93,10 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
   const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup } = useDraft();
   const [showSettings, setShowSettings] = useState(false);
   const [prep, setPrep] = useState(false); // экран «Подготовка капитана» вместо доски
+  const [aiOn, setAiOn] = useAiHelper();
   const date = model?.dates.matchups ? model.dates.matchups.split("-").reverse().join(".") : null;
   const myTurn = !!step && !aiTurn;
-  const best = options[0]?.hero ?? null;
+  const best = aiOn ? (options[0]?.hero ?? null) : null;
 
   // ── верхняя полоса: назад · название · ход · кнопки ──
   const top = (
@@ -97,6 +121,20 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <Users className="size-5" />
         <span className="hidden sm:inline">Подготовка</span>
         {(setup.mine || setup.enemy || setup.tierSource === "captain") && !prep && <span className="size-2 rounded-full bg-gold" aria-label="подготовка задана" />}
+      </button>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={aiOn}
+        onClick={() => setAiOn(!aiOn)}
+        title={aiOn ? "ИИ-помощник включён: советы и разбор ходов" : "ИИ-помощник выключен: драфт без подсказок"}
+        className={cn("press flex h-10 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm font-semibold sm:px-3", aiOn ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+      >
+        <Sparkles className="size-5" />
+        <span className="hidden sm:inline">ИИ</span>
+        <span className={cn("relative h-4 w-7 rounded-full transition-colors", aiOn ? "bg-good" : "bg-txt/25")} aria-hidden>
+          <span className={cn("absolute top-0.5 size-3 rounded-full bg-white transition-all", aiOn ? "left-3.5" : "left-0.5")} />
+        </span>
       </button>
       <IconBtn onClick={undo} label="Отменить ход" disabled={!canUndo}>
         <Undo2 className="size-5" />
@@ -164,7 +202,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       kind={step!.kind}
       side={step!.side}
       sel={sel}
-      opt={options.find((o) => o.hero === sel)}
+      opt={aiOn ? options.find((o) => o.hero === sel) : undefined}
       model={model}
       onLock={() => sel && apply(sel)}
       onSkip={() => apply(null)}
@@ -186,14 +224,19 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       {settings}
       {series.length > 0 && <FearlessPool series={series} model={model} />}
       {/* ПК: всё в один экран, страница не прокручивается — Синие | выбор | Красные | помощник */}
-      <div className="hidden min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]">
+      <div
+        className={cn(
+          "hidden min-h-0 flex-1 gap-3 lg:grid",
+          aiOn ? "lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]" : "lg:grid-cols-[minmax(210px,1fr)_minmax(0,2.6fr)_minmax(210px,1fr)]",
+        )}
+      >
         <TeamColumn side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
         <div className="surface flex min-h-0 min-w-0 flex-col gap-3 rounded-xl p-3">
           {grid}
           {action}
         </div>
         <TeamColumn side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} mirror />
-        {helper}
+        {aiOn && helper}
       </div>
       {/* Планшет и телефон: команды строками, ниже выбор */}
       <div className="flex flex-col gap-3 lg:hidden">
@@ -201,7 +244,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <TeamStrip side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} />
         <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">{grid}</div>
         {action && <div className="sticky bottom-3 z-10">{action}</div>}
-        {helper}
+        {aiOn && helper}
       </div>
     </Frame>
   );

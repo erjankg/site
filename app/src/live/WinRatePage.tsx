@@ -12,9 +12,10 @@ import { useRatings, useIndex } from "./hooks";
 import { LANES, RANKS, LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
-import { ChampCard } from "./ChampCard";
+import { ChampWinrates } from "./ChampWinrates";
 
-// ПК от 1200px (lg): справа карточка выбранного чемпиона, клик по строке выбирает его, а не уходит на страницу.
+// ПК от 1200px (lg): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
+// Уже 1200 — тумблер «Общий винрейт / Винрейт чемпа»; клик по строке открывает винрейт этого чемпа.
 function useWide() {
   const q = "(min-width: 1200px)";
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
@@ -48,6 +49,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   const [asc, setAsc] = useState(false);
   const wide = useWide();
   const [sel, setSel] = useState<string | null>(null);
+  const [mode, setMode] = useState<"table" | "champ">("table"); // телефон/планшет: таблица или винрейт чемпа
 
   const byId = useMemo(() => {
     const m: Record<string, IndexChampion> = {};
@@ -92,7 +94,13 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
   // Выбранный в карточке: если его нет в видимом списке — первый в списке.
   const selRow = visible.find((r) => r.heroId === sel) ?? visible[0];
-  const pick = (id: string) => (wide ? setSel(id) : go(`hero-${id}`));
+  const pick = (id: string) => {
+    setSel(id);
+    if (!wide) {
+      setMode("champ");
+      window.scrollTo({ top: 0 });
+    }
+  };
 
   const onSort = (k: SortKey) => {
     if (k === sort) setAsc((v) => !v);
@@ -208,6 +216,29 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             <div className="min-w-0">{moversNode}</div>
           </div>
         );
+        const selName = selRow ? (lang === "ru" ? byId[selRow.heroId]?.nameRU : byId[selRow.heroId]?.nameEN) || byId[selRow.heroId]?.nameEN : null;
+        const modeNode = (
+          <div role="radiogroup" aria-label="Что показать" className="glass-ctl grid grid-cols-2 gap-1 rounded-md p-1">
+            {(
+              [
+                ["table", "Общий винрейт"],
+                ["champ", selName ? `Винрейт: ${selName}` : "Винрейт чемпа"],
+              ] as const
+            ).map(([k, l]) => (
+              <button
+                key={k}
+                type="button"
+                role="radio"
+                aria-checked={mode === k}
+                disabled={k === "champ" && !selRow}
+                onClick={() => setMode(k)}
+                className={cn("press h-9 min-w-0 truncate rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold", mode === k ? "bg-txt text-txt-inv" : "text-txt-2")}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        );
         // ПК (lg+): всё слева, карточка выбранного чемпиона справа — с самого верха страницы.
         // Липнет к той же высоте, на которой стоит изначально, поэтому при прокрутке вообще не сдвигается.
         // Верх карточки — на уровне кнопок линий (под заголовком), а не вровень с заголовком: mt-12 и top-14 (8+48 px) идут парой.
@@ -217,16 +248,22 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
               {title}
               {layout}
             </div>
-            <div className="sticky top-14 mt-12">
+            {/* Панель на высоту экрана: вкладки и ранги стоят, прокручивается только открытая вкладка */}
+            <div className="sticky top-14 mt-12 h-[calc(100dvh-4.5rem)] min-h-[420px]">
               {selRow && (
-                <ChampCard x={selRow} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} lang={lang} />
+                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill />
               )}
             </div>
           </div>
         ) : (
           <>
             {title}
-            {layout}
+            {modeNode}
+            {mode === "champ" && selRow ? (
+              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} />
+            ) : (
+              layout
+            )}
           </>
         );
       })()}
