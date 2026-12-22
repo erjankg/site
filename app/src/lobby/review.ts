@@ -33,7 +33,7 @@ export function moveText(ctx: BrainCtx, c: Comment): string {
 export function summaryText(fc: Forecast): string {
   const side = (s: "blue" | "red", ru: string) => {
     const t = fc.teams[s];
-    return `${ru}: ${t.plan ?? "плана нет"}${t.links.length ? "; связки: " + t.links.join("; ") : ""}${t.holes.length ? "; слабые места: " + t.holes.join("; ") : ""}`;
+    return `${ru}: ${t.plan ?? "плана нет"}${t.links.length ? "; связки: " + t.links.join("; ") : ""}${t.edges.length ? "; против них: " + t.edges.join("; ") : ""}${t.holes.length ? "; слабые места: " + t.holes.join("; ") : ""}`;
   };
   return `Синие ${fc.blue}% / Красные ${Math.round((100 - fc.blue) * 10) / 10}%. ${side("blue", "Синие")}. ${side("red", "Красные")}.`;
 }

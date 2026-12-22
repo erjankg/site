@@ -3,8 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { TRank } from "@/live/types";
 import type { DraftKb } from "./kb";
 import { loadDraftKb, loadDraftModel, type DraftModel } from "./model";
-import { type DraftState, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
-import { type BrainCtx, type CaptainTiers, type Comment, type Player, aiMove, commentMove, forecast, rankMoves } from "./brain";
+import { type DraftState, type Lane, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
+import { type BrainCtx, type CaptainTiers, type Comment, type Player, aiMove, commentMove, forecast, likelyLanes, rankMoves } from "./brain";
 
 export type Level = 1 | 2 | 3;
 /** Фирлес-серия: до 7 карт, сыгранные чемпионы недоступны обеим командам до конца серии. */
@@ -56,6 +56,23 @@ export function useDraft() {
       return v;
     });
   }, []);
+  // Эржан: «если у меня флекс — надо выбрать, кто куда идёт, чтобы ИИ оценил». Линии своих пиков; соперник их не видит
+  const [pins, setPins] = useState<Record<string, Lane>>({});
+  /** Назначить своему пику линию (null — снять: ИИ снова угадывает по данным). Если линия занята — тот пик меняется местами. */
+  const setLane = useCallback((hero: string, lane: Lane | null) => {
+    setPins((p) => {
+      const next = { ...p };
+      const prev = next[hero];
+      const holder = lane ? Object.keys(next).find((h) => h !== hero && next[h] === lane) : undefined;
+      if (holder) {
+        if (prev) next[holder] = prev;
+        else delete next[holder];
+      }
+      if (lane) next[hero] = lane;
+      else delete next[hero];
+      return next;
+    });
+  }, []);
   const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
   const mapNo = series.length + 1;
 
@@ -81,9 +98,11 @@ export function useDraft() {
               red: { name: "Красные", players: mySide === "red" ? setup.mine : setup.enemy },
             },
             ...(setup.tierSource === "captain" && setup.tiers ? { tiers: { [mySide]: setup.tiers } } : {}),
+            // Только линии пиков, которые ещё в этом драфте (после отмены хода назначение снятого пика не мешает)
+            pins: { [mySide]: Object.fromEntries(Object.entries(pins).filter(([h]) => picksOf(st, mySide).includes(h))) },
           }
         : null,
-    [data, setup, mySide],
+    [data, setup, mySide, pins, st],
   );
   const step = currentStep(st);
   const done = isDone(st);
@@ -112,6 +131,7 @@ export function useDraft() {
   const restart = (side = mySide) => {
     setMySide(side);
     setGame({ st: newDraft(lockedAll), comments: [] });
+    setPins({});
     setSel(null);
   };
   /** Следующая карта серии: пики этой карты уходят в сыгранные. */
@@ -120,12 +140,14 @@ export function useDraft() {
     const played = { blue: picksOf(st, "blue"), red: picksOf(st, "red") };
     setSeries((v) => [...v, played]);
     setGame({ st: newDraft([...lockedAll, ...played.blue, ...played.red]), comments: [] });
+    setPins({});
     setSel(null);
   };
   /** Новая серия с первой карты. */
   const newSeries = () => {
     setSeries([]);
     setGame({ st: newDraft(), comments: [] });
+    setPins({});
     setSel(null);
   };
   const canUndo = st.actions.some((_, i) => st.steps[i].side === mySide);
@@ -141,10 +163,16 @@ export function useDraft() {
 
   const options = useMemo(() => (ctx && step && !aiTurn ? rankMoves(ctx, st) : []), [ctx, st, step, aiTurn]);
   const fc = useMemo(() => (ctx && picksOf(st, "blue").length + picksOf(st, "red").length ? forecast(ctx, st) : null), [ctx, st]);
+  /** Линии моих пиков: heroId → линия. pinned — назначил я сам; иначе ИИ угадал по данным (флекс — можно поменять). */
+  const myLanes = useMemo(() => {
+    if (!ctx) return {} as Record<string, { lane: Lane; pinned: boolean }>;
+    const guess = likelyLanes(ctx, mySide, picksOf(st, mySide));
+    return Object.fromEntries(Object.entries(guess).map(([h, l]) => [h, { lane: l, pinned: !!ctx.pins?.[mySide]?.[h] }]));
+  }, [ctx, st, mySide]);
 
   return {
     rank, setRank, mySide, level, setLevel, model: data?.model ?? null, kb: data?.kb ?? null, err,
     st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc,
-    series, mapNo, nextMap, newSeries, setup, setSetup,
+    series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane,
   };
 }
