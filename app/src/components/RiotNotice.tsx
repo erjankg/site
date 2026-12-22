@@ -8,6 +8,15 @@ export const RIOT_NOTICE =
 const RU =
   "Фан-проект: PRO-WILDRIFT сделан по правилам Riot Games «Legal Jibber Jabber» с использованием материалов Riot Games. Riot Games не одобряет и не спонсирует этот проект.";
 
+// Подпись ссылки на /privacy/ на языке сайта (страница политики — на тех же 5 языках)
+const PRIVACY: Record<string, string> = {
+  ru: "Политика конфиденциальности",
+  en: "Privacy Policy",
+  es: "Política de privacidad",
+  tr: "Gizlilik Politikası",
+  pt: "Política de Privacidade",
+};
+
 export function RiotNotice({ className }: { className?: string }) {
   const lang = useLang();
   return (
@@ -21,8 +30,8 @@ export function RiotNotice({ className }: { className?: string }) {
       {lang === "ru" && <p>{RU}</p>}
       {/* Правило Google: на главной видимая ссылка на политику. Обычная ссылка — отдельная HTML-страница, не экран приложения */}
       <p className="mt-1">
-        <a href="/privacy/" className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
-          {lang === "ru" ? "Политика конфиденциальности" : "Privacy Policy"}
+        <a href={`/privacy/#${lang}`} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+          {PRIVACY[lang] ?? PRIVACY.en}
         </a>
       </p>
     </footer>
