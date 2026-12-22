@@ -57,6 +57,10 @@ export function teamNotes(cs: ChampKb[]): Map<string, number> {
   return m;
 }
 
+/** Силён на 1 уровне: по кривой Эржана — 1-я минута ≥ 75 из 100; без кривой — тег вторжения ≥ 2 или пик силы в начале. */
+export const strongStart = (c?: ChampKb) => !!c && (c.power ? c.power[1] >= 75 : tag(c, "invade") >= 2 || c.curve[0] >= 3);
+/** Слаб на 1 уровне: по кривой — 1-я минута ≤ 40; без кривой — слабое начало и не вторгается. */
+export const weakStart = (c?: ChampKb) => !!c && (c.power ? c.power[1] <= 40 : c.curve[0] <= 1 && tag(c, "invade") <= 1);
 /** Ни одного, кто силён в начале игры: каждый слаб рано (кривая ≤ 1 на первой стадии). */
 export const allLate = (cs: ChampKb[]) => cs.length >= 4 && cs.every((c) => c.curve[0] <= 1);
 

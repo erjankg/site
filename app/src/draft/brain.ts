@@ -5,7 +5,7 @@ import type { TTier } from "@/live/types";
 import { LANE_LABEL } from "@/live/resolve";
 import type { DraftModel } from "./model";
 import type { ChampKb, DraftKb } from "./kb";
-import { type Tempo, compScore, fitNotes, holesOf, inits, invadeNote, planOf, planScores, setupsOf, setupsWith, tag, tempoOf, versusNotes } from "./comp";
+import { type Tempo, compScore, fitNotes, holesOf, inits, invadeNote, planOf, planScores, setupsOf, setupsWith, strongStart, tag, tempoOf, versusNotes, weakStart } from "./comp";
 import { LANES, type DraftState, type Lane, type Side, currentStep, other, picksLeft, picksOf, unavailable } from "./rules";
 
 /** Игрок команды: линия, пул (null = играет всё), уровень 1..5 (3 = средний). */
@@ -428,7 +428,7 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
     for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ ...(n.id === "ccImmune" ? { k: "ccImmune" } : {}), label: n.label, value: n.value });
     // Эржан: лес + саппорт + ещё один сильны на 1 уровне — «пипец для энеми». Пик, который ЗАМЫКАЕТ такой сетап, — плюс
-    if (p.myPicks.length >= 2 && (tag(meKb, "invade") >= 2 || meKb.curve[0] >= 3)) {
+    if (p.myPicks.length >= 2 && strongStart(meKb)) {
       const en = other(p.side);
       // Раскладка соперника и «сетап уже есть» — одни на весь ход: считаются один раз на ход, а не на каждого чемпиона
       let inv = invCache.get(p);
@@ -810,7 +810,7 @@ function edgesOf(ctx: BrainCtx, ps: string[], en: ChampKb[]): string[] {
 function lvl1Invade(ctx: BrainCtx, side: Side, lanesOf: Record<Side, Record<string, Lane>>, unknownFoe = false): { ours: string; theirs: string; sure: boolean } | null {
   const at = (s: Side, l: Lane) => Object.entries(lanesOf[s]).find(([, x]) => x === l)?.[0];
   const kbH = (h?: string) => (h ? ctx.kb.champs[ctx.model.keyOf[h]] : undefined);
-  const strong = (c?: ChampKb) => !!c && (tag(c, "invade") >= 2 || c.curve[0] >= 3);
+  const strong = strongStart;
   const jg = at(side, "Jungle");
   const sp = at(side, "Support");
   if (!jg || !sp || !strong(kbH(jg)) || !strong(kbH(sp))) return null;
@@ -818,7 +818,7 @@ function lvl1Invade(ctx: BrainCtx, side: Side, lanesOf: Record<Side, Record<stri
   if (!third) return null;
   const ejg = kbH(at(other(side), "Jungle"));
   const esp = kbH(at(other(side), "Support"));
-  const weak = (c?: ChampKb) => !!c && c.curve[0] <= 1 && tag(c, "invade") <= 1;
+  const weak = weakStart;
   const names = [jg, sp, third].map((h) => name(ctx, h)).join(" + ");
   // Их лес ещё не взят — сетап «на всякий случай» (во время драфта); взят и силён на старте — сетапа нет
   const sure = !!ejg && weak(ejg) && (weak(esp) || (ejg.invadeRisk ?? 0) >= 2);

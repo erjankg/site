@@ -5,8 +5,8 @@ import { type DraftState, type Side, TOURNAMENT } from "@/draft/rules";
 
 // Адрес и публичный ключ (anon) видны любому браузеру по устройству Supabase — это не секрет.
 // Защищают данные правила базы (RLS) и проверки в функциях, а не скрытость ключа.
-const URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "https://aovitfjtxomazvgtomqn.supabase.co";
-const KEY =
+export const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "https://aovitfjtxomazvgtomqn.supabase.co";
+export const SUPABASE_KEY =
   (import.meta.env.VITE_SUPABASE_KEY as string | undefined) ??
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvdml0Zmp0eG9tYXp2Z3RvbXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NTEwMzcsImV4cCI6MjExMzUyNzAzN30.xO0dK63IroHlGzvwv0zARuN4-tGiGOpMFEu6FLWI1hQ";
 
@@ -62,7 +62,7 @@ let client: Promise<SupabaseClient> | null = null;
 export function sb(opts?: { persist?: boolean }): Promise<SupabaseClient> {
   client ??= import("@supabase/supabase-js").then(({ createClient }) =>
     // pkce: после входа через Google сервер возвращает одноразовый ?code=, а не ключи в #… — у сайта в # живут разделы.
-    createClient(URL, KEY, { auth: { persistSession: opts?.persist ?? true, autoRefreshToken: true, storageKey: "wr-lobby-auth", flowType: "pkce" } }),
+    createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: opts?.persist ?? true, autoRefreshToken: true, storageKey: "wr-lobby-auth", flowType: "pkce" } }),
   );
   return client;
 }
