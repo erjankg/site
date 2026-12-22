@@ -7,10 +7,22 @@ import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { t, pct, useLang } from "@/i18n";
 import { useHero, useMap } from "./hooks";
-import { TabBody, type Tab } from "./HeroPage";
+import { IdIcon, TabBody, type Tab } from "./HeroPage";
+import { nameOf } from "./resolve";
+import type { MatchupRow, TencentMap } from "./types";
 import type { IndexChampion, TRank, TRole } from "./types";
 
-const VIEWS: { key: Tab; label: string }[] = [
+// ТЕСТОВЫЙ ВАРИАНТ (только в макете, по просьбе Эржана): Матчапы+Дуэты и Предметы+Ботинки — по одной вкладке,
+// внутри две колонки рядом. На сайте (production) остаются 6 отдельных вкладок.
+const MERGED = import.meta.env.VITE_LOCAL_IMG === "1";
+type View = Tab | "champs" | "build";
+const VIEWS_MERGED: { key: View; label: string }[] = [
+  { key: "champs", label: "Матчапы + дуэты" },
+  { key: "build", label: "Сборки + ботинки" },
+  { key: "runes", label: "tab.runes" },
+  { key: "spells", label: "tab.spells" },
+];
+const VIEWS: { key: View; label: string }[] = [
   { key: "matchups", label: "tab.matchups" },
   { key: "partners", label: "tab.partners" },
   { key: "core", label: "tab.items" },
@@ -40,7 +52,8 @@ export function ChampWinrates({
   const lang = useLang();
   const hero = useHero(heroId);
   const map = useMap();
-  const [view, setView] = useState<Tab>("matchups");
+  const [view, setView] = useState<View>(MERGED ? "champs" : "matchups");
+  const views = MERGED ? VIEWS_MERGED : VIEWS;
   // Линия и ранг — общие с таблицей: одни фильтры на одном месте для обоих видов
   const rank = pageRank;
 
@@ -76,8 +89,8 @@ export function ChampWinrates({
       </header>
 
       {/* Вид винрейта — одна вкладка открыта. 6 кнопок: телефон/узкая панель 3×2, широкая — в ряд */}
-      <div role="tablist" aria-label="Вид винрейта" className="grid shrink-0 grid-cols-3 gap-1 sm:grid-cols-6">
-        {VIEWS.map((v) => (
+      <div role="tablist" aria-label="Вид винрейта" className={cn("grid shrink-0 gap-1", MERGED ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3 sm:grid-cols-6")}>
+        {views.map((v) => (
           <button
             key={v.key}
             type="button"
@@ -86,7 +99,7 @@ export function ChampWinrates({
             onClick={() => setView(v.key)}
             className={cn("press h-9 min-w-0 truncate rounded-md px-1.5 text-xs font-semibold sm:text-[13px]", view === v.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
           >
-            {t(v.label)}
+            {v.label.startsWith("tab.") ? t(v.label) : v.label}
           </button>
         ))}
       </div>
@@ -98,9 +111,97 @@ export function ChampWinrates({
         ) : !d || !map.data ? (
           <p className="py-10 text-center text-sm text-bad">{t("hero.loadErr")}</p>
         ) : (
-          <TabBody key={view + rank + (roleObj?.role ?? "")} tab={view} rk={rk} hero={d} map={map.data} go={go} src={d.sources ?? {}} bare all />
+          view === "champs" ? (
+            <TwoCols
+              left={{ title: "Против кого (матчапы)", rows: [...(rk?.matchups ?? [])].sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
+              right={{ title: "С кем (дуэты)", rows: [...(d.partners ?? [])].filter((p) => (p.pr ?? 0) >= 1).sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
+              lang={lang}
+            />
+          ) : view === "build" ? (
+            <TwoCols
+              left={{
+                title: "Сборки (3 предмета)",
+                rows: [...(rk?.core ?? [])].sort((a, b) => b.wr - a.wr).map((r) => ({
+                  key: r.items.join("-"),
+                  wr: r.wr,
+                  pr: r.pr,
+                  node: (
+                    <span className="flex flex-wrap gap-1">
+                      {r.items.map((it, k) => (
+                        <IdIcon key={k} kind="items" id={it} map={map.data!} size={28} go={go} />
+                      ))}
+                    </span>
+                  ),
+                })),
+              }}
+              right={{
+                title: "Ботинки",
+                rows: [...(rk?.boots ?? [])].sort((a, b) => b.wr - a.wr).map((r) => ({
+                  key: r.item,
+                  wr: r.wr,
+                  pr: r.pr,
+                  node: (
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <IdIcon kind="items" id={r.item} map={map.data!} size={28} go={go} />
+                      <span className="hidden min-w-0 truncate text-xs sm:inline">{nameOf(map.data!.items[r.item])}</span>
+                    </span>
+                  ),
+                })),
+              }}
+              lang={lang}
+            />
+          ) : (
+            <TabBody key={view + rank + (roleObj?.role ?? "")} tab={view} rk={rk} hero={d} map={map.data} go={go} src={d.sources ?? {}} bare all />
+          )
         )}
       </div>
     </section>
+  );
+}
+
+// ── тестовый вариант: две колонки в одной вкладке ──
+type Line = { key: string; wr: number; pr: number; node: React.ReactNode };
+function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Line {
+  const h = map.heroes[r.heroId];
+  return {
+    key: r.heroId,
+    wr: r.wr,
+    pr: r.pr,
+    node: (
+      <button type="button" onClick={() => go(`hero-${r.heroId}`)} className="flex min-w-0 items-center gap-1.5 text-left">
+        <ChampAvatar id={h?.en ?? ""} size={26} />
+        <span className="min-w-0 truncate text-xs font-medium sm:text-sm">{nameOf(h, r.heroId)}</span>
+      </button>
+    ),
+  };
+}
+function TwoCols({ left, right, lang }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang }) {
+  const col = ({ title, rows }: { title: string; rows: Line[] }) => (
+    <div className="flex min-w-0 flex-col">
+      <div className="flex items-center justify-between gap-1 border-b border-line/50 px-1 pb-1.5 text-[11px] text-txt-3">
+        <span className="truncate">{title}</span>
+        <span className="shrink-0 font-semibold">WR · пик</span>
+      </div>
+      {rows.length === 0 ? (
+        <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
+      ) : (
+        rows.map((r, i) => (
+          <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_auto] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors hover:bg-txt/[0.06]">
+            <span className={cn("tnum text-center text-[11px] font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
+            {r.node}
+            <span className="flex flex-col items-end leading-tight">
+              <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
+              <span className="tnum text-[10px] text-txt-3">{pct(r.pr, lang)}</span>
+            </span>
+          </div>
+        ))
+      )}
+    </div>
+  );
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      {col(left)}
+      {col(right)}
+    </div>
   );
 }
