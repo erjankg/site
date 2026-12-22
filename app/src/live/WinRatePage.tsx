@@ -50,6 +50,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   const wide = useWide();
   const [sel, setSel] = useState<string | null>(null);
   const [mode, setMode] = useState<"table" | "champ">("table"); // телефон/планшет: таблица или винрейт чемпа
+  const champMode = !wide && mode === "champ";
+  // В винрейте чемпа «Все ранги» нет — если был выбран, переключаем на Алмаз+
+  useEffect(() => {
+    if (champMode && rank === "all") setRank("diamond_plus");
+  }, [champMode, rank]);
 
   const byId = useMemo(() => {
     const m: Record<string, IndexChampion> = {};
@@ -147,7 +152,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             {/* без горизонтальной прокрутки; телефон — только иконки рангов («Все» — текстом) */}
             <div className="flex min-w-0 flex-wrap gap-1.5">
-              {RANKS.map((r) => (
+              {/* В «Винрейт чемпа» (телефон/планшет) ранга «Все ранги» нет: по чемпу данные только по рангам */}
+              {RANKS.filter((r) => !(champMode && r.key === "all")).map((r) => (
                 <button
                   key={r.key}
                   type="button"
