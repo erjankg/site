@@ -26,6 +26,8 @@ import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage";
 import { PageErrorBoundary } from "./PageErrorBoundary";
 import { RiotNotice } from "@/components/RiotNotice";
+import { LobbyScreen } from "@/lobby/LobbyScreen";
+import { LOBBY_ROUTE, codeFromRoute } from "@/lobby/lobby";
 import { ComparePage } from "@/live/ComparePage";
 import { GoldPage } from "@/pages/GoldPage";
 import { CompareHost } from "@/components/compare/CompareHost";
@@ -108,6 +110,22 @@ export function Shell() {
   useEffect(() => {
     document.documentElement.toggleAttribute("data-art", v.bg === "splash");
   }, [v.bg]);
+
+  // Лобби «игрок против игрока»: #lobby (главная лобби) и #lobby-<код> (комната по ссылке) — свой экран без меню, как драфт
+  if (route === "lobby" || route.startsWith(LOBBY_ROUTE))
+    return (
+      <>
+        <BackgroundArt champ={champ} />
+        <div className="relative z-[1] flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
+          <div className="min-h-0 flex-1">
+            <PageErrorBoundary key="lobby">
+              <LobbyScreen code={codeFromRoute(route)} onExit={() => go("draft")} />
+            </PageErrorBoundary>
+          </div>
+          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-[10px] leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
+        </div>
+      </>
+    );
 
   // Драфт — отдельная страница на весь экран: без меню сайта и нижних кнопок, только драфт и «Назад»
   if (active === "draft")

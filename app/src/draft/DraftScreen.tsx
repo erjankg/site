@@ -6,7 +6,7 @@
 //  • «Подготовка капитана» (кнопка с людьми): пулы своих игроков и соперника, свой тир-лист компета.
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
 import { memo, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check, Sparkles, UsersRound } from "lucide-react";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { CHAMPIONS, CHAMPION_BY_ID } from "@/data/champions";
@@ -113,6 +113,16 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
           {date ? ` · данные ${date}` : ""}
         </p>
       </div>
+      {/* Вход в лобби «игрок против игрока» (временно здесь — место входа решит Эржан) */}
+      <button
+        type="button"
+        onClick={() => (location.hash = "lobby")}
+        title="Драфт с другом: игрок против игрока"
+        className="press glass-ctl flex h-10 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm font-semibold text-txt sm:px-3"
+      >
+        <UsersRound className="size-5" />
+        <span className="hidden md:inline">С другом</span>
+      </button>
       <button
         type="button"
         onClick={() => setPrep((v) => !v)}
@@ -271,7 +281,7 @@ function ForecastBar({ blue }: { blue: number }) {
 }
 
 // ── ПК: колонка команды ──
-function TeamColumn({ side, st, model, me, preview, mirror }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; mirror?: boolean }) {
+function TeamColumn({ side, st, model, me, preview, mirror, who }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; mirror?: boolean; who?: string }) {
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
@@ -281,7 +291,8 @@ function TeamColumn({ side, st, model, me, preview, mirror }: { side: Side; st: 
     <section aria-label={SIDE_RU[side]} className="surface flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl p-3">
       <header className={cn("flex items-baseline gap-2", mirror && "flex-row-reverse")}>
         <span className={cn("font-display text-lg font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
-        <span className="text-xs text-txt-3">{me ? "ты" : "ИИ"}</span>
+        {/* who — ник игрока (лобби «игрок против игрока»); в драфте против ИИ — «ты» / «ИИ» */}
+        <span className="min-w-0 truncate text-xs text-txt-3">{who ?? (me ? "ты" : "ИИ")}</span>
       </header>
       <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} mirror={mirror} size={28} />
       <div className="flex min-h-0 flex-1 flex-col gap-2">
@@ -344,7 +355,7 @@ function Bans({ bans, active, preview, model, mirror, size }: { bans: (string | 
 }
 
 // ── планшет/телефон: команда одной карточкой: имя + баны, ниже 5 пиков квадратами ──
-function TeamStrip({ side, st, model, me, preview }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null }) {
+function TeamStrip({ side, st, model, me, preview, who }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; who?: string }) {
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
@@ -354,7 +365,8 @@ function TeamStrip({ side, st, model, me, preview }: { side: Side; st: DraftStat
     <section aria-label={SIDE_RU[side]} className="surface flex flex-col gap-2 rounded-xl p-2.5">
       <div className="flex items-center gap-2">
         <span className={cn("font-display text-base font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
-        <span className="text-xs text-txt-3">{me ? "ты" : "ИИ"}</span>
+        {/* who — ник игрока (лобби «игрок против игрока»); в драфте против ИИ — «ты» / «ИИ» */}
+        <span className="min-w-0 truncate text-xs text-txt-3">{who ?? (me ? "ты" : "ИИ")}</span>
         <span className="ml-auto">
           <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} size={26} />
         </span>
@@ -1181,3 +1193,6 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
     </div>
   );
 }
+
+// Общие куски доски драфта — их же использует лобби «игрок против игрока» (src/lobby/LobbyScreen.tsx)
+export { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, ruName, champOf, SIDE_RU, sideText };
