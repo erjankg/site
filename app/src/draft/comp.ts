@@ -52,8 +52,13 @@ export function teamNotes(cs: ChampKb[]): Map<string, number> {
     const late = cs.reduce((s, c) => s + c.curve[2], 0) / cs.length;
     m.set("curve", -0.8 * Math.max(0, 1.2 - early) - 0.6 * Math.max(0, 1.2 - late));
   }
+  // Эржан: весь состав поздний (Влад, Сивир, Джакс, Шивана, Сона) — до 10-й минуты проиграны драки за реку и объекты, лес вторгают
+  if (allLate(cs)) m.set("allLate", -1.4 * (cs.length / 5));
   return m;
 }
+
+/** Ни одного, кто силён в начале игры: каждый слаб рано (кривая ≤ 1 на первой стадии). */
+export const allLate = (cs: ChampKb[]) => cs.length >= 4 && cs.every((c) => c.curve[0] <= 1);
 
 const DMG_WORD = (c: ChampKb) => (c.dmg === "AP" ? "магический" : c.dmg === "AD" ? "физический" : "смешанный");
 
@@ -97,6 +102,10 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
   if (brawlers >= 2 && mechSum(mine, "slow") < 2 && mech(me, "slow") >= 2) out.push({ id: "slow", label: "Замедления: ближним дойти до цели", value: 0.4 });
   const curve = (after.get("curve") ?? 0) - (before.get("curve") ?? 0);
   if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
+  const late = (after.get("allLate") ?? 0) - (before.get("allLate") ?? 0);
+  if (late <= -0.2) out.push({ id: "allLate", label: "Ещё один поздний: в начале игры состав никого не продавит, к вам будут ходить в лес и забирать объекты", value: late });
+  // Эржан: «не должно быть так, что все чемпы слабые в начале» — ранний пик в поздний состав спасает старт, это плюс
+  else if (late >= 0.2) out.push({ id: "allLate", label: "Даёт силу в начале игры: без него весь состав поздний", value: late });
   return out;
 }
 
@@ -165,14 +174,21 @@ const PLAN_TEXT: Record<Plan["id"], string> = {
 export function planScores(cs: ChampKb[]): Record<Plan["id"], number> {
   const n = Math.max(1, cs.length);
   const hyper = cs.some((c) => tag(c, "dps") >= 3 && c.curve[2] >= 3) ? 0.3 : 0;
+  // Площадной урон — это добивание после входа, а не сам вход: без тех, кто начинает бой, он ничего не начнёт
+  // (аудит драфта: Шая + Владимир давали синим «врываться», хотя они — отход)
+  const follow = Math.min(1, inits(cs) / 2);
   return {
-    engage: (sum(cs, "engage") + sum(cs, "aoe") * 0.7) / n,
+    engage: (sum(cs, "engage") + sum(cs, "aoe") * 0.7 * follow) / n,
     poke: (sum(cs, "poke") * 1.5) / n,
     pick: (sum(cs, "pick") * 1.3) / n,
     split: Math.max(0, ...cs.map((c) => tag(c, "split"))) >= 3 ? (sum(cs, "split") * 1.3) / n : 0,
-    protect: ((sum(cs, "peel") * 1.2 + sum(cs, "shield") + sum(cs, "heal") * 0.5) * 0.9) / n + hyper,
+    protect: ((sum(cs, "peel") * 1.2 + sum(cs, "shield") + sum(cs, "heal") * 0.5) * 0.9 + disengage(cs)) / n + hyper,
   };
 }
+/** Сколько в составе тех, кто начинает бой первым. */
+export const inits = (cs: ChampKb[]) => cs.filter((c) => c.init).length;
+/** Срыв чужого входа самим собой: неуязвимость (R Шаи, лужа Владимира), отбрасывание, «к нему надо подбегать». */
+const disengage = (cs: ChampKb[]) => cs.reduce((s, c) => s + 0.8 * (mech(c, "untarget") + mech(c, "knockback") + 2 * vt(c, "anti_engage")), 0);
 const topPlan = (s: Record<Plan["id"], number>) => (Object.keys(s) as Plan["id"][]).sort((a, b) => s[b] - s[a])[0];
 export function planOf(cs: ChampKb[]): Plan | null {
   if (cs.length < 3) return null;
@@ -198,16 +214,23 @@ export function holesOf(cs: ChampKb[]): string[] {
   const t = tempoOf(cs);
   if (t === "early" && sum(cs, "objective") < 3) out.push("ранний состав, но нечем быстро ломать башни и Барона");
   if (t === "late" && sum(cs, "waveclear") < 5) out.push("поздний состав, но нечем чистить волны и меняться объектами");
+  if (allLate(cs)) out.push("весь состав поздний: до 10-й минуты проиграете драки за реку и объекты, к вам будут ходить в лес");
   const ap = apShare(cs);
   if (ap != null && ap <= 0.15) out.push("почти весь урон физический");
   if (ap != null && ap >= 0.85) out.push("почти весь урон магический");
   return out;
 }
 
-/** Когда состав сильнее: рано или поздно (P93). null — ровно. */
-export function tempoOf(cs: ChampKb[]): "early" | "late" | null {
+export type Tempo = "early" | "mid" | "late";
+/** Когда состав сильнее всего: рано, в середине или поздно (P93). null — ровно.
+ *  Три стадии, а не «начало против конца»: состав из Камиллы, Ноктюрна, Орианны, Мальфита и Релл пикует в середине,
+ *  а сравнение начала с концом называло его «поздним» (аудит драфта). */
+export function tempoOf(cs: ChampKb[]): Tempo | null {
   if (cs.length < 4) return null;
-  const d = cs.reduce((s, c) => s + c.curve[0] - c.curve[2], 0) / cs.length;
+  const avg = [0, 1, 2].map((i) => cs.reduce((s, c) => s + c.curve[i], 0) / cs.length);
+  const order = [0, 1, 2].sort((a, b) => avg[b] - avg[a]);
+  if (avg[order[0]] - avg[order[1]] >= 0.3) return (["early", "mid", "late"] as const)[order[0]];
+  const d = avg[0] - avg[2];
   return d >= 0.6 ? "early" : d <= -0.6 ? "late" : null;
 }
 

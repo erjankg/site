@@ -5,7 +5,7 @@ import type { TTier } from "@/live/types";
 import { LANE_LABEL } from "@/live/resolve";
 import type { DraftModel } from "./model";
 import type { ChampKb, DraftKb } from "./kb";
-import { compScore, fitNotes, holesOf, invadeNote, planOf, setupsOf, setupsWith, tag, tempoOf, versusNotes } from "./comp";
+import { type Tempo, compScore, fitNotes, holesOf, inits, invadeNote, planOf, planScores, setupsOf, setupsWith, tag, tempoOf, versusNotes } from "./comp";
 import { LANES, type DraftState, type Lane, type Side, currentStep, other, picksLeft, picksOf, unavailable } from "./rules";
 
 /** Игрок команды: линия, пул (null = играет всё), уровень 1..5 (3 = средний). */
@@ -68,6 +68,8 @@ export interface Option {
   parts: Part[];
   /** Почему НЕ стоит (пусто — нет запретов). */
   note?: string;
+  /** Его линии уже заняты: кто-то из своих встанет не на свою роль (ИИ так не пикает, пока есть другой вариант). */
+  offRole?: boolean;
 }
 
 const TIER_PTS: Record<TTier, number> = { "S+": 3, S: 2, A: 1, B: 0, C: -1, D: -2 };
@@ -338,6 +340,7 @@ function scarcity(ctx: BrainCtx, p: Pov): Map<Lane, [number, number]> {
 const flexOf = (ctx: BrainCtx, p: Pov, h: string) =>
   LANES.filter((l) => p.free.has(l) && canPlay(ctx, p.side, h, l) && roleShare(ctx, h, l) >= 0.15);
 
+const invCache = new WeakMap<Pov, { enLanes: Record<string, Lane>; was: boolean }>();
 function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: Pov } = {}): { score: number; parts: Part[] } {
   const parts: Part[] = [];
   const en = other(p.side);
@@ -424,6 +427,21 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   if (meKb) {
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
     for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ ...(n.id === "ccImmune" ? { k: "ccImmune" } : {}), label: n.label, value: n.value });
+    // Эржан: лес + саппорт + ещё один сильны на 1 уровне — «пипец для энеми». Пик, который ЗАМЫКАЕТ такой сетап, — плюс
+    if (p.myPicks.length >= 2 && (tag(meKb, "invade") >= 2 || meKb.curve[0] >= 3)) {
+      const en = other(p.side);
+      // Раскладка соперника и «сетап уже есть» — одни на весь ход: считаются один раз на ход, а не на каждого чемпиона
+      let inv = invCache.get(p);
+      if (!inv) {
+        const enLanes = likelyLanes(ctx, en, p.enPicks, false);
+        inv = { enLanes, was: !!lvl1Invade(ctx, p.side, { [p.side]: likelyLanes(ctx, p.side, p.myPicks), [en]: enLanes } as Record<Side, Record<string, Lane>>, true) };
+        invCache.set(p, inv);
+      }
+      const { enLanes, was } = inv;
+      const pinned = { ...ctx, pins: { ...ctx.pins, [p.side]: { ...ctx.pins?.[p.side], [h]: lane } } };
+      const now = was ? null : lvl1Invade(ctx, p.side, { [p.side]: likelyLanes(pinned, p.side, [...p.myPicks, h]), [en]: enLanes } as Record<Side, Record<string, Lane>>, true);
+      if (now) parts.push({ label: now.sure ? "Замыкает вторжение на 1 уровне: их лес и саппорт слабы на старте" : "Замыкает сетап на вторжение 1 уровня (если у них слабый старт)", value: now.sure ? 0.9 : 0.4 });
+    }
   }
   // Компет-мета по турнирам — пока нет тир-листа компета (капитана или сайта): его оценка главнее
   if (!m?.label.startsWith("Тир-лист")) {
@@ -532,7 +550,7 @@ export function rankPicks(ctx: BrainCtx, st: DraftState, side: Side): Option[] {
       const l = ctx.teams[side].players ? null : likelyLanes(ctx, side, [...p.myPicks, h])[h] ?? null;
       if (l) {
         const { score, parts } = pickParts(ctx, p, h, l);
-        best = { hero: h, score: score - OFF_ROLE, lane: l, flex: [], parts: [...parts, { label: "Кому-то из своих придётся играть не свою роль", value: -OFF_ROLE }] };
+        best = { hero: h, score: score - OFF_ROLE, lane: l, flex: [], offRole: true, parts: [...parts, { label: "Кому-то из своих придётся играть не свою роль", value: -OFF_ROLE }] };
       }
     }
     if (best) out.push(best);
@@ -657,7 +675,10 @@ function taste(seed: number, hero: string): number {
 
 /** Сила ИИ-соперника: 1 — новичок (часто ошибается), 2 — средний, 3 — сильный кэп. */
 export function aiMove(ctx: BrainCtx, st: DraftState, level: 1 | 2 | 3, rnd = Math.random): string | null {
-  const opts = rankMoves(ctx, st)
+  // Чемпион без своей линии — только если иначе никак (аудит: ИИ собрал пятёрку без стрелка, Мальфит ушёл на дракона)
+  const all = rankMoves(ctx, st);
+  const fit = all.some((o) => !o.offRole) ? all.filter((o) => !o.offRole) : all;
+  const opts = fit
     .map((o) => ({ ...o, score: o.score + taste(st.seed, o.hero) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, level === 3 ? 3 : level === 2 ? 6 : 12);
@@ -674,7 +695,8 @@ export function aiMove(ctx: BrainCtx, st: DraftState, level: 1 | 2 | 3, rnd = Ma
 export interface Forecast {
   blue: number; // % шанса синих
   /** Состав каждой стороны словами: план победы, связки, дыры. */
-  teams: Record<Side, { plan: string | null; links: string[]; holes: string[] }>;
+  /** edges — чем состав бьёт именно этого соперника (кто уходит от их входа, кто срывает их план). */
+  teams: Record<Side, { plan: string | null; links: string[]; holes: string[]; edges: string[] }>;
   lanes: { lane: Lane; blue: string | null; red: string | null; value: number }[];
 }
 /** Прикидка шанса по линиям и напарникам. Не точный прогноз: только то, что видно в данных ранкеда. */
@@ -718,18 +740,94 @@ export function forecast(ctx: BrainCtx, st: DraftState): Forecast {
   // P112: обе боковые линии проиграны — зажмут с краёв, общий бой не спасёт
   const lv = (l: Lane) => lanes.find((x) => x.lane === l)?.value ?? 0;
   const sidesLost = (side: Side) => (side === "blue" ? lv("Baron") <= -0.8 && lv("Dragon") <= -0.8 : lv("Baron") >= 0.8 && lv("Dragon") >= 0.8);
+  const lanesOf = { blue: bl, red: rd };
+  const plans = { blue: planOf(kbOf(ctx, picksOf(st, "blue"))), red: planOf(kbOf(ctx, picksOf(st, "red"))) };
   const about = (side: Side) => {
     const ps = picksOf(st, side);
     const cs = kbOf(ctx, ps);
-    const plan = planOf(cs)?.text ?? null;
+    const en = kbOf(ctx, picksOf(st, other(side)));
+    const plan = plans[side];
     const tempo = tempoOf(cs);
+    const holes = [...holesOf(cs), ...(ps.length === 5 && sidesLost(side) ? ["обе боковые линии проигрываются: зажмут с краёв"] : [])];
+    // Аудит: у обеих «врываться» — и ни слова, у кого вход сильнее. Тот же план — слабейшему говорим прямо
+    const foe = plans[other(side)];
+    if (plan && foe && plan.id === foe.id && cs.length >= 4 && en.length >= 4) {
+      const mine = planScores(cs)[plan.id];
+      const theirs = planScores(en)[plan.id];
+      if (theirs - mine >= 0.4)
+        holes.push(
+          plan.id === "engage"
+            ? `у соперника тоже вход, и он сильнее (начинают бой: у них ${inits(en)}, у вас ${inits(cs)}) — их драку 5 на 5 не принимать`
+            : `у соперника тот же план, и у них он сильнее`,
+        );
+    }
+    // Аудит: ИИ собрал пятёрку без стрелка — кто встал не на свою линию, должно быть видно
+    if (ps.length === 5)
+      for (const [h, l] of Object.entries(lanesOf[side]))
+        if (!ctx.pins?.[side]?.[h] && roleShare(ctx, h, l) < 0.05 && !poolOf(ctx.teams[side].players?.find((p) => p.lane === l))?.includes(h))
+          holes.push(`${name(ctx, h)} встанет не на свою линию (${laneRu(l)}): своего чемпиона там нет`);
+    const links = setupsOf(ctx.kb, keyed(ctx, ps)).sort((a, b) => b.w - a.w).slice(0, 3).map((l) => `${l.champs.map((c) => nameFn(c)).join(" + ")}: ${l.why}`);
+    const inv = lvl1Invade(ctx, side, lanesOf);
+    if (inv?.ours) links.push(inv.ours);
+    const invFoe = lvl1Invade(ctx, other(side), lanesOf);
+    if (invFoe?.theirs) holes.push(invFoe.theirs);
     return {
-      plan: plan && tempo ? `${plan} · сильнее ${tempo === "early" ? "рано" : "поздно"}` : plan,
-      links: setupsOf(ctx.kb, keyed(ctx, ps)).sort((a, b) => b.w - a.w).slice(0, 3).map((l) => `${l.champs.map((c) => nameFn(c)).join(" + ")}: ${l.why}`),
-      holes: [...holesOf(cs), ...(ps.length === 5 && sidesLost(side) ? ["обе боковые линии проигрываются: зажмут с краёв"] : [])],
+      plan: plan && tempo ? `${plan.text} · сильнее ${TEMPO_RU[tempo]}` : plan?.text ?? null,
+      links,
+      holes,
+      edges: edgesOf(ctx, ps, en),
     };
   };
   return { blue: r1(blue), lanes, teams: { blue: about("blue"), red: about("red") } };
+}
+
+const TEMPO_RU: Record<Tempo, string> = { early: "рано", mid: "в середине игры", late: "поздно" };
+
+/** Чем состав бьёт именно этого соперника (аудит: «Шая и Владимир уходят от их ультов» не попадало в итог). */
+function edgesOf(ctx: BrainCtx, ps: string[], en: ChampKb[]): string[] {
+  if (ps.length < 3 || en.length < 3) return [];
+  const all: { h: string; label: string; value: number }[] = [];
+  for (const h of ps) {
+    const c = ctx.kb.champs[ctx.model.keyOf[h]];
+    if (c) for (const n of versusNotes(en, c)) if (n.value >= 0.25) all.push({ h, label: n.label, value: n.value });
+  }
+  // По одному чемпиону на строку (фразы написаны про одного: «к нему подбегать»); одна мысль и один чемпион — один раз
+  const seenLabel = new Set<string>();
+  const seenHero = new Set<string>();
+  const out: string[] = [];
+  for (const x of all.sort((a, b) => b.value - a.value)) {
+    if (seenLabel.has(x.label) || seenHero.has(x.h)) continue;
+    seenLabel.add(x.label);
+    seenHero.add(x.h);
+    out.push(`${name(ctx, x.h)}: ${x.label[0].toLowerCase()}${x.label.slice(1)}`);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+/** Эржан: лес + саппорт + ещё один сильны на 1 уровне — сетап на вторжение; соперник, слабый на старте, не ответит.
+ *  «Сильный на старте» = тег вторжения ≥ 2 или пик силы в начале игры (кривая 3). */
+function lvl1Invade(ctx: BrainCtx, side: Side, lanesOf: Record<Side, Record<string, Lane>>, unknownFoe = false): { ours: string; theirs: string; sure: boolean } | null {
+  const at = (s: Side, l: Lane) => Object.entries(lanesOf[s]).find(([, x]) => x === l)?.[0];
+  const kbH = (h?: string) => (h ? ctx.kb.champs[ctx.model.keyOf[h]] : undefined);
+  const strong = (c?: ChampKb) => !!c && (tag(c, "invade") >= 2 || c.curve[0] >= 3);
+  const jg = at(side, "Jungle");
+  const sp = at(side, "Support");
+  if (!jg || !sp || !strong(kbH(jg)) || !strong(kbH(sp))) return null;
+  const third = Object.keys(lanesOf[side]).find((h) => h !== jg && h !== sp && strong(kbH(h)));
+  if (!third) return null;
+  const ejg = kbH(at(other(side), "Jungle"));
+  const esp = kbH(at(other(side), "Support"));
+  const weak = (c?: ChampKb) => !!c && c.curve[0] <= 1 && tag(c, "invade") <= 1;
+  const names = [jg, sp, third].map((h) => name(ctx, h)).join(" + ");
+  // Их лес ещё не взят — сетап «на всякий случай» (во время драфта); взят и силён на старте — сетапа нет
+  const sure = !!ejg && weak(ejg) && (weak(esp) || (ejg.invadeRisk ?? 0) >= 2);
+  if (!sure && !(unknownFoe && !ejg)) return null;
+  return {
+    ours: `${names}: сильны с 1 уровня — вторжение в их лес на старте, их лес и саппорт слабо ответят`,
+    theirs: `к вам придут вторжением на 1 уровне (${names}): лес и саппорт слабы на старте — ставить вард и не встречать их в своём лесу`,
+    sure,
+  };
 }
 
 // ───────── Комментарий к ходу ─────────
