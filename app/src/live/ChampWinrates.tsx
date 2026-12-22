@@ -2,7 +2,8 @@
 // Линия и ранг — те же фильтры, что у таблицы (общие, стоят на одном месте). Открыта всегда ОДНА вкладка; её список прокручивается целиком (на ПК — внутри панели).
 // Другой вид — только сменой вкладки, никаких лент «всё друг под другом».
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import { EntityPickerDialog } from "@/components/EntityPicker";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { t, pct, useLang } from "@/i18n";
@@ -44,6 +45,7 @@ export function ChampWinrates({
   rank: pageRank,
   go,
   fill,
+  onChangeChamp,
 }: {
   heroId: string;
   c?: IndexChampion;
@@ -53,7 +55,10 @@ export function ChampWinrates({
   go: (r: string) => void;
   /** ПК: панель на всю высоту, прокрутка только внутри открытой вкладки */
   fill?: boolean;
+  /** Нажатие на иконку чемпа в шапке — окно выбора чемпа (сменить, не уходя в «Общий винрейт») */
+  onChangeChamp?: (heroId: string) => void;
 }) {
+  const [picking, setPicking] = useState(false);
   const lang = useLang();
   const hero = useHero(heroId);
   const map = useMap();
@@ -76,7 +81,28 @@ export function ChampWinrates({
     <section aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
       {/* Шапка: чемп, место, WR/Пик/Бан, ссылка на полную страницу */}
       <header className="flex items-center gap-2.5">
-        <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
+        {onChangeChamp ? (
+          <button type="button" onClick={() => setPicking(true)} title="Сменить чемпиона" aria-label="Сменить чемпиона" className="press relative shrink-0 rounded-md">
+            <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
+            <span aria-hidden="true" className="absolute -bottom-1 -right-1 grid size-[18px] place-items-center rounded-full bg-txt text-txt-inv shadow-raised">
+              <ChevronDown className="size-3" strokeWidth={2.5} />
+            </span>
+          </button>
+        ) : (
+          <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
+        )}
+        {picking && onChangeChamp && (
+          <EntityPickerDialog
+            kind="champion"
+            title="Выбери чемпиона"
+            value={heroId}
+            onPick={(id) => {
+              onChangeChamp(id);
+              setPicking(false);
+            }}
+            onClose={() => setPicking(false)}
+          />
+        )}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
             <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>

@@ -281,7 +281,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {/* Панель на высоту экрана: вкладки и ранги стоят, прокручивается только открытая вкладка */}
             <div className="sticky top-14 mt-12 h-[calc(100dvh-4.5rem)] min-h-[420px]">
               {selRow && (
-                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill />
+                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill onChangeChamp={setSel} />
               )}
             </div>
           </div>
@@ -293,7 +293,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             <div className="min-w-0">{lanesNode}</div>
             <div className="min-w-0">{ranksNode}</div>
             {mode === "champ" && selRow ? (
-              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} />
+              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} onChangeChamp={setSel} />
             ) : (
               <>
                 <div className="min-w-0">{listNode}</div>
