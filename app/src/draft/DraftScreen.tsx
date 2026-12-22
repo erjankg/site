@@ -2,10 +2,11 @@
 // Логика — useDraft.ts / rules.ts / model.ts / brain.ts / comp.ts (Claude Code). Здесь только вид, по дизайну сайта:
 //  • стекло, выбранное — белое, невыбранное — стекло; без прокрутки вбок; один стиль на всех ширинах;
 //  • ПК (≥1200): всё в один экран без прокрутки страницы: Синие | выбор | Красные | ИИ-помощник;
-//  • свою линию игрок ставит сам: нажал на своего взятого чемпиона → окно с 5 линиями (соперник её не видит);
+//  • фирлес-серия до 7 карт: сыгранные чемпионы полоской сверху, после драфта — «Карта N →»;
+//  • «Подготовка капитана» (кнопка с людьми): пулы своих игроков и соперника, свой тир-лист компета.
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
 import { memo, useMemo, useState } from "react";
-import { ArrowLeft, RotateCcw, Settings2, Undo2, Search, X, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check } from "lucide-react";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { CHAMPIONS, CHAMPION_BY_ID } from "@/data/champions";
@@ -14,10 +15,10 @@ import { cn } from "@/lib/utils";
 import { LANE_LABEL, LANE_ROLE, RANK_LABEL } from "@/live/resolve";
 import { legQClass } from "@/components/rankOption";
 import type { TRank } from "@/live/types";
-import { useDraft, type Level } from "./useDraft";
+import { useDraft, MAX_MAPS, type Level, type PlayedMap, type CaptainSetup } from "./useDraft";
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
-import { forecast, setNameFn, type Comment, type Option } from "./brain";
+import { forecast, setNameFn, type CaptainTiers, type Comment, type Option, type Player } from "./brain";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
@@ -66,8 +67,9 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
 );
 
 export function DraftScreen({ onExit }: { onExit?: () => void }) {
-  const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc } = useDraft();
+  const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup } = useDraft();
   const [showSettings, setShowSettings] = useState(false);
+  const [prep, setPrep] = useState(false); // экран «Подготовка капитана» вместо доски
   const date = model?.dates.matchups ? model.dates.matchups.split("-").reverse().join(".") : null;
   const myTurn = !!step && !aiTurn;
   const best = options[0]?.hero ?? null;
@@ -81,10 +83,21 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">Драфт</h1>
         <p className="truncate text-[11px] text-txt-3">
-          против ИИ · {LEVELS.find((x) => x.v === level)?.l} · <span className={legQClass(rank)}>{RANK_LABEL[rank]}</span>
+          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ · {LEVELS.find((x) => x.v === level)?.l} · <span className={legQClass(rank)}>{RANK_LABEL[rank]}</span>
           {date ? ` · данные ${date}` : ""}
         </p>
       </div>
+      <button
+        type="button"
+        onClick={() => setPrep((v) => !v)}
+        aria-pressed={prep}
+        title="Подготовка капитана: пулы игроков и тир-лист"
+        className={cn("press flex h-10 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm font-semibold sm:px-3", prep ? "bg-txt text-txt-inv" : "glass-ctl text-txt")}
+      >
+        <Users className="size-5" />
+        <span className="hidden sm:inline">Подготовка</span>
+        {(setup.mine || setup.enemy || setup.tierSource === "captain") && !prep && <span className="size-2 rounded-full bg-gold" aria-label="подготовка задана" />}
+      </button>
       <IconBtn onClick={undo} label="Отменить ход" disabled={!canUndo}>
         <Undo2 className="size-5" />
       </IconBtn>
@@ -98,10 +111,20 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
   );
 
   const settings = showSettings && (
-    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-3">
+    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr_auto]">
       <Seg label="Моя сторона" value={mySide} onChange={(v) => restart(v)} options={[{ v: "blue", l: "Я за синих", cls: "text-blue" }, { v: "red", l: "Я за красных", cls: "text-red" }]} />
       <Seg label="Сила ИИ" value={level} onChange={setLevel} options={LEVELS.map((x) => ({ v: x.v, l: x.l }))} />
       <Seg label="Чьи данные" value={rank} onChange={setRank} options={RANK_OPTS.map((r) => ({ v: r, l: RANK_LABEL[r], cls: legQClass(r) }))} />
+      <button
+        type="button"
+        onClick={() => {
+          newSeries();
+          setShowSettings(false);
+        }}
+        className="press glass-ctl h-10 rounded-md px-3 text-sm font-semibold text-txt-2"
+      >
+        Новая серия
+      </button>
     </div>
   );
 
@@ -121,7 +144,22 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
     );
 
   const grid = <Picker st={st} model={model} locked={!myTurn} sel={sel} best={best} onSelect={setSel} />;
-  const action = myTurn && (
+  const action = done ? (
+    <div className="surface flex shrink-0 items-center gap-2.5 rounded-xl p-2 shadow-pop">
+      <span className="min-w-0 flex-1 truncate px-1 text-sm font-bold">
+        Карта {mapNo} — драфт готов{mapNo >= MAX_MAPS ? " · серия закончена" : ""}
+      </span>
+      {mapNo < MAX_MAPS ? (
+        <button type="button" onClick={nextMap} className="press flex h-11 shrink-0 items-center gap-1.5 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+          Карта {mapNo + 1} <ArrowRight className="size-4" />
+        </button>
+      ) : (
+        <button type="button" onClick={newSeries} className="press h-11 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+          Новая серия
+        </button>
+      )}
+    </div>
+  ) : myTurn && (
     <ActionBar
       kind={step!.kind}
       side={step!.side}
@@ -134,10 +172,19 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
   );
   const helper = <Helper done={done} aiTurn={aiTurn} kind={step?.kind} options={options} comments={comments} fc={fc} model={model} sel={sel} mySide={mySide} onPick={setSel} />;
 
+  if (prep)
+    return (
+      <Frame>
+        {top}
+        <CaptainPrep setup={setup} setSetup={setSetup} model={model} onDone={() => setPrep(false)} />
+      </Frame>
+    );
+
   return (
     <Frame>
       {top}
       {settings}
+      {series.length > 0 && <FearlessPool series={series} model={model} />}
       {/* ПК: всё в один экран, страница не прокручивается — Синие | выбор | Красные | помощник */}
       <div className="hidden min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]">
         <TeamColumn side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
@@ -588,6 +635,383 @@ function ForecastView({ fc, model }: { fc: ReturnType<typeof forecast>; model: D
           </section>
         );
       })}
+    </div>
+  );
+}
+
+// Фирлес: чемпионы, сыгранные на прошлых картах серии — маленькими иконками, по картам
+function FearlessPool({ series, model }: { series: PlayedMap[]; model: DraftModel }) {
+  const icon = (h: string, side: Side) => {
+    const key = model.keyOf[h];
+    return (
+      <span key={side + h} title={`${ruName(key)} — сыгран, недоступен`} className={cn("shrink-0 overflow-hidden rounded-[5px] ring-1", side === "blue" ? "ring-blue/60" : "ring-red/60")}>
+        <ChampionIcon id={champOf(key)?.id ?? key} size={22} className="grayscale-[40%]" />
+      </span>
+    );
+  };
+  return (
+    <section aria-label="Фирлес: уже сыграны" className="surface flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl px-3 py-2">
+      <span className="text-[11px] font-semibold text-txt-3">Сыграны · недоступны:</span>
+      {series.map((m, i) => (
+        <span key={i} className="glass-inset flex items-center gap-1 rounded-md px-1.5 py-1">
+          <span className="w-4 text-center text-[10px] font-bold text-txt-3">{i + 1}</span>
+          {m.blue.map((h) => icon(h, "blue"))}
+          <span className="mx-0.5 h-4 w-px bg-line" />
+          {m.red.map((h) => icon(h, "red"))}
+        </span>
+      ))}
+    </section>
+  );
+}
+
+// ══════════ Подготовка капитана ══════════
+// Пулы своих игроков (и соперника, если разведал) + свой тир-лист компета. Пустое — ИИ работает по всем чемпионам.
+const TIERS = ["S+", "S", "A", "B", "C", "D"] as const;
+type Tier = (typeof TIERS)[number];
+const TIER_CLS: Record<Tier, string> = { "S+": "text-[#ff7a59]", S: "text-gold", A: "text-good", B: "text-blue", C: "text-txt-2", D: "text-txt-3" };
+const MECH: { v: 1 | 2 | 3; l: string }[] = [
+  { v: 1, l: "Слабые" },
+  { v: 2, l: "Норм" },
+  { v: 3, l: "Любой" },
+];
+const newTeam = (): Player[] => LANES.map((lane, i) => ({ nick: `Игрок ${i + 1}`, lane, pool: null, comfort: [], level: 3, mech: 2 }));
+
+function CaptainPrep({ setup, setSetup, model, onDone }: { setup: CaptainSetup; setSetup: (s: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => void; model: DraftModel; onDone: () => void }) {
+  const [tab, setTab] = useState<"mine" | "enemy" | "tiers">("mine");
+  return (
+    <section className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="surface flex shrink-0 flex-wrap items-center gap-2 rounded-xl p-2">
+        <h2 className="flex-1 px-1 font-display text-base font-bold sm:flex-none">Подготовка капитана</h2>
+        <div className="order-last min-w-0 basis-full sm:order-none sm:min-w-[16rem] sm:flex-1 sm:basis-auto">
+          <Seg
+            label="Раздел подготовки"
+            value={tab}
+            onChange={setTab}
+            options={[
+              { v: "mine", l: <>Мои пулы{setup.mine ? <Check className="ml-1 size-3.5" /> : null}</> },
+              { v: "enemy", l: <>Пулы соперника{setup.enemy ? <Check className="ml-1 size-3.5" /> : null}</> },
+              { v: "tiers", l: "Тир-лист" },
+            ]}
+          />
+        </div>
+        <button type="button" onClick={onDone} className="press h-10 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+          Готово
+        </button>
+      </div>
+      {tab === "tiers" ? (
+        <TierEditor setup={setup} setSetup={setSetup} model={model} />
+      ) : (
+        <TeamPools
+          key={tab}
+          enemy={tab === "enemy"}
+          team={tab === "enemy" ? setup.enemy : setup.mine}
+          model={model}
+          onChange={(t) => setSetup((s) => ({ ...s, [tab]: t }))}
+        />
+      )}
+    </section>
+  );
+}
+
+function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Player[] | null; model: DraftModel; onChange: (t: Player[] | null) => void }) {
+  const [edit, setEdit] = useState<number | null>(null); // чей пул открыт в окне выбора
+  if (!team)
+    return (
+      <div className="surface flex flex-col items-center gap-3 rounded-xl p-6 text-center">
+        <p className="max-w-md text-sm text-txt-2">
+          {enemy
+            ? "Пулы соперника неизвестны — ИИ считает, что он может взять кого угодно. Разведал соперника? Добавь его игроков: ИИ за соперника будет брать только из их пулов, а твои баны — бить в них."
+            : "Пулы не заданы — ИИ советует любого чемпиона на любую линию. Добавь своих игроков: каждому свой пул, ИИ будет советовать из них."}
+        </p>
+        <button type="button" onClick={() => onChange(newTeam())} className="press flex h-11 items-center gap-1.5 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+          <Plus className="size-4" /> {enemy ? "Добавить игроков соперника" : "Добавить своих игроков"}
+        </button>
+      </div>
+    );
+  const upd = (i: number, p: Partial<Player>) => onChange(team.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  // Линия: если занята другим игроком — меняются местами
+  const setLane = (i: number, lane: Lane) => onChange(team.map((x, j) => (j === i ? { ...x, lane } : x.lane === lane ? { ...x, lane: team[i].lane } : x)));
+  const open = edit != null ? team[edit] : null;
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="scroll-thin grid min-h-0 flex-1 content-start gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-5 lg:overflow-y-auto">
+        {team.map((p, i) => (
+          <article key={i} className="surface flex min-w-0 flex-col gap-2 rounded-xl p-3">
+            <input
+              value={p.nick}
+              onChange={(e) => upd(i, { nick: e.target.value.slice(0, 24) })}
+              aria-label="Ник игрока"
+              className="glass-ctl h-10 w-full min-w-0 rounded-md px-3 text-sm font-bold outline-none"
+            />
+            <div role="radiogroup" aria-label="Линия" className="grid grid-cols-5 gap-1">
+              {LANES.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  role="radio"
+                  aria-checked={p.lane === l}
+                  title={LANE_LABEL[l]}
+                  onClick={() => setLane(i, l)}
+                  className={cn("press grid h-9 min-w-0 place-items-center rounded-md", p.lane === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+                >
+                  <RoleIcon role={LANE_ROLE[l]} className="size-4" />
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-1">
+              <span className="text-[11px] text-txt-3">Уровень игрока</span>
+              <Seg label="Уровень" value={p.level} onChange={(v) => upd(i, { level: v })} options={[1, 2, 3, 4, 5].map((v) => ({ v, l: String(v) }))} />
+            </div>
+            <div className="grid gap-1">
+              <span className="text-[11px] text-txt-3">Руки (механика)</span>
+              <Seg label="Механика" value={p.mech ?? 2} onChange={(v) => upd(i, { mech: v })} options={MECH} />
+            </div>
+            <button type="button" onClick={() => setEdit(i)} className="press glass-inset flex min-h-[4.5rem] flex-col gap-1.5 rounded-md p-2 text-left">
+              <span className="flex items-center justify-between text-[11px] text-txt-3">
+                Пул{p.pool ? ` · ${p.pool.length}` : ""}
+                <Plus className="size-3.5" />
+              </span>
+              {p.pool && p.pool.length > 0 ? (
+                <span className="flex flex-wrap gap-1">
+                  {p.pool.map((h) => (
+                    <PoolIcon key={h} h={h} model={model} comfort={!!p.comfort?.includes(h)} size={28} />
+                  ))}
+                </span>
+              ) : (
+                <span className="text-xs text-txt-3">любой чемпион — нажми, чтобы задать</span>
+              )}
+            </button>
+          </article>
+        ))}
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <p className="min-w-0 flex-1 text-[11px] text-txt-3">★ — любимые (комфорт). Руки «Слабые» — сложных чемпионов ИИ не даст. Сохраняется в этом браузере.</p>
+        <button type="button" onClick={() => onChange(null)} className="press glass-ctl flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-semibold text-txt-2">
+          <Trash2 className="size-3.5" /> Убрать пулы
+        </button>
+      </div>
+      {open && edit != null && (
+        <ChampSheet
+          title={`Пул: ${open.nick}`}
+          hint="Нажми — добавить или убрать. ★ — любимый."
+          model={model}
+          lane={open.lane}
+          picked={open.pool ?? []}
+          star={open.comfort ?? []}
+          onToggle={(h) => {
+            const pool = open.pool ?? [];
+            const has = pool.includes(h);
+            upd(edit, { pool: has ? pool.filter((x) => x !== h) : [...pool, h], comfort: has ? (open.comfort ?? []).filter((x) => x !== h) : open.comfort });
+          }}
+          onStar={(h) => {
+            const c = open.comfort ?? [];
+            const pool = open.pool ?? [];
+            upd(edit, { comfort: c.includes(h) ? c.filter((x) => x !== h) : [...c, h], pool: pool.includes(h) ? pool : [...pool, h] });
+          }}
+          onClose={() => {
+            if (open.pool && open.pool.length === 0) upd(edit, { pool: null, comfort: [] });
+            setEdit(null);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function PoolIcon({ h, model, comfort, size }: { h: string; model: DraftModel; comfort?: boolean; size: number }) {
+  const key = model.keyOf[h];
+  return (
+    <span className="relative shrink-0" title={ruName(key) + (comfort ? " — любимый" : "")}>
+      <span className="block overflow-hidden rounded-[5px]">
+        <ChampionIcon id={champOf(key)?.id ?? key} size={size} />
+      </span>
+      {comfort && <Star className="absolute -right-1 -top-1 size-3.5 fill-gold text-gold drop-shadow" />}
+    </span>
+  );
+}
+
+// Окно выбора чемпионов: иконки + поиск + линия, много штук сразу
+function ChampSheet({
+  title,
+  hint,
+  model,
+  lane: lane0,
+  picked,
+  star,
+  onToggle,
+  onStar,
+  onClose,
+}: {
+  title: string;
+  hint: string;
+  model: DraftModel;
+  lane?: Lane;
+  picked: string[];
+  star?: string[];
+  onToggle: (h: string) => void;
+  onStar?: (h: string) => void;
+  onClose: () => void;
+}) {
+  const [q, setQ] = useState("");
+  const [lane, setLane] = useState<"all" | Lane>(lane0 ?? "all");
+  const list = useMemo(() => {
+    const n = normalizeSearch(q);
+    return model.heroes
+      .map((h) => ({ h, c: champOf(model.keyOf[h]) }))
+      .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
+      .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
+  }, [model, q, lane]);
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
+      <div role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()} className="surface flex h-[min(86dvh,760px)] w-full max-w-3xl flex-col gap-2.5 rounded-xl p-3 shadow-pop sm:p-4">
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate font-display text-base font-bold">{title}</h3>
+            <p className="truncate text-xs text-txt-3">{hint}</p>
+          </div>
+          <span className="shrink-0 text-xs text-txt-3">выбрано {picked.length}</span>
+          <button type="button" onClick={onClose} className="press h-10 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+            Готово
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="glass-ctl flex h-10 min-w-0 basis-full items-center gap-2 rounded-md px-3 sm:basis-auto sm:flex-1">
+            <Search className="size-4 shrink-0 text-txt-3" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: ари, ahri…" aria-label="Поиск чемпиона" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3" />
+          </label>
+          <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" aria-label="Линия (нажми ещё раз — снова все)">
+            {LANES.map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={lane === l}
+                title={LANE_LABEL[l]}
+                onClick={() => setLane(lane === l ? "all" : l)}
+                className={cn("press grid h-10 min-w-0 place-items-center rounded-md px-2 sm:min-w-10", lane === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+              >
+                <RoleIcon role={LANE_ROLE[l]} className="size-4" />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="scroll-thin min-h-0 flex-1 overflow-y-auto pr-1">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
+            {list.map(({ h, c }) => {
+              const on = picked.includes(h);
+              const fav = !!star?.includes(h);
+              return (
+                <div key={h} className={cn("relative flex min-w-0 flex-col items-center gap-1 rounded-md p-1", on && "bg-txt")}>
+                  <button type="button" onClick={() => onToggle(h)} aria-pressed={on} title={c!.ru} className="press flex w-full min-w-0 flex-col items-center gap-1">
+                    <span className="block w-full overflow-hidden rounded-md">
+                      <ChampionIcon id={c!.id} size={56} className={cn("!size-full aspect-square", !on && picked.length > 0 && "opacity-70")} />
+                    </span>
+                    <span className={cn("w-full truncate text-center text-[10px]", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                  </button>
+                  {onStar && (
+                    <button
+                      type="button"
+                      onClick={() => onStar(h)}
+                      aria-pressed={fav}
+                      aria-label={`${c!.ru}: любимый`}
+                      className={cn("press absolute right-0.5 top-0.5 grid size-6 place-items-center rounded-full", fav ? "bg-black/60" : "bg-black/40")}
+                    >
+                      <Star className={cn("size-3.5", fav ? "fill-gold text-gold" : "text-white/70")} />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Тир-лист капитана: по линиям или «Все линии» (any). Тумблер — чей тир-лист слушает ИИ.
+function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup: (s: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => void; model: DraftModel }) {
+  const [lane, setLane] = useState<Lane | "any">("any");
+  const [adding, setAdding] = useState<Tier | null>(null);
+  const tiers: CaptainTiers = setup.tiers ?? {};
+  const cur = tiers[lane] ?? {};
+  const rows = TIERS.map((t) => ({ t, heroes: Object.keys(cur).filter((h) => cur[h] === t) }));
+  const write = (next: Record<string, Tier>) => setSetup((s) => ({ ...s, tiers: { ...(s.tiers ?? {}), [lane]: next } }));
+  const toggle = (h: string, t: Tier) => {
+    const next = { ...cur } as Record<string, Tier>;
+    if (next[h] === t) delete next[h];
+    else next[h] = t; // из другого тира — переезжает сюда
+    write(next);
+  };
+  const count = Object.values(tiers).reduce((n, m) => n + Object.keys(m ?? {}).length, 0);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="surface grid shrink-0 gap-2 rounded-xl p-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <div className="grid gap-1">
+          <span className="text-[11px] text-txt-3">Чей тир-лист слушает ИИ</span>
+          <Seg
+            label="Источник тир-листа"
+            value={setup.tierSource}
+            onChange={(v) => setSetup((s) => ({ ...s, tierSource: v }))}
+            options={[
+              { v: "site", l: "Тир-лист сайта" },
+              { v: "captain", l: `Мой тир-лист${count ? ` · ${count}` : ""}` },
+            ]}
+          />
+          <p className="text-[11px] leading-snug text-txt-3">
+            {setup.tierSource === "site"
+              ? "Тир-лист компета сайта ещё готовится — пока ИИ берёт мету турниров и (слабее) ранкеда. Компет-мета и соло-кью мета — разные."
+              : count
+                ? "ИИ советует по твоему тир-листу."
+                : "Тир-лист пуст — добавь чемпионов ниже, иначе ИИ работает по мете сайта."}
+          </p>
+        </div>
+        <div className="grid gap-1">
+          <span className="text-[11px] text-txt-3">Линия</span>
+          <div role="radiogroup" aria-label="Линия тир-листа" className="grid grid-cols-6 gap-1">
+            {(["any", ...LANES] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                role="radio"
+                aria-checked={lane === l}
+                title={l === "any" ? "Все линии" : LANE_LABEL[l]}
+                onClick={() => setLane(l)}
+                className={cn("press flex h-9 min-w-0 items-center justify-center rounded-md text-xs font-semibold", lane === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+              >
+                {l === "any" ? "Все" : <RoleIcon role={LANE_ROLE[l]} className="size-4" />}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="scroll-thin surface flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto rounded-xl p-2">
+        {rows.map(({ t, heroes }) => (
+          <div key={t} className="glass-inset flex min-h-[3.25rem] items-center gap-2 rounded-md p-1.5">
+            <span className={cn("w-9 shrink-0 text-center font-display text-lg font-extrabold", TIER_CLS[t])}>{t}</span>
+            <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+              {heroes.map((h) => (
+                <button key={h} type="button" onClick={() => toggle(h, t)} title={`${ruName(model.keyOf[h])} — убрать`} className="press">
+                  <PoolIcon h={h} model={model} size={36} />
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={() => setAdding(t)} aria-label={`Добавить в ${t}`} className="press glass-ctl grid size-9 shrink-0 place-items-center rounded-md text-txt-2">
+              <Plus className="size-4" />
+            </button>
+          </div>
+        ))}
+      </div>
+      {adding && (
+        <ChampSheet
+          title={`Тир ${adding} · ${lane === "any" ? "все линии" : LANE_LABEL[lane]}`}
+          hint="Нажми — добавить в этот тир или убрать. Из другого тира чемпион переедет сюда."
+          model={model}
+          lane={lane === "any" ? undefined : lane}
+          picked={Object.keys(cur).filter((h) => cur[h] === adding)}
+          onToggle={(h) => toggle(h, adding)}
+          onClose={() => setAdding(null)}
+        />
+      )}
     </div>
   );
 }
