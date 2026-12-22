@@ -32,7 +32,7 @@ const ALL_SECTIONS: Section[] = [
   { key: "gold", label: "Золото", icon: Coins, group: "tools" },
   { key: "map", label: "Карта", icon: Map, group: "tools" },
   { key: "coach", label: "Коуч карта", icon: Radio, group: "tools" },
-  { key: "draft", label: "Драфт", icon: Swords, group: "tools" }, // скрыт на боевом (hidden.ts), виден в макете и с ?edit=1
+  { key: "draft", label: "Драфт", icon: Swords, group: "tools" },
   { key: "patch", label: "Патч", icon: ScrollText, group: "social" },
 ];
 export const SECTIONS: Section[] = visible(ALL_SECTIONS, (s) => s.key);
