@@ -61,7 +61,8 @@ const fail = (e: { message?: string } | null): never => {
 let client: Promise<SupabaseClient> | null = null;
 export function sb(opts?: { persist?: boolean }): Promise<SupabaseClient> {
   client ??= import("@supabase/supabase-js").then(({ createClient }) =>
-    createClient(URL, KEY, { auth: { persistSession: opts?.persist ?? true, autoRefreshToken: true, storageKey: "wr-lobby-auth" } }),
+    // pkce: после входа через Google сервер возвращает одноразовый ?code=, а не ключи в #… — у сайта в # живут разделы.
+    createClient(URL, KEY, { auth: { persistSession: opts?.persist ?? true, autoRefreshToken: true, storageKey: "wr-lobby-auth", flowType: "pkce" } }),
   );
   return client;
 }
@@ -69,21 +70,43 @@ export function sb(opts?: { persist?: boolean }): Promise<SupabaseClient> {
 export interface Me {
   id: string;
   nick: string | null;
+  /** Гость (вход без аккаунта): история живёт только в этом браузере. false — вошёл через Google. */
+  guest: boolean;
+  /** Вернулся от Google, а этот Google уже привязан к другому аккаунту — можно войти в тот (switchToGoogle). */
+  googleTaken?: boolean;
 }
 
 /** Вход гостем (без почты). Повторный визит — тот же гость из браузера. */
 export async function signIn(): Promise<Me> {
   const c = await sb();
+  // Вернулись от Google: библиотека сама обменивает ?code= на вход. Ошибка «уже привязан» — сообщаем экрану.
+  const init = await c.auth.initialize();
+  const googleTaken = (init.error as { code?: string } | null)?.code === "identity_already_exists";
   let { data } = await c.auth.getSession();
   if (!data.session) {
     const r = await c.auth.signInAnonymously();
     if (r.error || !r.data.session) fail(r.error);
     data = { session: r.data.session! };
   }
-  const id = data.session!.user.id;
-  const p = await c.from("profiles").select("nick").eq("id", id).maybeSingle();
+  const user = data.session!.user;
+  const p = await c.from("profiles").select("nick").eq("id", user.id).maybeSingle();
   if (p.error) fail(p.error);
-  return { id, nick: p.data?.nick ?? null };
+  return { id: user.id, nick: p.data?.nick ?? null, guest: user.is_anonymous ?? true, ...(googleTaken ? { googleTaken } : {}) };
+}
+
+/** Куда вернуться после Google — на ту же страницу лобби (с #разделом). */
+const backHere = () => location.href.replace(/[?&](code|error|error_code|error_description)=[^&#]*/g, "");
+
+/** Гость → Google: тот же аккаунт (ник, история, оценки остаются). Уходит на страницу Google и возвращается сюда. */
+export async function linkGoogle(): Promise<void> {
+  const r = await (await sb()).auth.linkIdentity({ provider: "google", options: { redirectTo: backHere() } });
+  if (r.error) fail(r.error);
+}
+
+/** Войти в аккаунт, к которому этот Google уже привязан (на другом устройстве). Гость этого браузера останется как был — без входа. */
+export async function switchToGoogle(): Promise<void> {
+  const r = await (await sb()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: backHere() } });
+  if (r.error) fail(r.error);
 }
 
 export async function setNick(nick: string): Promise<string> {

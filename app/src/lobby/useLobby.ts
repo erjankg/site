@@ -237,6 +237,11 @@ export function useLobby(code: string | null) {
     [act],
   );
 
+  /** Войти через Google — гость становится постоянным аккаунтом (уходит на страницу Google и возвращается). */
+  const linkGoogle = useCallback(() => act(() => L.linkGoogle()), [act]);
+  /** Этот Google уже привязан к другому аккаунту (me.googleTaken) — войти в тот аккаунт. */
+  const switchToGoogle = useCallback(() => act(() => L.switchToGoogle()), [act]);
+
   const refreshOpen = useCallback(() => run(async () => patch({ open: await L.openRooms() })), [run, patch]);
 
   const leave = useCallback(
@@ -254,7 +259,7 @@ export function useLobby(code: string | null) {
   );
 
   const draft = useMemo(() => (v.room ? L.toDraft(v.room) : null), [v.room]);
-  return { ...v, saveNick, create, join, pick, refreshOpen, leave, saveSettings, loadHistory, openHistory, sendInvite, acceptInvite, declineInvite, inviteLink: v.room ? L.inviteLink(v.room.code) : null, draft };
+  return { ...v, saveNick, create, join, pick, refreshOpen, leave, saveSettings, loadHistory, openHistory, sendInvite, acceptInvite, declineInvite, linkGoogle, switchToGoogle, inviteLink: v.room ? L.inviteLink(v.room.code) : null, draft };
 }
 
 /** Секунды до конца хода — отдельный хук: тикает только компонент таймера. */
