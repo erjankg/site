@@ -114,6 +114,7 @@ const D: Record<string, Entry> = {
   "nav.coach": { ru: "Коуч карта", en: "Coach map", es: "Mapa coach", tr: "Koç harita", pt: "Mapa coach" },
   "nav.draft": { ru: "Драфт", en: "Draft", es: "Draft", tr: "Draft", pt: "Draft" },
   "nav.patch": { ru: "Патч", en: "Patch", es: "Parche", tr: "Yama", pt: "Patch" },
+  "nav.curves": { ru: "Кривые", en: "Curves", es: "Curvas", tr: "Eğriler", pt: "Curvas" },
   "nav.users": { ru: "Пользователи", en: "Players", es: "Jugadores", tr: "Oyuncular", pt: "Jogadores" },
   "nav.profile": { ru: "Профиль", en: "Profile", es: "Perfil", tr: "Profil", pt: "Perfil" },
   "nav.settings": { ru: "Настройки", en: "Settings", es: "Ajustes", tr: "Ayarlar", pt: "Config." },
