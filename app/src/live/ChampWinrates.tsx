@@ -203,32 +203,49 @@ function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Lin
   };
 }
 function TwoCols({ left, right, lang, fill }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang; fill?: boolean }) {
-  const col = ({ title, rows }: { title: string; rows: Line[] }) => (
-    <div className={cn("flex min-w-0 flex-col", fill && "scroll-thin min-h-0 overflow-y-auto pr-1 [&>div:first-child]:sticky [&>div:first-child]:top-0 [&>div:first-child]:z-[1] [&>div:first-child]:bg-[#0d1014]")}>
-      <div className="flex items-center justify-between gap-1 border-b border-line/50 px-1 pb-1.5 text-[11px] text-txt-3">
-        <span className="truncate">{title}</span>
-        <span className="shrink-0 font-semibold">WR · пик</span>
+  return (
+    <div className={cn("grid grid-cols-2 gap-3", fill && "h-full min-h-0")}>
+      <Col {...left} lang={lang} fill={fill} />
+      <Col {...right} lang={lang} fill={fill} />
+    </div>
+  );
+}
+// Одна колонка «WR · пик» — как в главной таблице: шапка с наведением (скруглена сверху), полоса через все строки
+// (скруглена снизу на последней), нажатие на шапку — сортировка ↓/↑.
+function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: import("@/i18n").Lang; fill?: boolean }) {
+  const [asc, setAsc] = useState(false);
+  const list = asc ? [...rows].reverse() : rows;
+  return (
+    // Шапка колонки стоит на месте (вне прокрутки, без своей подложки), прокручивается только список под ней
+    <div className={cn("flex min-w-0 flex-col", fill && "min-h-0")}>
+      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3", fill && "mr-1")}>
+        <span />
+        <span className="truncate py-1.5">{title}</span>
+        <button
+          type="button"
+          onClick={() => setAsc((v) => !v)}
+          title="Win rate · pick rate"
+          className="flex items-center justify-end gap-0.5 whitespace-nowrap rounded-t-md bg-txt/[0.06] px-1.5 py-1.5 font-semibold text-txt transition-colors hover:bg-txt/[0.1]"
+        >
+          {asc ? "↑" : "↓"} WR · пик
+        </button>
       </div>
-      {rows.length === 0 ? (
+      <div className={cn("min-w-0", fill && "scroll-thin min-h-0 flex-1 overflow-y-auto pr-1")}>
+      {list.length === 0 ? (
         <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
       ) : (
-        rows.map((r, i) => (
-          <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_auto] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors hover:bg-txt/[0.06]">
+        list.map((r, i) => (
+          <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors last:border-b-0 hover:bg-txt/[0.06] [&:last-child>[data-band]]:rounded-b-md">
             <span className={cn("tnum text-center text-[11px] font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
             {r.node}
-            <span className="flex flex-col items-end leading-tight">
+            <span data-band="" className="-my-1.5 flex flex-col items-end justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
               <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
               <span className="tnum text-[10px] text-txt-3">{pct(r.pr, lang)}</span>
             </span>
           </div>
         ))
       )}
-    </div>
-  );
-  return (
-    <div className={cn("grid grid-cols-2 gap-3", fill && "h-full min-h-0")}>
-      {col(left)}
-      {col(right)}
+      </div>
     </div>
   );
 }

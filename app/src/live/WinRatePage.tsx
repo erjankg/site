@@ -195,7 +195,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 {visible.length === 0 ? (
                   <p className="py-10 text-center text-sm text-txt-3">{q.trim() ? t("common.notfound") : t("wr.empty")}</p>
                 ) : (
-                  <ol>
+                  <ol className="[&>li:last-child_[data-band]]:rounded-b-md">
                     {visible.map((x) => (
                       <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
                     ))}
@@ -371,13 +371,13 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
         </span>
         {/* Столбцы цифр: блок фиксированной ширины по центру столбца, цифры в нём выровнены вправо —
             одинаковые поля слева и справа от подсветки, и цифры стоят ровно одна под другой. */}
-        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "wr" && "bg-txt/[0.06]")}>
+        <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "wr" && "bg-txt/[0.06]")}>
           <span className="tnum w-[2.9rem] text-right text-[12px] font-semibold sm:w-[3.4rem] sm:text-sm">{num(x.wr)}</span>
         </span>
-        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
+        <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
           <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "pr" && "text-txt")}>{num(x.pr)}</span>
         </span>
-        <span className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "br" && "bg-txt/[0.06]")}>
+        <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "br" && "bg-txt/[0.06]")}>
           <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "br" && "text-txt")}>{num(x.br)}</span>
         </span>
       </button>
