@@ -348,8 +348,13 @@ function WrPr({ wr, pr, tight }: { wr: number; pr: number; tight?: boolean }) {
   const band = tight ? "-my-1.5 py-1.5" : "-my-2 py-2";
   return (
     <>
-      <span data-band="" className={cn("tnum flex items-center justify-end self-stretch px-1.5 text-sm font-bold", band, "group-data-[sort=wr]/tb:bg-txt/[0.06]")}>{pct(wr)}</span>
-      <span data-band="" className={cn("tnum flex items-center justify-end self-stretch px-1.5 text-xs text-txt-3", band, "group-data-[sort=pr]/tb:bg-txt/[0.06] group-data-[sort=pr]/tb:text-txt")}>{pct(pr)}</span>
+      <span data-band="" className={cn("tnum flex items-center justify-center self-stretch px-1.5 text-sm font-bold", band, "group-data-[sort=wr]/tb:bg-txt/[0.06]")}>
+        {/* блок фиксированной ширины по центру столбца, цифры в нём вправо — стоят ровно одна под другой (как в главной таблице) */}
+        <span className="w-[3.4rem] text-right">{pct(wr)}</span>
+      </span>
+      <span data-band="" className={cn("tnum flex items-center justify-center self-stretch px-1.5 text-xs text-txt-3", band, "group-data-[sort=pr]/tb:bg-txt/[0.06] group-data-[sort=pr]/tb:text-txt")}>
+        <span className="w-[2.9rem] text-right">{pct(pr)}</span>
+      </span>
     </>
   );
 }
@@ -564,7 +569,7 @@ export function TabBody({
           onClick={() => (k === by ? setAsc((v) => !v) : (setBy(k), setAsc(false)))}
           title={k === "wr" ? "Win rate" : "Pick rate"}
           className={cn(
-            "flex items-center justify-end self-stretch rounded-t-md px-1.5 py-1.5 font-semibold uppercase transition-colors hover:bg-txt/[0.06] hover:text-txt",
+            "flex items-center justify-center self-stretch rounded-t-md px-1.5 py-1.5 font-semibold uppercase transition-colors hover:bg-txt/[0.06] hover:text-txt",
             by === k && "bg-txt/[0.06] text-txt",
           )}
         >

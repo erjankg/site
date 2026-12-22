@@ -225,7 +225,7 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
           type="button"
           onClick={() => setAsc((v) => !v)}
           title="Win rate · pick rate"
-          className="flex items-center justify-end gap-0.5 whitespace-nowrap rounded-t-md bg-txt/[0.06] px-1.5 py-1.5 font-semibold text-txt transition-colors hover:bg-txt/[0.1]"
+          className="flex items-center justify-center gap-0.5 whitespace-nowrap rounded-t-md bg-txt/[0.06] px-1.5 py-1.5 font-semibold text-txt transition-colors hover:bg-txt/[0.1]"
         >
           {asc ? "↑" : "↓"} WR · пик
         </button>
@@ -239,7 +239,7 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
           <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors last:border-b-0 hover:bg-txt/[0.06] [&:last-child>[data-band]]:rounded-b-md">
             <span className={cn("tnum text-center text-[11px] font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
             {r.node}
-            <span data-band="" className="-my-1.5 flex flex-col items-end justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
+            <span data-band="" className="-my-1.5 flex flex-col items-center justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
               <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
               <span className="tnum text-[10px] text-txt-3">{pct(r.pr, lang)}</span>
             </span>
