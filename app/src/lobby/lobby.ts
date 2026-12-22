@@ -52,7 +52,7 @@ export class LobbyFail extends Error {
     super(detail ?? code);
   }
 }
-const fail = (e: { message?: string } | null): never => {
+export const fail = (e: { message?: string } | null): never => {
   const m = e?.message ?? "";
   throw new LobbyFail(CODES.has(m) ? (m as ReviewError) : "network", m);
 };
@@ -107,6 +107,93 @@ export async function linkGoogle(): Promise<void> {
 export async function switchToGoogle(): Promise<void> {
   const r = await (await sb()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: backHere() } });
   if (r.error) fail(r.error);
+}
+
+/** Кто вошёл — БЕЗ создания гостя (для страниц, где вход не нужен: тир-листы, профиль). null — никто. */
+export async function peekMe(): Promise<Me | null> {
+  const c = await sb();
+  await c.auth.initialize();
+  const { data } = await c.auth.getSession();
+  const user = data.session?.user;
+  if (!user) return null;
+  const p = await c.from("profiles").select("nick").eq("id", user.id).maybeSingle();
+  if (p.error) fail(p.error);
+  return { id: user.id, nick: p.data?.nick ?? null, guest: user.is_anonymous ?? true };
+}
+
+// ── Google One Tap: окошко «Продолжить как …» рисует сам Google, без перехода на его страницу ──
+// Публичный номер приложения Google (не секрет: виден любому в окне входа).
+const GOOGLE_CLIENT_ID =
+  (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) ?? "1003273594898-akqremudtnpgupetvsiti6gm50ppg502.apps.googleusercontent.com";
+interface GoogleId {
+  initialize(o: Record<string, unknown>): void;
+  prompt(): void;
+  cancel(): void;
+}
+declare global {
+  interface Window {
+    google?: { accounts: { id: GoogleId } };
+  }
+}
+let gsi: Promise<GoogleId> | null = null;
+const loadGsi = () =>
+  (gsi ??= new Promise<GoogleId>((ok, no) => {
+    if (window.google?.accounts?.id) return ok(window.google.accounts.id);
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client";
+    s.async = true;
+    s.onload = () => (window.google?.accounts?.id ? ok(window.google.accounts.id) : no(new Error("gsi")));
+    s.onerror = () => {
+      gsi = null;
+      no(new Error("gsi"));
+    };
+    document.head.appendChild(s);
+  }));
+async function nonces(): Promise<[string, string]> {
+  const raw = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+  return [raw, [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("")];
+}
+
+/** Показать One Tap гостю (или тому, кто не вошёл). Выбрал аккаунт →
+ *  гость: Google привязывается к нему (ник и история остаются); этот Google уже у другого аккаунта — входим в тот.
+ *  Не вошедший: вход в аккаунт этого Google (новый — без ника).
+ *  Google сам не покажет окошко, если в браузере нет аккаунта Google или его недавно закрыли — тогда есть обычная кнопка.
+ *  Возвращает «спрятать окошко» (уход со страницы). */
+export async function oneTap(onSignedIn: (me: Me) => void, onError?: (code: ReviewError) => void): Promise<() => void> {
+  const c = await sb();
+  const cur = await peekMe();
+  if (cur && !cur.guest) return () => {};
+  const id = await loadGsi();
+  const [raw, hashed] = await nonces();
+  let dead = false;
+  id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    nonce: hashed,
+    use_fedcm_for_prompt: true,
+    auto_select: false,
+    cancel_on_tap_outside: true,
+    context: "signin",
+    callback: async (resp: { credential?: string }) => {
+      if (dead || !resp.credential) return;
+      try {
+        const cred = { provider: "google" as const, token: resp.credential, nonce: raw };
+        const s = (await c.auth.getSession()).data.session;
+        let r = s?.user.is_anonymous ? await c.auth.linkIdentity(cred) : await c.auth.signInWithIdToken(cred);
+        if (r.error && (r.error as { code?: string }).code === "identity_already_exists") r = await c.auth.signInWithIdToken(cred);
+        if (r.error) fail(r.error);
+        const me = await peekMe();
+        if (me) onSignedIn(me);
+      } catch (e) {
+        onError?.(e instanceof LobbyFail ? e.code : "network");
+      }
+    },
+  });
+  id.prompt();
+  return () => {
+    dead = true;
+    id.cancel();
+  };
 }
 
 /** Удалить свой аккаунт навсегда: ник, привязку Google, оценки, приглашения. Драфты остаются у соперников (место пустое).
