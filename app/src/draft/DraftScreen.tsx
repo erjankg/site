@@ -718,7 +718,17 @@ const TIER_CLS: Record<Tier, string> = { "S+": "text-[#ff7a59]", S: "text-gold",
 // Сами буквы храним рядом (macro / micro), чтобы S и A+ не путались при показе. TODO Claude Code: формально в типе Player.
 const GRADES = ["S", "A+", "A", "B"] as const;
 type Grade = (typeof GRADES)[number];
-type PlayerUI = Player & { macro?: Grade; micro?: Grade };
+// grades — личный тир-лист игрока = его пул (heroId → буква). pool / comfort выводятся из него (см. withGrades).
+type PlayerUI = Player & { macro?: Grade; micro?: Grade; grades?: Record<string, Grade> };
+const GRADE_CLS: Record<Grade, string> = { S: "text-gold", "A+": "text-good", A: "text-blue", B: "text-txt-2" };
+/** Буквы игрока; старые сохранения (только pool/comfort) читаем как S для любимых и A для остальных. */
+const gradesOf = (p: PlayerUI): Record<string, Grade> =>
+  p.grades ?? Object.fromEntries((p.pool ?? []).map((h) => [h, p.comfort?.includes(h) ? "S" : "A"] as const));
+/** Пока логика не переведена на grades: pool = все из тир-листа (пусто → null, любой чемп), comfort = буква S. */
+const withGrades = (g: Record<string, Grade>): Partial<PlayerUI> => {
+  const ids = Object.keys(g);
+  return { grades: g, pool: ids.length ? ids : null, comfort: ids.filter((h) => g[h] === "S") };
+};
 const MACRO_LEVEL: Record<Grade, number> = { S: 5, "A+": 4, A: 3, B: 2 };
 const MICRO_MECH: Record<Grade, 1 | 2 | 3> = { S: 3, "A+": 3, A: 2, B: 1 };
 const macroOf = (p: PlayerUI): Grade => p.macro ?? (p.level >= 5 ? "S" : p.level >= 4 ? "A+" : p.level >= 3 ? "A" : "B");
@@ -764,7 +774,7 @@ function CaptainPrep({ setup, setSetup, model, onDone }: { setup: CaptainSetup; 
 }
 
 function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Player[] | null; model: DraftModel; onChange: (t: Player[] | null) => void }) {
-  const [edit, setEdit] = useState<number | null>(null); // чей пул открыт в окне выбора
+  const [edit, setEdit] = useState<{ i: number; g: Grade } | null>(null); // чей пул и в какой ряд добавляем
   if (!team)
     return (
       <div className="surface flex flex-col items-center gap-3 rounded-xl p-6 text-center">
@@ -781,7 +791,7 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
   const upd = (i: number, p: Partial<Player>) => onChange(team.map((x, j) => (j === i ? { ...x, ...p } : x)));
   // Линия: если занята другим игроком — меняются местами
   const setLane = (i: number, lane: Lane) => onChange(team.map((x, j) => (j === i ? { ...x, lane } : x.lane === lane ? { ...x, lane: team[i].lane } : x)));
-  const open = edit != null ? team[edit] : null;
+  const open = edit != null ? team[edit.i] : null;
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="scroll-thin grid min-h-0 flex-1 content-start gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-5 lg:overflow-y-auto">
@@ -816,52 +826,65 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
               <span className="text-[11px] text-txt-3">Микро — механика, руки</span>
               <Seg label="Микро" value={microOf(p)} onChange={(v) => upd(i, { mech: MICRO_MECH[v], micro: v } as Partial<PlayerUI>)} options={GRADE_OPTS} />
             </div>
-            <button type="button" onClick={() => setEdit(i)} className="press glass-inset flex min-h-[4.5rem] flex-col gap-1.5 rounded-md p-2 text-left">
-              <span className="flex items-center justify-between text-[11px] text-txt-3">
-                Пул{p.pool ? ` · ${p.pool.length}` : ""}
-                <Plus className="size-3.5" />
+            {/* Пул = личный тир-лист игрока: ряды S / A+ / A / B. «+» — добавить в ряд (из другого ряда — переедет), нажал на иконку — убрать */}
+            <div className="glass-inset flex flex-col gap-1 rounded-md p-1.5">
+              <span className="flex items-center justify-between px-0.5 text-[11px] text-txt-3">
+                <span>Пул — тир-лист игрока{Object.keys(gradesOf(p)).length ? ` · ${Object.keys(gradesOf(p)).length}` : ""}</span>
               </span>
-              {p.pool && p.pool.length > 0 ? (
-                <span className="flex flex-wrap gap-1">
-                  {p.pool.map((h) => (
-                    <PoolIcon key={h} h={h} model={model} comfort={!!p.comfort?.includes(h)} size={28} />
-                  ))}
-                </span>
-              ) : (
-                <span className="text-xs text-txt-3">любой чемпион — нажми, чтобы задать</span>
-              )}
-            </button>
+              {GRADES.map((g) => {
+                const heroes = Object.entries(gradesOf(p)).filter(([, v]) => v === g).map(([h]) => h);
+                return (
+                  <div key={g} className="flex min-h-[2.25rem] items-center gap-1.5 rounded-[6px] bg-black/15 p-0.5">
+                    <span className={cn("w-6 shrink-0 text-center font-display text-sm font-extrabold", GRADE_CLS[g])}>{g}</span>
+                    <span className="flex min-w-0 flex-1 flex-wrap gap-1">
+                      {heroes.map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          title={`${ruName(model.keyOf[h])} — убрать`}
+                          onClick={() => {
+                            const next = { ...gradesOf(p) };
+                            delete next[h];
+                            upd(i, withGrades(next));
+                          }}
+                          className="press"
+                        >
+                          <PoolIcon h={h} model={model} size={28} />
+                        </button>
+                      ))}
+                    </span>
+                    <button type="button" onClick={() => setEdit({ i, g })} aria-label={`Добавить в ${g}`} className="press glass-ctl grid size-7 shrink-0 place-items-center rounded-md text-txt-2">
+                      <Plus className="size-3.5" />
+                    </button>
+                  </div>
+                );
+              })}
+              {Object.keys(gradesOf(p)).length === 0 && <span className="px-0.5 text-[11px] text-txt-3">пусто — ИИ даёт любого чемпиона</span>}
+            </div>
           </article>
         ))}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 text-[11px] text-txt-3">★ — любимые (комфорт). Микро B — сложных чемпионов ИИ не даст; макро выше — ИИ больше доверяет комфорту игрока. Сохраняется в этом браузере.</p>
+        <p className="min-w-0 flex-1 text-[11px] text-txt-3">Буквы в пуле — насколько игрок силён на чемпе (S — любимый, комфорт). Микро B — сложных чемпионов ИИ не даст; макро выше — ИИ больше доверяет комфорту игрока. Сохраняется в этом браузере.</p>
         <button type="button" onClick={() => onChange(null)} className="press glass-ctl flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-semibold text-txt-2">
           <Trash2 className="size-3.5" /> Убрать пулы
         </button>
       </div>
       {open && edit != null && (
         <ChampSheet
-          title={`Пул: ${open.nick}`}
-          hint="Нажми — добавить или убрать. ★ — любимый."
+          title={`${open.nick} · ряд ${edit.g}`}
+          hint={`Нажми — добавить в ${edit.g} или убрать. Из другого ряда чемпион переедет сюда.`}
           model={model}
           lane={open.lane}
-          picked={open.pool ?? []}
-          star={open.comfort ?? []}
+          picked={Object.entries(gradesOf(open)).filter(([, v]) => v === edit.g).map(([h]) => h)}
+          badge={gradesOf(open)}
           onToggle={(h) => {
-            const pool = open.pool ?? [];
-            const has = pool.includes(h);
-            upd(edit, { pool: has ? pool.filter((x) => x !== h) : [...pool, h], comfort: has ? (open.comfort ?? []).filter((x) => x !== h) : open.comfort });
+            const next = { ...gradesOf(open) };
+            if (next[h] === edit.g) delete next[h];
+            else next[h] = edit.g;
+            upd(edit.i, withGrades(next));
           }}
-          onStar={(h) => {
-            const c = open.comfort ?? [];
-            const pool = open.pool ?? [];
-            upd(edit, { comfort: c.includes(h) ? c.filter((x) => x !== h) : [...c, h], pool: pool.includes(h) ? pool : [...pool, h] });
-          }}
-          onClose={() => {
-            if (open.pool && open.pool.length === 0) upd(edit, { pool: null, comfort: [] });
-            setEdit(null);
-          }}
+          onClose={() => setEdit(null)}
         />
       )}
     </div>
@@ -887,9 +910,8 @@ function ChampSheet({
   model,
   lane: lane0,
   picked,
-  star,
+  badge,
   onToggle,
-  onStar,
   onClose,
 }: {
   title: string;
@@ -897,9 +919,9 @@ function ChampSheet({
   model: DraftModel;
   lane?: Lane;
   picked: string[];
-  star?: string[];
+  /** уже стоит в другом ряду — буква в углу */
+  badge?: Record<string, string>;
   onToggle: (h: string) => void;
-  onStar?: (h: string) => void;
   onClose: () => void;
 }) {
   const [q, setQ] = useState("");
@@ -948,7 +970,7 @@ function ChampSheet({
           <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
             {list.map(({ h, c }) => {
               const on = picked.includes(h);
-              const fav = !!star?.includes(h);
+              const other = !on && badge?.[h];
               return (
                 <div key={h} className={cn("relative flex min-w-0 flex-col items-center gap-1 rounded-md p-1", on && "bg-txt")}>
                   <button type="button" onClick={() => onToggle(h)} aria-pressed={on} title={c!.ru} className="press flex w-full min-w-0 flex-col items-center gap-1">
@@ -957,16 +979,8 @@ function ChampSheet({
                     </span>
                     <span className={cn("w-full truncate text-center text-[10px]", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
                   </button>
-                  {onStar && (
-                    <button
-                      type="button"
-                      onClick={() => onStar(h)}
-                      aria-pressed={fav}
-                      aria-label={`${c!.ru}: любимый`}
-                      className={cn("press absolute right-0.5 top-0.5 grid size-6 place-items-center rounded-full", fav ? "bg-black/60" : "bg-black/40")}
-                    >
-                      <Star className={cn("size-3.5", fav ? "fill-gold text-gold" : "text-white/70")} />
-                    </button>
+                  {other && (
+                    <span className="pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/70 px-1 text-[10px] font-extrabold text-txt">{other}</span>
                   )}
                 </div>
               );
@@ -1058,6 +1072,7 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
           model={model}
           lane={lane === "any" ? undefined : lane}
           picked={Object.keys(cur).filter((h) => cur[h] === adding)}
+          badge={cur}
           onToggle={(h) => toggle(h, adding)}
           onClose={() => setAdding(null)}
         />
