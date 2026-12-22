@@ -84,7 +84,7 @@ export function ChampWinrates({
         {onChangeChamp ? (
           <button type="button" onClick={() => setPicking(true)} title="Сменить чемпиона" aria-label="Сменить чемпиона" className="press relative shrink-0 rounded-md">
             <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
-            <span aria-hidden="true" className="absolute -bottom-1 -right-1 grid size-[18px] place-items-center rounded-full bg-txt text-txt-inv shadow-raised">
+            <span aria-hidden="true" className="absolute bottom-0.5 right-0.5 z-10 grid size-[18px] place-items-center rounded-full bg-txt text-txt-inv shadow-raised ring-2 ring-bg/60">
               <ChevronDown className="size-3" strokeWidth={2.5} />
             </span>
           </button>
