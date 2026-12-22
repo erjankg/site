@@ -67,8 +67,9 @@ export function installPressFx(): void {
       { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)", fill: "none" },
     );
   };
-  // мышь — сразу при нажатии, палец — только по click (после тапа, не при касании для скролла)
-  document.addEventListener("pointerdown", (ev) => ev.pointerType !== "touch" && pop(ev), { passive: true });
+  // Только палец (по click, не при касании для скролла). Мышью «пружину» НЕ делаем: у мыши картинка уже
+  // приближена наведением ([data-zoom] в index.css), и пружина с scale(1) сбрасывала зум — иконка дёргалась
+  // при нажатии ещё раз. Нажатие мышью показывает только обычная анимация кнопки (.press).
   document.addEventListener("click", (ev) => (ev as PointerEvent).pointerType === "touch" && pop(ev), { passive: true });
 
   // 2) Haptics + ripple on .press elements.
