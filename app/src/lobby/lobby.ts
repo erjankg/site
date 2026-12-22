@@ -169,6 +169,9 @@ export async function watchRoom(
   on: { room(r: Room): void; viewers(n: number): void },
 ): Promise<Watch> {
   const c = await sb();
+  // Библиотека на тот же канал отдаёт уже существующий — тогда остановка старой подписки убила бы новую.
+  // Поэтому прежний канал этой комнаты убираем, у новой подписки канал свой.
+  for (const old of c.getChannels()) if (old.topic === `realtime:room:${room.id}`) c.removeChannel(old);
   let last = room;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
@@ -221,6 +224,6 @@ export async function watchRoom(
   };
 }
 
-/** Секунды до конца хода (по часам устройства; решает всё равно сервер). */
+/** Секунды до конца хода (по часам устройства, не больше 45 — если часы отстают; решает всё равно сервер). */
 export const secondsLeft = (room: Room) =>
-  room.status === "drafting" && room.step_deadline ? Math.max(0, Math.ceil((Date.parse(room.step_deadline) - Date.now()) / 1000)) : null;
+  room.status === "drafting" && room.step_deadline ? Math.min(MOVE_SECONDS, Math.max(0, Math.ceil((Date.parse(room.step_deadline) - Date.now()) / 1000))) : null;

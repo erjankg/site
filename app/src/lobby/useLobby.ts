@@ -56,15 +56,24 @@ export function useLobby(code: string | null) {
     [learnNames],
   );
 
+  // Номер последнего входа: устаревший вход (ушёл из комнаты, перешёл в другую, экран закрыт) не подписывается.
+  const gen = useRef(0);
   const enter = useCallback(
     async (room: L.Room, me: L.Me) => {
+      const my = ++gen.current;
       watch.current?.stop();
+      watch.current = null;
+      // В адресе — текущая комната: перезагрузил страницу — вернулся в неё же (без перерисовки экрана).
+      history.replaceState(history.state, "", "#" + L.LOBBY_ROUTE + room.code);
       const role = await L.roleIn(room.id, me.id);
       await learnNames([room.blue, room.red]);
+      if (my !== gen.current) return;
       const mySide = L.sideOf(room, me.id);
       const turn = L.turnSide(room);
       setV((s) => ({ ...s, phase: "room", room, role, mySide, turn, myTurn: !!turn && turn === mySide, error: null }));
-      watch.current = await L.watchRoom(room, { id: me.id, role }, { room: onRoom, viewers: (n) => patch({ viewers: n }) });
+      const w = await L.watchRoom(room, { id: me.id, role }, { room: onRoom, viewers: (n) => patch({ viewers: n }) });
+      if (my !== gen.current) return w.stop();
+      watch.current = w;
     },
     [onRoom, patch, learnNames],
   );
@@ -104,6 +113,7 @@ export function useLobby(code: string | null) {
     })();
     return () => {
       dead = true;
+      gen.current++;
       watch.current?.stop();
       watch.current = null;
     };
@@ -125,7 +135,6 @@ export function useLobby(code: string | null) {
     (visibility: L.Visibility, side: Side) =>
       run(async () => {
         const room = await L.createRoom(visibility, side);
-        history.replaceState(history.state, "", "#" + L.LOBBY_ROUTE + room.code);
         await enter(room, v.me!);
         return room;
       }),
@@ -152,8 +161,10 @@ export function useLobby(code: string | null) {
       run(async () => {
         // Закрыть можно только пустую комнату (соперник не пришёл). Начатый драфт не бросить: ходы идут по таймеру, вернуться можно по ссылке.
         if (close && v.room?.status === "waiting") await L.closeRoom(v.room.id);
+        gen.current++;
         watch.current?.stop();
         watch.current = null;
+        history.replaceState(history.state, "", "#lobby");
         patch({ phase: "home", room: null, role: null, mySide: null, turn: null, myTurn: false, viewers: 0 });
       }),
     [run, patch, v.room],
