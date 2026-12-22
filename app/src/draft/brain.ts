@@ -340,6 +340,7 @@ function scarcity(ctx: BrainCtx, p: Pov): Map<Lane, [number, number]> {
 const flexOf = (ctx: BrainCtx, p: Pov, h: string) =>
   LANES.filter((l) => p.free.has(l) && canPlay(ctx, p.side, h, l) && roleShare(ctx, h, l) >= 0.15);
 
+const invCache = new WeakMap<Pov, { enLanes: Record<string, Lane>; was: boolean }>();
 function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: Pov } = {}): { score: number; parts: Part[] } {
   const parts: Part[] = [];
   const en = other(p.side);
@@ -426,6 +427,21 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   if (meKb) {
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
     for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ ...(n.id === "ccImmune" ? { k: "ccImmune" } : {}), label: n.label, value: n.value });
+    // Эржан: лес + саппорт + ещё один сильны на 1 уровне — «пипец для энеми». Пик, который ЗАМЫКАЕТ такой сетап, — плюс
+    if (p.myPicks.length >= 2 && (tag(meKb, "invade") >= 2 || meKb.curve[0] >= 3)) {
+      const en = other(p.side);
+      // Раскладка соперника и «сетап уже есть» — одни на весь ход: считаются один раз на ход, а не на каждого чемпиона
+      let inv = invCache.get(p);
+      if (!inv) {
+        const enLanes = likelyLanes(ctx, en, p.enPicks, false);
+        inv = { enLanes, was: !!lvl1Invade(ctx, p.side, { [p.side]: likelyLanes(ctx, p.side, p.myPicks), [en]: enLanes } as Record<Side, Record<string, Lane>>, true) };
+        invCache.set(p, inv);
+      }
+      const { enLanes, was } = inv;
+      const pinned = { ...ctx, pins: { ...ctx.pins, [p.side]: { ...ctx.pins?.[p.side], [h]: lane } } };
+      const now = was ? null : lvl1Invade(ctx, p.side, { [p.side]: likelyLanes(pinned, p.side, [...p.myPicks, h]), [en]: enLanes } as Record<Side, Record<string, Lane>>, true);
+      if (now) parts.push({ label: now.sure ? "Замыкает вторжение на 1 уровне: их лес и саппорт слабы на старте" : "Замыкает сетап на вторжение 1 уровня (если у них слабый старт)", value: now.sure ? 0.9 : 0.4 });
+    }
   }
   // Компет-мета по турнирам — пока нет тир-листа компета (капитана или сайта): его оценка главнее
   if (!m?.label.startsWith("Тир-лист")) {
@@ -791,7 +807,7 @@ function edgesOf(ctx: BrainCtx, ps: string[], en: ChampKb[]): string[] {
 
 /** Эржан: лес + саппорт + ещё один сильны на 1 уровне — сетап на вторжение; соперник, слабый на старте, не ответит.
  *  «Сильный на старте» = тег вторжения ≥ 2 или пик силы в начале игры (кривая 3). */
-function lvl1Invade(ctx: BrainCtx, side: Side, lanesOf: Record<Side, Record<string, Lane>>): { ours: string; theirs: string } | null {
+function lvl1Invade(ctx: BrainCtx, side: Side, lanesOf: Record<Side, Record<string, Lane>>, unknownFoe = false): { ours: string; theirs: string; sure: boolean } | null {
   const at = (s: Side, l: Lane) => Object.entries(lanesOf[s]).find(([, x]) => x === l)?.[0];
   const kbH = (h?: string) => (h ? ctx.kb.champs[ctx.model.keyOf[h]] : undefined);
   const strong = (c?: ChampKb) => !!c && (tag(c, "invade") >= 2 || c.curve[0] >= 3);
@@ -804,10 +820,13 @@ function lvl1Invade(ctx: BrainCtx, side: Side, lanesOf: Record<Side, Record<stri
   const esp = kbH(at(other(side), "Support"));
   const weak = (c?: ChampKb) => !!c && c.curve[0] <= 1 && tag(c, "invade") <= 1;
   const names = [jg, sp, third].map((h) => name(ctx, h)).join(" + ");
-  if (!weak(ejg) || !(weak(esp) || (ejg?.invadeRisk ?? 0) >= 2)) return null;
+  // Их лес ещё не взят — сетап «на всякий случай» (во время драфта); взят и силён на старте — сетапа нет
+  const sure = !!ejg && weak(ejg) && (weak(esp) || (ejg.invadeRisk ?? 0) >= 2);
+  if (!sure && !(unknownFoe && !ejg)) return null;
   return {
     ours: `${names}: сильны с 1 уровня — вторжение в их лес на старте, их лес и саппорт слабо ответят`,
     theirs: `к вам придут вторжением на 1 уровне (${names}): лес и саппорт слабы на старте — ставить вард и не встречать их в своём лесу`,
+    sure,
   };
 }
 

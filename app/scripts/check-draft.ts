@@ -77,7 +77,7 @@ console.log("— 2б. Чемпион без своей линии в разбо�
 
 console.log("— 3. ИИ против ИИ: 150 драфтов, никто не встаёт не на свою линию —");
 {
-  let off = 0, n = 0;
+  let off = 0, n = 0, late = 0, inv = 0;
   const ctx = ctxOf();
   for (let g = 0; g < 150; g++) {
     let st = { ...newDraft(), seed: (g * 2654435761) >>> 0 };
@@ -85,12 +85,18 @@ console.log("— 3. ИИ против ИИ: 150 драфтов, никто не 
     while (!isDone(st)) st = { ...st, actions: [...st.actions, aiMove(ctx, st, lvl)] };
     const fc = forecast(ctx, st);
     n++;
-    for (const s of ["blue", "red"] as const) if (has(fc.teams[s].holes, /не на свою линию/)) {
-      off++;
-      console.log("   ✗ драфт", g, s, fc.teams[s].holes.filter((h) => /не на свою/.test(h)).join("; "));
+    for (const s of ["blue", "red"] as const) {
+      if (has(fc.teams[s].holes, /не на свою линию/)) {
+        off++;
+        console.log("   ✗ драфт", g, s, fc.teams[s].holes.filter((h) => /не на свою/.test(h)).join("; "));
+      }
+      if (has(fc.teams[s].holes, /весь состав поздний/)) late++;
+      if (has(fc.teams[s].links, /1 уровня/)) inv++;
     }
   }
   ok(off === 0, `составов с чемпионом не на своей линии: ${off} из ${n * 2}`);
+  ok(late <= Math.ceil(n * 2 * 0.02), `полностью поздних составов у ИИ: ${late} из ${n * 2} (норма — не больше 2%)`);
+  console.log(`  (для справки) ИИ собрал вторжение на 1 уровне в ${inv} составах из ${n * 2}`);
 }
 
 console.log(bad ? `\nПРОВАЛОВ: ${bad}` : "\nВсё прошло");

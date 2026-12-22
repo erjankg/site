@@ -104,6 +104,8 @@ export function fitNotes(mine: ChampKb[], me: ChampKb): Note[] {
   if (Math.abs(curve) >= 0.2) out.push({ id: "curve", label: curve > 0 ? "Выравнивает силу по стадиям игры" : "Состав проседает в начале или в конце игры", value: curve });
   const late = (after.get("allLate") ?? 0) - (before.get("allLate") ?? 0);
   if (late <= -0.2) out.push({ id: "allLate", label: "Ещё один поздний: в начале игры состав никого не продавит, к вам будут ходить в лес и забирать объекты", value: late });
+  // Эржан: «не должно быть так, что все чемпы слабые в начале» — ранний пик в поздний состав спасает старт, это плюс
+  else if (late >= 0.2) out.push({ id: "allLate", label: "Даёт силу в начале игры: без него весь состав поздний", value: late });
   return out;
 }
 
