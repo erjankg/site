@@ -27,6 +27,7 @@ import { PatchPage } from "@/pages/PatchPage";
 import { PageErrorBoundary } from "./PageErrorBoundary";
 import { RiotNotice } from "@/components/RiotNotice";
 import { LobbyScreen } from "@/lobby/LobbyScreen";
+import { DraftHub } from "@/draft/DraftHub";
 import { LOBBY_ROUTE, codeFromRoute } from "@/lobby/lobby";
 import { ComparePage } from "@/live/ComparePage";
 import { GoldPage } from "@/pages/GoldPage";
@@ -81,7 +82,9 @@ export function Shell() {
           ? "items"
           : runeId
             ? "runes"
-            : route.startsWith("map:strata")
+            : route === "draft-ai" || route === "draft-cap"
+              ? "draft"
+              : route.startsWith("map:strata")
               ? "coach"
               : route.startsWith("map")
                 ? "map"
@@ -90,7 +93,9 @@ export function Shell() {
   const active = isHidden(active0) ? "winrate" : active0;
   // Откуда пришли в драфт — туда и возвращает «Назад» (history.back в окне макета/встройке может не сработать)
   const beforeDraft = useRef("winrate");
-  if (active !== "draft") beforeDraft.current = route;
+  if (active !== "draft" && !route.startsWith("lobby")) beforeDraft.current = route;
+  // #draft — выбор режима; #draft-ai — против ИИ; #draft-cap — драфт кэп (ИИ-помощник, пулы, тир-листы)
+  const draftMode = route === "draft-ai" ? "ai" : route === "draft-cap" ? "cap" : null;
 
   const stagePage = active === "map" || active === "coach";
   const narrow = useMediaQuery("(max-aspect-ratio: 3/2)"); // планшет: на «Карте» и доске меню сворачивается до иконок, место отдаём карте
@@ -135,7 +140,11 @@ export function Shell() {
         <div className="relative z-[1] flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
           <div className="min-h-0 flex-1">
             <PageErrorBoundary key="draft">
-              <DraftScreen onExit={() => go(beforeDraft.current)} />
+              {draftMode ? (
+                <DraftScreen key={draftMode} mode={draftMode} onExit={() => go("draft")} />
+              ) : (
+                <DraftHub go={go} onExit={() => go(beforeDraft.current)} />
+              )}
             </PageErrorBoundary>
           </div>
           {/* Пометка Riot «фан-проект» — на всех страницах; в драфте одной строкой внизу */}
