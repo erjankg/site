@@ -18,7 +18,7 @@ import type { TRank } from "@/live/types";
 import { useDraft, MAX_MAPS, type Level, type PlayedMap, type CaptainSetup } from "./useDraft";
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
-import { forecast, setNameFn, type CaptainTiers, type Comment, type Option, type Player } from "./brain";
+import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
@@ -712,29 +712,22 @@ function FearlessPool({ series, model }: { series: PlayedMap[]; model: DraftMode
 const TIERS = ["S+", "S", "A", "B", "C", "D"] as const;
 type Tier = (typeof TIERS)[number];
 const TIER_CLS: Record<Tier, string> = { "S+": "text-[#ff7a59]", S: "text-gold", A: "text-good", B: "text-blue", C: "text-txt-2", D: "text-txt-3" };
-// Два уровня игрока одной шкалой S / A+ / A / B:
-//  • Макро (понимание игры) → Player.level: S=5, A+=4, A=3, B=2;
-//  • Микро (механика, руки) → Player.mech: S и A+ = 3 (потянет любого), A = 2, B = 1 (сложных не даём).
-// Сами буквы храним рядом (macro / micro), чтобы S и A+ не путались при показе. TODO Claude Code: формально в типе Player.
-const GRADES = ["S", "A+", "A", "B"] as const;
-type Grade = (typeof GRADES)[number];
-// grades — личный тир-лист игрока = его пул (heroId → буква). pool / comfort выводятся из него (см. withGrades).
-type PlayerUI = Player & { macro?: Grade; micro?: Grade; grades?: Record<string, Grade> };
+// Два уровня игрока одной шкалой S / A+ / A / B (поля macro / micro в Player; level / mech пишем рядом для старой логики):
+//  • Макро (понимание игры) → level: S=5, A+=4, A=3, B=2;
+//  • Микро (механика, руки) → mech: S и A+ = 3, A = 2, B = 1.
+const GRADES: Grade[] = ["S", "A+", "A", "B"];
 const GRADE_CLS: Record<Grade, string> = { S: "text-gold", "A+": "text-good", A: "text-blue", B: "text-txt-2" };
-/** Буквы игрока; старые сохранения (только pool/comfort) читаем как S для любимых и A для остальных. */
-const gradesOf = (p: PlayerUI): Record<string, Grade> =>
+/** Личный тир-лист игрока = его пул. Старые сохранения (pool/comfort) читаем как S для любимых и A для остальных. */
+const gradesOf = (p: Player): Record<string, Grade> =>
   p.grades ?? Object.fromEntries((p.pool ?? []).map((h) => [h, p.comfort?.includes(h) ? "S" : "A"] as const));
-/** Пока логика не переведена на grades: pool = все из тир-листа (пусто → null, любой чемп), comfort = буква S. */
-const withGrades = (g: Record<string, Grade>): Partial<PlayerUI> => {
-  const ids = Object.keys(g);
-  return { grades: g, pool: ids.length ? ids : null, comfort: ids.filter((h) => g[h] === "S") };
-};
+/** Пишем только grades (ИИ берёт пул из них); старые pool/comfort обнуляем, чтобы не мешали. */
+const withGrades = (g: Record<string, Grade>): Partial<Player> => ({ grades: g, pool: null, comfort: [] });
 const MACRO_LEVEL: Record<Grade, number> = { S: 5, "A+": 4, A: 3, B: 2 };
 const MICRO_MECH: Record<Grade, 1 | 2 | 3> = { S: 3, "A+": 3, A: 2, B: 1 };
-const macroOf = (p: PlayerUI): Grade => p.macro ?? (p.level >= 5 ? "S" : p.level >= 4 ? "A+" : p.level >= 3 ? "A" : "B");
-const microOf = (p: PlayerUI): Grade => p.micro ?? (p.mech === 3 ? "A+" : p.mech === 1 ? "B" : "A");
+const macroOf = (p: Player): Grade => p.macro ?? (p.level >= 5 ? "S" : p.level >= 4 ? "A+" : p.level >= 3 ? "A" : "B");
+const microOf = (p: Player): Grade => p.micro ?? (p.mech === 3 ? "A+" : p.mech === 1 ? "B" : "A");
 const GRADE_OPTS = GRADES.map((g) => ({ v: g, l: g }));
-const newTeam = (): Player[] => LANES.map((lane, i) => ({ nick: `Игрок ${i + 1}`, lane, pool: null, comfort: [], level: 3, mech: 2, macro: "A", micro: "A" }) as PlayerUI);
+const newTeam = (): Player[] => LANES.map((lane, i) => ({ nick: `Игрок ${i + 1}`, lane, pool: null, comfort: [], level: 3, mech: 2, macro: "A", micro: "A", grades: {} }));
 
 function CaptainPrep({ setup, setSetup, model, onDone }: { setup: CaptainSetup; setSetup: (s: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => void; model: DraftModel; onDone: () => void }) {
   const [tab, setTab] = useState<"mine" | "enemy" | "tiers">("mine");
@@ -774,7 +767,7 @@ function CaptainPrep({ setup, setSetup, model, onDone }: { setup: CaptainSetup; 
 }
 
 function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Player[] | null; model: DraftModel; onChange: (t: Player[] | null) => void }) {
-  const [edit, setEdit] = useState<{ i: number; g: Grade } | null>(null); // чей пул и в какой ряд добавляем
+  const [edit, setEdit] = useState<number | null>(null); // чей пул открыт (тир-лист игрока)
   if (!team)
     return (
       <div className="surface flex flex-col items-center gap-3 rounded-xl p-6 text-center">
@@ -791,7 +784,7 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
   const upd = (i: number, p: Partial<Player>) => onChange(team.map((x, j) => (j === i ? { ...x, ...p } : x)));
   // Линия: если занята другим игроком — меняются местами
   const setLane = (i: number, lane: Lane) => onChange(team.map((x, j) => (j === i ? { ...x, lane } : x.lane === lane ? { ...x, lane: team[i].lane } : x)));
-  const open = edit != null ? team[edit.i] : null;
+  const open = edit != null ? team[edit] : null;
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="scroll-thin grid min-h-0 flex-1 content-start gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-5 lg:overflow-y-auto">
@@ -820,47 +813,38 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
             </div>
             <div className="grid gap-1">
               <span className="text-[11px] text-txt-3">Макро — понимание игры</span>
-              <Seg label="Макро" value={macroOf(p)} onChange={(v) => upd(i, { level: MACRO_LEVEL[v], macro: v } as Partial<PlayerUI>)} options={GRADE_OPTS} />
+              <Seg label="Макро" value={macroOf(p)} onChange={(v) => upd(i, { level: MACRO_LEVEL[v], macro: v })} options={GRADE_OPTS} />
             </div>
             <div className="grid gap-1">
               <span className="text-[11px] text-txt-3">Микро — механика, руки</span>
-              <Seg label="Микро" value={microOf(p)} onChange={(v) => upd(i, { mech: MICRO_MECH[v], micro: v } as Partial<PlayerUI>)} options={GRADE_OPTS} />
+              <Seg label="Микро" value={microOf(p)} onChange={(v) => upd(i, { mech: MICRO_MECH[v], micro: v })} options={GRADE_OPTS} />
             </div>
-            {/* Пул = личный тир-лист игрока: ряды S / A+ / A / B. «+» — добавить в ряд (из другого ряда — переедет), нажал на иконку — убрать */}
-            <div className="glass-inset flex flex-col gap-1 rounded-md p-1.5">
-              <span className="flex items-center justify-between px-0.5 text-[11px] text-txt-3">
-                <span>Пул — тир-лист игрока{Object.keys(gradesOf(p)).length ? ` · ${Object.keys(gradesOf(p)).length}` : ""}</span>
+            {/* Пул = личный тир-лист игрока. Кнопка открывает обычный тир-лист в режиме «пул игрока» */}
+            <button type="button" onClick={() => setEdit(i)} className="press glass-inset flex min-h-[4.5rem] flex-col gap-1.5 rounded-md p-2 text-left">
+              <span className="flex items-center justify-between gap-2 text-[11px] text-txt-3">
+                <span className="truncate">Пул — тир-лист игрока{Object.keys(gradesOf(p)).length ? ` · ${Object.keys(gradesOf(p)).length}` : ""}</span>
+                <span className="shrink-0 rounded-[5px] bg-txt px-1.5 py-0.5 text-[10px] font-bold text-txt-inv">Открыть</span>
               </span>
-              {GRADES.map((g) => {
-                const heroes = Object.entries(gradesOf(p)).filter(([, v]) => v === g).map(([h]) => h);
-                return (
-                  <div key={g} className="flex min-h-[2.25rem] items-center gap-1.5 rounded-[6px] bg-black/15 p-0.5">
-                    <span className={cn("w-6 shrink-0 text-center font-display text-sm font-extrabold", GRADE_CLS[g])}>{g}</span>
-                    <span className="flex min-w-0 flex-1 flex-wrap gap-1">
-                      {heroes.map((h) => (
-                        <button
-                          key={h}
-                          type="button"
-                          title={`${ruName(model.keyOf[h])} — убрать`}
-                          onClick={() => {
-                            const next = { ...gradesOf(p) };
-                            delete next[h];
-                            upd(i, withGrades(next));
-                          }}
-                          className="press"
-                        >
-                          <PoolIcon h={h} model={model} size={28} />
-                        </button>
-                      ))}
-                    </span>
-                    <button type="button" onClick={() => setEdit({ i, g })} aria-label={`Добавить в ${g}`} className="press glass-ctl grid size-7 shrink-0 place-items-center rounded-md text-txt-2">
-                      <Plus className="size-3.5" />
-                    </button>
-                  </div>
-                );
-              })}
-              {Object.keys(gradesOf(p)).length === 0 && <span className="px-0.5 text-[11px] text-txt-3">пусто — ИИ даёт любого чемпиона</span>}
-            </div>
+              {Object.keys(gradesOf(p)).length ? (
+                <span className="flex flex-col gap-0.5">
+                  {GRADES.map((g) => {
+                    const hs = Object.entries(gradesOf(p)).filter(([, v]) => v === g).map(([h]) => h);
+                    return hs.length ? (
+                      <span key={g} className="flex items-center gap-1">
+                        <span className={cn("w-5 shrink-0 text-center text-xs font-extrabold", GRADE_CLS[g])}>{g}</span>
+                        <span className="flex min-w-0 flex-wrap gap-0.5">
+                          {hs.map((h) => (
+                            <PoolIcon key={h} h={h} model={model} size={22} />
+                          ))}
+                        </span>
+                      </span>
+                    ) : null;
+                  })}
+                </span>
+              ) : (
+                <span className="text-xs text-txt-3">любой чемпион — нажми, чтобы задать</span>
+              )}
+            </button>
           </article>
         ))}
       </div>
@@ -870,23 +854,7 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
           <Trash2 className="size-3.5" /> Убрать пулы
         </button>
       </div>
-      {open && edit != null && (
-        <ChampSheet
-          title={`${open.nick} · ряд ${edit.g}`}
-          hint={`Нажми — добавить в ${edit.g} или убрать. Из другого ряда чемпион переедет сюда.`}
-          model={model}
-          lane={open.lane}
-          picked={Object.entries(gradesOf(open)).filter(([, v]) => v === edit.g).map(([h]) => h)}
-          badge={gradesOf(open)}
-          onToggle={(h) => {
-            const next = { ...gradesOf(open) };
-            if (next[h] === edit.g) delete next[h];
-            else next[h] = edit.g;
-            upd(edit.i, withGrades(next));
-          }}
-          onClose={() => setEdit(null)}
-        />
-      )}
+      {open && edit != null && <PoolTierList player={open} model={model} onChange={(g) => upd(edit, withGrades(g))} onClose={() => setEdit(null)} />}
     </div>
   );
 }
@@ -1077,6 +1045,137 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
           onClose={() => setAdding(null)}
         />
       )}
+    </div>
+  );
+}
+
+// ── Пул игрока = его личный тир-лист: обычный тир-лист (ряды S / A+ / A / B) в окне.
+// ПК: перетащи чемпа из сетки в ряд или между рядами. Везде: выбери ряд кнопкой-буквой и нажимай на чемпов в сетке.
+// Нажатие на чемпа в ряду убирает его из пула.
+function PoolTierList({ player, model, onChange, onClose }: { player: Player; model: DraftModel; onChange: (g: Record<string, Grade>) => void; onClose: () => void }) {
+  const grades = gradesOf(player);
+  const [row, setRow] = useState<Grade>("S"); // куда кладём по нажатию
+  const [q, setQ] = useState("");
+  const [lane, setLane] = useState<"all" | Lane>(player.lane);
+  const [over, setOver] = useState<Grade | null>(null);
+  const put = (h: string, g: Grade) => onChange({ ...grades, [h]: g });
+  const drop = (h: string) => {
+    const next = { ...grades };
+    delete next[h];
+    onChange(next);
+  };
+  const list = useMemo(() => {
+    const n = normalizeSearch(q);
+    return model.heroes
+      .map((h) => ({ h, c: champOf(model.keyOf[h]) }))
+      .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
+      .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
+  }, [model, q, lane]);
+  const onDrop = (g: Grade) => (e: React.DragEvent) => {
+    e.preventDefault();
+    const h = e.dataTransfer.getData("text/hero");
+    if (h) put(h, g);
+    setOver(null);
+  };
+  const drag = (h: string) => ({ draggable: true, onDragStart: (e: React.DragEvent) => e.dataTransfer.setData("text/hero", h) });
+  const count = Object.keys(grades).length;
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
+      <div role="dialog" aria-label={`Пул: ${player.nick}`} onClick={(e) => e.stopPropagation()} className="surface flex h-[min(90dvh,820px)] w-full max-w-4xl flex-col gap-2.5 rounded-xl p-3 shadow-pop sm:p-4">
+        <div className="flex items-center gap-2">
+          <RoleIcon role={LANE_ROLE[player.lane]} className="size-5 shrink-0 text-txt-2" />
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate font-display text-base font-bold">Пул: {player.nick}</h3>
+            <p className="truncate text-xs text-txt-3">Тир-лист игрока: буква — насколько он силён на чемпе. Пусто — любой чемпион.</p>
+          </div>
+          <span className="hidden shrink-0 text-xs text-txt-3 sm:inline">в пуле {count}</span>
+          <button type="button" onClick={onClose} className="press h-10 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+            Готово
+          </button>
+        </div>
+        {/* Ряды тир-листа */}
+        <div role="radiogroup" aria-label="Ряд, куда класть" className="scroll-thin flex max-h-[40%] shrink-0 flex-col gap-1 overflow-y-auto">
+          {GRADES.map((g) => {
+            const hs = Object.entries(grades).filter(([, v]) => v === g).map(([h]) => h);
+            return (
+              <div
+                key={g}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setOver(g);
+                }}
+                onDragLeave={() => setOver((o) => (o === g ? null : o))}
+                onDrop={onDrop(g)}
+                className={cn("flex min-h-[3.25rem] items-center gap-2 rounded-md p-1.5 transition-colors", over === g ? "bg-txt/15" : "glass-inset")}
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={row === g}
+                  onClick={() => setRow(g)}
+                  title={`Нажатие на чемпа в сетке кладёт его в ${g}`}
+                  className={cn("press grid size-10 shrink-0 place-items-center rounded-md font-display text-lg font-extrabold", row === g ? "bg-txt text-txt-inv" : cn("glass-ctl", GRADE_CLS[g]))}
+                >
+                  {g}
+                </button>
+                <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+                  {hs.length === 0 && <span className="px-1 text-[11px] text-txt-3">перетащи сюда или выбери ряд и нажми на чемпа ниже</span>}
+                  {hs.map((h) => (
+                    <button key={h} type="button" {...drag(h)} onClick={() => drop(h)} title={`${ruName(model.keyOf[h])} — нажми, чтобы убрать`} className="press cursor-grab">
+                      <PoolIcon h={h} model={model} size={36} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {/* Все чемпионы: поиск + линия */}
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="glass-ctl flex h-10 min-w-0 basis-full items-center gap-2 rounded-md px-3 sm:basis-auto sm:flex-1">
+            <Search className="size-4 shrink-0 text-txt-3" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: ари, ahri…" aria-label="Поиск чемпиона" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3" />
+          </label>
+          <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" aria-label="Линия (нажми ещё раз — снова все)">
+            {LANES.map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={lane === l}
+                title={LANE_LABEL[l]}
+                onClick={() => setLane(lane === l ? "all" : l)}
+                className={cn("press grid h-10 min-w-0 place-items-center rounded-md px-2 sm:min-w-10", lane === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+              >
+                <RoleIcon role={LANE_ROLE[l]} className="size-4" />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="scroll-thin min-h-0 flex-1 overflow-y-auto pr-1">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1.5">
+            {list.map(({ h, c }) => {
+              const g = grades[h];
+              return (
+                <button
+                  key={h}
+                  type="button"
+                  data-champ=""
+                  {...drag(h)}
+                  onClick={() => (g === row ? drop(h) : put(h, row))}
+                  title={g ? `${c!.ru} — сейчас ${g}` : `${c!.ru} — в ${row}`}
+                  className={cn("press relative flex min-w-0 cursor-grab flex-col items-center gap-1 rounded-md p-1", g === row && "bg-txt")}
+                >
+                  <span className="block w-full overflow-hidden rounded-md">
+                    <ChampionIcon id={c!.id} size={52} className={cn("!size-full aspect-square", g && g !== row && "opacity-50")} />
+                  </span>
+                  <span className={cn("w-full truncate text-center text-[10px]", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                  {g && <span className={cn("pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/75 px-1 text-[10px] font-extrabold", GRADE_CLS[g])}>{g}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
