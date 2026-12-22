@@ -8,7 +8,7 @@
 //  • конец: оценка ИИ («Итог»), разбор ходов, оценка 1–10; брошенный драфт закрыт, доска видна, какой была.
 // В макете (VITE_LOCAL_IMG) сервера нет — «демо» с выдуманным соперником, помечено плашкой.
 import { memo, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Copy, Check, Eye, Lock, Globe, RefreshCw, Swords, Timer, LogOut, LogIn, Crown, Ban, Plus, History, UserPlus } from "lucide-react";
+import { ArrowLeft, Copy, Check, Eye, Lock, Globe, RefreshCw, Swords, Timer, LogOut, LogIn, Crown, Ban, Plus, History, UserPlus, UserRound, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import type { TRank } from "@/live/types";
@@ -143,17 +143,106 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
   );
 }
 
-// Ник в шапке: гость — кнопка «Войти через Google»; вошёл — ник и пометка «Google»
+// Ник в шапке: гость — кнопка «Войти через Google»; вошёл — ник и пометка «Google».
+// Нажатие на ник — маленькое окно аккаунта, там «Удалить аккаунт» (с подтверждением).
 function Account({ lb }: { lb: Lobby }) {
   const me = lb.me!;
+  const [open, setOpen] = useState(false);
+  const [confirm, setConfirm] = useState(false);
   return (
-    <span className="flex shrink-0 items-center gap-1.5">
-      <span className="glass-ctl hidden h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold sm:flex" title={me.guest ? "Ты гость: ник и история — только в этом браузере" : "Вход через Google: история с тобой на любом устройстве"}>
-        {me.nick}
-        <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
-      </span>
+    <span className="relative flex shrink-0 items-center gap-1.5">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => setOpen((v) => !v)}
+        title="Аккаунт"
+        className={cn("press flex h-10 items-center gap-1.5 rounded-md px-2.5 text-sm font-semibold sm:px-3", open ? "bg-txt text-txt-inv" : "glass-ctl")}
+      >
+        <UserRound className="size-4 sm:hidden" />
+        <span className="hidden max-w-[10rem] truncate sm:inline">{me.nick}</span>
+        <span className={cn("hidden rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold sm:inline", open ? "bg-txt-inv/10 text-txt-inv/70" : me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
+      </button>
       {me.guest && <GoogleButton lb={lb} compact />}
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} role="presentation" />
+          <div role="dialog" aria-label="Аккаунт" className="surface absolute right-0 top-12 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-2 rounded-xl p-3 shadow-pop">
+            <div className="flex items-center gap-2">
+              <span className="min-w-0 flex-1 truncate font-semibold">{me.nick}</span>
+              <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
+            </div>
+            <p className="text-xs text-txt-3">
+              {me.guest ? "Ник и история драфтов хранятся только в этом браузере." : "Вход через Google: история драфтов с тобой на любом устройстве."}
+            </p>
+            <button
+              type="button"
+              disabled={lb.busy}
+              onClick={() => {
+                setOpen(false);
+                setConfirm(true);
+              }}
+              className="press glass-ctl flex h-10 items-center justify-center gap-1.5 rounded-md text-sm font-semibold text-bad disabled:opacity-40"
+            >
+              <Trash2 className="size-4" />
+              Удалить аккаунт
+            </button>
+          </div>
+        </>
+      )}
+      {confirm && <DeleteConfirm lb={lb} onClose={() => setConfirm(false)} />}
     </span>
+  );
+}
+
+// Подтверждение: удаление навсегда. Безопасная кнопка — белая, удаление — красная.
+function DeleteConfirm({ lb, onClose }: { lb: Lobby; onClose: () => void }) {
+  const me = lb.me!;
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && !busy && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [busy, onClose]);
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-3" onClick={() => !busy && onClose()} role="presentation">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="del-h" onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-md flex-col gap-3 rounded-xl p-4 shadow-pop sm:p-5">
+        <div className="flex items-start gap-2">
+          <h2 id="del-h" className="min-w-0 flex-1 font-display text-lg font-extrabold">Удалить аккаунт навсегда?</h2>
+          <IconBtn onClick={onClose} label="Отмена">
+            <X className="size-5" />
+          </IconBtn>
+        </div>
+        <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-txt-2">
+          <li>Сотрутся ник <b className="text-txt">{me.nick}</b>, история драфтов, оценки и приглашения{me.guest ? "" : ", вход через Google"}.</li>
+          <li>Начатые и ждущие комнаты закроются.</li>
+          <li>У соперников драфты останутся, но без твоего ника.</li>
+        </ul>
+        <p className="text-sm font-semibold text-bad">Вернуть будет нельзя.</p>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          <button type="button" disabled={busy} onClick={onClose} className="press h-11 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv disabled:opacity-40 sm:flex-1">
+            Отмена
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await lb.deleteAccount();
+              } finally {
+                setBusy(false);
+                onClose();
+              }
+            }}
+            className="press flex h-11 items-center justify-center gap-1.5 rounded-md bg-bad px-4 sm:flex-1 text-sm font-bold text-white disabled:opacity-40"
+          >
+            <Trash2 className="size-4" />
+            {busy ? "Удаляем…" : "Удалить навсегда"}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -434,7 +523,7 @@ function HistoryList({ lb, model }: { lb: Lobby; model: DraftModel | null }) {
           <li key={h.id} className="glass-inset flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg px-3 py-2">
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-bold">
-                против {h.opponentNick ?? "—"} · <span className={sideText(h.mySide)}>ты за {h.mySide === "blue" ? "синих" : "красных"}</span>
+                против {h.opponentNick ?? <span className="text-txt-3">—</span>} · <span className={sideText(h.mySide)}>ты за {h.mySide === "blue" ? "синих" : "красных"}</span>
               </span>
               <span className="block truncate text-xs text-txt-3">
                 {new Date(h.createdAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} ·{" "}
@@ -898,6 +987,12 @@ function useLobbyDemo(code: string | null): Lobby {
       enterDemo(mk({ code: "f00d42", host: "y", blue: "y", red: "me", status: "drafting", step_deadline: deadline() }));
     },
     linkGoogle: async () => setMe((m) => ({ ...m, guest: false })),
+    deleteAccount: async () => {
+      await new Promise((r) => setTimeout(r, 600));
+      setRoom(null);
+      setMe({ id: "me2", nick: null, guest: true } as L.Me);
+      setPhase("need-nick");
+    },
     switchToGoogle: async () => setMe((m) => ({ ...m, guest: false, googleTaken: undefined })),
     declineInvite: async (inv: L.Invite) => setIncoming((v) => v.filter((x) => x.id !== inv.id)),
     leave: async () => {
