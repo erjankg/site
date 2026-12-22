@@ -50,6 +50,7 @@ import { HeroPage } from "@/live/HeroPage";
 import { CoachBoard } from "@/coach/CoachBoard";
 import { PlayersPage } from "@/profile/PlayersPage";
 import { ProfilePage } from "@/profile/ProfilePage";
+import { CurvesPage } from "@/curves/CurvesPage";
 import { DraftPage } from "./DraftPage";
 import { Placeholder } from "./Placeholder";
 
@@ -210,6 +211,8 @@ export function Shell() {
                   <CoachBoard />
                 ) : active === "users" ? (
                   <PlayersPage go={go} />
+                ) : active === "curves" ? (
+                  <CurvesPage />
                 ) : active === "profile" ? (
                   <ProfilePage go={go} />
                 ) : active === "tiers" ? (
