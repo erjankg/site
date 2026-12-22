@@ -27,6 +27,8 @@ export interface Room {
   actions: (string | null)[];
   locked: string[];
   step_deadline: string | null;
+  /** Секунд на ход: 30 / 45 / 60 / 90; null — без таймера. */
+  move_seconds?: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -35,11 +37,16 @@ export interface Room {
 export type LobbyError =
   | "not_signed_in" | "no_profile" | "bad_args" | "room_not_found" | "not_drafting" | "not_your_turn"
   | "pick_required" | "unknown_hero" | "hero_taken" | "not_member" | "cannot_close" | "network";
-/** Ошибки оценок ИИ: те же + «драфт ещё не окончен». */
-export type ReviewError = LobbyError | "not_done";
-const CODES = new Set<string>(["not_signed_in", "no_profile", "bad_args", "room_not_found", "not_drafting", "not_your_turn", "pick_required", "unknown_hero", "hero_taken", "not_member", "cannot_close", "not_done"]);
+/** Ошибки новых действий (настройки, приглашения) и оценок ИИ — отдельно, чтобы экран добавил им свои слова. */
+export type ActionError = "cannot_change" | "cannot_invite" | "seat_taken" | "too_many_invites" | "invite_expired";
+export type ReviewError = LobbyError | ActionError | "not_done";
+const CODES = new Set<string>(["not_signed_in", "no_profile", "bad_args", "room_not_found", "not_drafting", "not_your_turn", "pick_required", "unknown_hero", "hero_taken", "not_member", "cannot_close", "not_done", "cannot_change", "cannot_invite", "seat_taken", "too_many_invites", "invite_expired"]);
 /** Код ошибки для экранов лобби (не-лобби коды → «нет связи», их там не бывает). */
-export const lobbyCode = (e: unknown): LobbyError => (e instanceof LobbyFail && e.code !== "not_done" ? e.code : "network");
+const LOBBY_CODES = new Set<string>(["not_signed_in", "no_profile", "bad_args", "room_not_found", "not_drafting", "not_your_turn", "pick_required", "unknown_hero", "hero_taken", "not_member", "cannot_close"]);
+export const lobbyCode = (e: unknown): LobbyError => (e instanceof LobbyFail && LOBBY_CODES.has(e.code) ? (e.code as LobbyError) : "network");
+/** Код для настроек/приглашений: новые коды как есть, остальное — как у лобби. */
+export const actionCode = (e: unknown): LobbyError | ActionError =>
+  e instanceof LobbyFail && !LOBBY_CODES.has(e.code) && e.code !== "network" && e.code !== "not_done" ? (e.code as ActionError) : lobbyCode(e);
 export class LobbyFail extends Error {
   constructor(public code: ReviewError, detail?: string) {
     super(detail ?? code);
@@ -85,8 +92,16 @@ export async function setNick(nick: string): Promise<string> {
   return (r.data as { nick: string }).nick;
 }
 
-export async function createRoom(visibility: Visibility, side: Side): Promise<Room> {
-  const r = await (await sb()).rpc("create_room", { p_visibility: visibility, p_side: side });
+/** Настройки лобби: таймер (null — без таймера) и глобал-баны (heroId — нельзя ни пикнуть, ни забанить). */
+export interface RoomSettings {
+  seconds: 30 | 45 | 60 | 90 | null;
+  locked: string[];
+}
+export const DEFAULT_SETTINGS: RoomSettings = { seconds: 45, locked: [] };
+const settingsArgs = (s: RoomSettings) => ({ p_timer: s.seconds !== null, p_seconds: s.seconds ?? 45, p_locked: s.locked });
+
+export async function createRoom(visibility: Visibility, side: Side, settings: RoomSettings = DEFAULT_SETTINGS): Promise<Room> {
+  const r = await (await sb()).rpc("create_room", { p_visibility: visibility, p_side: side, ...settingsArgs(settings) });
   if (r.error) fail(r.error);
   return r.data as Room;
 }
@@ -110,6 +125,21 @@ export async function tick(roomId: string): Promise<Room> {
   const r = await (await sb()).rpc("tick", { p_room: roomId });
   if (r.error) fail(r.error);
   return r.data as Room;
+}
+
+/** Поменять настройки и видимость — только хозяин, пока соперник не пришёл. */
+export async function setRoomSettings(roomId: string, visibility: Visibility, settings: RoomSettings): Promise<Room> {
+  const r = await (await sb()).rpc("set_room_settings", { p_room: roomId, p_visibility: visibility, ...settingsArgs(settings) });
+  if (r.error) fail(r.error);
+  return r.data as Room;
+}
+
+/** Две ссылки (только хозяину): капитана — место игрока; зрителей — смотреть (в открытой комнате и сесть, если место свободно). */
+export async function roomLinks(roomId: string): Promise<{ spectator: string; captain: string } | null> {
+  const r = await (await sb()).rpc("room_links", { p_room: roomId });
+  if (r.error) fail(r.error);
+  const row = (r.data as { code: string; cap_code: string }[])[0];
+  return row ? { spectator: inviteLink(row.code), captain: inviteLink(row.cap_code) } : null;
 }
 
 export async function closeRoom(roomId: string): Promise<void> {
@@ -253,6 +283,140 @@ export async function watchRoom(
   };
 }
 
-/** Секунды до конца хода (по часам устройства, не больше 45 — если часы отстают; решает всё равно сервер). */
+/** Секунды до конца хода (по часам устройства, не больше таймера комнаты — если часы отстают; решает всё равно сервер). */
 export const secondsLeft = (room: Room) =>
-  room.status === "drafting" && room.step_deadline ? Math.min(MOVE_SECONDS, Math.max(0, Math.ceil((Date.parse(room.step_deadline) - Date.now()) / 1000))) : null;
+  room.status === "drafting" && room.step_deadline ? Math.min(room.move_seconds ?? MOVE_SECONDS, Math.max(0, Math.ceil((Date.parse(room.step_deadline) - Date.now()) / 1000))) : null;
+
+// ── История: драфты, где я играл ──
+
+export interface HistoryItem {
+  id: string;
+  code: string;
+  /** done — доигран; closed — не доигран (оба ушли или комнату закрыли); drafting/waiting — ещё идёт. */
+  status: RoomStatus;
+  mySide: Side;
+  opponentNick: string | null;
+  actions: (string | null)[];
+  locked: string[];
+  moveSeconds: number | null;
+  createdAt: string;
+}
+
+export async function myHistory(limit = 50): Promise<HistoryItem[]> {
+  const r = await (await sb()).rpc("my_history", { p_limit: limit });
+  if (r.error) fail(r.error);
+  return (r.data as Record<string, unknown>[]).map((x) => ({
+    id: x.id as string,
+    code: x.code as string,
+    status: x.status as RoomStatus,
+    mySide: x.my_side as Side,
+    opponentNick: (x.opponent_nick as string | null) ?? null,
+    actions: x.actions as (string | null)[],
+    locked: x.locked as string[],
+    moveSeconds: (x.move_seconds as number | null) ?? null,
+    createdAt: x.created_at as string,
+  }));
+}
+
+/** Партия из истории в виде обычного драфта (доски драфтера). */
+export const historyDraft = (h: HistoryItem): DraftState => ({ steps: TOURNAMENT, actions: h.actions, locked: h.locked, seed: 0 });
+
+// ── Кто сейчас в лобби (онлайн) — по присутствию в общем канале, без базы ──
+
+export interface OnlineUser {
+  id: string;
+  nick: string;
+}
+
+export async function watchOnline(me: { id: string; nick: string }, on: (users: OnlineUser[]) => void): Promise<Watch> {
+  const c = await sb();
+  for (const old of c.getChannels()) if (old.topic === "realtime:lobby-online") c.removeChannel(old);
+  const ch: RealtimeChannel = c
+    .channel("lobby-online", { config: { presence: { key: me.id } } })
+    .on("presence", { event: "sync" }, () => {
+      const st = ch.presenceState<{ nick: string }>();
+      on(
+        Object.entries(st)
+          .filter(([id]) => id !== me.id)
+          .map(([id, v]) => ({ id, nick: v[0]?.nick ?? "…" }))
+          .sort((a, b) => a.nick.localeCompare(b.nick)),
+      );
+    })
+    .subscribe((s) => {
+      if (s === "SUBSCRIBED") ch.track({ nick: me.nick });
+    });
+  return { feed() {}, stop: () => void c.removeChannel(ch) };
+}
+
+// ── Приглашения ──
+
+export interface Invite {
+  id: string;
+  roomId: string;
+  fromUser: string;
+  fromNick: string | null;
+  role: Role;
+  createdAt: string;
+}
+const INVITE_TTL_MS = 15 * 60e3;
+
+/** Пригласить в комнату (только хозяин): капитаном — пока место свободно, или зрителем. */
+export async function sendInvite(roomId: string, toUser: string, role: Role): Promise<void> {
+  const r = await (await sb()).rpc("invite", { p_room: roomId, p_to: toUser, p_role: role });
+  if (r.error) fail(r.error);
+}
+
+export async function acceptInvite(inviteId: string): Promise<Room> {
+  const r = await (await sb()).rpc("accept_invite", { p_invite: inviteId });
+  if (r.error) fail(r.error);
+  return r.data as Room;
+}
+
+export async function declineInvite(inviteId: string): Promise<void> {
+  const r = await (await sb()).rpc("decline_invite", { p_invite: inviteId });
+  if (r.error) fail(r.error);
+}
+
+/** Входящие приглашения: сначала те, что уже ждут (не старше 15 минут), потом новые — сразу, как пришли. */
+export interface InviteWatch extends Watch {
+  /** Убрать из списка (принял / отклонил). */
+  drop(id: string): void;
+}
+export async function watchInvites(meId: string, on: (list: Invite[]) => void): Promise<InviteWatch> {
+  const c = await sb();
+  let list: Invite[] = [];
+  const fresh = (t: string) => Date.parse(t) > Date.now() - INVITE_TTL_MS;
+  const toInvite = async (x: Record<string, string>): Promise<Invite> => ({
+    id: x.id,
+    roomId: x.room_id,
+    fromUser: x.from_user,
+    fromNick: (await nicks([x.from_user]))[x.from_user] ?? null,
+    role: x.role as Role,
+    createdAt: x.created_at,
+  });
+  const emit = () => on(list.filter((i) => fresh(i.createdAt)));
+
+  for (const old of c.getChannels()) if (old.topic === `realtime:invites:${meId}`) c.removeChannel(old);
+  const ch: RealtimeChannel = c
+    .channel(`invites:${meId}`)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "invites", filter: `to_user=eq.${meId}` }, async (p) => {
+      const inv = await toInvite(p.new as Record<string, string>);
+      list = [inv, ...list.filter((i) => i.id !== inv.id)];
+      emit();
+    })
+    .subscribe(async (s) => {
+      if (s !== "SUBSCRIBED") return;
+      const r = await c.from("invites").select("*").eq("to_user", meId).eq("status", "sent").order("created_at", { ascending: false }).limit(20);
+      if (r.error) return;
+      list = await Promise.all((r.data as Record<string, string>[]).filter((x) => fresh(x.created_at)).map(toInvite));
+      emit();
+    });
+  return {
+    feed() {},
+    stop: () => void c.removeChannel(ch),
+    drop(id: string) {
+      list = list.filter((i) => i.id !== id);
+      emit();
+    },
+  };
+}

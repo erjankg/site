@@ -26,11 +26,21 @@ export interface LobbyView {
   open: L.Room[];
   /** Последняя ошибка-код (экран переводит в слова). Сбрасывается следующим действием. */
   error: L.LobbyError | null;
+  /** Ошибка настроек / приглашений (свои коды: cannot_change, seat_taken, invite_expired …). */
+  actionError: L.LobbyError | L.ActionError | null;
   busy: boolean;
+  /** Две ссылки — только у хозяина комнаты: капитана (место игрока) и зрителей. */
+  links: { spectator: string; captain: string } | null;
+  /** Мои драфты (где я играл) — загружается по loadHistory(). */
+  history: L.HistoryItem[];
+  /** Кто сейчас в лобби (кроме меня) — для приглашения. */
+  online: L.OnlineUser[];
+  /** Входящие приглашения (не старше 15 минут). */
+  incoming: L.Invite[];
 }
 
 export function useLobby(code: string | null) {
-  const [v, setV] = useState<LobbyView>({ phase: "loading", me: null, room: null, role: null, mySide: null, turn: null, myTurn: false, names: {}, viewers: 0, open: [], error: null, busy: false });
+  const [v, setV] = useState<LobbyView>({ phase: "loading", me: null, room: null, role: null, mySide: null, turn: null, myTurn: false, names: {}, viewers: 0, open: [], error: null, actionError: null, busy: false, links: null, history: [], online: [], incoming: [] });
   const watch = useRef<L.Watch | null>(null);
   const patch = useCallback((p: Partial<LobbyView>) => setV((s) => ({ ...s, ...p })), []);
 
@@ -70,7 +80,9 @@ export function useLobby(code: string | null) {
       if (my !== gen.current) return;
       const mySide = L.sideOf(room, me.id);
       const turn = L.turnSide(room);
-      setV((s) => ({ ...s, phase: "room", room, role, mySide, turn, myTurn: !!turn && turn === mySide, error: null }));
+      const links = room.host === me.id ? await L.roomLinks(room.id).catch(() => null) : null;
+      if (my !== gen.current) return;
+      setV((s) => ({ ...s, phase: "room", room, role, mySide, turn, myTurn: !!turn && turn === mySide, error: null, links }));
       const w = await L.watchRoom(room, { id: me.id, role }, { room: onRoom, viewers: (n) => patch({ viewers: n }) });
       if (my !== gen.current) return w.stop();
       watch.current = w;
@@ -86,6 +98,22 @@ export function useLobby(code: string | null) {
         return await fn();
       } catch (e) {
         patch({ error: L.lobbyCode(e) });
+        return null;
+      } finally {
+        patch({ busy: false });
+      }
+    },
+    [patch],
+  );
+
+  // Действия настроек и приглашений: своя ошибка (actionError), экран лобби не уходит в «ошибку».
+  const act = useCallback(
+    async <T,>(fn: () => Promise<T>): Promise<T | null> => {
+      patch({ busy: true, actionError: null });
+      try {
+        return await fn();
+      } catch (e) {
+        patch({ actionError: L.actionCode(e) });
         return null;
       } finally {
         patch({ busy: false });
@@ -131,10 +159,11 @@ export function useLobby(code: string | null) {
     [run, patch, enter, code, v.me],
   );
 
+  /** Создать комнату: видимость, сторона, настройки (таймер / без таймера, глобал-баны). */
   const create = useCallback(
-    (visibility: L.Visibility, side: Side) =>
+    (visibility: L.Visibility, side: Side, settings: L.RoomSettings = L.DEFAULT_SETTINGS) =>
       run(async () => {
-        const room = await L.createRoom(visibility, side);
+        const room = await L.createRoom(visibility, side, settings);
         await enter(room, v.me!);
         return room;
       }),
@@ -154,6 +183,60 @@ export function useLobby(code: string | null) {
     [run, v.room],
   );
 
+  /** Поменять настройки (хозяин, пока соперник не пришёл). */
+  const saveSettings = useCallback(
+    (visibility: L.Visibility, settings: L.RoomSettings) =>
+      act(async () => {
+        if (!v.room) return;
+        watch.current?.feed(await L.setRoomSettings(v.room.id, visibility, settings));
+      }),
+    [act, v.room],
+  );
+
+  const loadHistory = useCallback(() => run(async () => patch({ history: await L.myHistory() })), [run, patch]);
+  /** Открыть драфт из истории: доска и разбор ИИ (по коду комнаты). */
+  const openHistory = useCallback((h: L.HistoryItem) => run(async () => enter(await L.joinRoom(h.code), v.me!)), [run, enter, v.me]);
+
+  // Кто онлайн и входящие приглашения — пока экран лобби открыт и ник есть.
+  const meId = v.me?.id;
+  const meNick = v.me?.nick;
+  const invWatch = useRef<L.InviteWatch | null>(null);
+  useEffect(() => {
+    if (!meId || !meNick) return;
+    let stop = false;
+    const ws: L.Watch[] = [];
+    L.watchOnline({ id: meId, nick: meNick }, (online) => patch({ online })).then((w) => (stop ? w.stop() : ws.push(w)));
+    L.watchInvites(meId, (incoming) => patch({ incoming })).then((w) => {
+      if (stop) return w.stop();
+      ws.push(w);
+      invWatch.current = w;
+    });
+    return () => {
+      stop = true;
+      ws.forEach((w) => w.stop());
+      invWatch.current = null;
+    };
+  }, [meId, meNick, patch]);
+
+  /** Пригласить из онлайна: капитаном ("player") или зрителем ("spectator"). Только хозяин. */
+  const sendInvite = useCallback((userId: string, role: L.Role) => act(async () => (v.room ? L.sendInvite(v.room.id, userId, role) : undefined)), [act, v.room]);
+  const acceptInvite = useCallback(
+    (inv: L.Invite) =>
+      act(async () => {
+        invWatch.current?.drop(inv.id);
+        await enter(await L.acceptInvite(inv.id), v.me!);
+      }),
+    [act, enter, v.me],
+  );
+  const declineInvite = useCallback(
+    (inv: L.Invite) =>
+      act(async () => {
+        invWatch.current?.drop(inv.id);
+        await L.declineInvite(inv.id);
+      }),
+    [act],
+  );
+
   const refreshOpen = useCallback(() => run(async () => patch({ open: await L.openRooms() })), [run, patch]);
 
   const leave = useCallback(
@@ -165,13 +248,13 @@ export function useLobby(code: string | null) {
         watch.current?.stop();
         watch.current = null;
         history.replaceState(history.state, "", "#lobby");
-        patch({ phase: "home", room: null, role: null, mySide: null, turn: null, myTurn: false, viewers: 0 });
+        patch({ phase: "home", room: null, role: null, mySide: null, turn: null, myTurn: false, viewers: 0, links: null });
       }),
     [run, patch, v.room],
   );
 
   const draft = useMemo(() => (v.room ? L.toDraft(v.room) : null), [v.room]);
-  return { ...v, saveNick, create, join, pick, refreshOpen, leave, inviteLink: v.room ? L.inviteLink(v.room.code) : null, draft };
+  return { ...v, saveNick, create, join, pick, refreshOpen, leave, saveSettings, loadHistory, openHistory, sendInvite, acceptInvite, declineInvite, inviteLink: v.room ? L.inviteLink(v.room.code) : null, draft };
 }
 
 /** Секунды до конца хода — отдельный хук: тикает только компонент таймера. */
