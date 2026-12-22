@@ -9,7 +9,7 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { EntityPickerDialog } from "@/components/EntityPicker";
 import { useIndex } from "@/live/hooks";
 import { PATCHES } from "@/lib/patchHistory";
-import { emptySet, listDrawn, loadCurves, MINUTES, N, saveCurves, STEP, STORAGE_NOTE, type Curve, type CurveSet, type Kind } from "./localCurves";
+import { emptySet, listDrawn, loadCurves, MINUTES, N, saveCurves, STEP, STORAGE_NOTE, type Curve, type CurveSet, type Kind } from "./curves";
 
 const KINDS: { k: Kind; title: string; hint: string }[] = [
   { k: "power", title: "Сила", hint: "насколько чемп силён в эту минуту" },
