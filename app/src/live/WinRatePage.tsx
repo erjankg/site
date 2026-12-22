@@ -104,6 +104,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   }, [sel, visible]);
   const selId = sel ?? visible[0]?.heroId ?? null;
   const selRow = selId ? { heroId: selId } : undefined;
+  // Линии выбранного чемпа — только в режиме «Винрейт чемпа» (телефон/планшет); в таблице доступны все линии
+  const champRoles = champMode && selId ? byId[selId]?.roles ?? null : null;
+  useEffect(() => {
+    if (champRoles?.length && !champRoles.includes(lane)) setLane(champRoles[0]);
+  }, [champRoles, lane]);
   const pick = (id: string) => {
     setSel(id);
     if (!wide) {
@@ -137,8 +142,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 type="button"
                 onClick={() => setLane(l.key)}
                 aria-pressed={lane === l.key}
+                // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются
+                disabled={!!champRoles && !champRoles.includes(l.key)}
+                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : undefined}
                 className={cn(
-                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
+                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
                   lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                 )}
               >
