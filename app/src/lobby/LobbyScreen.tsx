@@ -8,7 +8,7 @@
 //  • конец: оценка ИИ («Итог»), разбор ходов, оценка 1–10; брошенный драфт закрыт, доска видна, какой была.
 // В макете (VITE_LOCAL_IMG) сервера нет — «демо» с выдуманным соперником, помечено плашкой.
 import { memo, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Copy, Check, Eye, Lock, Globe, RefreshCw, Swords, Timer, LogOut, Crown, Ban, Plus, History, UserPlus } from "lucide-react";
+import { ArrowLeft, Copy, Check, Eye, Lock, Globe, RefreshCw, Swords, Timer, LogOut, LogIn, Crown, Ban, Plus, History, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import type { TRank } from "@/live/types";
@@ -89,12 +89,21 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
           <p className="truncate text-xs text-txt-3">лобби · второй капитан и зрители · оценка ИИ после драфта</p>
         </div>
         {DEMO && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-[11px] font-bold text-gold">демо — без сервера</span>}
-        {lb.me?.nick && (
-          <span className="glass-ctl hidden h-10 shrink-0 items-center rounded-md px-3 text-sm font-semibold sm:flex" title="Твой ник">
-            {lb.me.nick}
-          </span>
-        )}
+        {lb.me?.nick && <Account lb={lb} />}
       </div>
+
+      {/* Вернулся от Google, а этот Google уже привязан к другому аккаунту (например, входил раньше с телефона) */}
+      {lb.me?.googleTaken && (
+        <div role="alert" className="surface flex shrink-0 flex-wrap items-center gap-2 rounded-xl border border-gold/40 px-3 py-2">
+          <span className="min-w-0 flex-1 text-sm">
+            Этот Google уже привязан к другому аккаунту — например, ты входил раньше с телефона.{" "}
+            <span className="text-txt-3">Можно войти в тот аккаунт; гость этого браузера останется как был.</span>
+          </span>
+          <button type="button" disabled={lb.busy} onClick={lb.switchToGoogle} className="press h-9 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+            Войти в тот аккаунт
+          </button>
+        </div>
+      )}
 
       {/* Приглашения мне — видно сразу, где бы я ни был в лобби */}
       {lb.incoming.map((inv) => (
@@ -127,10 +136,46 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
           </button>
         </Center>
       )}
-      {lb.phase === "need-nick" && <NickForm busy={lb.busy} onSave={lb.saveNick} />}
+      {lb.phase === "need-nick" && <NickForm busy={lb.busy} onSave={lb.saveNick} google={lb.me?.guest ? <GoogleButton lb={lb} /> : null} />}
       {lb.phase === "home" && <Home lb={lb} model={model} />}
       {lb.phase === "room" && lb.room && lb.draft && <RoomView lb={lb} room={lb.room} draft={lb.draft} model={model} />}
     </Frame>
+  );
+}
+
+// Ник в шапке: гость — кнопка «Войти через Google»; вошёл — ник и пометка «Google»
+function Account({ lb }: { lb: Lobby }) {
+  const me = lb.me!;
+  return (
+    <span className="flex shrink-0 items-center gap-1.5">
+      <span className="glass-ctl hidden h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold sm:flex" title={me.guest ? "Ты гость: ник и история — только в этом браузере" : "Вход через Google: история с тобой на любом устройстве"}>
+        {me.nick}
+        <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
+      </span>
+      {me.guest && <GoogleButton lb={lb} compact />}
+    </span>
+  );
+}
+
+function GoogleButton({ lb, compact }: { lb: Lobby; compact?: boolean }) {
+  return (
+    <button
+      type="button"
+      disabled={lb.busy}
+      onClick={lb.linkGoogle}
+      title="Ник, история и оценки останутся и будут видны с любого устройства"
+      className={cn("press flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-txt font-bold text-txt-inv disabled:opacity-40", compact ? "h-10 px-3 text-sm" : "h-11 px-4 text-sm")}
+    >
+      <LogIn className="size-4" />
+      {compact ? (
+        <>
+          <span className="sm:hidden">Google</span>
+          <span className="hidden sm:inline">Войти через Google</span>
+        </>
+      ) : (
+        "Войти через Google"
+      )}
+    </button>
   );
 }
 
@@ -139,7 +184,7 @@ function Center({ children }: { children: React.ReactNode }) {
 }
 
 // ── Ник гостя (2–24 символа) ──
-function NickForm({ busy, onSave }: { busy: boolean; onSave: (n: string) => void }) {
+function NickForm({ busy, onSave, google }: { busy: boolean; onSave: (n: string) => void; google?: React.ReactNode }) {
   const [nick, setNick] = useState("");
   const ok = nick.trim().length >= 2 && nick.trim().length <= 24;
   return (
@@ -151,11 +196,22 @@ function NickForm({ busy, onSave }: { busy: boolean; onSave: (n: string) => void
       className="surface mx-auto flex w-full max-w-md flex-col gap-3 rounded-xl p-4 sm:p-5"
     >
       <h2 className="font-display text-lg font-bold">Как тебя зовут?</h2>
-      <p className="text-sm text-txt-2">Ник увидит соперник и зрители. Почта и пароль не нужны — заходишь гостем.</p>
+      <p className="text-sm text-txt-2">Ник увидит соперник и зрители. Почта и пароль не нужны — можно зайти гостем.</p>
       <input autoFocus value={nick} onChange={(e) => setNick(e.target.value.slice(0, 24))} placeholder="Ник, 2–24 символа" aria-label="Ник" className="glass-ctl h-11 rounded-md px-3 text-base font-semibold outline-none" />
       <button type="submit" disabled={!ok || busy} className="press h-11 rounded-md bg-txt text-sm font-bold text-txt-inv disabled:opacity-40">
         {busy ? "Сохраняем…" : "Дальше"}
       </button>
+      {google && (
+        <>
+          <span className="flex items-center gap-2 text-[11px] text-txt-3">
+            <span className="h-px flex-1 bg-line" />
+            или
+            <span className="h-px flex-1 bg-line" />
+          </span>
+          {google}
+          <p className="text-center text-[11px] text-txt-3">С Google ник и история драфтов будут с тобой на любом устройстве.</p>
+        </>
+      )}
     </form>
   );
 }
@@ -313,6 +369,12 @@ function Home({ lb, model }: { lb: Lobby; model: DraftModel | null }) {
             <RefreshCw className={cn("size-4", lb.busy && "animate-spin")} />
           </IconBtn>
         </div>
+        {tab === "history" && lb.me?.guest && (
+          <div className="glass-inset flex flex-wrap items-center gap-2 rounded-lg px-3 py-2">
+            <span className="min-w-0 flex-1 basis-full text-xs text-txt-2 sm:basis-auto">Ты гость — история хранится только в этом браузере. Войди через Google — она останется с тобой на любом устройстве.</span>
+            <GoogleButton lb={lb} />
+          </div>
+        )}
         {tab === "open" ? <OpenRooms lb={lb} /> : <HistoryList lb={lb} model={model} />}
       </section>
     </div>
@@ -735,7 +797,7 @@ function RateRow({ label, value, busy, onRate }: { label: string; value?: number
 // Те же поля и действия, что у useLobby. Соперник приходит через 8 сек и ходит через ~1,5 сек; трое онлайн;
 // через 6 сек в лобби приходит приглашение; история — два выдуманных драфта. Всё помечено «демо».
 function useLobbyDemo(code: string | null): Lobby {
-  const [me, setMe] = useState<L.Me>({ id: "me", nick: null } as L.Me);
+  const [me, setMe] = useState<L.Me>({ id: "me", nick: null, guest: true } as L.Me);
   const [phase, setPhase] = useState<Lobby["phase"]>("need-nick");
   const [room, setRoom] = useState<L.Room | null>(null);
   const [incoming, setIncoming] = useState<L.Invite[]>([]);
@@ -835,6 +897,8 @@ function useLobbyDemo(code: string | null): Lobby {
       setIncoming((v) => v.filter((x) => x.id !== inv.id));
       enterDemo(mk({ code: "f00d42", host: "y", blue: "y", red: "me", status: "drafting", step_deadline: deadline() }));
     },
+    linkGoogle: async () => setMe((m) => ({ ...m, guest: false })),
+    switchToGoogle: async () => setMe((m) => ({ ...m, guest: false, googleTaken: undefined })),
     declineInvite: async (inv: L.Invite) => setIncoming((v) => v.filter((x) => x.id !== inv.id)),
     leave: async () => {
       setRoom(null);
