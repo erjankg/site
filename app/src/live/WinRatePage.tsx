@@ -175,7 +175,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 >
                   <span className="flex items-center justify-center gap-1">
                     {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
-                    <span className={cn(textOnlyRank(r.key) ? "text-xs sm:text-sm" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
+                    <span className={cn(textOnlyRank(r.key) ? "text-xs sm:text-sm" : "sr-only", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
                   </span>
                 </button>
               ))}

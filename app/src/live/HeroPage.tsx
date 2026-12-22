@@ -192,7 +192,7 @@ export function HeroPage({
           >
             <span className="flex items-center gap-1">
               {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
-              <span className={cn(textOnlyRank(r.key) ? "" : "hidden sm:inline", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
+              <span className={cn(textOnlyRank(r.key) ? "" : "sr-only", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
             </span>
           </button>
         ))}

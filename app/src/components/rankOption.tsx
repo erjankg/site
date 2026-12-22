@@ -40,7 +40,7 @@ export function rankOption(rank: { key: RankKey; label: string }): SegmentedOpti
       >
         {textOnlyRank(rank.key) ? <span className="hidden h-[18px] sm:hidden" /> : <RankIcon rank={rank.key} size={18} />}
         {/* телефон: только иконка ранга (подпись — для экранных читалок); «Все» без иконки — текстом */}
-        <span className={cn(textOnlyRank(rank.key) ? "text-sm font-semibold" : "sr-only sm:not-sr-only sm:text-sm", legQClass(rank.key))}>{RANK_SHORT_LABEL[rank.key]}</span>
+        <span className={cn(textOnlyRank(rank.key) ? "text-sm font-semibold" : "sr-only", legQClass(rank.key))}>{RANK_SHORT_LABEL[rank.key]}</span>
       </span>
     ),
   };
