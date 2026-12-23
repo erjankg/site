@@ -1,6 +1,6 @@
 // Телефон: «таблетка» — плавающая панель снизу на всю ширину: 4 любимых раздела + «Всё» (решение Эржана, вид «Широкая»).
-// Белая «пилюля» под открытым разделом переезжает к нажатому. Панель прячется при прокрутке вниз и появляется при
-// прокрутке вверх (пружинкой). «Всё» — окно с поиском и сеткой всех разделов (MoreFull.tsx), там звёздочкой
+// Белая «пилюля» под открытым разделом быстро переезжает к нажатому. Панель прячется при прокрутке вниз и появляется
+// при прокрутке вверх — быстро, без «плавных» эффектов (Эржан). «Всё» — окно с поиском и сеткой всех разделов (MoreFull.tsx), там звёздочкой
 // выбираются любимые. Вкладки «Ещё» больше нет. ПК не затронут.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LayoutGrid, Palette, X } from "lucide-react";
@@ -10,21 +10,22 @@ import { MoreFull } from "./MoreFull";
 
 // Варианты анимации появления/исчезания — в макете выбираются кнопкой с палитрой; на сайте первый
 const MOCK = import.meta.env.VITE_LOCAL_IMG === "1";
+// Эржан: «без плавных анимаций, главное быстро» — все варианты короткие (0–0.15 с)
 const ANIMS = [
-  { k: "drop", l: "Капля" },
-  { k: "dive", l: "Нырок" },
-  { k: "wave", l: "Волна" },
-  { k: "melt", l: "Растворение" },
+  { k: "none", l: "Без анимации" },
+  { k: "slide", l: "Сдвиг" },
+  { k: "fade", l: "Затухание" },
+  { k: "both", l: "Сдвиг + затухание" },
 ] as const;
 type Anim = (typeof ANIMS)[number]["k"];
 const ANIM_KEY = "wr-pill-anim";
 const readAnim = (): Anim => {
-  if (!MOCK) return "drop";
+  if (!MOCK) return "slide";
   try {
     const v = localStorage.getItem(ANIM_KEY) as Anim | null;
     if (v && ANIMS.some((x) => x.k === v)) return v;
   } catch {}
-  return "drop";
+  return "slide";
 };
 
 const readFav = (): string[] => {
@@ -54,42 +55,13 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
 
   // Белая пилюля: под открытым разделом, или под «Всё», если открыто окно или раздел не в панели
   const target = open ? "__all" : fav.includes(active) ? active : "__all";
-  const [geo, setGeo] = useState<Record<string, { dx: number; rank: number; i: number }>>({});
   const [anim, setAnim] = useState<Anim>(readAnim);
   const measure = useCallback(() => {
     const el = btns.current[target];
     const nav = navRef.current;
     if (!el || !nav) return setInd(null);
     setInd({ x: el.offsetLeft, w: el.offsetWidth });
-    // для сжатия: насколько каждая кнопка сдвинута от центра и какая она по счёту от центра
-    const mid = nav.clientWidth / 2;
-    const rows = Object.entries(btns.current)
-      .filter(([, b]) => b)
-      .map(([k, b]) => [k, mid - (b!.offsetLeft + b!.offsetWidth / 2)] as const);
-    const order = [...rows].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])).map(([k]) => k);
-    const ltr = [...rows].sort((a, b) => b[1] - a[1]).map(([k]) => k); // слева направо
-    setGeo(Object.fromEntries(rows.map(([k, dx]) => [k, { dx, rank: order.indexOf(k), i: ltr.indexOf(k) }])));
   }, [target]);
-  // Пилюля «перетекает»: по пути растягивается на обе кнопки, потом стягивается на новую (как капля)
-  const indEl = useRef<HTMLSpanElement>(null);
-  const prevInd = useRef<{ x: number; w: number } | null>(null);
-  useLayoutEffect(() => {
-    const p = prevInd.current;
-    prevInd.current = ind;
-    const el = indEl.current;
-    if (!el || !p || !ind || (p.x === ind.x && p.w === ind.w) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const left = Math.min(p.x, ind.x);
-    const span = Math.max(p.x + p.w, ind.x + ind.w) - left;
-    el.animate(
-      [
-        { transform: `translateX(${p.x}px) scaleY(1)`, width: `${p.w}px` },
-        { transform: `translateX(${left}px) scaleY(.82)`, width: `${span}px`, offset: 0.42 },
-        { transform: `translateX(${ind.x}px) scaleY(1.04)`, width: `${ind.w}px`, offset: 0.8 },
-        { transform: `translateX(${ind.x}px) scaleY(1)`, width: `${ind.w}px` },
-      ],
-      { duration: 560, easing: "cubic-bezier(.3,.7,.2,1)" },
-    );
-  }, [ind]);
   useLayoutEffect(measure, [measure, fav]);
   useEffect(() => {
     // ширина кнопок меняется вместе с экраном — следим за ними
@@ -171,16 +143,7 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
     return () => document.removeEventListener("keydown", p);
   }, [open]);
 
-  // Первый кадр — спрятана, потом раскрывается той же анимацией, что и при прокрутке вверх
-  const [booted, setBooted] = useState(false);
-  useEffect(() => {
-    const r = requestAnimationFrame(() => requestAnimationFrame(() => setBooted(true)));
-    return () => cancelAnimationFrame(r);
-  }, []);
-  const show = booted && (open || !hidden);
-  const maxRank = Math.max(0, ...Object.values(geo).map((g) => g.rank));
-  const item = (k: string): React.CSSProperties =>
-    ({ "--dx": `${geo[k]?.dx ?? 0}px`, "--rank": geo[k]?.rank ?? 0, "--maxr": maxRank, "--i": geo[k]?.i ?? 0 }) as React.CSSProperties;
+  const show = open || !hidden;
   const btnBase = "press relative z-[1] flex h-12 items-center justify-center rounded-full font-medium outline-none focus-visible:ring-2 focus-visible:ring-txt/40";
   const tone = (on: boolean) => (on ? "text-txt-inv" : "text-txt-2");
   return (
@@ -195,7 +158,7 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
             } catch {}
             // показать сразу: спрятать и вернуть
             setHidden(true);
-            setTimeout(() => setHidden(false), 900);
+            setTimeout(() => setHidden(false), 600);
           }}
         />
       )}
@@ -208,11 +171,7 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
         className="wr-pill fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 flex items-center gap-1 rounded-full p-1.5 sm:hidden short:hidden"
       >
         {/* переезжающая белая пилюля */}
-        {ind && (
-          <span aria-hidden="true" className="wr-pill-item pointer-events-none absolute inset-0" style={item(target)}>
-            <span ref={indEl} className="wr-pill-ind absolute left-0 top-1.5 h-12 rounded-full bg-txt" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />
-          </span>
-        )}
+        {ind && <span aria-hidden="true" className="wr-pill-ind absolute left-0 top-1.5 h-12 rounded-full bg-txt" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />}
         {fav.map((r) => {
           const it = navItem(r);
           if (!it) return null;
@@ -229,23 +188,21 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
                 setOpen(false);
                 go(r);
               }}
-              style={item(r)}
-              className={cn(btnBase, tone(on), "wr-pill-item min-w-0 flex-1 flex-col gap-0.5 text-[10px]")}
+              className={cn(btnBase, tone(on), "min-w-0 flex-1 flex-col gap-0.5 text-[10px]")}
             >
-              <Icon key={on ? "on" : "off"} className={cn("size-5 shrink-0", on && "wr-pill-pop")} strokeWidth={on ? 2.2 : 1.75} />
+              <Icon className="size-5 shrink-0" strokeWidth={on ? 2.2 : 1.75} />
               <span className="max-w-full truncate px-0.5">{label}</span>
             </button>
           );
         })}
-        <span className="wr-pill-item mx-0.5 h-7 w-px shrink-0 bg-line-strong" aria-hidden="true" style={item("__all")} />
+        <span className="mx-0.5 h-7 w-px shrink-0 bg-line-strong" aria-hidden="true" />
         <button
           ref={(el) => (btns.current["__all"] = el)}
           type="button"
           aria-expanded={open}
           aria-label={open ? "Закрыть все разделы" : "Все разделы и поиск"}
           onClick={() => setOpen((p) => !p)}
-          style={item("__all")}
-          className={cn(btnBase, tone(target === "__all"), "wr-pill-item w-[60px] shrink-0 flex-col gap-0.5 text-[10px]")}
+          className={cn(btnBase, tone(target === "__all"), "w-[60px] shrink-0 flex-col gap-0.5 text-[10px]")}
         >
           <span className="relative grid size-5 place-items-center">
             <LayoutGrid className={cn("wr-pill-swap absolute size-5", open && "off")} strokeWidth={1.75} />
