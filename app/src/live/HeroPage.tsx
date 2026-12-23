@@ -319,7 +319,7 @@ function Overview({ heroId, champKey }: { heroId: string; champKey: string }) {
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <span className="flex flex-col items-center leading-tight">
-      <span className="caps text-[9px] text-txt-3">{label}</span>
+      <span className="caps text-xs text-txt-3">{label}</span>
       <span className={cn("tnum font-bold", accent ? "text-base text-good" : "text-sm")}>{value}</span>
     </span>
   );
@@ -328,7 +328,7 @@ function Trend({ t }: { t: number }) {
   const up = t > 0;
   return (
     <span className={cn("tnum flex flex-col items-center leading-tight", up ? "text-good" : "text-bad")}>
-      <span className="caps text-[9px] text-txt-3">Сутки</span>
+      <span className="caps text-xs text-txt-3">Сутки</span>
       <span className="text-sm font-bold">
         {up ? "↑" : "↓"}
         {Math.abs(t)}
@@ -465,7 +465,7 @@ function Recommended({ rec, map, go, date }: { rec: NonNullable<HeroRankData["re
       {wr != null && (
         <span className="shrink-0 text-right">
           <span className="tnum block text-sm font-bold text-good">{pct(wr)}</span>
-          <span className="tnum block text-[11px] text-txt-3">
+          <span className="tnum block text-xs text-txt-3">
             пик {pct(pr)}
             {low ? " · мало" : ""}
           </span>
@@ -477,7 +477,7 @@ function Recommended({ rec, map, go, date }: { rec: NonNullable<HeroRankData["re
     <div className="surface rounded-xl p-3">
       <div className="mb-1 flex items-center justify-between">
         <h2 className="font-display text-base font-bold">Рекомендуемая сборка</h2>
-        {date && <span className="text-[11px] text-txt-3">данные {date}</span>}
+        {date && <span className="text-xs text-txt-3">данные {date}</span>}
       </div>
       {rec.core && (
         <Block title="Предметы" wr={rec.core.wr} pr={rec.core.pr} low={rec.core.lowSample}>
@@ -556,7 +556,7 @@ export function TabBody({
   const sortRows = <T extends { wr: number; pr: number }>(rows: T[]) => [...rows].sort((a, b) => (a[by] - b[by]) * (asc ? 1 : -1));
 
   const Header = ({ label, date }: { label: string; date?: string }) => (
-    <div className={cn(ROW, "px-1 text-[11px] text-txt-3")}>
+    <div className={cn(ROW, "px-1 text-xs text-txt-3")}>
       <span className="text-center">#</span>
       <span className="flex min-w-0 items-center gap-1.5 py-1.5">
         <span className="truncate">{label}</span>

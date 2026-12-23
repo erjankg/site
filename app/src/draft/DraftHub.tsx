@@ -14,11 +14,11 @@ export function DraftHub({ go, onExit }: { go: (r: string) => void; onExit: () =
           <ArrowLeft className="size-5" />
         </IconBtn>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-xl font-extrabold leading-tight">Драфт</h1>
-          <p className="truncate text-xs text-txt-3">выбери режим · турнирный порядок пиков и банов · оценка ИИ везде</p>
+          <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Драфт</h1>
+          <p className="text-sm text-txt-3">выбери режим · турнирный порядок пиков и банов · оценка ИИ везде</p>
         </div>
       </header>
-      <div className="grid min-h-0 flex-1 content-start gap-3 md:grid-cols-3 md:content-center">
+      <div className="grid min-h-0 flex-1 content-start gap-3 md:grid-cols-3">
         <Mode
           icon={<Bot className="size-7" />}
           title="Против ИИ"
@@ -40,8 +40,8 @@ export function DraftHub({ go, onExit }: { go: (r: string) => void; onExit: () =
           tags={["ИИ-помощник", "пулы", "тир-листы"]}
           extra={
             <span className="flex flex-wrap gap-1.5">
-              <span className="rounded-md bg-txt px-2 py-1 text-[11px] font-bold text-txt-inv">против ИИ</span>
-              <span className="glass-ctl cursor-not-allowed rounded-md px-2 py-1 text-[11px] font-semibold text-txt-3" title="Драфт кэп против игрока пока не включён">
+              <span className="rounded-md bg-txt px-2 py-1 text-xs font-bold text-txt-inv">против ИИ</span>
+              <span className="glass-ctl cursor-not-allowed rounded-md px-2 py-1 text-xs font-semibold text-txt-3" title="Драфт кэп против игрока пока не включён">
                 против игрока — скоро
               </span>
             </span>
@@ -63,7 +63,7 @@ function Mode({ icon, title, text, tags, extra, onClick }: { icon: React.ReactNo
       <p className="text-sm leading-relaxed text-txt-2">{text}</p>
       <span className="flex flex-wrap gap-1.5">
         {tags.map((t) => (
-          <span key={t} className="glass-inset rounded-md px-2 py-1 text-[11px] font-semibold text-txt-2">
+          <span key={t} className="glass-inset rounded-md px-2 py-1 text-xs font-semibold text-txt-2">
             {t}
           </span>
         ))}

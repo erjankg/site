@@ -34,7 +34,7 @@ export const DraggableChamp = memo(function DraggableChamp({
       <span className="pointer-events-none block overflow-hidden rounded-md">
         {ent ? <GameIcon kind={kind as "items" | "runes"} name={ent.en} size={40} round={kind === "runes"} /> : <ChampIcon id={a} size={40} />}
       </span>
-      <span className="pointer-events-none w-full truncate text-center text-[10px] text-txt-3">
+      <span className="pointer-events-none w-full truncate text-center text-xs text-txt-3">
         {label}
       </span>
     </button>

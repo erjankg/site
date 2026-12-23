@@ -52,7 +52,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
             {ITEM_CATEGORY_TABS.map((l) => (
               <Chip
                 key={l.key}
-                className="!h-9 !w-full !flex-row !items-center !justify-center !px-0 !text-[11.5px] whitespace-nowrap sm:!w-auto sm:!px-3 sm:!text-sm"
+                className="!h-9 !w-full !flex-row !items-center !justify-center !px-0 !text-xs whitespace-nowrap sm:!w-auto sm:!px-3 sm:!text-sm"
                 active={cat === l.key}
                 onClick={() => (cat === l.key ? setDesc((v) => !v) : setCat(l.key))}
               >

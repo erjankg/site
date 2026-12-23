@@ -109,7 +109,7 @@ export function FullStats({
           className={cn("glass-inset relative flex h-10 min-w-0 items-center gap-1.5 rounded-md px-2", w && "opacity-50", champ && "cursor-pointer")}
         >
           <StatIcon stat={m} size={16} />
-          <span className="line-clamp-2 min-w-0 flex-1 text-[11px] leading-tight text-txt-2">{u}</span>
+          <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-tight text-txt-2">{u}</span>
           <span className={cn("tnum shrink-0 text-sm font-semibold transition-[font-size]", open === f && "text-[1.3em] font-bold")}>{h}</span>
           {tip(f, m)}
         </div>

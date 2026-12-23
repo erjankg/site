@@ -89,7 +89,7 @@ export function BuildEditor({
               {item ? (
                 <GameIcon kind="items" name={item.en} size={56} className="size-full border-0" />
               ) : (
-                <span className="text-[10px] leading-tight text-txt-3">{SLOT_LABELS[i]}</span>
+                <span className="text-xs leading-tight text-txt-3">{SLOT_LABELS[i]}</span>
               )}
               {i === 0 && item && (
                 <span className="absolute left-0.5 top-0.5 grid size-4 place-items-center rounded-pill bg-black/70">

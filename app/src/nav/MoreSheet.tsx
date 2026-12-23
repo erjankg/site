@@ -14,7 +14,7 @@ export function MoreSheet({ active, go, close }: { active: string; go: (r: strin
       }}
       aria-current={active === route ? "page" : undefined}
       className={cn(
-        "press flex h-[60px] flex-col items-center justify-center gap-1 rounded-md px-0.5 text-center text-[11px] leading-tight",
+        "press flex h-[60px] flex-col items-center justify-center gap-1 rounded-md px-0.5 text-center text-xs leading-tight",
         active === route ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
       )}
     >

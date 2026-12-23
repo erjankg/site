@@ -75,8 +75,8 @@
   /* typography */
   --font-ui: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Manrope", "Onest", system-ui, sans-serif;
-  --fs-xs: 11px;
-  --fs-sm: 12px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
   --fs-base: 14px;
   --fs-md: 15px;
   --fs-lg: 17px;

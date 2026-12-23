@@ -85,7 +85,7 @@ export function RailLabeled({
           >
             <div
               aria-hidden={collapsed || undefined}
-              className={cn("px-3 pb-1 text-[11px] transition-opacity duration-200 font-semibold uppercase tracking-wider text-txt-3", collapsed && "overflow-hidden whitespace-nowrap opacity-0")}
+              className={cn("px-3 pb-1 text-xs transition-opacity duration-200 font-semibold text-txt-3", collapsed && "overflow-hidden whitespace-nowrap opacity-0")}
             >
               {t("group." + g.key)}
             </div>

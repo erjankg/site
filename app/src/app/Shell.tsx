@@ -129,7 +129,7 @@ export function Shell() {
               <LobbyScreen code={codeFromRoute(route)} onExit={() => go("draft")} />
             </PageErrorBoundary>
           </div>
-          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-[10px] leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
+          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-xs leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
         </div>
       </>
     );
@@ -150,7 +150,7 @@ export function Shell() {
             </PageErrorBoundary>
           </div>
           {/* Пометка Riot «фан-проект» — на всех страницах; в драфте одной строкой внизу */}
-          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-[10px] leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
+          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-xs leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
         </div>
         <CompareHost />
       </>

@@ -239,7 +239,7 @@ export function FullPicker({
                 {entSize(kind, x) > 0 && (
                   <span aria-label="менялся" className="absolute right-1.5 top-1.5 size-2 rounded-full bg-good ring-2 ring-[rgb(10_12_15)]" />
                 )}
-                <span className="line-clamp-2 h-8 w-full text-[11px] leading-4 text-txt-2">{x.label}</span>
+                <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{x.label}</span>
               </button>
             </li>
           ))}

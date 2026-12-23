@@ -139,7 +139,7 @@ export function BuildSheet({
                   drag === i && "scale-110 opacity-70",
                 )}
               >
-                {id && itemsById[id] ? <GameIcon kind="items" name={itemsById[id].en} size={40} /> : <span className="text-[10px] text-txt-3">{i === 0 ? "бот." : i === 6 ? "акт." : "+"}</span>}
+                {id && itemsById[id] ? <GameIcon kind="items" name={itemsById[id].en} size={40} /> : <span className="text-xs text-txt-3">{i === 0 ? "бот." : i === 6 ? "акт." : "+"}</span>}
               </button>
               {id && (
                 <button type="button" aria-label="Убрать предмет" onClick={() => clear(i)} className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-bad text-white">
@@ -193,7 +193,7 @@ export function BuildSheet({
               {Object.entries(CALC.KEYSTONES).map(([k, v]: [string, any]) => (
                 <button key={k} type="button" aria-label={v.n} onClick={() => onChange({ ks: k })} className={cn("press glass-ctl flex aspect-square flex-col items-center justify-center gap-1 rounded-md p-1", ks === k && "ring-2 ring-txt")}>
                   {RUNE_EN[v.img] ? <GameIcon kind="runes" name={RUNE_EN[v.img]} size={40} round /> : null}
-                  <span className="text-[10px] leading-tight text-txt-2">{v.n}</span>
+                  <span className="text-xs leading-tight text-txt-2">{v.n}</span>
                 </button>
               ))}
             </div>

@@ -110,7 +110,7 @@ export function MapPage() {
               <div key={x.k} className="flex h-[30px] items-center gap-2 border-t border-line">
                 <dt className="shrink-0 text-txt-3">{x.k}</dt>
                 <dd className="tnum ml-auto min-w-0 truncate font-semibold" title={x.v}>{x.v}</dd>
-                <span className="w-9 shrink-0 text-right text-[11px] text-txt-3" title={x.src === "вики" ? "Вики и замеры игроков" : `Патч Riot ${x.src}`}>{x.src}</span>
+                <span className="w-9 shrink-0 text-right text-xs text-txt-3" title={x.src === "вики" ? "Вики и замеры игроков" : `Патч Riot ${x.src}`}>{x.src}</span>
               </div>
             ))}
           </dl>

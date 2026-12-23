@@ -14,7 +14,7 @@ export function UsedBy({ title, ids, total }: { title: string; ids: string[]; to
             <span className="block overflow-hidden rounded-md" data-zoom="">
               <ChampAvatar id={id} size={48} />
             </span>
-            <span className="line-clamp-1 w-full text-[11px] leading-4 text-txt-2">{CHAMPION_BY_ID[id].ru ?? CHAMPION_BY_ID[id].name}</span>
+            <span className="line-clamp-1 w-full text-xs leading-4 text-txt-2">{CHAMPION_BY_ID[id].ru ?? CHAMPION_BY_ID[id].name}</span>
           </a>
         ))}
       </div>

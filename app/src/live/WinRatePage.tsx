@@ -204,7 +204,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             ) : (
               <div className={cn("surface rounded-xl", wide ? "overflow-clip" : "overflow-hidden")}>
                 {/* ПК: шапка колонок липнет к верху при прокрутке (как в Stats), сортировка подсвечивается при наведении */}
-                <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-[11px] font-semibold text-txt-3 sm:text-xs", wide && "sticky top-[var(--sticky-top)] z-[5] bg-[#0b0e12]/90 backdrop-blur", COLS)}>
+                <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-xs font-semibold text-txt-3 sm:text-xs", wide && "sticky top-[var(--sticky-top)] z-[5] bg-[#0b0e12]/90 backdrop-blur", COLS)}>
                   <span className="text-center">#</span>
                   <span>{t("col.champion")}</span>
                   {(["wr", "pr", "br"] as SortKey[]).map((k) => (
@@ -229,7 +229,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
               </div>
             )}
             {ratings.data && (
-              <p className="mt-2 px-1 text-[11px] text-txt-3">
+              <p className="mt-2 px-1 text-xs text-txt-3">
                 {t("wr.dataFrom")} {fmtDateISO(ratings.data.date, lang)} · {t("role." + LANE_ROLE[lane])} · {t("wr.source")}
               </p>
             )}
@@ -237,7 +237,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         );
         const moversNode = <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />;
         // Телефон: заголовок «Win rate» скрыт (и так понятно по нижнему меню); с 600 px — виден
-        const title = <h1 className="hidden font-display text-2xl font-extrabold tracking-tight sm:block sm:text-3xl">{t("nav.winrate")}</h1>;
+        const title = <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
           <div className="relative flex w-full flex-col gap-3">
             {/* ПК: ранги справа от линий в один ряд (Эржан); не влезут — перенесутся строкой ниже */}
@@ -349,13 +349,13 @@ function MoversPanel({
         <div className="flex flex-col gap-3">
           {movers.up.length > 0 && (
             <div>
-              <p className="caps mb-1 px-1.5 text-[10px] text-good">↑ {t("wr.up")}</p>
+              <p className="caps mb-1 px-1.5 text-xs text-good">↑ {t("wr.up")}</p>
               {movers.up.map(row)}
             </div>
           )}
           {movers.down.length > 0 && (
             <div>
-              <p className="caps mb-1 px-1.5 text-[10px] text-bad">↓ {t("wr.down")}</p>
+              <p className="caps mb-1 px-1.5 text-xs text-bad">↓ {t("wr.down")}</p>
               {movers.down.map(row)}
             </div>
           )}
@@ -369,7 +369,7 @@ function Trend({ t }: { t: number }) {
   if (!t) return null;
   const up = t > 0;
   return (
-    <span className={cn("tnum inline-flex items-center text-[10px] font-bold leading-none", up ? "text-good" : "text-bad")}>
+    <span className={cn("tnum inline-flex items-center text-xs font-bold leading-none", up ? "text-good" : "text-bad")}>
       {up ? "↑" : "↓"}
       {Math.abs(t)}
     </span>
@@ -397,7 +397,7 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
           <ChampAvatar id={c?.nameEN ?? ""} size={30} />
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold">{name}</span>
-            {roles && <span className="block truncate text-[11px] text-txt-3">{roles}</span>}
+            {roles && <span className="block truncate text-xs text-txt-3">{roles}</span>}
           </span>
         </span>
         {/* Столбцы цифр: блок фиксированной ширины по центру столбца, цифры в нём выровнены вправо —
@@ -406,10 +406,10 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
           <span className="tnum w-[2.9rem] text-right text-[12px] font-semibold sm:w-[3.4rem] sm:text-sm">{num(x.wr)}</span>
         </span>
         <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "pr" && "bg-txt/[0.06]")}>
-          <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "pr" && "text-txt")}>{num(x.pr)}</span>
+          <span className={cn("tnum w-[2.4rem] text-right text-xs text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "pr" && "text-txt")}>{num(x.pr)}</span>
         </span>
         <span data-band="" className={cn("-my-1.5 flex items-center justify-center self-stretch py-1.5", sortKey === "br" && "bg-txt/[0.06]")}>
-          <span className={cn("tnum w-[2.4rem] text-right text-[11px] text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "br" && "text-txt")}>{num(x.br)}</span>
+          <span className={cn("tnum w-[2.4rem] text-right text-xs text-txt-2 sm:w-[2.9rem] sm:text-[13px]", sortKey === "br" && "text-txt")}>{num(x.br)}</span>
         </span>
       </button>
     </li>

@@ -179,7 +179,7 @@ function AbilityIcon({ champ, slot, k }: { champ: string; slot: string; k: strin
         />
       )}
       {!failed && (
-        <span className="absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-sm bg-bg text-[10px] font-bold">
+        <span className="absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-sm bg-bg text-xs font-bold">
           {k}
         </span>
       )}

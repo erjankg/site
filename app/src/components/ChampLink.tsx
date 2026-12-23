@@ -15,7 +15,7 @@ export function ChampLink({ id, name, sub, href }: ChampLinkProps) {
     <>
       <ChampAvatar id={id} size={40} />
       <span className="min-w-0">
-        <span className="block truncate text-sm font-medium sm:text-base">{name}</span>
+        <span className="line-clamp-2 break-words text-sm font-medium leading-tight [hyphens:auto] sm:line-clamp-1 sm:text-base sm:leading-normal" lang="ru">{name}</span>
         {sub && <span className="block truncate text-sm text-txt-3">{sub}</span>}
       </span>
     </>

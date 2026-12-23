@@ -1,12 +1,12 @@
 // Вкладка «Профиль» (#profile). Вход через Google (и One Tap — окошко рисует сам Google), ник, профиль по желанию,
 // «Показывать мой профиль», мои тир-листы, история драфтов, «Удалить аккаунт». Логика — useProfile() (lobby/profile.ts).
 import { useEffect, useMemo, useState } from "react";
-import { Check, Eye, EyeOff, ListOrdered, LogIn, Pencil, Trash2, UserRound } from "lucide-react";
+import { Check, Eye, EyeOff, ListOrdered, LogIn, Mail, MailX, Pencil, Trash2, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 import { loadDraftModel, type DraftModel } from "@/draft/model";
 import { loadMyTiers } from "@/lib/myTierStorage";
-import { useProfile, type MainRole, type Rank, type Socials } from "@/lobby/profile";
+import { getPatchMail, setPatchMail, useProfile, type MainRole, type Rank, type Socials } from "@/lobby/profile";
 import { DeleteConfirm, ERR_RU, HistoryRows, NickForm } from "@/lobby/LobbyScreen";
 import { Chip, DEMO, DemoTag, NET_LIST, RANK_LIST, RankMark, ROLE_KEYS, roleRu, SOCIAL } from "./bits";
 import { RoleIcon } from "@/components/RoleIcon";
@@ -62,6 +62,7 @@ export function ProfilePage({ go }: { go: (route: string) => void }) {
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex min-w-0 flex-col gap-4">
             <AccountCard p={p} />
+            <PatchMailCard p={p} />
             {p.profile && <ProfileForm p={p} key={p.profile.id} />}
           </div>
           <div className="flex min-w-0 flex-col gap-4">
@@ -88,7 +89,7 @@ function SignIn({ p }: { p: P }) {
         <h2 className="font-display text-lg font-bold">Войди, чтобы тебя видели другие игроки</h2>
         <p className="text-sm text-txt-2">С Google ник, профиль, тир-листы и история драфтов будут с тобой на любом устройстве. Почта другим не видна.</p>
         <GoogleBtn p={p} />
-        <p className="text-center text-[11px] text-txt-3">Google может сам предложить вход — в окошке сверху справа.</p>
+        <p className="text-center text-xs text-txt-3">Google может сам предложить вход — в окошке сверху справа.</p>
       </div>
       <NickForm busy={p.busy} onSave={p.saveNick} />
     </div>
@@ -135,7 +136,7 @@ function AccountCard({ p }: { p: P }) {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="truncate font-display text-xl font-extrabold">{me.nick}</span>
-              <span className={cn("shrink-0 rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
+              <span className={cn("shrink-0 rounded-[5px] px-1.5 py-0.5 text-xs font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
             </div>
             <p className="text-xs text-txt-3">{me.guest ? "Ник и история — только в этом браузере" : "Вход через Google — с тобой на любом устройстве"}</p>
           </div>
@@ -152,6 +153,89 @@ function AccountCard({ p }: { p: P }) {
           <GoogleBtn p={p} />
         </div>
       )}
+    </div>
+  );
+}
+
+// «Письма о патчах»: у вошедших через Google включены по умолчанию, выключить — здесь. Гостю писем нет — подсказка войти через Google.
+// При первом показе с включёнными письмами — строка-пояснение с «Понятно» (запоминается в этом браузере).
+const MAIL_NOTED = "wr-patch-mail-noted";
+function PatchMailCard({ p }: { p: P }) {
+  const google = !p.me!.guest;
+  const [st, setSt] = useState<{ available: boolean; enabled: boolean } | null | undefined>(undefined);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const [noted, setNoted] = useState(() => {
+    try {
+      return localStorage.getItem(MAIL_NOTED) === "1";
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    if (DEMO) {
+      setSt({ available: google, enabled: google }); // макет: сервера нет
+      return;
+    }
+    let off = false;
+    getPatchMail().then(
+      (r) => !off && setSt(r),
+      () => !off && setSt(null),
+    );
+    return () => {
+      off = true;
+    };
+  }, [google, p.me?.id]);
+  if (!st) return null;
+  const toggle = async (on: boolean) => {
+    setErr(false);
+    setSt({ ...st, enabled: on });
+    setBusy(true);
+    try {
+      if (!DEMO) await setPatchMail(on);
+    } catch {
+      setSt({ ...st, enabled: !on });
+      setErr(true);
+    }
+    setBusy(false);
+  };
+  const okNote = () => {
+    setNoted(true);
+    try {
+      localStorage.setItem(MAIL_NOTED, "1");
+    } catch {
+      /* без памяти браузера — просто скрыть */
+    }
+  };
+  return (
+    <div className="surface flex flex-col gap-3 rounded-xl p-4">
+      {st.available && st.enabled && !noted && (
+        <div role="status" className="flex flex-wrap items-center gap-2 rounded-lg border border-good/40 bg-good/10 px-3 py-2">
+          <span className="min-w-0 flex-1 text-sm">Письма о новых патчах включены — придут на твою почту Google. Выключить можно здесь, переключателем ниже.</span>
+          <button type="button" onClick={okNote} className="press h-9 shrink-0 rounded-md bg-txt px-3 text-sm font-bold text-txt-inv">
+            Понятно
+          </button>
+        </div>
+      )}
+      {st.available ? (
+        <label className="glass-inset flex cursor-pointer items-center gap-3 rounded-lg p-3">
+          {st.enabled ? <Mail className="size-5 shrink-0 text-txt-2" /> : <MailX className="size-5 shrink-0 text-txt-3" />}
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">Письма о патчах</span>
+            <span className="block text-xs text-txt-3">{st.enabled ? "Пришлём письмо на почту Google, когда выйдет новый патч." : "Выключены — писем о патчах не будет."}</span>
+          </span>
+          <Switch checked={st.enabled} disabled={busy} onCheckedChange={toggle} aria-label="Письма о патчах" />
+        </label>
+      ) : (
+        <div className="glass-inset flex items-center gap-3 rounded-lg p-3">
+          <MailX className="size-5 shrink-0 text-txt-3" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">Письма о патчах</span>
+            <span className="block text-xs text-txt-3">Приходят только тем, кто вошёл через Google. Войди через Google выше — письма включатся сами.</span>
+          </span>
+        </div>
+      )}
+      {err && <p className="text-xs text-bad">Не сохранилось — попробуй ещё раз.</p>}
     </div>
   );
 }

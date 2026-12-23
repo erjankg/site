@@ -24,9 +24,12 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
       title={p.ru}
       // окно с описанием и изменениями — и на ПК, и на телефоне (страница руны — только для Google)
       onClick={() => openQuick({ kind: "runes", id: p.id })}
-      className="press grid place-items-center rounded-pill p-0.5"
+      className="press flex w-full flex-col items-center gap-1 rounded-md p-0.5"
     >
       <GameIcon kind="runes" name={p.en} size={c} round patch />
+      <span lang="ru" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2 [hyphens:auto]">
+        {p.ru}
+      </span>
     </button>
   );
 
@@ -34,7 +37,7 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
     <>
       <PageHeader title="Руны" subtitle="Как в игре: ключевые сверху, ветки ниже. Нажми на руну — откроется её описание." />
       <Card title="Ключевые руны">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(46px,1fr))] justify-items-center gap-1">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-center gap-x-2 gap-y-3">
           {keystones.map((p) => runeBtn(p, 42))}
         </div>
       </Card>
@@ -43,7 +46,7 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
           {trees.map((p) => (
             <div key={p.key}>
               <div className={cn("caps mb-1", p.color)}>{p.ru}</div>
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] justify-items-center gap-1">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-center gap-x-2 gap-y-3">
                 {p.minor.map((c) => runeBtn(c, 36))}
               </div>
             </div>
@@ -51,7 +54,7 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
           {noTree.length > 0 && (
             <div>
               <div className="caps mb-1 text-txt-3">Вне веток</div>
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] justify-items-center gap-1">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-center gap-x-2 gap-y-3">
                 {noTree.map((p) => runeBtn(p, 36))}
               </div>
             </div>

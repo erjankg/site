@@ -96,8 +96,8 @@ function ItemRow({ label, ids, go, className }: { label: string; ids: string[]; 
         {list.map((s) => (
           <button key={s.id} type="button" title={s.ru} onClick={() => go(`item-${s.id}`)} className="flex min-w-0 flex-col items-center gap-1 rounded-md p-1">
             <GameIcon kind="items" name={s.en} size={48} />
-            <span className="line-clamp-2 h-7 w-full text-center text-[10px] leading-[14px] text-txt-3">{s.ru}</span>
-            {s.price ? <span className="tnum text-[11px] text-gold">{s.price}</span> : null}
+            <span className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-3">{s.ru}</span>
+            {s.price ? <span className="tnum text-xs text-gold">{s.price}</span> : null}
           </button>
         ))}
       </div>

@@ -108,7 +108,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       </IconBtn>
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
-        <p className="truncate text-[11px] text-txt-3">
+        <p className="truncate text-xs text-txt-3">
           Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ
           {date ? ` · данные ${date}` : ""}
         </p>
@@ -391,7 +391,7 @@ function TeamStrip({ side, st, model, me, preview, who }: { side: Side; st: Draf
                   <span className="text-xs text-txt-3">{i + 1}</span>
                 )}
               </span>
-              <span className={cn("w-full truncate text-center text-[10px]", key && !isPrev ? "text-txt-2" : "text-txt-3")}>{key ? ruName(key) : i === activePick ? "выбирает" : ""}</span>
+              <span className={cn("w-full truncate text-center text-xs", key && !isPrev ? "text-txt-2" : "text-txt-3")}>{key ? ruName(key) : i === activePick ? "выбирает" : ""}</span>
             </div>
           );
         })}
@@ -463,7 +463,7 @@ const Cell = memo(function Cell({ h, id, ru, off, on, star, locked, onSelect }: 
       <span data-zoom="" className="block w-full overflow-hidden rounded-md">
         <ChampionIcon id={id} size={56} className={cn("!size-full aspect-square", off && "grayscale")} />
       </span>
-      <span className={cn("w-full truncate text-center text-[10px] sm:text-[11px]", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{ru}</span>
+      <span className={cn("w-full truncate text-center text-xs sm:text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{ru}</span>
       {star && !off && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-gold ring-2 ring-black/40" aria-label="совет ИИ" />}
     </button>
   );
@@ -477,7 +477,7 @@ function ActionBar({ kind, side, sel, opt, model, onLock, onSkip }: { kind: "ban
       {key ? (
         <ChampionIcon id={champOf(key)?.id ?? key} size={40} />
       ) : (
-        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-[10px] text-txt-3">?</span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-xs text-txt-3">?</span>
       )}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-bold">{key ? ruName(key) : kind === "ban" ? "Кого банишь?" : "Кого берёшь?"}</span>
@@ -568,7 +568,7 @@ function Helper({
     <div className="flex min-h-0 min-w-0 flex-col gap-2">
       <Seg label="Помощник" value={tab} onChange={setTab} options={[{ v: "tips", l: done ? "Итог" : "Совет ИИ" }, { v: "log", l: `Разбор${comments.length ? ` · ${comments.length}` : ""}` }]} />
       {tab === "tips" ? tips : log}
-      <a href={LIQUIPEDIA} target="_blank" rel="noopener noreferrer" className="flex shrink-0 items-center gap-1 self-end px-1 text-[10px] text-txt-3 hover:text-txt-2">
+      <a href={LIQUIPEDIA} target="_blank" rel="noopener noreferrer" className="flex shrink-0 items-center gap-1 self-end px-1 text-xs text-txt-3 hover:text-txt-2">
         Турнирные данные: Liquipedia <ExternalLink className="size-3" />
       </a>
     </div>
@@ -594,16 +594,16 @@ function OptionRow({ o, model, best, active, onPick }: { o: Option; model: Draft
               {flex.map((l) => (
                 <RoleIcon key={l} role={LANE_ROLE[l]} className="size-3.5 shrink-0" />
               ))}
-              <span className="ml-0.5 text-[10px] font-semibold">флекс</span>
+              <span className="ml-0.5 text-xs font-semibold">флекс</span>
             </span>
           )}
         </span>
         {why.map((w) => (
-          <span key={w.label} className={cn("mt-0.5 block text-[11px] leading-snug", active ? "opacity-80" : "text-txt-2")}>
+          <span key={w.label} className={cn("mt-0.5 block text-xs leading-snug", active ? "opacity-80" : "text-txt-2")}>
             <b className="tabular-nums">{fmt(w.value)}</b> · {w.label}
           </span>
         ))}
-        {o.note && <span className={cn("mt-0.5 block text-[11px] leading-snug", active ? "opacity-80" : "text-bad")}>{o.note}</span>}
+        {o.note && <span className={cn("mt-0.5 block text-xs leading-snug", active ? "opacity-80" : "text-bad")}>{o.note}</span>}
       </span>
       <span className={cn("shrink-0 font-display text-base font-bold tabular-nums", active ? "" : o.score >= 0 ? "text-good" : "text-bad")}>{fmt(o.score)}</span>
     </button>
@@ -709,10 +709,10 @@ function FearlessPool({ series, model }: { series: PlayedMap[]; model: DraftMode
   };
   return (
     <section aria-label="Фирлес: уже сыграны" className="surface flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl px-3 py-2">
-      <span className="text-[11px] font-semibold text-txt-3">Сыграны · недоступны:</span>
+      <span className="text-xs font-semibold text-txt-3">Сыграны · недоступны:</span>
       {series.map((m, i) => (
         <span key={i} className="glass-inset flex items-center gap-1 rounded-md px-1.5 py-1">
-          <span className="w-4 text-center text-[10px] font-bold text-txt-3">{i + 1}</span>
+          <span className="w-4 text-center text-xs font-bold text-txt-3">{i + 1}</span>
           {m.blue.map((h) => icon(h, "blue"))}
           <span className="mx-0.5 h-4 w-px bg-line" />
           {m.red.map((h) => icon(h, "red"))}
@@ -827,18 +827,18 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
               ))}
             </div>
             <div className="grid gap-1">
-              <span className="text-[11px] text-txt-3">Макро — понимание игры</span>
+              <span className="text-xs text-txt-3">Макро — понимание игры</span>
               <Seg label="Макро" value={macroOf(p)} onChange={(v) => upd(i, { level: MACRO_LEVEL[v], macro: v })} options={GRADE_OPTS} />
             </div>
             <div className="grid gap-1">
-              <span className="text-[11px] text-txt-3">Микро — механика, руки</span>
+              <span className="text-xs text-txt-3">Микро — механика, руки</span>
               <Seg label="Микро" value={microOf(p)} onChange={(v) => upd(i, { mech: MICRO_MECH[v], micro: v })} options={GRADE_OPTS} />
             </div>
             {/* Пул = личный тир-лист игрока. Кнопка открывает обычный тир-лист в режиме «пул игрока» */}
             <button type="button" onClick={() => setEdit(i)} className="press glass-inset flex min-h-[4.5rem] flex-col gap-1.5 rounded-md p-2 text-left">
-              <span className="flex items-center justify-between gap-2 text-[11px] text-txt-3">
+              <span className="flex items-center justify-between gap-2 text-xs text-txt-3">
                 <span className="truncate">Пул — тир-лист игрока{Object.keys(gradesOf(p)).length ? ` · ${Object.keys(gradesOf(p)).length}` : ""}</span>
-                <span className="shrink-0 rounded-[5px] bg-txt px-1.5 py-0.5 text-[10px] font-bold text-txt-inv">Открыть</span>
+                <span className="shrink-0 rounded-[5px] bg-txt px-1.5 py-0.5 text-xs font-bold text-txt-inv">Открыть</span>
               </span>
               {Object.keys(gradesOf(p)).length ? (
                 <span className="flex flex-col gap-0.5">
@@ -864,7 +864,7 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
         ))}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 text-[11px] text-txt-3">Буквы в пуле — насколько игрок силён на чемпе (S — любимый, комфорт). Микро B — сложных чемпионов ИИ не даст; макро выше — ИИ больше доверяет комфорту игрока. Сохраняется в этом браузере.</p>
+        <p className="min-w-0 flex-1 text-xs text-txt-3">Буквы в пуле — насколько игрок силён на чемпе (S — любимый, комфорт). Микро B — сложных чемпионов ИИ не даст; макро выше — ИИ больше доверяет комфорту игрока. Сохраняется в этом браузере.</p>
         <button type="button" onClick={() => onChange(null)} className="press glass-ctl flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-semibold text-txt-2">
           <Trash2 className="size-3.5" /> Убрать пулы
         </button>
@@ -960,10 +960,10 @@ function ChampSheet({
                     <span className="block w-full overflow-hidden rounded-md">
                       <ChampionIcon id={c!.id} size={56} className={cn("!size-full aspect-square", !on && picked.length > 0 && "opacity-70")} />
                     </span>
-                    <span className={cn("w-full truncate text-center text-[10px]", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                    <span className={cn("w-full truncate text-center text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
                   </button>
                   {other && (
-                    <span className="pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/70 px-1 text-[10px] font-extrabold text-txt">{other}</span>
+                    <span className="pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/70 px-1 text-xs font-extrabold text-txt">{other}</span>
                   )}
                 </div>
               );
@@ -994,7 +994,7 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="surface grid shrink-0 gap-2 rounded-xl p-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="grid gap-1">
-          <span className="text-[11px] text-txt-3">Чей тир-лист слушает ИИ</span>
+          <span className="text-xs text-txt-3">Чей тир-лист слушает ИИ</span>
           <Seg
             label="Источник тир-листа"
             value={setup.tierSource}
@@ -1004,7 +1004,7 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
               { v: "captain", l: `Мой тир-лист${count ? ` · ${count}` : ""}` },
             ]}
           />
-          <p className="text-[11px] leading-snug text-txt-3">
+          <p className="text-xs leading-snug text-txt-3">
             {setup.tierSource === "site"
               ? "Тир-лист компета сайта ещё готовится — пока ИИ берёт мету турниров и (слабее) ранкеда. Компет-мета и соло-кью мета — разные."
               : count
@@ -1013,7 +1013,7 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
           </p>
         </div>
         <div className="grid gap-1">
-          <span className="text-[11px] text-txt-3">Линия</span>
+          <span className="text-xs text-txt-3">Линия</span>
           <div role="radiogroup" aria-label="Линия тир-листа" className="grid grid-cols-6 gap-1">
             {(["any", ...LANES] as const).map((l) => (
               <button
@@ -1134,7 +1134,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
                   {g}
                 </button>
                 <div className="flex min-w-0 flex-1 flex-wrap gap-1">
-                  {hs.length === 0 && <span className="px-1 text-[11px] text-txt-3">перетащи сюда или выбери ряд и нажми на чемпа ниже</span>}
+                  {hs.length === 0 && <span className="px-1 text-xs text-txt-3">перетащи сюда или выбери ряд и нажми на чемпа ниже</span>}
                   {hs.map((h) => (
                     <button key={h} type="button" {...drag(h)} onClick={() => drop(h)} title={`${ruName(model.keyOf[h])} — нажми, чтобы убрать`} className="press cursor-grab">
                       <PoolIcon h={h} model={model} size={36} />
@@ -1183,8 +1183,8 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
                   <span className="block w-full overflow-hidden rounded-md">
                     <ChampionIcon id={c!.id} size={52} className={cn("!size-full aspect-square", g && g !== row && "opacity-50")} />
                   </span>
-                  <span className={cn("w-full truncate text-center text-[10px]", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
-                  {g && <span className={cn("pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/75 px-1 text-[10px] font-extrabold", GRADE_CLS[g])}>{g}</span>}
+                  <span className={cn("w-full truncate text-center text-xs", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                  {g && <span className={cn("pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/75 px-1 text-xs font-extrabold", GRADE_CLS[g])}>{g}</span>}
                 </button>
               );
             })}

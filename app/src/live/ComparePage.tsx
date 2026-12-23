@@ -303,7 +303,7 @@ export function ComparePage() {
           )}
         </>
       )}
-      <p className="px-1 text-[11px] text-txt-3">Зелёный — стало лучше, красный — хуже. Если показано одно число или один ряд, патч его не менял.</p>
+      <p className="px-1 text-xs text-txt-3">Зелёный — стало лучше, красный — хуже. Если показано одно число или один ряд, патч его не менял.</p>
     </section>
   );
 }
@@ -329,7 +329,7 @@ const fmt = (v: number | null) => (v == null ? "" : Number.isInteger(v) ? String
 function Board({ title, left, right, rows, icon }: { title?: string; left: string; right: string; rows: CmpRow[]; icon?: string }) {
   return (
     <div className="surface overflow-hidden rounded-xl">
-      <div className={cn(GRID, "border-b border-line px-3 py-2 text-[11px] font-semibold text-txt-3")}>
+      <div className={cn(GRID, "border-b border-line px-3 py-2 text-xs font-semibold text-txt-3")}>
         <span className="flex min-w-0 items-center gap-1.5">
           {icon && <GameIcon kind="items" name="" size={20} fallbackSrc={icon} />}
           <span className="truncate">{title ?? "Показатель"}</span>
@@ -390,14 +390,14 @@ function SpellBoard({ s, left, right, labels }: { s: CmpSpell; left: string; rig
       <div className="flex items-center gap-2 px-1">
         {s.icon && <GameIcon kind="spells" name="" size={28} round={false} fallbackSrc={s.icon} />}
         <span className="text-sm font-semibold">{s.slotLabel}</span>
-        {changed && <span className="rounded-sm bg-txt/10 px-1 text-[10px] font-bold text-txt-2">ИЗМЕНЕНО</span>}
+        {changed && <span className="rounded-sm bg-txt/10 px-1 text-xs font-bold text-txt-2">ИЗМЕНЕНО</span>}
       </div>
       {rows.length === 0 ? (
         <p className="px-1 text-xs text-txt-3">Цифр у умения нет.</p>
       ) : (
         <div className="surface overflow-hidden rounded-xl">
           {n > 1 && (
-            <div className="grid gap-1 border-b border-line px-3 py-2 text-[11px] font-semibold text-txt-3" style={grid}>
+            <div className="grid gap-1 border-b border-line px-3 py-2 text-xs font-semibold text-txt-3" style={grid}>
               <span>Ранг</span>
               {s.ranks.map((k) => (
                 <span key={k.rank} className="text-right">

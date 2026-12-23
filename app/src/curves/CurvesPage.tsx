@@ -317,7 +317,7 @@ function Field({ title, hint, value, onChange, others }: { title: string; hint: 
           </text>
         )}
       </svg>
-      <div className="flex justify-between px-1 text-[11px] text-txt-3">
+      <div className="flex justify-between px-1 text-xs text-txt-3">
         <span>минуты →</span>
         <span>0–{MINUTES} мин · 0–100 баллов</span>
       </div>

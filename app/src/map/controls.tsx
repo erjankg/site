@@ -21,7 +21,7 @@ export function IconCtl({ icon: Icon, label, hint, on, off, className, onClick }
 export function TextCtl({ top, label, on, onClick }: { top: string; label: string; on?: boolean; onClick: () => void }) {
   return (
     <button type="button" aria-pressed={on} onClick={onClick} className={cn("press group flex h-11 min-w-0 flex-col items-center justify-center rounded-md leading-tight", face(on))}>
-      <span className="tnum text-[11px]">{top}</span>
+      <span className="tnum text-xs">{top}</span>
       <span className="max-w-full truncate text-xs font-semibold">{label}</span>
     </button>
   );

@@ -179,7 +179,7 @@ function PickerSheet({
               <span data-zoom="" className="block overflow-hidden rounded-md">
                 <Icon kind={kind} o={o} size={48} />
               </span>
-              <span className="line-clamp-2 h-7 w-full text-center text-[10px] leading-[14px] text-txt-2">{o.name}</span>
+              <span className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-2">{o.name}</span>
               {mark?.(o.id) && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-gold" aria-label="менялся в последнем патче" />}
             </button>
           ))}

@@ -56,7 +56,7 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
       <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={on ? 2.1 : 1.75} />
       {expanded && <span className="whitespace-nowrap text-base">{label}</span>}
       {mode === "compact" && (
-        <span className="w-full truncate text-center text-[11px] leading-tight">{label}</span>
+        <span className="w-full truncate text-center text-xs leading-tight">{label}</span>
       )}
     </button>
   );

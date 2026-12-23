@@ -120,7 +120,7 @@ function RunesSpells({ g: e }: { g: Guide }) {
                   ))}
                 </span>
                 <WinRateValue value={o.wr} className="text-xs" />
-                <span className="tnum text-[10px] text-txt-3">{o.pr}% игр</span>
+                <span className="tnum text-xs text-txt-3">{o.pr}% игр</span>
               </li>
             ))}
           </ul>
@@ -164,7 +164,7 @@ function ItemRow({
               <span className="hidden overflow-hidden rounded-md sm:block" data-zoom="">
                 <GameIcon kind="items" name={s.en} size={52} patch />
               </span>
-              <span className="hidden h-8 text-[11px] leading-4 text-txt-2 sm:line-clamp-2">{displayName(s)}</span>
+              <span className="hidden h-8 text-xs leading-4 text-txt-2 sm:line-clamp-2">{displayName(s)}</span>
             </button>
             {n && o < a.length - 1 && (
               <span aria-hidden="true" className="mt-3 text-sm text-txt-3 sm:mt-4">
@@ -197,7 +197,7 @@ function SkillOrder({ order: e }: { order: Guide["skillOrder"] }) {
       >
         <span />
         {n.map((s) => (
-          <span key={s} className="tnum text-center text-[10px] text-txt-3 sm:text-xs">
+          <span key={s} className="tnum text-center text-xs text-txt-3 sm:text-xs">
             {s}
           </span>
         ))}
@@ -222,7 +222,7 @@ function SkillOrderRow({ k: e, name: a, levels: n }: { k: string; name: string; 
           <span
             key={s}
             className={cn(
-              "grid h-7 place-items-center rounded-sm text-[11px] font-bold sm:h-8",
+              "grid h-7 place-items-center rounded-sm text-xs font-bold sm:h-8",
               o ? (e === "R" ? "bg-gold/80 text-txt-inv" : "bg-txt text-txt-inv") : "glass-ctl",
             )}
           >

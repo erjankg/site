@@ -37,7 +37,7 @@ export function TierListRow({
       <span className="w-[72px] min-w-0 shrink-0 sm:w-28">
         <span className="block truncate text-sm font-semibold">{e.ru}</span>
         <span className="flex items-center gap-1">
-          <WinRate value={e.wr} className="text-[11px]" />
+          <WinRate value={e.wr} className="text-xs" />
           <TierDeltaBadge r={e} />
         </span>
       </span>

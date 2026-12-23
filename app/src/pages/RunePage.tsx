@@ -58,7 +58,7 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
                 <span data-zoom="">
                   <GameIcon kind="runes" name={o.en} size={40} round patch />
                 </span>
-                <span className="line-clamp-2 h-8 w-full text-[11px] leading-4 text-txt-2">{o.ru}</span>
+                <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{o.ru}</span>
               </button>
             ))}
           </div>
