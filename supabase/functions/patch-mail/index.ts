@@ -1,8 +1,9 @@
 // Письма о новых патчах Wild Rift (Эржан 2026-12-23). Таблицы и функции — миграция 20261223190000_patch_mail.sql.
-//  POST с заголовком x-cron-secret — раз в день из pg_cron: есть новый патч → письма подписчикам (до DAY_CAP в сутки,
+//  POST с заголовком x-cron-secret — каждый час из pg_cron: есть новый патч → пост в Telegram-канал (один раз)
+//    и письма подписчикам (до DAY_CAP в сутки,
 //    остальным — в следующие дни; каждому один раз на патч).
 //  GET/POST ?u=<игрок>&t=<подпись> — ссылка «отписаться» из письма (POST — отписка в один клик из Gmail/почты).
-// Секреты (supabase secrets): RESEND_API_KEY, CRON_SECRET, UNSUB_SECRET. SUPABASE_URL/SERVICE_ROLE_KEY даёт сама платформа.
+// Секреты (supabase secrets): RESEND_API_KEY, CRON_SECRET, UNSUB_SECRET, TG_BOT_TOKEN, TG_CHANNEL. SUPABASE_URL/SERVICE_ROLE_KEY даёт сама платформа.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE = "https://pro-wildrift.com";
@@ -35,7 +36,7 @@ async function unsubscribe(url: URL): Promise<Response> {
   return text("Готово: письма о патчах больше не придут.\nВключить снова можно в профиле на pro-wildrift.com.");
 }
 
-interface NoteRow { kind: string; mode?: string; name: string; nameRu?: string }
+interface NoteRow { kind: string; mode?: string; name: string; nameRu?: string; label?: string; before?: string; after?: string; why?: number }
 interface Patch { patch: string; date: string; count?: number; counts?: Record<string, number> }
 
 /** Письмо: что за патч, кого из чемпионов задело, ссылка на разбор. */
@@ -56,11 +57,69 @@ ${who ? `<p>${esc(who)}</p>` : ""}<p><a href="${link}">Все изменения
   return { subject, text: lines.join("\n"), html };
 }
 
-async function champsOf(patch: string): Promise<string[]> {
+interface NotesFile { rows?: NoteRow[]; why?: { en: string; ru?: string }[] }
+async function notesOf(patch: string): Promise<NotesFile> {
   const r = await fetch(`${SITE}/data/patches/${encodeURIComponent(patch)}/notes.json`, { cache: "no-store" });
-  if (!r.ok) return [];
-  const rows = ((await r.json()).rows ?? []) as NoteRow[];
-  return [...new Set(rows.filter((x) => x.kind === "champion" && !x.mode).map((x) => x.nameRu || x.name))];
+  return r.ok ? ((await r.json()) as NotesFile) : {};
+}
+const champsOf = (n: NotesFile) => [...new Set((n.rows ?? []).filter((x) => x.kind === "champion" && !x.mode).map((x) => x.nameRu || x.name))];
+
+// ── Пост в Telegram-канал (Эржан 2026-12-23: формат как пост о 7.3i, со ссылками на стримы) ──
+const LINKS = [
+  `🎮 Стримы: <a href="https://www.twitch.tv/ERjanKG">twitch.tv/ERjanKG</a>`,
+  `▶️ YouTube: <a href="https://www.youtube.com/@erjankg">ERJAN KG</a>`,
+];
+const num = (s?: string) => { const m = String(s ?? "").replace(",", ".").match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; };
+const LESS_IS_BETTER = /cooldown|cost|price|gold|cast time|delay|respawn|lockout|recharge/i;
+/** «Усилен / ослаблен» — сперва по словам Riot (объяснение к чемпиону), если они не ясны — по цифрам «было → стало». */
+function sideOf(rows: NoteRow[], why: string): 1 | -1 | 0 {
+  // только действия самого Riot: «мы усилили / повысили…», «мы ослабили / снизили…» (не «после ослабления предметов»)
+  const up = /(?:^|[^а-яё])мы[^а-яё][^.!?]{0,60}?(усилил|усилив|повысил|повысив|вернул|улучшил|увеличил)/i.test(why);
+  const down = /(?:^|[^а-яё])мы[^а-яё][^.!?]{0,60}?(ослабил|снизил|ограничи|уменьшил|понизил|отменил)/i.test(why);
+  if (up && down) return 0; // Riot и усилил, и ослабил — переработан
+  if (up !== down) return up ? 1 : -1;
+  let plus = 0, minus = 0;
+  for (const r of rows) {
+    const b = num(r.before), a = num(r.after);
+    if (b == null || a == null || a === b) continue;
+    const d = (a > b ? 1 : -1) * (LESS_IS_BETTER.test(r.label ?? "") ? -1 : 1);
+    d > 0 ? plus++ : minus++;
+  }
+  return plus && !minus ? 1 : minus && !plus ? -1 : 0;
+}
+export function tgPost(p: Patch, n: NotesFile): string {
+  const esc1 = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
+  const rows = (n.rows ?? []).filter((x) => !x.mode);
+  const whyOf = (r: NoteRow) => (typeof r.why === "number" ? n.why?.[r.why]?.ru || n.why?.[r.why]?.en : "") || "";
+  const group = (kind: string) => {
+    const by = new Map<string, NoteRow[]>();
+    for (const r of rows.filter((x) => x.kind === kind)) by.set(r.nameRu || r.name, [...(by.get(r.nameRu || r.name) ?? []), r]);
+    const out = { up: [] as string[], down: [] as string[], mixed: [] as string[] };
+    for (const [name, rs] of by) { const s = sideOf(rs, rs.map(whyOf).join(" ")); (s > 0 ? out.up : s < 0 ? out.down : out.mixed).push(name); }
+    return out;
+  };
+  const c = group("champion"), it = group("item");
+  const line = (icon: string, label: string, xs: string[]) => (xs.length ? [`${icon} <b>${label}:</b> ${esc1(xs.join(", "))}`] : []);
+  const other = (["rune", "spell", "map"] as const).map((k) => [k, rows.filter((x) => x.kind === k).length] as const).filter(([, v]) => v)
+    .map(([k, v]) => `${{ rune: "руны", spell: "заклинания", map: "карта" }[k]} — ${v}`);
+  const firstWhy = n.why?.[0]?.ru || n.why?.[0]?.en || "";
+  const why = firstWhy.length > 200 ? firstWhy.slice(0, firstWhy.lastIndexOf(" ", 200)) + "…" : firstWhy;
+  return [
+    `⚡️ <b>Патч ${esc1(p.patch)} — Wild Rift</b>`, "", "Вышли патч-ноты. Главное:", "",
+    ...line("🟢", "Усилены", c.up), ...line("🔴", "Ослаблены", c.down), ...line("🟡", "Переработаны", c.mixed),
+    ...line("🛡", "Предметы усилены", it.up), ...line("🛡", "Предметы ослаблены", it.down), ...line("🛡", "Предметы изменены", it.mixed),
+    ...(other.length ? [`🛠 <b>Ещё изменений:</b> ${other.join(", ")}`] : []),
+    ...(why ? ["", `💬 <i>Riot: «${esc1(why)}»</i>`] : []),
+    "", `📊 Все изменения с цифрами: <a href="${SITE}/#patch">pro-wildrift.com</a>`, ...LINKS,
+  ].join("\n");
+}
+async function postToChannel(text: string): Promise<void> {
+  const r = await fetch(`https://api.telegram.org/bot${env("TG_BOT_TOKEN")}/sendMessage`, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: env("TG_CHANNEL"), text, parse_mode: "HTML", link_preview_options: { is_disabled: true } }),
+  });
+  const j = await r.json();
+  if (!j.ok) throw new Error("Telegram: " + JSON.stringify(j));
 }
 
 async function run(): Promise<Response> {
@@ -71,23 +130,31 @@ async function run(): Promise<Response> {
   const p = notes[notes.length - 1];
   if (!p?.patch) return text("нет патча", 502);
 
-  const { data: row } = await sb.from("mail_patches").select("done").eq("patch", p.patch).maybeSingle();
-  if (row?.done) return text(`патч ${p.patch}: уже разослан`);
+  const { data: row } = await sb.from("mail_patches").select("done, tg_posted").eq("patch", p.patch).maybeSingle();
+  if (row?.done && row?.tg_posted) return text(`патч ${p.patch}: уже разослан`);
   if (!row) await sb.from("mail_patches").insert({ patch: p.patch });
+  const n = await notesOf(p.patch);
+  let tg = "";
+  if (!row?.tg_posted) {
+    // отметка ДО отправки: сбой посреди — лучше пропустить пост, чем запостить дважды
+    await sb.from("mail_patches").update({ tg_posted: true }).eq("patch", p.patch);
+    try { await postToChannel(tgPost(p, n)); tg = "пост в канале; "; } catch (e) { tg = `пост не ушёл (${e instanceof Error ? e.message : e}); `; }
+  }
+  if (row?.done) return text(`патч ${p.patch}: ${tg}письма уже разосланы`);
 
   const since = new Date(Date.now() - 24 * 3600e3).toISOString();
   const { count: today } = await sb.from("mail_sends").select("*", { count: "exact", head: true }).gte("sent_at", since);
   const room = DAY_CAP - (today ?? 0);
-  if (room <= 0) return text(`патч ${p.patch}: лимит на сутки исчерпан, продолжу завтра`);
+  if (room <= 0) return text(`патч ${p.patch}: ${tg}лимит на сутки исчерпан, продолжу завтра`);
 
   const { data: queue, error } = await sb.rpc("patch_mail_queue", { p_patch: p.patch, p_limit: room });
   if (error) return text("очередь: " + error.message, 500);
   if (!queue?.length) {
     await sb.from("mail_patches").update({ done: true }).eq("patch", p.patch);
-    return text(`патч ${p.patch}: разослан всем`);
+    return text(`патч ${p.patch}: ${tg}разослан всем`);
   }
 
-  const champs = await champsOf(p.patch);
+  const champs = champsOf(n);
   const fn = `${env("SUPABASE_URL")}/functions/v1/patch-mail`;
   const batch = await Promise.all(queue.map(async (q: { user_id: string; email: string; nick: string | null }) => {
     const unsub = `${fn}?u=${q.user_id}&t=${await sign(q.user_id)}`;
@@ -103,7 +170,7 @@ async function run(): Promise<Response> {
   });
   if (!res.ok) return text(`Resend ${res.status}: ${await res.text()}`, 502);
   await sb.from("mail_sends").insert(queue.map((q: { user_id: string }) => ({ patch: p.patch, user_id: q.user_id })));
-  return text(`патч ${p.patch}: отправлено ${queue.length}`);
+  return text(`патч ${p.patch}: ${tg}отправлено ${queue.length}`);
 }
 
 Deno.serve(async (req) => {
