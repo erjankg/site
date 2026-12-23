@@ -18,21 +18,11 @@ import { nameOf } from "./resolve";
 import type { MatchupRow, TencentMap } from "./types";
 import type { IndexChampion, TRank, TRole } from "./types";
 
-// ТЕСТОВЫЙ ВАРИАНТ (только в макете, по просьбе Эржана): Матчапы+Дуэты и Предметы+Ботинки — по одной вкладке,
-// внутри две колонки рядом. На сайте (production) остаются 6 отдельных вкладок.
-const MERGED = import.meta.env.VITE_LOCAL_IMG === "1";
+// Матчапы+Дуэты и Сборки+Ботинки — по одной вкладке, внутри две колонки рядом (Эржан 2026-12-23: вариант из макета — на сайт).
 type View = Tab | "champs" | "build";
-const VIEWS_MERGED: { key: View; label: string }[] = [
+const VIEWS: { key: View; label: string }[] = [
   { key: "champs", label: "Матчапы + дуэты" },
   { key: "build", label: "Сборки + ботинки" },
-  { key: "runes", label: "tab.runes" },
-  { key: "spells", label: "tab.spells" },
-];
-const VIEWS: { key: View; label: string }[] = [
-  { key: "matchups", label: "tab.matchups" },
-  { key: "partners", label: "tab.partners" },
-  { key: "core", label: "tab.items" },
-  { key: "boots", label: "tab.boots" },
   { key: "runes", label: "tab.runes" },
   { key: "spells", label: "tab.spells" },
 ];
@@ -62,8 +52,7 @@ export function ChampWinrates({
   const lang = useLang();
   const hero = useHero(heroId);
   const map = useMap();
-  const [view, setView] = useState<View>(MERGED ? "champs" : "matchups");
-  const views = MERGED ? VIEWS_MERGED : VIEWS;
+  const [view, setView] = useState<View>("champs");
   // Линия и ранг — общие с таблицей: одни фильтры на одном месте для обоих видов
   const rank = pageRank;
 
@@ -138,9 +127,9 @@ export function ChampWinrates({
         </button>
       </header>
 
-      {/* Вид винрейта — одна вкладка открыта. 6 кнопок: телефон/узкая панель 3×2, широкая — в ряд */}
-      <div role="tablist" aria-label="Вид винрейта" className={cn("grid shrink-0 gap-1", MERGED ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3 sm:grid-cols-6")}>
-        {views.map((v) => (
+      {/* Вид винрейта — одна вкладка открыта. 4 кнопки: телефон/узкая панель 2×2, широкая — в ряд */}
+      <div role="tablist" aria-label="Вид винрейта" className={cn("grid shrink-0 gap-1", "grid-cols-2 sm:grid-cols-4")}>
+        {VIEWS.map((v) => (
           <button
             key={v.key}
             type="button"
