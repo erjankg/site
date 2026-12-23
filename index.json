@@ -1,0 +1,1368 @@
+{
+  "updated": "2026-12-23T10:27:15.825Z",
+  "sourceDates": {
+    "rankList": "2026-12-22",
+    "tech": "2026年12月22更新",
+    "matchups": "2026-12-22",
+    "core": "2026-12-22",
+    "runes": "2026-12-22",
+    "spells": "2026-12-22",
+    "boots": "2026-07-09",
+    "partners": "2026-12-22"
+  },
+  "count": 144,
+  "map": "tencent-map.json",
+  "champions": [
+    {
+      "heroId": "10002",
+      "nameEN": "Aatrox",
+      "nameRU": "Атрокс",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10002_stats.json"
+    },
+    {
+      "heroId": "10038",
+      "nameEN": "Ahri",
+      "nameRU": "Ари",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10038_stats.json"
+    },
+    {
+      "heroId": "10031",
+      "nameEN": "Akali",
+      "nameRU": "Акали",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10031_stats.json"
+    },
+    {
+      "heroId": "10100",
+      "nameEN": "Akshan",
+      "nameRU": "Акшан",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10100_stats.json"
+    },
+    {
+      "heroId": "10081",
+      "nameEN": "Alistar",
+      "nameRU": "Алистар",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10081_stats.json"
+    },
+    {
+      "heroId": "10082",
+      "nameEN": "Ambessa",
+      "nameRU": "Амбесса",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10082_stats.json"
+    },
+    {
+      "heroId": "10004",
+      "nameEN": "Amumu",
+      "nameRU": "Амуму",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10004_stats.json"
+    },
+    {
+      "heroId": "10036",
+      "nameEN": "Annie",
+      "nameRU": "Энни",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10036_stats.json"
+    },
+    {
+      "heroId": "10079",
+      "nameEN": "Ashe",
+      "nameRU": "Эш",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10079_stats.json"
+    },
+    {
+      "heroId": "10023",
+      "nameEN": "AurelionSol",
+      "nameRU": "Аурелион Сол",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10023_stats.json"
+    },
+    {
+      "heroId": "10085",
+      "nameEN": "Aurora",
+      "nameRU": "Аврора",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10085_stats.json"
+    },
+    {
+      "heroId": "10105",
+      "nameEN": "Bard",
+      "nameRU": "Бард",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10105_stats.json"
+    },
+    {
+      "heroId": "10033",
+      "nameEN": "Blitzcrank",
+      "nameRU": "Блицкранк",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10033_stats.json"
+    },
+    {
+      "heroId": "10119",
+      "nameEN": "Brand",
+      "nameRU": "Брэнд",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10119_stats.json"
+    },
+    {
+      "heroId": "10021",
+      "nameEN": "Braum",
+      "nameRU": "Браум",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10021_stats.json"
+    },
+    {
+      "heroId": "10112",
+      "nameEN": "Caitlyn",
+      "nameRU": "Кейтлин",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10112_stats.json"
+    },
+    {
+      "heroId": "10055",
+      "nameEN": "Camille",
+      "nameRU": "Камилла",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10055_stats.json"
+    },
+    {
+      "heroId": "10088",
+      "nameEN": "Chogath",
+      "nameRU": "Чо'Гат",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10088_stats.json"
+    },
+    {
+      "heroId": "10060",
+      "nameEN": "Corki",
+      "nameRU": "Корки",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10060_stats.json"
+    },
+    {
+      "heroId": "10071",
+      "nameEN": "Darius",
+      "nameRU": "Дариус",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10071_stats.json"
+    },
+    {
+      "heroId": "10013",
+      "nameEN": "Diana",
+      "nameRU": "Диана",
+      "roles": [
+        "Jungle",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10013_stats.json"
+    },
+    {
+      "heroId": "10077",
+      "nameEN": "Draven",
+      "nameRU": "Дрейвен",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10077_stats.json"
+    },
+    {
+      "heroId": "10062",
+      "nameEN": "DrMundo",
+      "nameRU": "Доктор Мундо",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10062_stats.json"
+    },
+    {
+      "heroId": "10011",
+      "nameEN": "Ekko",
+      "nameRU": "Экко",
+      "roles": [
+        "Jungle",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10011_stats.json"
+    },
+    {
+      "heroId": "10029",
+      "nameEN": "Evelynn",
+      "nameRU": "Эвелинн",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10029_stats.json"
+    },
+    {
+      "heroId": "10098",
+      "nameEN": "Ezreal",
+      "nameRU": "Эзреаль",
+      "roles": [
+        "Mid",
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10098_stats.json"
+    },
+    {
+      "heroId": "10133",
+      "nameEN": "Fiddlesticks",
+      "nameRU": "Фиддлстикс",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10133_stats.json"
+    },
+    {
+      "heroId": "10032",
+      "nameEN": "Fiora",
+      "nameRU": "Фиора",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10032_stats.json"
+    },
+    {
+      "heroId": "10086",
+      "nameEN": "Fizz",
+      "nameRU": "Физз",
+      "roles": [
+        "Jungle",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10086_stats.json"
+    },
+    {
+      "heroId": "10099",
+      "nameEN": "Galio",
+      "nameRU": "Галио",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10099_stats.json"
+    },
+    {
+      "heroId": "10001",
+      "nameEN": "Garen",
+      "nameRU": "Гарен",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10001_stats.json"
+    },
+    {
+      "heroId": "10078",
+      "nameEN": "Gnar",
+      "nameRU": "Гнар",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10078_stats.json"
+    },
+    {
+      "heroId": "10089",
+      "nameEN": "Gragas",
+      "nameRU": "Грагас",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10089_stats.json"
+    },
+    {
+      "heroId": "10072",
+      "nameEN": "Graves",
+      "nameRU": "Грейвз",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10072_stats.json"
+    },
+    {
+      "heroId": "10054",
+      "nameEN": "Gwen",
+      "nameRU": "Гвен",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10054_stats.json"
+    },
+    {
+      "heroId": "10019",
+      "nameEN": "Hecarim",
+      "nameRU": "Гекарим",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10019_stats.json"
+    },
+    {
+      "heroId": "10127",
+      "nameEN": "Heimerdinger",
+      "nameRU": "Хеймердингер",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10127_stats.json"
+    },
+    {
+      "heroId": "10147",
+      "nameEN": "Hwei",
+      "nameRU": "Хвэй",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10147_stats.json"
+    },
+    {
+      "heroId": "10094",
+      "nameEN": "Irelia",
+      "nameRU": "Ирелия",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10094_stats.json"
+    },
+    {
+      "heroId": "10075",
+      "nameEN": "Janna",
+      "nameRU": "Жанна",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10075_stats.json"
+    },
+    {
+      "heroId": "10056",
+      "nameEN": "JarvanIV",
+      "nameRU": "Джарван IV",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10056_stats.json"
+    },
+    {
+      "heroId": "10040",
+      "nameEN": "Jax",
+      "nameRU": "Джакс",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10040_stats.json"
+    },
+    {
+      "heroId": "10101",
+      "nameEN": "Jayce",
+      "nameRU": "Джейс",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10101_stats.json"
+    },
+    {
+      "heroId": "10022",
+      "nameEN": "Jhin",
+      "nameRU": "Джин",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10022_stats.json"
+    },
+    {
+      "heroId": "10018",
+      "nameEN": "Jinx",
+      "nameRU": "Джинкс",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10018_stats.json"
+    },
+    {
+      "heroId": "10026",
+      "nameEN": "Kaisa",
+      "nameRU": "Кай'Са",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10026_stats.json"
+    },
+    {
+      "heroId": "10134",
+      "nameEN": "Kalista",
+      "nameRU": "Калиста",
+      "roles": [
+        "Baron",
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10134_stats.json"
+    },
+    {
+      "heroId": "10007",
+      "nameEN": "Karma",
+      "nameRU": "Карма",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10007_stats.json"
+    },
+    {
+      "heroId": "10103",
+      "nameEN": "Kassadin",
+      "nameRU": "Кассадин",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10103_stats.json"
+    },
+    {
+      "heroId": "10095",
+      "nameEN": "Katarina",
+      "nameRU": "Катарина",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10095_stats.json"
+    },
+    {
+      "heroId": "10041",
+      "nameEN": "Kayle",
+      "nameRU": "Кейл",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10041_stats.json"
+    },
+    {
+      "heroId": "10005",
+      "nameEN": "Kayn",
+      "nameRU": "Каин",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10005_stats.json"
+    },
+    {
+      "heroId": "10061",
+      "nameEN": "Kennen",
+      "nameRU": "Кеннен",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10061_stats.json"
+    },
+    {
+      "heroId": "10017",
+      "nameEN": "Khazix",
+      "nameRU": "Ка'Зикс",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10017_stats.json"
+    },
+    {
+      "heroId": "10073",
+      "nameEN": "Kindred",
+      "nameRU": "Киндред",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10073_stats.json"
+    },
+    {
+      "heroId": "10110",
+      "nameEN": "Kogmaw",
+      "nameRU": "Ког'Мао",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10110_stats.json"
+    },
+    {
+      "heroId": "10152",
+      "nameEN": "Ksante",
+      "nameRU": "К'Санте",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10152_stats.json"
+    },
+    {
+      "heroId": "10059",
+      "nameEN": "LeeSin",
+      "nameRU": "Ли Син",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10059_stats.json"
+    },
+    {
+      "heroId": "10044",
+      "nameEN": "Leona",
+      "nameRU": "Леона",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10044_stats.json"
+    },
+    {
+      "heroId": "10135",
+      "nameEN": "Lillia",
+      "nameRU": "Лиллия",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10135_stats.json"
+    },
+    {
+      "heroId": "10109",
+      "nameEN": "Lissandra",
+      "nameRU": "Лиссандра",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10109_stats.json"
+    },
+    {
+      "heroId": "10042",
+      "nameEN": "Lucian",
+      "nameRU": "Люциан",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10042_stats.json"
+    },
+    {
+      "heroId": "10048",
+      "nameEN": "Lulu",
+      "nameRU": "Лулу",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10048_stats.json"
+    },
+    {
+      "heroId": "10003",
+      "nameEN": "Lux",
+      "nameRU": "Люкс",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10003_stats.json"
+    },
+    {
+      "heroId": "10083",
+      "nameEN": "Malphite",
+      "nameRU": "Мальфит",
+      "roles": [
+        "Baron",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10083_stats.json"
+    },
+    {
+      "heroId": "10074",
+      "nameEN": "Maokai",
+      "nameRU": "Маокай",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10074_stats.json"
+    },
+    {
+      "heroId": "10070",
+      "nameEN": "MasterYi",
+      "nameRU": "Мастер Йи",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10070_stats.json"
+    },
+    {
+      "heroId": "10139",
+      "nameEN": "Mel",
+      "nameRU": "Мэл",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10139_stats.json"
+    },
+    {
+      "heroId": "10108",
+      "nameEN": "Milio",
+      "nameRU": "Милио",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10108_stats.json"
+    },
+    {
+      "heroId": "10066",
+      "nameEN": "MissFortune",
+      "nameRU": "Мисс Фортуна",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10066_stats.json"
+    },
+    {
+      "heroId": "10009",
+      "nameEN": "MonkeyKing",
+      "nameRU": "Вуконг",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10009_stats.json"
+    },
+    {
+      "heroId": "10035",
+      "nameEN": "Mordekaiser",
+      "nameRU": "Мордекайзер",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10035_stats.json"
+    },
+    {
+      "heroId": "10028",
+      "nameEN": "Morgana",
+      "nameRU": "Моргана",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10028_stats.json"
+    },
+    {
+      "heroId": "10091",
+      "nameEN": "Nami",
+      "nameRU": "Нами",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10091_stats.json"
+    },
+    {
+      "heroId": "10065",
+      "nameEN": "Nasus",
+      "nameRU": "Насус",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10065_stats.json"
+    },
+    {
+      "heroId": "10132",
+      "nameEN": "Nautilus",
+      "nameRU": "Наутилус",
+      "roles": [
+        "Baron",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10132_stats.json"
+    },
+    {
+      "heroId": "10084",
+      "nameEN": "Nidalee",
+      "nameRU": "Нидали",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10084_stats.json"
+    },
+    {
+      "heroId": "10027",
+      "nameEN": "Nilah",
+      "nameRU": "Нила",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10027_stats.json"
+    },
+    {
+      "heroId": "10151",
+      "nameEN": "Nocturne",
+      "nameRU": "Ноктюрн",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10151_stats.json"
+    },
+    {
+      "heroId": "10166",
+      "nameEN": "Norra",
+      "nameRU": "Норра",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10166_stats.json"
+    },
+    {
+      "heroId": "10008",
+      "nameEN": "Nunu",
+      "nameRU": "Нуну и Виллумп",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10008_stats.json"
+    },
+    {
+      "heroId": "10106",
+      "nameEN": "Olaf",
+      "nameRU": "Олаф",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10106_stats.json"
+    },
+    {
+      "heroId": "10012",
+      "nameEN": "Orianna",
+      "nameRU": "Орианна",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10012_stats.json"
+    },
+    {
+      "heroId": "10136",
+      "nameEN": "Ornn",
+      "nameRU": "Орн",
+      "roles": [
+        "Baron",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10136_stats.json"
+    },
+    {
+      "heroId": "10030",
+      "nameEN": "Pantheon",
+      "nameRU": "Пантеон",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10030_stats.json"
+    },
+    {
+      "heroId": "10076",
+      "nameEN": "Poppy",
+      "nameRU": "Поппи",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10076_stats.json"
+    },
+    {
+      "heroId": "10124",
+      "nameEN": "Pyke",
+      "nameRU": "Пайк",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10124_stats.json"
+    },
+    {
+      "heroId": "10052",
+      "nameEN": "Rakan",
+      "nameRU": "Рэйкан",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10052_stats.json"
+    },
+    {
+      "heroId": "10064",
+      "nameEN": "Rammus",
+      "nameRU": "Раммус",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10064_stats.json"
+    },
+    {
+      "heroId": "10145",
+      "nameEN": "Reksai",
+      "nameRU": "Рек'Сай",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10145_stats.json"
+    },
+    {
+      "heroId": "10116",
+      "nameEN": "Rell",
+      "nameRU": "Релл",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10116_stats.json"
+    },
+    {
+      "heroId": "10121",
+      "nameEN": "Renekton",
+      "nameRU": "Ренектон",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10121_stats.json"
+    },
+    {
+      "heroId": "10006",
+      "nameEN": "Rengar",
+      "nameRU": "Ренгар",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10006_stats.json"
+    },
+    {
+      "heroId": "10092",
+      "nameEN": "Riven",
+      "nameRU": "Ривен",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10092_stats.json"
+    },
+    {
+      "heroId": "10140",
+      "nameEN": "Rumble",
+      "nameRU": "Рамбл",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10140_stats.json"
+    },
+    {
+      "heroId": "10137",
+      "nameEN": "Ryze",
+      "nameRU": "Райз",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10137_stats.json"
+    },
+    {
+      "heroId": "10104",
+      "nameEN": "Samira",
+      "nameRU": "Самира",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10104_stats.json"
+    },
+    {
+      "heroId": "10123",
+      "nameEN": "Senna",
+      "nameRU": "Сенна",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10123_stats.json"
+    },
+    {
+      "heroId": "10034",
+      "nameEN": "Seraphine",
+      "nameRU": "Серафина",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10034_stats.json"
+    },
+    {
+      "heroId": "10068",
+      "nameEN": "Sett",
+      "nameRU": "Сетт",
+      "roles": [
+        "Baron",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10068_stats.json"
+    },
+    {
+      "heroId": "10118",
+      "nameEN": "Shen",
+      "nameRU": "Шен",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10118_stats.json"
+    },
+    {
+      "heroId": "10049",
+      "nameEN": "Shyvana",
+      "nameRU": "Шивана",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10049_stats.json"
+    },
+    {
+      "heroId": "10096",
+      "nameEN": "Singed",
+      "nameRU": "Синджед",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10096_stats.json"
+    },
+    {
+      "heroId": "10125",
+      "nameEN": "Sion",
+      "nameRU": "Сион",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10125_stats.json"
+    },
+    {
+      "heroId": "10107",
+      "nameEN": "Sivir",
+      "nameRU": "Сивир",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10107_stats.json"
+    },
+    {
+      "heroId": "10117",
+      "nameEN": "Skarner",
+      "nameRU": "Скарнер",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10117_stats.json"
+    },
+    {
+      "heroId": "10138",
+      "nameEN": "Smolder",
+      "nameRU": "Смолдер",
+      "roles": [
+        "Baron",
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10138_stats.json"
+    },
+    {
+      "heroId": "10047",
+      "nameEN": "Sona",
+      "nameRU": "Сона",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10047_stats.json"
+    },
+    {
+      "heroId": "10097",
+      "nameEN": "Soraka",
+      "nameRU": "Сорака",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10097_stats.json"
+    },
+    {
+      "heroId": "10126",
+      "nameEN": "Swain",
+      "nameRU": "Свейн",
+      "roles": [
+        "Baron",
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10126_stats.json"
+    },
+    {
+      "heroId": "10120",
+      "nameEN": "Sylas",
+      "nameRU": "Сайлас",
+      "roles": [
+        "Baron",
+        "Jungle",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10120_stats.json"
+    },
+    {
+      "heroId": "10024",
+      "nameEN": "Syndra",
+      "nameRU": "Синдра",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10024_stats.json"
+    },
+    {
+      "heroId": "10146",
+      "nameEN": "Taliyah",
+      "nameRU": "Талия",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10146_stats.json"
+    },
+    {
+      "heroId": "10128",
+      "nameEN": "Talon",
+      "nameRU": "Талон",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10128_stats.json"
+    },
+    {
+      "heroId": "10046",
+      "nameEN": "Teemo",
+      "nameRU": "Тимо",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10046_stats.json"
+    },
+    {
+      "heroId": "10130",
+      "nameEN": "Thresh",
+      "nameRU": "Треш",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10130_stats.json"
+    },
+    {
+      "heroId": "10045",
+      "nameEN": "Tristana",
+      "nameRU": "Тристана",
+      "roles": [
+        "Baron",
+        "Mid",
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10045_stats.json"
+    },
+    {
+      "heroId": "10015",
+      "nameEN": "Tryndamere",
+      "nameRU": "Триндамир",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10015_stats.json"
+    },
+    {
+      "heroId": "10025",
+      "nameEN": "TwistedFate",
+      "nameRU": "Твистед Фэйт",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10025_stats.json"
+    },
+    {
+      "heroId": "10053",
+      "nameEN": "Twitch",
+      "nameRU": "Твич",
+      "roles": [
+        "Jungle",
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10053_stats.json"
+    },
+    {
+      "heroId": "10102",
+      "nameEN": "Urgot",
+      "nameRU": "Ургот",
+      "roles": [
+        "Baron"
+      ],
+      "file": "hero-tech/hero_10102_stats.json"
+    },
+    {
+      "heroId": "10093",
+      "nameEN": "Varus",
+      "nameRU": "Варус",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10093_stats.json"
+    },
+    {
+      "heroId": "10010",
+      "nameEN": "Vayne",
+      "nameRU": "Вейн",
+      "roles": [
+        "Baron",
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10010_stats.json"
+    },
+    {
+      "heroId": "10122",
+      "nameEN": "Veigar",
+      "nameRU": "Вейгар",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10122_stats.json"
+    },
+    {
+      "heroId": "10129",
+      "nameEN": "Velkoz",
+      "nameRU": "Вел'Коз",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10129_stats.json"
+    },
+    {
+      "heroId": "10141",
+      "nameEN": "Vex",
+      "nameRU": "Векс",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10141_stats.json"
+    },
+    {
+      "heroId": "10050",
+      "nameEN": "Vi",
+      "nameRU": "Вай",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10050_stats.json"
+    },
+    {
+      "heroId": "10057",
+      "nameEN": "Viego",
+      "nameRU": "Виего",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10057_stats.json"
+    },
+    {
+      "heroId": "10144",
+      "nameEN": "Viktor",
+      "nameRU": "Виктор",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10144_stats.json"
+    },
+    {
+      "heroId": "10090",
+      "nameEN": "Vladimir",
+      "nameRU": "Владимир",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10090_stats.json"
+    },
+    {
+      "heroId": "10058",
+      "nameEN": "Volibear",
+      "nameRU": "Волибир",
+      "roles": [
+        "Baron",
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10058_stats.json"
+    },
+    {
+      "heroId": "10131",
+      "nameEN": "Warwick",
+      "nameRU": "Варвик",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10131_stats.json"
+    },
+    {
+      "heroId": "10051",
+      "nameEN": "Xayah",
+      "nameRU": "Шая",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10051_stats.json"
+    },
+    {
+      "heroId": "10016",
+      "nameEN": "XinZhao",
+      "nameRU": "Ксин Жао",
+      "roles": [
+        "Jungle"
+      ],
+      "file": "hero-tech/hero_10016_stats.json"
+    },
+    {
+      "heroId": "10037",
+      "nameEN": "Yasuo",
+      "nameRU": "Ясуо",
+      "roles": [
+        "Baron",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10037_stats.json"
+    },
+    {
+      "heroId": "10069",
+      "nameEN": "Yone",
+      "nameRU": "Ёнэ",
+      "roles": [
+        "Baron",
+        "Jungle",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10069_stats.json"
+    },
+    {
+      "heroId": "10148",
+      "nameEN": "Yunara",
+      "nameRU": "Юнара",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10148_stats.json"
+    },
+    {
+      "heroId": "10020",
+      "nameEN": "Yuumi",
+      "nameRU": "Юми",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10020_stats.json"
+    },
+    {
+      "heroId": "10039",
+      "nameEN": "Zed",
+      "nameRU": "Зед",
+      "roles": [
+        "Jungle",
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10039_stats.json"
+    },
+    {
+      "heroId": "10067",
+      "nameEN": "Zeri",
+      "nameRU": "Зери",
+      "roles": [
+        "Dragon"
+      ],
+      "file": "hero-tech/hero_10067_stats.json"
+    },
+    {
+      "heroId": "10087",
+      "nameEN": "Ziggs",
+      "nameRU": "Зиггс",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10087_stats.json"
+    },
+    {
+      "heroId": "10080",
+      "nameEN": "Zilean",
+      "nameRU": "Зилеан",
+      "roles": [
+        "Support"
+      ],
+      "file": "hero-tech/hero_10080_stats.json"
+    },
+    {
+      "heroId": "10014",
+      "nameEN": "Zoe",
+      "nameRU": "Зои",
+      "roles": [
+        "Mid"
+      ],
+      "file": "hero-tech/hero_10014_stats.json"
+    },
+    {
+      "heroId": "10063",
+      "nameEN": "Zyra",
+      "nameRU": "Зайра",
+      "roles": [
+        "Mid",
+        "Support"
+      ],
+      "file": "hero-tech/hero_10063_stats.json"
+    }
+  ]
+}
