@@ -3,10 +3,29 @@
 // прокрутке вверх (пружинкой). «Всё» — окно с поиском и сеткой всех разделов (MoreFull.tsx), там звёздочкой
 // выбираются любимые. Вкладки «Ещё» больше нет. ПК не затронут.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { LayoutGrid, X } from "lucide-react";
+import { LayoutGrid, Palette, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FAV_DEFAULT, FAV_KEY, FAV_MAX, NAV_ALL, navItem } from "./navConfig";
 import { MoreFull } from "./MoreFull";
+
+// Варианты анимации появления/исчезания — в макете выбираются кнопкой с палитрой; на сайте первый
+const MOCK = import.meta.env.VITE_LOCAL_IMG === "1";
+const ANIMS = [
+  { k: "drop", l: "Капля" },
+  { k: "dive", l: "Нырок" },
+  { k: "wave", l: "Волна" },
+  { k: "melt", l: "Растворение" },
+] as const;
+type Anim = (typeof ANIMS)[number]["k"];
+const ANIM_KEY = "wr-pill-anim";
+const readAnim = (): Anim => {
+  if (!MOCK) return "drop";
+  try {
+    const v = localStorage.getItem(ANIM_KEY) as Anim | null;
+    if (v && ANIMS.some((x) => x.k === v)) return v;
+  } catch {}
+  return "drop";
+};
 
 const readFav = (): string[] => {
   try {
@@ -35,7 +54,8 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
 
   // Белая пилюля: под открытым разделом, или под «Всё», если открыто окно или раздел не в панели
   const target = open ? "__all" : fav.includes(active) ? active : "__all";
-  const [geo, setGeo] = useState<Record<string, { dx: number; rank: number }>>({});
+  const [geo, setGeo] = useState<Record<string, { dx: number; rank: number; i: number }>>({});
+  const [anim, setAnim] = useState<Anim>(readAnim);
   const measure = useCallback(() => {
     const el = btns.current[target];
     const nav = navRef.current;
@@ -47,7 +67,8 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
       .filter(([, b]) => b)
       .map(([k, b]) => [k, mid - (b!.offsetLeft + b!.offsetWidth / 2)] as const);
     const order = [...rows].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])).map(([k]) => k);
-    setGeo(Object.fromEntries(rows.map(([k, dx]) => [k, { dx, rank: order.indexOf(k) }])));
+    const ltr = [...rows].sort((a, b) => b[1] - a[1]).map(([k]) => k); // слева направо
+    setGeo(Object.fromEntries(rows.map(([k, dx]) => [k, { dx, rank: order.indexOf(k), i: ltr.indexOf(k) }])));
   }, [target]);
   // Пилюля «перетекает»: по пути растягивается на обе кнопки, потом стягивается на новую (как капля)
   const indEl = useRef<HTMLSpanElement>(null);
@@ -159,16 +180,31 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
   const show = booted && (open || !hidden);
   const maxRank = Math.max(0, ...Object.values(geo).map((g) => g.rank));
   const item = (k: string): React.CSSProperties =>
-    ({ "--dx": `${geo[k]?.dx ?? 0}px`, "--rank": geo[k]?.rank ?? 0, "--maxr": maxRank }) as React.CSSProperties;
+    ({ "--dx": `${geo[k]?.dx ?? 0}px`, "--rank": geo[k]?.rank ?? 0, "--maxr": maxRank, "--i": geo[k]?.i ?? 0 }) as React.CSSProperties;
   const btnBase = "press relative z-[1] flex h-12 items-center justify-center rounded-full font-medium outline-none focus-visible:ring-2 focus-visible:ring-txt/40";
   const tone = (on: boolean) => (on ? "text-txt-inv" : "text-txt-2");
   return (
     <>
+      {MOCK && (
+        <AnimPicker
+          v={anim}
+          set={(v) => {
+            setAnim(v);
+            try {
+              localStorage.setItem(ANIM_KEY, v);
+            } catch {}
+            // показать сразу: спрятать и вернуть
+            setHidden(true);
+            setTimeout(() => setHidden(false), 900);
+          }}
+        />
+      )}
       {open && <MoreFull active={active} go={go} close={() => setOpen(false)} fav={fav} toggleFav={toggleFav} />}
       <nav
         ref={navRef}
         aria-label="Разделы"
         data-show={show}
+        data-anim={anim}
         className="wr-pill fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 flex items-center gap-1 rounded-full p-1.5 sm:hidden short:hidden"
       >
         {/* переезжающая белая пилюля */}
@@ -219,5 +255,26 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
         </button>
       </nav>
     </>
+  );
+}
+
+// Только макет: выбор анимации (кнопка с палитрой сверху справа). После выбора панель сама прячется и появляется.
+function AnimPicker({ v, set }: { v: Anim; set: (v: Anim) => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="fixed right-2 top-[max(8px,env(safe-area-inset-top))] z-[45] flex items-center gap-1 sm:hidden">
+      {open && (
+        <div className="glass-ctl flex gap-1 rounded-full p-1 shadow-pop">
+          {ANIMS.map((x) => (
+            <button key={x.k} type="button" onClick={() => set(x.k)} className={cn("press h-8 rounded-full px-2.5 text-xs font-semibold", v === x.k ? "bg-txt text-txt-inv" : "text-txt-2")}>
+              {x.l}
+            </button>
+          ))}
+        </div>
+      )}
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Анимация панели (макет)" title="Анимация панели (макет)" className="press glass-ctl grid size-9 place-items-center rounded-full text-gold shadow-pop">
+        <Palette className="size-4" />
+      </button>
+    </div>
   );
 }

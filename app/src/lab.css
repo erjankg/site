@@ -240,16 +240,46 @@ html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-s
    кружок раскрывается в капсулу, кнопки разлетаются из центра к своим местам (от центра к краям), проявляясь из размытия.
    Пилюля выбранного раздела «перетекает» (растягивается и стягивается — анимация в MobileTabBar.tsx). */
 .wr-pill { background: rgb(16 19 24 / .66); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
-  clip-path: inset(0 0 round 999px); transform: translateY(0) scale(1); opacity: 1;
-  transition: transform .42s cubic-bezier(.34,1.7,.5,1), clip-path .62s cubic-bezier(.2,1.25,.32,1) .16s, opacity .12s; }
-.wr-pill[data-show=false] { clip-path: inset(0 calc(50% - 30px) round 999px); transform: translateY(14px) scale(0); opacity: 0; pointer-events: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); clip-path: inset(0 0 round 999px); transform: none; opacity: 1; filter: none; }
+.wr-pill-item { transform: none; opacity: 1; filter: none; }
+.wr-pill[data-show=false] { pointer-events: none; }
+
+/* A «Капля»: кнопки от краёв съезжают в центр → капсула в кружок → кружок в точку; появление наоборот */
+.wr-pill[data-anim=drop] { transition: transform .42s cubic-bezier(.34,1.7,.5,1), clip-path .62s cubic-bezier(.2,1.25,.32,1) .16s, opacity .12s; }
+.wr-pill[data-anim=drop][data-show=false] { clip-path: inset(0 calc(50% - 30px) round 999px); transform: translateY(14px) scale(0); opacity: 0;
   transition: clip-path .34s cubic-bezier(.7,0,.3,1) .16s, transform .26s cubic-bezier(.6,-0.3,.8,.2) .44s, opacity .1s .62s; }
-.wr-pill-item { --din: calc(300ms + var(--rank, 0) * 55ms); --dout: calc((var(--maxr, 0) - var(--rank, 0)) * 34ms);
-  transform: none; opacity: 1; filter: none;
-  transition: transform .62s cubic-bezier(.2,1.35,.32,1) var(--din), opacity .32s ease-out var(--din), filter .4s ease-out var(--din), color .2s; }
-.wr-pill[data-show=false] .wr-pill-item { transform: translateX(var(--dx, 0)) scale(.35); opacity: 0; filter: blur(5px);
-  transition: transform .3s cubic-bezier(.6,0,.8,.4) var(--dout), opacity .22s ease-in calc(var(--dout) + 60ms), filter .25s var(--dout), color .2s; }
+.wr-pill[data-anim=drop] .wr-pill-item { --d: calc(300ms + var(--rank, 0) * 55ms);
+  transition: transform .62s cubic-bezier(.2,1.35,.32,1) var(--d), opacity .32s ease-out var(--d), filter .4s ease-out var(--d), color .2s; }
+.wr-pill[data-anim=drop][data-show=false] .wr-pill-item { --d: calc((var(--maxr, 0) - var(--rank, 0)) * 34ms);
+  transform: translateX(var(--dx, 0)) scale(.35); opacity: 0; filter: blur(5px);
+  transition: transform .3s cubic-bezier(.6,0,.8,.4) var(--d), opacity .22s ease-in calc(var(--d) + 60ms), filter .25s var(--d), color .2s; }
+
+/* B «Нырок»: кнопки слева направо ныряют вниз, следом уходит и капсула; выныривает пружиной, кнопки — волной */
+.wr-pill[data-anim=dive] { transition: transform .6s cubic-bezier(.3,1.45,.5,1), opacity .2s; }
+.wr-pill[data-anim=dive][data-show=false] { transform: translateY(calc(100% + 34px)) scale(.92); opacity: 0;
+  transition: transform .34s cubic-bezier(.55,-0.25,.8,.3) .14s, opacity .18s .3s; }
+.wr-pill[data-anim=dive] .wr-pill-item { --d: calc(160ms + var(--i, 0) * 55ms);
+  transition: transform .55s cubic-bezier(.25,1.6,.45,1) var(--d), opacity .3s var(--d), color .2s; }
+.wr-pill[data-anim=dive][data-show=false] .wr-pill-item { --d: calc(var(--i, 0) * 30ms); transform: translateY(26px) rotate(-8deg); opacity: 0;
+  transition: transform .26s cubic-bezier(.5,0,.75,0) var(--d), opacity .2s var(--d), color .2s; }
+
+/* C «Волна»: кнопки по очереди подпрыгивают и падают, капсула сплющивается в полоску и уходит; появление — капсула
+   вытягивается из полоски, кнопки выпрыгивают волной слева направо */
+.wr-pill[data-anim=wave] { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.5,.5,1) 0s, opacity .15s; }
+.wr-pill[data-anim=wave][data-show=false] { transform: translateY(18px) scaleY(.08) scaleX(.86); opacity: 0;
+  transition: transform .3s cubic-bezier(.6,0,.8,.3) .3s, opacity .15s .5s; }
+.wr-pill[data-anim=wave] .wr-pill-item { --d: calc(220ms + var(--i, 0) * 60ms); animation: none;
+  transition: transform .6s cubic-bezier(.2,1.9,.4,1) var(--d), opacity .25s var(--d), color .2s; }
+.wr-pill[data-anim=wave][data-show=false] .wr-pill-item { --d: calc(var(--i, 0) * 45ms); transform: translateY(34px) scale(.5); opacity: 0;
+  transition: transform .32s cubic-bezier(.5,-0.6,.7,.2) var(--d), opacity .2s calc(var(--d) + 90ms), color .2s; }
+
+/* D «Растворение»: как в iOS — панель чуть увеличивается, размывается и тает; появляется из размытия, чуть уменьшенной */
+.wr-pill[data-anim=melt] { transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .4s ease-out, filter .45s ease-out; }
+.wr-pill[data-anim=melt][data-show=false] { transform: translateY(6px) scale(1.07); opacity: 0; filter: blur(14px);
+  transition: transform .32s cubic-bezier(.4,0,.8,.4), opacity .28s ease-in, filter .3s ease-in; }
+.wr-pill[data-anim=melt] .wr-pill-item { --d: calc(80ms + var(--rank, 0) * 35ms); transition: transform .5s cubic-bezier(.2,1,.3,1) var(--d), opacity .35s var(--d), color .2s; }
+.wr-pill[data-anim=melt][data-show=false] .wr-pill-item { transform: scale(.9); opacity: 0; transition: transform .25s, opacity .2s, color .2s; }
+
 /* иконка нажатого раздела чуть «пружинит» */
 .wr-pill-pop { animation: wr-pill-pop .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes wr-pill-pop { 0% { transform: scale(.7) translateY(2px); } 55% { transform: scale(1.14) translateY(-1px); } 100% { transform: none; } }
