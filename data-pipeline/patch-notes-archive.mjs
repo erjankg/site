@@ -204,7 +204,13 @@ async function main() {
 
   let slugs;
   if (pagesDir) slugs = readdirSync(pagesDir).filter((f) => f.endsWith('.en-us.json')).map((f) => f.replace('.en-us.json', ''));
-  else slugs = [...new Set([...String(await get(`${BASE}/en-us/sitemap_loc.xml`)).matchAll(/\/en-us\/news\/game-updates\/([a-z0-9-]*patch[a-z0-9-]*)/g)].map((m) => m[1]))];
+  else {
+    // Карта сайта Riot обновляется раз в несколько дней (7.3i вышел 23.12, а карта от 17.12 его не знала) —
+    // свежие патчи добавляем со страницы новостей, где они появляются сразу.
+    const re = /\/en-us\/news\/game-updates\/([a-z0-9-]*patch[a-z0-9-]*)/g;
+    const fresh = await get(`${BASE}/en-us/news/game-updates/`).catch(() => '');
+    slugs = [...new Set([String(await get(`${BASE}/en-us/sitemap_loc.xml`)), String(fresh || '')].flatMap((s) => [...s.matchAll(re)].map((m) => m[1])))];
+  }
   slugs = slugs.filter(isNotes);
   if (slugs.length < 100) throw new Error(`в карте сайта Riot только ${slugs.length} страниц — похоже на сбой, архив не трогаю`);
 

@@ -1,0 +1,54 @@
+name: Patch notes watch
+
+# Каждый час: вышли новые патч-ноты Riot → сразу в ветку data-patches (вкладка «Патч» на сайте).
+# Лёгкий робот (~1 мин): только patch-notes-archive.mjs, без статистики Tencent — её раз в сутки
+# обновляет update-data.yml. Письма подписчикам и пост в Telegram-канал по новому патчу
+# отправляет функция Supabase patch-mail (ежечасно проверяет patches.json сайта).
+# Эржан 2026-12-23: «делай сам» — 7.3i вышел в 10:00 UTC, а суточный робот его пропустил.
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # каждый час, в :07
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: patch-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Новые патч-ноты → ветка data-patches
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          DIR="$RUNNER_TEMP/data-patches"
+          git clone -q --single-branch --branch data-patches "$REPO_URL" "$DIR"
+          node data-pipeline/patch-notes-archive.mjs "$DIR"
+          cd "$DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "новых патч-нотов нет"; exit 0; fi
+          git commit -q -m "patch notes: $(node -p "require('./patches.json').notes.at(-1).patch") $(date -u +%Y-%m-%dT%H:%MZ")"
+          # суточный робот может пушить в ту же ветку — пробуем до 3 раз, подтягивая его коммит
+          for i in 1 2 3; do
+            git push -q "$REPO_URL" HEAD:data-patches && exit 0
+            git pull -q --rebase "$REPO_URL" data-patches
+          done
+          exit 1
