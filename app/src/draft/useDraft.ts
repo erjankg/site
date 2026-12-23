@@ -135,8 +135,10 @@ export function useDraft() {
     setSel(null);
   };
   /** Следующая карта серии: пики этой карты уходят в сыгранные. */
-  const nextMap = () => {
+  // side — моя сторона на следующей карте (выбирают после каждой карты); без него — та же, что была.
+  const nextMap = (side?: Side) => {
     if (!done || mapNo >= MAX_MAPS) return;
+    if (side) setMySide(side);
     const played = { blue: picksOf(st, "blue"), red: picksOf(st, "red") };
     setSeries((v) => [...v, played]);
     setGame({ st: newDraft([...lockedAll, ...played.blue, ...played.red]), comments: [] });
