@@ -5,7 +5,7 @@ import type { TTier } from "@/live/types";
 import { LANE_LABEL } from "@/live/resolve";
 import type { DraftModel } from "./model";
 import type { ChampKb, DraftKb } from "./kb";
-import { type Tempo, compScore, fitNotes, holesOf, inits, invadeNote, planOf, planScores, setupsOf, setupsWith, strongStart, tag, tempoOf, versusNotes, weakStart } from "./comp";
+import { type Tempo, compScore, fitNotes, holesOf, inits, invadeNote, mech, planOf, planScores, setupsOf, setupsWith, strongStart, tag, tempoOf, versusNotes, weakStart } from "./comp";
 import { LANES, type DraftState, type Lane, type Side, currentStep, other, picksLeft, picksOf, unavailable } from "./rules";
 
 /** Игрок команды: линия, пул (null = играет всё), уровень 1..5 (3 = средний). */
@@ -316,6 +316,45 @@ function bestCounters(ctx: BrainCtx, p: Pov, h: string, lane: Lane, n = 3) {
   return out;
 }
 
+/** Жёсткий контрпик на линии: перевес матчапа не меньше этого (правило механики ≈ 0.9–1.8, сильный турнирный/ранкед перевес ≈ 0.6+). */
+const HARD_D = 0.6;
+/** Эржан (полупро, 2026-12-23): имбы патча, которых открывают рано, хотя у них есть контрпики — сила и универсальность важнее.
+ *  В данных этого нет (номера пика в турнирных драфтах нет), поэтому список — его слово. Новый патч — спросить Эржана заново. */
+const OPEN_EARLY = new Set(["Ezreal", "Skarner", "Aatrox", "Ambessa"]);
+/** Сильные чемпионы, которых соперник ещё может взять (турниры ≥ 25%), и линии, на которые он их поставит. Один раз на ход. */
+const zoneMemo = new WeakMap<Pov, { h: string; k: string; pres: number; lanes: Lane[] }[]>();
+function zoneTargets(ctx: BrainCtx, p: Pov) {
+  let out = zoneMemo.get(p);
+  if (out) return out;
+  const en = other(p.side);
+  const free = freeLanes(ctx, en, p.enPicks);
+  out = [];
+  for (const h of ctx.model.heroes) {
+    if (p.taken.has(h)) continue;
+    const k = ctx.model.keyOf[h];
+    const pres = ctx.kb.pro.presence[k] ?? 0;
+    if (pres < 0.25) continue;
+    const lanes = LANES.filter((l) => free.has(l) && canPlay(ctx, en, h, l) && roleShare(ctx, h, l) >= 0.3);
+    if (lanes.length) out.push({ h, k, pres, lanes });
+  }
+  zoneMemo.set(p, out);
+  return out;
+}
+/** Сколько ваших банов идёт после этого хода до следующего пика соперника (турнирный порядок: у R3 — два). */
+function bansBeforeFoePick(st: DraftState, side: Side): number {
+  let n = 0;
+  for (let i = st.actions.length + 1; i < st.steps.length; i++) {
+    const s = st.steps[i];
+    if (s.side !== side && s.kind === "pick") break;
+    if (s.side === side && s.kind === "ban") n++;
+  }
+  return n;
+}
+/** Сколько у чемпиона жёстких контрпиков на линии среди тех, кого соперник ещё может взять (для замеров и тестов). */
+export function hardCounters(ctx: BrainCtx, st: DraftState, side: Side, h: string, lane: Lane) {
+  return bestCounters(ctx, pov(st, side, ctx), h, lane, 6).filter((c) => c.d >= HARD_D);
+}
+
 // Роль «кончается» (P83): сильных на линию почти не осталось — бери сейчас, второй фазой её добьют
 const STRONG = (ctx: BrainCtx, h: string, l: Lane) => (ctx.kb.pro.presence[ctx.model.keyOf[h]] ?? 0) >= 0.08 && roleShare(ctx, h, l) >= 0.35;
 const scarceMemo = new WeakMap<DraftState, { ctx: BrainCtx; m: Map<Lane, [number, number]> }>();
@@ -383,8 +422,33 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   const enLeft = picksLeft(p.st, en, p.st.actions.length + 1);
   const open = 1 - Math.min(1, known);
   let counterAvg = 0;
+  // Эржан: пик прямо перед вашими банами (R3) — можно взять то, что страшно брать вслепую, и тут же выбить его контрпики
+  const shieldN = open > 0.05 && enLeft > 0 ? bansBeforeFoePick(p.st, p.side) : 0;
+  // Тяжесть контрпиков вслепую: насколько лучшие ответы соперника перевешивают порог «жёсткого» (после ваших банов)
+  let severity = 0;
+  let hardNames: string[] = [];
   if (open > 0.05 && enLeft > 0) {
-    const c = bestCounters(ctx, p, h, lane);
+    const all = bestCounters(ctx, p, h, lane, 3 + shieldN);
+    const shielded = all.slice(0, shieldN).filter((x) => x.d >= HARD_D);
+    const c = all.slice(shieldN);
+    // Вслепую соперник не знает, куда встанет флекс: тяжесть — по всем его линиям с весом «как часто там стоит».
+    // Линия без данных о матчапах не считается «безопасной» — её просто нет в расчёте (Камилла в лесу ≠ без контрпиков).
+    let wSum = 0;
+    let worst: { hero: string; d: number }[] = [];
+    let worstSev = -1;
+    for (const l of new Set([lane, ...flexOf(ctx, p, h)])) {
+      const list = bestCounters(ctx, p, h, l, 3 + shieldN).slice(shieldN);
+      if (!list.length) continue;
+      const hard = list.filter((x) => x.d >= HARD_D);
+      const s = hard.slice(0, 3).reduce((a, x) => a + x.d - HARD_D, 0);
+      const w = Math.max(0.05, roleShare(ctx, h, l));
+      severity += s * w;
+      wSum += w;
+      if (s > worstSev) (worstSev = s), (worst = hard);
+    }
+    severity = wSum ? (severity / wSum) * open : 0;
+    hardNames = worst.slice(0, 2).map((x) => name(ctx, x.hero));
+    if (shielded.length) parts.push({ label: `Следом ваши баны: выбьете его контрпики (${shielded.map((x) => name(ctx, x.hero)).join(", ")})`, value: 0.25 * shielded.length });
     if (c.length) {
       const avg = c.reduce((s, x) => s + x.d, 0) / c.length;
       counterAvg = Math.max(0, avg);
@@ -423,6 +487,23 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
       if (c.a === key && c.b === f) parts.push({ label: `Против ${nameFn(f)}: ${c.why}`, value: c.w * 0.7 });
       else if (c.a === f && c.b === key) parts.push({ label: `${nameFn(f)} у них: ${c.why}`, value: -c.w * 0.7 });
     }
+  // Эржан: зонирующий пик — красные берут не Галио под Камиллу, а Джакса или Xayah, и синим Камиллу уже не взять.
+  // Плюс за то, что пик жёстко контрит сильного чемпа, которого соперник ещё может взять (на той же линии или в драке).
+  if (enLeft >= 1 && p.myPicks.length <= 3 && meKb) {
+    let zone: { t: string; why: string; v: number } | null = null;
+    for (const z of zoneTargets(ctx, p)) {
+      if (z.h === h) continue;
+      const tKb = ctx.kb.champs[z.k];
+      let why = "";
+      if (z.lanes.includes(lane) && (muPts(ctx, lane, h, z.h) ?? 0) >= HARD_D) why = `${name(ctx, h)} — жёсткий контрпик на линии «${laneRu(lane)}»`;
+      else if (tKb?.pointEngage && mech(meKb, "untarget")) why = "неуязвимость ломает этот прицельный вход в драке";
+      else if ((ctx.kb.counters ?? []).some((c) => c.a === key && c.b === z.k && c.w >= 0.6)) why = `${name(ctx, h)} контрит в драке`;
+      if (!why) continue;
+      const v = 0.7 * Math.min(1, z.pres / 0.4);
+      if (!zone || v > zone.v) zone = { t: z.h, why, v };
+    }
+    if (zone) parts.push({ label: `Закрывает им ${name(ctx, zone.t)}: ${zone.why}`, value: zone.v });
+  }
   if (broken) parts.push({ ...(meKb?.ccImmune === 2 ? { k: "ccImmune" } : {}), label: `Ломает их связку ${broken.champs.map((c) => nameFn(c)).join(" + ")}`, value: broken.w * 0.6 });
   if (meKb) {
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
@@ -447,10 +528,21 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   if (!m?.label.startsWith("Тир-лист")) {
     const games = ctx.kb.pro.games;
     const pres = games >= 20 ? ctx.kb.pro.presence[key] ?? 0 : 0;
-    if (pres >= 0.1) parts.push({ label: `Турниры: в ${Math.round(pres * 100)}% игр взят или забанен`, value: Math.min(PRO_CAP, pres * PRO_K) });
+    // Эржан: «часто пикали» не значит «пикай первым» — профи прячут легко контрящихся до 3-го или последнего пика.
+    // В первых двух пиках вслепую бонус тем меньше, чем жёстче контрпики; почти не контрящихся сильных — открывают рано.
+    const early = p.myPicks.length <= 1 && enLeft >= 3;
+    const imba = OPEN_EARLY.has(key);
+    const keep = early && !imba ? 1 / (1 + severity / 2) : 1;
+    if (pres >= 0.1)
+      parts.push({
+        label: `Турниры: в ${Math.round(pres * 100)}% игр взят или забанен${keep < 0.7 ? ` — но так рано его законтрят (${hardNames.join(", ")}): профи берут его позже` : ""}`,
+        value: Math.min(PRO_CAP, pres * PRO_K) * keep,
+      });
     // Профи его почти не трогают: сила в ранкеде не значит силу в компете
     // Не берут сейчас — это мета патча, а не «не компетный»: минус маленький
     else if (games >= 100 && pres < 0.03) parts.push({ label: "Сейчас на турнирах почти не берут (мета)", value: -NO_META * Math.min(1, games / 300) });
+    if (early && open > 0.5 && imba) parts.push({ label: "Открывают рано: имба этого патча — контрпики его не спасают (Эржан)", value: 0.6 });
+    else if (early && open > 0.5 && severity < 0.4 && pres >= 0.25) parts.push({ label: "Можно открыть рано: сильный, а жёстких контрпиков почти нет", value: 0.4 });
   }
 
   // Сайлас крадёт ульты (P350, P192): решающая ульта вслепую — риск, а сам Сайлас ценнее против таких ульт

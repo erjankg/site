@@ -70,6 +70,20 @@ export async function saveProfile(p: ProfileEdit): Promise<void> {
   if (r.error) L.fail(r.error);
 }
 
+// ── Письма о новых патчах (включены по умолчанию у вошедших через Google; отправляет сервер раз в день) ──
+/** available — вошёл через Google (только им есть куда слать); enabled — письма включены. Не вошёл — null. */
+export async function getPatchMail(): Promise<{ available: boolean; enabled: boolean } | null> {
+  const r = await (await L.sb()).rpc("my_patch_mail");
+  if (r.error) L.fail(r.error);
+  const row = (r.data as { available: boolean; enabled: boolean }[])[0];
+  return row ?? null;
+}
+/** Переключатель «Письма о патчах» в профиле. */
+export async function setPatchMail(on: boolean): Promise<void> {
+  const r = await (await L.sb()).rpc("set_patch_mail", { p_on: on });
+  if (r.error) L.fail(r.error);
+}
+
 /** Игроки для вкладки «Пользователи»: поиск по нику, новые сверху, без меня. */
 export async function listPlayers(query = "", limit = 50, offset = 0): Promise<PlayerRow[]> {
   const r = await (await L.sb()).rpc("list_players", { p_query: query, p_limit: limit, p_offset: offset });

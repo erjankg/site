@@ -3,7 +3,7 @@
 //   npx esbuild scripts/check-draft.ts --bundle --platform=node --format=esm --alias:@=./src \
 //     "--define:import.meta.env.VITE_DATA_BASE=\"https://pro-wildrift.com/data/\"" "--define:import.meta.env={}" --outfile=<папка>/check-draft.mjs
 //   node <папка>/check-draft.mjs
-import { type BrainCtx, aiMove, forecast } from "../src/draft/brain";
+import { type BrainCtx, aiMove, forecast, rankMoves } from "../src/draft/brain";
 import { loadDraftKb, loadDraftModel } from "../src/draft/model";
 import { type DraftState, type Lane, type Side, newDraft, isDone } from "../src/draft/rules";
 
@@ -77,7 +77,7 @@ console.log("— 2б. Чемпион без своей линии в разбо�
 
 console.log("— 3. ИИ против ИИ: 150 драфтов, никто не встаёт не на свою линию —");
 {
-  let off = 0, n = 0, late = 0, inv = 0;
+  let off = 0, n = 0, late = 0, inv = 0, cam1 = 0;
   const ctx = ctxOf();
   for (let g = 0; g < 150; g++) {
     let st = { ...newDraft(), seed: (g * 2654435761) >>> 0 };
@@ -85,6 +85,7 @@ console.log("— 3. ИИ против ИИ: 150 драфтов, никто не 
     while (!isDone(st)) st = { ...st, actions: [...st.actions, aiMove(ctx, st, lvl)] };
     const fc = forecast(ctx, st);
     n++;
+    if (model.keyOf[st.actions[6] as string] === "Camille") cam1++;
     for (const s of ["blue", "red"] as const) {
       if (has(fc.teams[s].holes, /не на свою линию/)) {
         off++;
@@ -96,7 +97,28 @@ console.log("— 3. ИИ против ИИ: 150 драфтов, никто не 
   }
   ok(off === 0, `составов с чемпионом не на своей линии: ${off} из ${n * 2}`);
   ok(late <= Math.ceil(n * 2 * 0.02), `полностью поздних составов у ИИ: ${late} из ${n * 2} (норма — не больше 2%)`);
+  ok(cam1 <= n * 0.25, `Камилла первым пиком: ${cam1} из ${n} (её жёстко контрят — норма не больше 25%)`);
   console.log(`  (для справки) ИИ собрал вторжение на 1 уровне в ${inv} составах из ${n * 2}`);
+}
+
+console.log("— 4. Порядок пиков (Эржан 2026-12-23) —");
+{
+  const ctx = ctxOf();
+  const at = (actions: (string | null)[]) => rankMoves(ctx, { ...newDraft(), actions });
+  const lbl = (o: ReturnType<typeof rankMoves>[number] | undefined, re: RegExp) => !!o && o.parts.some((p) => re.test(p.label));
+  const find = (opts: ReturnType<typeof rankMoves>, k: string) => opts.find((o) => model.keyOf[o.hero] === k);
+  const first = at(Array(6).fill(null));
+  ok(lbl(find(first, "Ezreal"), /имба этого патча/), "Эзреаль на первом пике: «открывают рано — имба патча»");
+  const cam = find(first, "Camille");
+  ok(lbl(cam, /профи берут его позже/), "Камилла на первом пике: «так рано его законтрят — профи берут позже»");
+  const r1 = at([...Array(6).fill(null), id("Ezreal")]);
+  ok(lbl(find(r1, "Xayah"), /Закрывает им Camille/), "красные после Эзреаля: Шая «закрывает им Камиллу»");
+  ok(lbl(find(r1, "Jax"), /Закрывает им Camille/), "красные после Эзреаля: Джакс «закрывает им Камиллу»");
+  const r3 = at([...Array(6).fill(null), id("Ezreal"), id("Ambessa"), id("Gwen"), id("Braum"), id("Gragas")]);
+  ok(r3.some((o) => lbl(o, /Следом ваши баны/)), "третий пик красных: учтены свои баны следом");
+  const d = draftOf([["Xayah", "Dragon"], ["Ornn", "Support"], ["Ahri", "Mid"], ["Aatrox", "Baron"], ["Vi", "Jungle"]], [["Camille", "Baron"], ["Nautilus", "Support"], ["Orianna", "Mid"], ["Ezreal", "Dragon"], ["LeeSin", "Jungle"]]);
+  const fc = forecast(ctxOf(d.pins), d.st);
+  ok(has(fc.teams.blue.edges, /никуда/), "Шая против Камиллы: «неуязвимость отправляет их прицельный вход в никуда» — " + fc.teams.blue.edges.filter((e) => /никуда/.test(e)).join("; "));
 }
 
 console.log(bad ? `\nПРОВАЛОВ: ${bad}` : "\nВсё прошло");

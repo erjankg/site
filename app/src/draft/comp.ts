@@ -12,7 +12,7 @@ export interface Note {
 export const tag = (c: ChampKb | undefined, t: Tag) => (t === "front" && c?.v?.bruiser && !c.v.tank ? Math.min(1, c.t.front ?? 0) : c?.t[t] ?? 0);
 const vt = (c: ChampKb | undefined, k: NonNullable<keyof NonNullable<ChampKb["v"]>>) => c?.v?.[k] ?? 0;
 const sum = (cs: ChampKb[], t: Tag) => cs.reduce((s, c) => s + tag(c, t), 0);
-const mech = (c: ChampKb | undefined, k: keyof NonNullable<ChampKb["m"]>) => c?.m?.[k] ?? 0;
+export const mech = (c: ChampKb | undefined, k: keyof NonNullable<ChampKb["m"]>) => c?.m?.[k] ?? 0;
 const mechSum = (cs: ChampKb[], k: keyof NonNullable<ChampKb["m"]>) => cs.reduce((s, c) => s + mech(c, k), 0);
 const threat = (c: ChampKb) => Math.max(tag(c, "burst"), tag(c, "dps"), tag(c, "poke"));
 
@@ -137,6 +137,11 @@ export function versusNotes(enemy: ChampKb[], me: ChampKb): Note[] {
   if (mech(me, "knockback")) add("knockback", "Отбрасывание ломает их заход", 0.5 * over("engage", 3, 8));
   // Снимает с себя контроль, а у них его много (Олафа уже считает ccImmune)
   if (!me.ccImmune && mech(me, "cleanse") + mech(me, "untarget") > 0) add("cleanse", "Уходит от их контроля (снятие или неуязвимость)", 0.4 * Math.max(0, Math.min(1, (mechSum(enemy, "hardcc") - 3) / 5)));
+  // Эржан: Xayah ультой срывает вход Камиллы — где бы они ни стояли. Неуязвимость против прицельного входа в одну цель
+  const points = enemy.filter((c) => c.pointEngage).length;
+  if (points && mech(me, "untarget")) add("untargetVsPoint", "Неуязвимость отправляет их прицельный вход в никуда", 0.45 * Math.min(2, points));
+  const dodgers = enemy.filter((c) => mech(c, "untarget")).length;
+  if (dodgers && me.pointEngage) add("pointIntoUntarget", "Прицельный вход уйдёт в никуда: у них есть неуязвимость", -0.45 * Math.min(2, dodgers));
   // P190: к нему надо подбегать — неудобная цель для состава на вход (это не отход: он никого не отбрасывает)
   const inits = enemy.filter((c) => c.init).length;
   if (vt(me, "anti_engage") && inits >= 2) add("standGround", "Им придётся к нему подбегать, а их план — заход", 0.5 * vt(me, "anti_engage") * Math.min(1.5, inits - 1));
