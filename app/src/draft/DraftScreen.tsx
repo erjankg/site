@@ -540,9 +540,9 @@ function Helper({
       ) : (
         <>
           <p className="text-xs text-txt-3">Оценка по составу: связки, вход в бой, контроль, урон, флекс, контрпики. Нажми — выберется.</p>
-          <div className="scroll-thin grid min-h-0 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="scroll-thin grid min-h-0 auto-rows-max content-start gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-1">
             {options.slice(0, 6).map((o, i) => (
-              <OptionRow key={o.hero} o={o} model={model} best={i === 0} active={sel === o.hero} onPick={() => onPick(o.hero)} />
+              <OptionRow key={o.hero} o={o} model={model} best={i === 0} active={sel === o.hero} ban={kind === "ban"} onPick={() => onPick(o.hero)} />
             ))}
           </div>
         </>
@@ -575,12 +575,12 @@ function Helper({
   );
 }
 
-function OptionRow({ o, model, best, active, onPick }: { o: Option; model: DraftModel; best: boolean; active: boolean; onPick: () => void }) {
+function OptionRow({ o, model, best, active, ban, onPick }: { o: Option; model: DraftModel; best: boolean; active: boolean; ban?: boolean; onPick: () => void }) {
   const key = model.keyOf[o.hero];
   const why = o.parts
     .slice()
     .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
-    .slice(0, 4);
+    .slice(0, 3);
   const flex = o.flex.length >= 2 ? o.flex : [];
   return (
     <button type="button" onClick={onPick} className={cn("press flex w-full min-w-0 items-start gap-2.5 rounded-lg p-2 text-left", active ? "bg-txt text-txt-inv" : "glass-inset")}>
@@ -598,15 +598,45 @@ function OptionRow({ o, model, best, active, onPick }: { o: Option; model: Draft
             </span>
           )}
         </span>
-        {why.map((w) => (
-          <span key={w.label} className={cn("mt-0.5 block text-xs leading-snug", active ? "opacity-80" : "text-txt-2")}>
-            <b className="tabular-nums">{fmt(w.value)}</b> · {w.label}
-          </span>
-        ))}
+        <span className="mt-1 flex flex-col gap-1">
+          {why.map((w) => (
+            <Reason key={w.label} value={w.value} label={w.label} dropThem={ban} active={active} />
+          ))}
+        </span>
         {o.note && <span className={cn("mt-0.5 block text-xs leading-snug", active ? "opacity-80" : "text-bad")}>{o.note}</span>}
       </span>
       <span className={cn("shrink-0 font-display text-base font-bold tabular-nums", active ? "" : o.score >= 0 ? "text-good" : "text-bad")}>{fmt(o.score)}</span>
     </button>
+  );
+}
+
+// Одна причина совета ИИ — читаемо: цветная метка «за»/«против» вместо «+2.0 ·», тема жирным, дальше пояснение.
+// Число — во всплывающей подсказке. В банах «У них:» не пишем — бан и так про соперника.
+function Reason({ value, label, dropThem, active }: { value: number; label: string; dropThem?: boolean; active?: boolean }) {
+  let text = dropThem ? label.replace(/^У них:\s*/, "") : label;
+  let topic = "";
+  const m = /^([^:\d]{2,24}):\s+(.+)$/.exec(text);
+  if (m) {
+    topic = m[1];
+    text = m[2];
+  }
+  const up = value >= 0;
+  return (
+    <span title={`${fmt(value)} к оценке`} className={cn("flex items-start gap-1.5 text-[13px] leading-snug", active ? "" : "text-txt")}>
+      <span
+        aria-label={up ? "за" : "против"}
+        className={cn(
+          "mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full text-[10px] font-black leading-none",
+          active ? "bg-txt-inv/15" : up ? "bg-good/20 text-good" : "bg-bad/20 text-bad",
+        )}
+      >
+        {up ? "+" : "−"}
+      </span>
+      <span className="min-w-0">
+        {topic && <b className="font-semibold">{topic} — </b>}
+        <span className={active ? "opacity-80" : "text-txt-2"}>{text}</span>
+      </span>
+    </span>
   );
 }
 
@@ -628,11 +658,11 @@ function CommentRow({ c, model, mine }: { c: Comment; model: DraftModel; mine: b
             {mine ? "" : " · соперник"}
           </span>
         </div>
-        {c.why.slice(0, 4).map((w) => (
-          <div key={w.label} className="mt-0.5 leading-snug text-txt-2">
-            <b className="tabular-nums">{fmt(w.value)}</b> · {w.label}
-          </div>
-        ))}
+        <div className="mt-1 flex flex-col gap-1">
+          {c.why.slice(0, 3).map((w) => (
+            <Reason key={w.label} value={w.value} label={w.label} dropThem={c.kind === "ban"} />
+          ))}
+        </div>
         {c.kind === "pick" && c.win && <div className="mt-1 leading-snug text-txt">Как играть: {c.win}</div>}
         {better && c.better && (
           <div className="text-txt-3">
