@@ -155,9 +155,14 @@ const avg = (c: number[], from: number, to: number) => {
 export const STAGES: [number, number][] = [[1, 5], [6, 13], [14, 25]];
 
 /** Кривые Эржана поверх базы знаний: сила → стадии (0–3) и «силён на старте», вейв-клир → тег зачистки (0–3).
+ *  Сила — это КАК чемпион раскрывается по времени, а не сила против других (Эржан: «100 у одного и 50 у другого
+ *  не значит, что 100 сильнее»). Поэтому кривая силы делится на свой же пик: 100 = момент, когда чемп на максимуме.
+ *  Вейв-клир сравним между чемпами (Моргана 100, Вейн 10) — берётся как нарисован.
  *  Нарисованное заменяет старые оценки; ненарисованное остаётся как было. */
 export function applyCurves(c: ChampKb, cc: ChampCurves | undefined): ChampKb {
-  const p = cc?.power ? perMinute(cc.power.points) : [];
+  const raw = cc?.power ? perMinute(cc.power.points) : [];
+  const peak = Math.max(0, ...raw);
+  const p = peak > 0 ? raw.map((v) => Math.round((v / peak) * 100)) : [];
   const w = cc?.wave ? perMinute(cc.wave.points) : [];
   if (!p.length && !w.length) return c;
   const out: ChampKb = { ...c, t: { ...c.t } };
