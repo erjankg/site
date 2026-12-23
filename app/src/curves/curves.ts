@@ -4,12 +4,12 @@ import type { ChampKb } from "@/draft/kb";
 import { loadIndex } from "@/live/store";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lobby/lobby";
 
-/** Шкала времени: минуты 0..25 с шагом полминуты — 51 точка. */
-export const MINUTES = 25;
+/** Шкала времени: минуты 0..20 с шагом полминуты — 41 точка (Эржан: поздние чемпы раскрываются к 20-й). */
+export const MINUTES = 20;
 export const STEP = 0.5;
 export const N = MINUTES / STEP + 1;
 export type Kind = "power" | "wave";
-/** 51 значение 0–100; null — там не нарисовано. */
+/** 41 значение 0–100; null — там не нарисовано. */
 export type Curve = (number | null)[];
 export interface CurveSet {
   power: Curve;
@@ -138,7 +138,7 @@ export function latestCurves(rows: Row[], patch?: string): Record<string, ChampC
   return out;
 }
 
-/** Рисунок → значение на каждой целой минуте 0..25. Где не нарисовано — ближайшее нарисованное. */
+/** Рисунок → значение на каждой целой минуте 0..20. Где не нарисовано — ближайшее нарисованное. */
 export function perMinute(c: Curve): number[] {
   const known = c.map((v, i) => (v == null ? -1 : i)).filter((i) => i >= 0);
   if (!known.length) return [];
@@ -151,8 +151,8 @@ const avg = (c: number[], from: number, to: number) => {
   for (let m = from; m <= to; m++) s += c[m];
   return s / (to - from + 1);
 };
-/** Стадии игры (как у ИИ): начало 1–5 мин, середина 6–13, конец 14–25. */
-export const STAGES: [number, number][] = [[1, 5], [6, 13], [14, 25]];
+/** Стадии игры: начало 1–5 мин, середина 6–12, поздняя 13–20. */
+export const STAGES: [number, number][] = [[1, 5], [6, 12], [13, 20]];
 
 /** Кривые Эржана поверх базы знаний: сила → стадии (0–3) и «силён на старте», вейв-клир → тег зачистки (0–3).
  *  Сила — это КАК чемпион раскрывается по времени, а не сила против других (Эржан: «100 у одного и 50 у другого
