@@ -234,21 +234,12 @@ html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-s
 @keyframes wr-more-card { to { opacity: 1; transform: none; } }
 @keyframes wr-sheet-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wr-more-full, .wr-more-card, .wr-sheet-in { animation: none; opacity: 1; transform: none; } }
-/* Телефон: «таблетка» снизу — стекло без рамки. Эржан: «без плавных анимаций, главное быстро».
-   Варианты (в макете — кнопка с палитрой): без анимации / сдвиг / затухание / сдвиг + затухание, всё до 0.15 с. */
+/* Телефон: «таблетка» снизу — стекло без рамки. Прячется/появляется быстрым сдвигом вниз за 0.14 с (Эржан выбрал «Сдвиг»). */
 .wr-pill { background: rgb(16 19 24 / .66); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: 0 8px 24px -10px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .08); transform: none; opacity: 1; }
-.wr-pill[data-show=false] { pointer-events: none; }
-.wr-pill[data-anim=none][data-show=false] { visibility: hidden; }
-.wr-pill[data-anim=slide] { transition: transform .14s ease-out; }
-.wr-pill[data-anim=slide][data-show=false] { transform: translateY(calc(100% + 24px)); transition-timing-function: ease-in; }
-.wr-pill[data-anim=fade] { transition: opacity .12s linear, visibility 0s; }
-.wr-pill[data-anim=fade][data-show=false] { opacity: 0; visibility: hidden; transition: opacity .12s linear, visibility 0s .12s; }
-.wr-pill[data-anim=both] { transition: transform .14s ease-out, opacity .14s ease-out; }
-.wr-pill[data-anim=both][data-show=false] { transform: translateY(16px); opacity: 0; transition-timing-function: ease-in; }
-/* белая пилюля: быстрый переезд к нажатому разделу (без анимации — сразу) */
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .08); transition: transform .14s ease-out; }
+.wr-pill[data-show=false] { transform: translateY(calc(100% + 24px)); transition-timing-function: ease-in; pointer-events: none; }
+/* белая пилюля: быстрый переезд к нажатому разделу */
 .wr-pill-ind { box-shadow: 0 4px 14px -4px rgb(255 255 255 / .35); transition: transform .14s ease-out, width .14s ease-out; }
-.wr-pill[data-anim=none] .wr-pill-ind { transition: none; }
 .wr-pill-swap { transition: transform .12s ease-out, opacity .1s; }
 .wr-pill-swap.off { opacity: 0; transform: rotate(-90deg) scale(.4); }
 :root[data-material=glass-light] .wr-pill { background: rgb(255 255 255 / .72); }
