@@ -234,25 +234,27 @@ html[data-wr-nav="rail"] [data-shell] > aside { height: calc(100svh - var(--wr-s
 @keyframes wr-more-card { to { opacity: 1; transform: none; } }
 @keyframes wr-sheet-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wr-more-full, .wr-more-card, .wr-sheet-in { animation: none; opacity: 1; transform: none; } }
-/* Телефон: «таблетка» снизу — плавающее стекло без рамки, пилюля переезжает.
-   Прячется (Эржан): сплющивается к центру в кружок и исчезает; появляется так же — из кружка в центре. */
-.wr-pill { --tx: 0px; background: rgb(16 19 24 / .66); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+/* Телефон: «таблетка» снизу — стекло без рамки.
+   Прятать (Эржан: «сплющивается в центр в кружок»): кнопки от краёв к центру съезжают, сжимаются и тают с размытием →
+   капсула стягивается в кружок → кружок проваливается в точку. Появление — наоборот: точка выпрыгивает в кружок,
+   кружок раскрывается в капсулу, кнопки разлетаются из центра к своим местам (от центра к краям), проявляясь из размытия.
+   Пилюля выбранного раздела «перетекает» (растягивается и стягивается — анимация в MobileTabBar.tsx). */
+.wr-pill { background: rgb(16 19 24 / .66); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
-  clip-path: inset(0 0 round 999px); transform: translateX(var(--tx)) scale(1); opacity: 1;
-  transition: transform .3s cubic-bezier(.34,1.56,.64,1), clip-path .5s cubic-bezier(.34,1.25,.64,1) .14s, opacity .15s;
-  animation: wr-pill-in .75s linear backwards; }
-.wr-pill > * { transition: opacity .2s .25s; }
-.wr-pill[data-show=false] { clip-path: inset(0 calc(50% - 30px) round 999px); transform: translateX(var(--tx)) scale(0); opacity: 0; pointer-events: none;
-  transition: clip-path .24s cubic-bezier(.55,0,.75,.2), transform .2s cubic-bezier(.55,0,.75,.2) .2s, opacity .1s .32s; }
-.wr-pill[data-show=false] > * { opacity: 0; transition: opacity .12s; }
-@keyframes wr-pill-in {
-  0% { clip-path: inset(0 calc(50% - 30px) round 999px); transform: translateX(var(--tx)) scale(0); opacity: 0; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
-  40% { clip-path: inset(0 calc(50% - 30px) round 999px); transform: translateX(var(--tx)) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.34,1.25,.64,1); }
-  100% { clip-path: inset(0 0 round 999px); transform: translateX(var(--tx)) scale(1); opacity: 1; }
-}
-.wr-pill-ind { transition: transform .5s cubic-bezier(.34,1.3,.64,1), width .5s cubic-bezier(.34,1.3,.64,1);
-  box-shadow: 0 4px 14px -4px rgb(255 255 255 / .35); }
+  clip-path: inset(0 0 round 999px); transform: translateY(0) scale(1); opacity: 1;
+  transition: transform .42s cubic-bezier(.34,1.7,.5,1), clip-path .62s cubic-bezier(.2,1.25,.32,1) .16s, opacity .12s; }
+.wr-pill[data-show=false] { clip-path: inset(0 calc(50% - 30px) round 999px); transform: translateY(14px) scale(0); opacity: 0; pointer-events: none;
+  transition: clip-path .34s cubic-bezier(.7,0,.3,1) .16s, transform .26s cubic-bezier(.6,-0.3,.8,.2) .44s, opacity .1s .62s; }
+.wr-pill-item { --din: calc(300ms + var(--rank, 0) * 55ms); --dout: calc((var(--maxr, 0) - var(--rank, 0)) * 34ms);
+  transform: none; opacity: 1; filter: none;
+  transition: transform .62s cubic-bezier(.2,1.35,.32,1) var(--din), opacity .32s ease-out var(--din), filter .4s ease-out var(--din), color .2s; }
+.wr-pill[data-show=false] .wr-pill-item { transform: translateX(var(--dx, 0)) scale(.35); opacity: 0; filter: blur(5px);
+  transition: transform .3s cubic-bezier(.6,0,.8,.4) var(--dout), opacity .22s ease-in calc(var(--dout) + 60ms), filter .25s var(--dout), color .2s; }
+/* иконка нажатого раздела чуть «пружинит» */
+.wr-pill-pop { animation: wr-pill-pop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes wr-pill-pop { 0% { transform: scale(.7) translateY(2px); } 55% { transform: scale(1.14) translateY(-1px); } 100% { transform: none; } }
+.wr-pill-ind { box-shadow: 0 4px 16px -4px rgb(255 255 255 / .4); will-change: transform, width; }
 .wr-pill-swap { transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .2s; }
 .wr-pill-swap.off { opacity: 0; transform: rotate(-90deg) scale(.4); }
 :root[data-material=glass-light] .wr-pill { background: rgb(255 255 255 / .72); }
-@media (prefers-reduced-motion: reduce) { .wr-pill, .wr-pill-ind, .wr-pill-swap { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wr-pill, .wr-pill-item, .wr-pill-pop, .wr-pill-swap { transition: none !important; animation: none !important; } }
