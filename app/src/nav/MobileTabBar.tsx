@@ -1,25 +1,115 @@
-// min: eS — нижний таб-бар (мобилка): Чемпионы, Предметы, [Винрейт|Статы], Тир-лист, Ещё (лист разворачивается вверх)
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils"; // min: E
-import { Ellipsis as MoreIcon } from "lucide-react"; // min: L2
-import { NAV_LEFT, NAV_RIGHT, NAV_TABLES, NAV_BAR_ROUTES, type NavItem } from "./navConfig"; // min: Q5, V5, Ud, Y9
+// Телефон: «таблетка» — плавающая панель снизу на всю ширину: 4 любимых раздела + «Всё» (решение Эржана, вид «Широкая»).
+// Белая «пилюля» под открытым разделом переезжает к нажатому. Панель прячется при прокрутке вниз и появляется при
+// прокрутке вверх (пружинкой). «Всё» — окно с поиском и сеткой всех разделов (MoreFull.tsx), там звёздочкой
+// выбираются любимые. Вкладки «Ещё» больше нет. ПК не затронут.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LayoutGrid, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { FAV_DEFAULT, FAV_KEY, FAV_MAX, NAV_ALL, navItem } from "./navConfig";
 import { MoreFull } from "./MoreFull";
 
+const readFav = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
+    if (Array.isArray(v)) return v.filter((r) => NAV_ALL.some((i) => i[0] === r)).slice(0, FAV_MAX);
+  } catch {}
+  return FAV_DEFAULT.filter((r) => NAV_ALL.some((i) => i[0] === r));
+};
 export function MobileTabBar({ active, go }: { active: string; go: (r: string) => void }) {
   const [open, setOpen] = useState(false);
+  const [fav, setFav] = useState<string[]>(readFav);
+  const [hidden, setHidden] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-  // высота таб-бара нужна, чтобы лист «Ещё» заканчивался прямо над ним (бар остаётся видимым)
+  const btns = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
+
+  const toggleFav = useCallback((r: string) => {
+    setFav((f) => {
+      const next = f.includes(r) ? f.filter((x) => x !== r) : f.length < FAV_MAX ? [...f, r] : f;
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  // Белая пилюля: под открытым разделом, или под «Всё», если открыто окно или раздел не в панели
+  const target = open ? "__all" : fav.includes(active) ? active : "__all";
+  const measure = useCallback(() => {
+    const el = btns.current[target];
+    const nav = navRef.current;
+    if (!el || !nav) return setInd(null);
+    setInd({ x: el.offsetLeft, w: el.offsetWidth });
+  }, [target]);
+  useLayoutEffect(measure, [measure, fav]);
+  useEffect(() => {
+    // ширина кнопок меняется вместе с экраном — следим за ними
+    const ro = new ResizeObserver(measure);
+    Object.values(btns.current).forEach((b) => b && ro.observe(b));
+    return () => ro.disconnect();
+  }, [measure, fav]);
+
+  // Высота места под таблеткой — для экранов во весь рост (карта)
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
-    const set = () => document.documentElement.style.setProperty("--wr-nav-h", `${el.offsetHeight}px`);
+    const set = () => document.documentElement.style.setProperty("--wr-nav-h", `${el.offsetHeight + 12}px`);
     set();
     const ro = new ResizeObserver(set);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  // Внешнее открытие листа: window.dispatchEvent(new Event("wr-more-open"))
+  // Прячем при прокрутке вниз, показываем при прокрутке вверх и у самого верха.
+  // Слушаем всё сразу: прокрутку окна и любых больших прокручиваемых блоков, а ещё движение пальца и колёсико —
+  // так панель реагирует, даже если страницу крутит не окно (например, сайт открыт внутри другой страницы/превью).
+  useEffect(() => {
+    const pos = new WeakMap<EventTarget, number>();
+    let raf = 0;
+    const dir = (d: number, y: number) => {
+      if (y < 60 && y >= 0) return setHidden(false);
+      if (d > 0) setHidden(true);
+      else if (d < 0) setHidden(false);
+    };
+    const onScroll = (e: Event) => {
+      const t = e.target;
+      const el = t === document || t === window ? document.scrollingElement || document.documentElement : (t as HTMLElement);
+      if (!(el instanceof HTMLElement) || el.clientHeight < window.innerHeight * 0.5) return; // мелкие списки внутри страницы не считаем
+      const y = el.scrollTop;
+      const last = pos.get(el) ?? y;
+      const d = y - last;
+      if (Math.abs(d) < 8 && y >= 60) return;
+      pos.set(el, y);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => dir(d, y));
+    };
+    let ty: number | null = null;
+    // screenY, а не clientY: если страницу крутит внешняя рамка, clientY стоит на месте, а screenY — нет
+    const ts = (e: TouchEvent) => (ty = e.touches[0]?.screenY ?? null);
+    const tm = (e: TouchEvent) => {
+      const y = e.touches[0]?.screenY;
+      if (ty == null || y == null) return;
+      const d = ty - y; // палец вверх = листаем вниз
+      if (Math.abs(d) < 14) return;
+      ty = y;
+      dir(d, -1);
+    };
+    const wh = (e: WheelEvent) => Math.abs(e.deltaY) > 4 && dir(e.deltaY, -1);
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("touchstart", ts, { passive: true });
+    window.addEventListener("touchmove", tm, { passive: true });
+    window.addEventListener("wheel", wh, { passive: true });
+    return () => {
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("touchstart", ts);
+      window.removeEventListener("touchmove", tm);
+      window.removeEventListener("wheel", wh);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  useEffect(() => setHidden(false), [active]);
+
+  // Внешнее открытие окна: window.dispatchEvent(new Event("wr-more-open"))
   useEffect(() => {
     const p = () => setOpen(true);
     window.addEventListener("wr-more-open", p);
@@ -32,83 +122,58 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
     return () => document.removeEventListener("keydown", p);
   }, [open]);
 
-  const inMore = !NAV_BAR_ROUTES.includes(active);
-  const base = "press group flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md text-[11px]";
-  const iconBox = () => "grid h-6 place-items-center";
-  const state = (on: boolean) =>
-    on ? "bg-[rgb(255_255_255/0.12)] text-txt" : "text-txt-3 hover:bg-[rgb(255_255_255/0.05)] hover:text-txt-2";
-  const tab = ([route, label, Icon]: NavItem) => (
-    <button
-      key={route}
-      type="button"
-      aria-current={active === route ? "page" : undefined}
-      onClick={() => {
-        setOpen(false);
-        go(route);
-      }}
-      className={cn(base, "transition-colors", state(active === route))}
-    >
-      <span className={iconBox()}>
-        <Icon className="size-5" strokeWidth={active === route ? 2.2 : 1.75} />
-      </span>
-      <span className="max-w-full truncate">{label}</span>
-    </button>
-  );
-
+  const show = open || !hidden;
+  const btnBase = "press relative z-[1] flex h-12 items-center justify-center rounded-full font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-txt/40";
+  const tone = (on: boolean) => (on ? "text-txt-inv" : "text-txt-2");
   return (
     <>
-      {open && <MoreFull active={active} go={go} close={() => setOpen(false)} />}
+      {open && <MoreFull active={active} go={go} close={() => setOpen(false)} fav={fav} toggleFav={toggleFav} />}
       <nav
         ref={navRef}
         aria-label="Разделы"
-        className="topbar-veil pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line sm:hidden short:hidden"
+        data-show={show}
+        className="wr-pill fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 flex items-center gap-1 rounded-full p-1.5 sm:hidden short:hidden"
       >
-        <div className="grid grid-cols-[1fr_1fr_2.1fr_1fr_1fr] items-center gap-0.5 px-1.5 py-1.5">
-          {NAV_LEFT.map(tab)}
-          <div
-            role="group"
-            aria-label="Таблицы чемпионов"
-            className="glass-ctl mx-0.5 grid h-14 grid-cols-2 overflow-hidden rounded-lg p-1"
-          >
-            {NAV_TABLES.map(([route, label, Icon], u) => {
-              const on = active === route;
-              return (
-                <button
-                  key={route}
-                  type="button"
-                  aria-current={on ? "page" : undefined}
-                  onClick={() => {
-                    setOpen(false);
-                    go(route);
-                  }}
-                  className={cn(
-                    "press relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-md text-[11px] transition-colors",
-                    on ? "bg-txt text-txt-inv" : "text-txt-2 hover:bg-[rgb(255_255_255/0.06)]",
-                    u === 0 &&
-                      !on &&
-                      active !== NAV_TABLES[1][0] &&
-                      "after:absolute after:right-0 after:top-2.5 after:h-7 after:w-px after:bg-line-strong",
-                  )}
-                >
-                  <Icon className="size-5" strokeWidth={on ? 2.2 : 1.75} />
-                  <span className="max-w-full truncate">{label}</span>
-                </button>
-              );
-            })}
-          </div>
-          {NAV_RIGHT.map(tab)}
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setOpen((p) => !p)}
-            className={cn(base, "transition-colors", state(open || inMore))}
-          >
-            <span className={iconBox()}>
-              <MoreIcon className="size-5" strokeWidth={1.75} />
-            </span>
-            Ещё
-          </button>
-        </div>
+        {/* переезжающая белая пилюля */}
+        {ind && <span aria-hidden="true" className="wr-pill-ind absolute left-0 top-1.5 h-12 rounded-full bg-txt" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />}
+        {fav.map((r) => {
+          const it = navItem(r);
+          if (!it) return null;
+          const [, label, Icon] = it;
+          const on = target === r;
+          return (
+            <button
+              key={r}
+              ref={(el) => (btns.current[r] = el)}
+              type="button"
+              aria-current={active === r ? "page" : undefined}
+              aria-label={label}
+              onClick={() => {
+                setOpen(false);
+                go(r);
+              }}
+              className={cn(btnBase, tone(on), "min-w-0 flex-1 flex-col gap-0.5 text-[10px]")}
+            >
+              <Icon className="size-5 shrink-0" strokeWidth={on ? 2.2 : 1.75} />
+              <span className="max-w-full truncate px-0.5">{label}</span>
+            </button>
+          );
+        })}
+        <span className="mx-0.5 h-7 w-px shrink-0 bg-line-strong" aria-hidden="true" />
+        <button
+          ref={(el) => (btns.current["__all"] = el)}
+          type="button"
+          aria-expanded={open}
+          aria-label={open ? "Закрыть все разделы" : "Все разделы и поиск"}
+          onClick={() => setOpen((p) => !p)}
+          className={cn(btnBase, tone(target === "__all"), "w-[60px] shrink-0 flex-col gap-0.5 text-[10px]")}
+        >
+          <span className="relative grid size-5 place-items-center">
+            <LayoutGrid className={cn("wr-pill-swap absolute size-5", open && "off")} strokeWidth={1.75} />
+            <X className={cn("wr-pill-swap absolute size-5", !open && "off")} strokeWidth={2} />
+          </span>
+          {open ? "Закрыть" : "Всё"}
+        </button>
       </nav>
     </>
   );

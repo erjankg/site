@@ -1,34 +1,27 @@
-// Конфиг нижней мобильной навигации и листа «Ещё».
+// Конфиг мобильной навигации: «таблетка» (3 любимых раздела + «Всё») и окно «Всё» (поиск + сетка всех разделов).
 import { Settings as SettingsIcon } from "lucide-react";
 import { type LucideIcon } from "lucide-react";
-// Иконки — минифицированные имена из сборки (точные lucide-имена по этому диапазону не определить):
-import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon, Coins as GoldIcon } from "lucide-react"; // min: yt, Wp, Vg, Yg, Jp, Jg, Up, Yp, Og, Ni, Ka, pl, Kg, cd, z2, Wg
+import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon, Coins as GoldIcon, Activity as CurvesIcon } from "lucide-react";
+import { visible } from "./hidden";
 
 export type NavItem = [route: string, label: string, icon: LucideIcon];
 
-// min: Q5
-export const NAV_LEFT: NavItem[] = [
-  ["champions", "Чемпионы", ChampionsIcon],
-  ["items", "Предметы", ItemsIcon],
-];
-// min: V5
-export const NAV_RIGHT: NavItem[] = [["tiers", "Тир-лист", TierIcon]];
-// min: Ud — сдвоенная центральная кнопка «Таблицы чемпионов»
-export const NAV_TABLES: NavItem[] = [
-  ["winrate", "Винрейт", WinrateIcon],
-  ["stats", "Статы", StatsIcon],
-];
-// min: Y9 — маршруты, у которых есть своя кнопка в баре (остальные подсвечивают «Ещё»)
-export const NAV_BAR_ROUTES = [...NAV_LEFT, ...NAV_TABLES, ...NAV_RIGHT].map(([e]) => e);
-
-// min: K9 — группы в листе «Ещё»
-import { visible } from "./hidden";
-
-const ALL_MORE_GROUPS: { title: string; items: NavItem[] }[] = [
+// Группы окна «Всё» (скрытые разделы отфильтрованы через nav/hidden.ts)
+const ALL_GROUPS: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Главное",
+    items: [
+      ["winrate", "Винрейт", WinrateIcon],
+      ["stats", "Статы", StatsIcon],
+      ["tiers", "Тир-лист", TierIcon],
+      ["champions", "Чемпионы", ChampionsIcon],
+      ["items", "Предметы", ItemsIcon],
+      ["runes", "Руны", RunesIcon],
+    ],
+  },
   {
     title: "Игра",
     items: [
-      ["runes", "Руны", RunesIcon],
       ["calc", "Калькулятор", CalcIcon],
       ["patch", "Патч", PatchIcon],
       ["diff", "Сравнение", DiffIcon],
@@ -48,20 +41,57 @@ const ALL_MORE_GROUPS: { title: string; items: NavItem[] }[] = [
       ["draft", "Драфт", DraftIcon],
       ["users", "Пользователи", UsersIcon],
       ["tournaments", "Турниры", TournamentsIcon],
+      ["curves", "Кривые", CurvesIcon],
+    ],
+  },
+  {
+    title: "Сайт",
+    items: [
+      ["profile", "Профиль", ProfileIcon],
+      ["settings", "Настройки", SettingsIcon],
+      ["drafts", "Черновики", DraftsIcon],
+      ["sitemap", "Карта сайта", SitemapIcon],
     ],
   },
 ];
-export const MORE_GROUPS = ALL_MORE_GROUPS.map((g) => ({ ...g, items: visible(g.items, (i) => i[0]) })).filter((g) => g.items.length);
-// min: q9 — служебные ссылки внизу листа
-const ALL_MORE_FOOTER: [string, string, LucideIcon][] = [
-  ["profile", "Профиль", ProfileIcon],
-  ["settings", "Настройки", SettingsIcon],
-  ["drafts", "Черновики", DraftsIcon],
-  ["sitemap", "Карта сайта", SitemapIcon],
-];
-export const MORE_FOOTER = visible(ALL_MORE_FOOTER, (i) => i[0]);
+export const NAV_GROUPS = ALL_GROUPS.map((g) => ({ ...g, items: visible(g.items, (i) => i[0]) })).filter((g) => g.items.length);
+export const NAV_ALL: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
+export const navItem = (route: string) => NAV_ALL.find((i) => i[0] === route);
 
-// min: _9, $9 — остатки вариантов из лаба (возвращают константы; в этом диапазоне не вызываются)
+// Описания под названием в окне «Всё» — по ним тоже ищет поиск
+export const NAV_DESC: Record<string, string> = {
+  winrate: "Винрейты, матчапы, сборки",
+  stats: "Таблица статов чемпионов",
+  tiers: "Тир-листы, свой тир-лист",
+  champions: "Все чемпионы и умения",
+  items: "Предметы и описания",
+  runes: "Все руны и описания",
+  calc: "Урон, комбо, сборки",
+  patch: "Что изменилось в патче",
+  diff: "Два патча или две сущности",
+  gold: "Рейтинг предметов по золоту",
+  map: "Тайминги и объекты",
+  coach: "Лобби для разбора",
+  draft: "Против ИИ, игрока, драфт кэп",
+  users: "Игроки сайта, пригласить",
+  tournaments: "Расписание и сетки",
+  curves: "Сила и вейв-клир чемпов",
+  profile: "Ник, роль, ранг, история",
+  settings: "Фон, язык, вид",
+  drafts: "Сохранённые драфты",
+  sitemap: "Все разделы сайта",
+};
+
+// 4 любимых раздела в «таблетке» (Эржан): по умолчанию — эти, меняются звёздочкой в окне «Всё»
+export const FAV_MAX = 4;
+export const FAV_DEFAULT = ["winrate", "stats", "tiers", "champions"];
+export const FAV_KEY = "wr-nav-fav-v2";
+
+// Совместимость: ПК (TopNav) берёт служебные ссылки отсюда — тот же список, что был; старый MoreSheet — группы без «Главного/Сайта»
+export const MORE_FOOTER: NavItem[] = NAV_GROUPS.find((g) => g.title === "Сайт")?.items ?? [];
+export const MORE_GROUPS = NAV_GROUPS.filter((g) => g.title !== "Главное" && g.title !== "Сайт");
+
+// min: _9, $9 — остатки вариантов из лаба (возвращают константы)
 export function navVariantsRich() {
   return ["rich"];
 }
