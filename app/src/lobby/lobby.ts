@@ -161,11 +161,16 @@ async function nonces(): Promise<[string, string]> {
  *  Google сам не покажет окошко, если в браузере нет аккаунта Google или его недавно закрыли — тогда есть обычная кнопка.
  *  Возвращает «спрятать окошко» (уход со страницы). */
 export async function oneTap(onSignedIn: (me: Me) => void, onError?: (code: ReviewError) => void): Promise<() => void> {
+  // Окошко Google одно на браузер: побеждает последний вызов, прежнее окошко закрывается.
+  // Иначе два запроса подряд (переход между страницами со входом) — Google отказывает второму.
+  const gen = ++tapGen;
   const c = await sb();
   const cur = await peekMe();
   if (cur && !cur.guest) return () => {};
   const id = await loadGsi();
   const [raw, hashed] = await nonces();
+  if (gen !== tapGen) return () => {};
+  tapOff?.();
   let dead = false;
   id.initialize({
     client_id: GOOGLE_CLIENT_ID,
@@ -190,11 +195,17 @@ export async function oneTap(onSignedIn: (me: Me) => void, onError?: (code: Revi
     },
   });
   id.prompt();
-  return () => {
+  const off = () => {
+    if (dead) return;
     dead = true;
     id.cancel();
+    if (tapOff === off) tapOff = null;
   };
+  tapOff = off;
+  return off;
 }
+let tapGen = 0;
+let tapOff: (() => void) | null = null;
 
 /** Удалить свой аккаунт навсегда: ник, привязку Google, оценки, приглашения. Драфты остаются у соперников (место пустое).
  * После — выход на этом устройстве; следующий вход = новый гость. */
