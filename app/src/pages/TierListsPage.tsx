@@ -23,7 +23,9 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
       return null;
     }
   })();
-  const [view, setView] = useState<View>(shared ? "mine" : "meta");
+  // #tiers?mine=1 — сразу «Свой» (кнопка «Открыть» в «Профиле → Мои тир-листы»)
+  const mine = new URLSearchParams(location.hash.split("?")[1] ?? "").get("mine") === "1";
+  const [view, setView] = useState<View>(shared || mine ? "mine" : "meta");
   const [sub, setSub] = useState<Sub>(shared ?? "champs");
 
   const subtitle =

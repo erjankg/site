@@ -1,7 +1,9 @@
 // Разделы, скрытые от посетителей. Владелец видит всё с ?edit=1 (удобно проверять до выкладки).
 import { EDIT_ALLOWED } from "@/app/editMode";
 
-const HIDDEN = new Set<string>(["calc", "drafts", "users", "tournaments", "profile", "gold", "map", "coach"]);
+const HIDDEN = new Set<string>(["calc", "drafts", "tournaments", "gold", "map", "coach", "curves"]);
 
-export const isHidden = (route: string) => !EDIT_ALLOWED && HIDDEN.has(route);
+// Макет (VITE_LOCAL_IMG=1): «Кривые» видны без ?edit=1, чтобы Эржан мог открыть их в превью. На сайте — скрыты.
+const MOCK_OPEN = import.meta.env.VITE_LOCAL_IMG === "1" ? new Set(["curves"]) : new Set<string>();
+export const isHidden = (route: string) => !EDIT_ALLOWED && HIDDEN.has(route) && !MOCK_OPEN.has(route);
 export const visible = <T,>(list: T[], key: (x: T) => string) => list.filter((x) => !isHidden(key(x)));

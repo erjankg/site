@@ -26,6 +26,9 @@ import { MapPage } from "@/pages/MapPage"; // min: d9
 import { PatchPage } from "@/pages/PatchPage";
 import { PageErrorBoundary } from "./PageErrorBoundary";
 import { RiotNotice } from "@/components/RiotNotice";
+import { LobbyScreen } from "@/lobby/LobbyScreen";
+import { DraftHub } from "@/draft/DraftHub";
+import { LOBBY_ROUTE, codeFromRoute } from "@/lobby/lobby";
 import { ComparePage } from "@/live/ComparePage";
 import { GoldPage } from "@/pages/GoldPage";
 import { CompareHost } from "@/components/compare/CompareHost";
@@ -45,7 +48,9 @@ import { StatsPage } from "./StatsPage";
 import { WinRatePage } from "@/live/WinRatePage";
 import { HeroPage } from "@/live/HeroPage";
 import { CoachBoard } from "@/coach/CoachBoard";
-import { UsersPage } from "./UsersPage";
+import { PlayersPage } from "@/profile/PlayersPage";
+import { ProfilePage } from "@/profile/ProfilePage";
+import { CurvesGate } from "@/curves/CurvesGate";
 import { DraftPage } from "./DraftPage";
 import { Placeholder } from "./Placeholder";
 
@@ -79,7 +84,9 @@ export function Shell() {
           ? "items"
           : runeId
             ? "runes"
-            : route.startsWith("map:strata")
+            : route === "draft-ai" || route === "draft-cap"
+              ? "draft"
+              : route.startsWith("map:strata")
               ? "coach"
               : route.startsWith("map")
                 ? "map"
@@ -88,7 +95,9 @@ export function Shell() {
   const active = isHidden(active0) ? "winrate" : active0;
   // Откуда пришли в драфт — туда и возвращает «Назад» (history.back в окне макета/встройке может не сработать)
   const beforeDraft = useRef("winrate");
-  if (active !== "draft") beforeDraft.current = route;
+  if (active !== "draft" && !route.startsWith("lobby")) beforeDraft.current = route;
+  // #draft — выбор режима; #draft-ai — против ИИ; #draft-cap — драфт кэп (ИИ-помощник, пулы, тир-листы)
+  const draftMode = route === "draft-ai" ? "ai" : route === "draft-cap" ? "cap" : null;
 
   const stagePage = active === "map" || active === "coach";
   const narrow = useMediaQuery("(max-aspect-ratio: 3/2)"); // планшет: на «Карте» и доске меню сворачивается до иконок, место отдаём карте
@@ -109,6 +118,22 @@ export function Shell() {
     document.documentElement.toggleAttribute("data-art", v.bg === "splash");
   }, [v.bg]);
 
+  // Лобби «игрок против игрока»: #lobby (главная лобби) и #lobby-<код> (комната по ссылке) — свой экран без меню, как драфт
+  if (route === "lobby" || route.startsWith(LOBBY_ROUTE))
+    return (
+      <>
+        <BackgroundArt champ={champ} />
+        <div className="relative z-[1] flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
+          <div className="min-h-0 flex-1">
+            <PageErrorBoundary key="lobby">
+              <LobbyScreen code={codeFromRoute(route)} onExit={() => go("draft")} />
+            </PageErrorBoundary>
+          </div>
+          <RiotNotice className="mx-auto w-full max-w-[1600px] shrink-0 px-3 pb-2 text-[10px] leading-snug sm:px-5 [&>p:not(:first-child)]:hidden" />
+        </div>
+      </>
+    );
+
   // Драфт — отдельная страница на весь экран: без меню сайта и нижних кнопок, только драфт и «Назад»
   if (active === "draft")
     return (
@@ -117,7 +142,11 @@ export function Shell() {
         <div className="relative z-[1] flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
           <div className="min-h-0 flex-1">
             <PageErrorBoundary key="draft">
-              <DraftScreen onExit={() => go(beforeDraft.current)} />
+              {draftMode ? (
+                <DraftScreen key={draftMode} mode={draftMode} onExit={() => go("draft")} />
+              ) : (
+                <DraftHub go={go} onExit={() => go(beforeDraft.current)} />
+              )}
             </PageErrorBoundary>
           </div>
           {/* Пометка Riot «фан-проект» — на всех страницах; в драфте одной строкой внизу */}
@@ -181,7 +210,11 @@ export function Shell() {
                 ) : active === "coach" ? (
                   <CoachBoard />
                 ) : active === "users" ? (
-                  <UsersPage go={go} />
+                  <PlayersPage go={go} />
+                ) : active === "curves" ? (
+                  <CurvesGate />
+                ) : active === "profile" ? (
+                  <ProfilePage go={go} />
                 ) : active === "tiers" ? (
                   <TiersPage go={go} />
                 ) : active === "items" ? (

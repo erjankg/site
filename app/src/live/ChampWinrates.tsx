@@ -2,7 +2,8 @@
 // Линия и ранг — те же фильтры, что у таблицы (общие, стоят на одном месте). Открыта всегда ОДНА вкладка; её список прокручивается целиком (на ПК — внутри панели).
 // Другой вид — только сменой вкладки, никаких лент «всё друг под другом».
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import { EntityPickerDialog } from "@/components/EntityPicker";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { t, pct, useLang } from "@/i18n";
@@ -44,6 +45,7 @@ export function ChampWinrates({
   rank: pageRank,
   go,
   fill,
+  onChangeChamp,
 }: {
   heroId: string;
   c?: IndexChampion;
@@ -53,7 +55,10 @@ export function ChampWinrates({
   go: (r: string) => void;
   /** ПК: панель на всю высоту, прокрутка только внутри открытой вкладки */
   fill?: boolean;
+  /** Нажатие на иконку чемпа в шапке — окно выбора чемпа (сменить, не уходя в «Общий винрейт») */
+  onChangeChamp?: (heroId: string) => void;
 }) {
+  const [picking, setPicking] = useState(false);
   const lang = useLang();
   const hero = useHero(heroId);
   const map = useMap();
@@ -76,7 +81,28 @@ export function ChampWinrates({
     <section aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
       {/* Шапка: чемп, место, WR/Пик/Бан, ссылка на полную страницу */}
       <header className="flex items-center gap-2.5">
-        <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
+        {onChangeChamp ? (
+          <button type="button" onClick={() => setPicking(true)} title="Сменить чемпиона" aria-label="Сменить чемпиона" className="press relative shrink-0 rounded-md">
+            <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
+            <span aria-hidden="true" className="absolute bottom-0.5 right-0.5 z-10 grid size-[18px] place-items-center rounded-full bg-txt text-txt-inv shadow-raised ring-2 ring-bg/60">
+              <ChevronDown className="size-3" strokeWidth={2.5} />
+            </span>
+          </button>
+        ) : (
+          <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={44} />
+        )}
+        {picking && onChangeChamp && (
+          <EntityPickerDialog
+            kind="champion"
+            title="Выбери чемпиона"
+            value={heroId}
+            onPick={(id) => {
+              onChangeChamp(id);
+              setPicking(false);
+            }}
+            onClose={() => setPicking(false)}
+          />
+        )}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
             <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>
@@ -218,19 +244,20 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
   return (
     // Шапка колонки стоит на месте (вне прокрутки, без своей подложки), прокручивается только список под ней
     <div className={cn("flex min-w-0 flex-col", fill && "min-h-0")}>
-      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3", fill && "mr-1")}>
+      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3")}>
         <span />
         <span className="truncate py-1.5">{title}</span>
         <button
           type="button"
           onClick={() => setAsc((v) => !v)}
           title="Win rate · pick rate"
-          className="flex items-center justify-end gap-0.5 whitespace-nowrap rounded-t-md bg-txt/[0.06] px-1.5 py-1.5 font-semibold text-txt transition-colors hover:bg-txt/[0.1]"
+          className="flex items-center justify-center gap-0.5 whitespace-nowrap rounded-t-md bg-txt/[0.06] px-1.5 py-1.5 font-semibold text-txt transition-colors hover:bg-txt/[0.1]"
         >
           {asc ? "↑" : "↓"} WR · пик
         </button>
       </div>
-      <div className={cn("min-w-0", fill && "scroll-thin min-h-0 flex-1 overflow-y-auto pr-1")}>
+      {/* Полоса прокрутки скрыта (колёсико/палец работают): так столбец WR в шапке и в строках совпадает по ширине до пикселя */}
+      <div className={cn("min-w-0", fill && "min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
       {list.length === 0 ? (
         <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
       ) : (
@@ -238,7 +265,7 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
           <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors last:border-b-0 hover:bg-txt/[0.06] [&:last-child>[data-band]]:rounded-b-md">
             <span className={cn("tnum text-center text-[11px] font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
             {r.node}
-            <span data-band="" className="-my-1.5 flex flex-col items-end justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
+            <span data-band="" className="-my-1.5 flex flex-col items-center justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
               <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
               <span className="tnum text-[10px] text-txt-3">{pct(r.pr, lang)}</span>
             </span>

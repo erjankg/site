@@ -137,5 +137,21 @@ export function buildModel(rank: TRank, ratings: RatingsFile, index: IndexFile, 
 }
 
 let kbLoad: Promise<DraftKb> | null = null;
-/** База знаний лежит отдельным куском сайта: грузится только на экране драфта. */
-export const loadDraftKb = () => (kbLoad ??= import("./kb.json").then((m) => m.default as unknown as DraftKb));
+/** База знаний лежит отдельным куском сайта: грузится только на экране драфта.
+ *  Поверх — кривые Эржана (сила и вейв-клир по минутам): нарисованное заменяет старые оценки.
+ *  Сервер кривых не ответил за 4 с — ИИ работает на старых оценках, драфт не ждёт. */
+export const loadDraftKb = () =>
+  (kbLoad ??= Promise.all([
+    import("./kb.json").then((m) => m.default as unknown as DraftKb),
+    import("@/curves/curves").then(async (c) => {
+      const rows = await Promise.race([c.loadCurveRows(), new Promise<never>((_, no) => setTimeout(() => no(new Error("timeout")), 4000))]);
+      return { c, latest: c.latestCurves(rows) };
+    }).catch(() => null),
+  ]).then(([kb, cur]) => {
+    if (!cur || !Object.keys(cur.latest).length) return kb;
+    const champs = { ...kb.champs };
+    for (const [k, cc] of Object.entries(cur.latest)) if (champs[k]) champs[k] = cur.c.applyCurves(champs[k], cc);
+    return { ...kb, champs };
+  }));
+/** После сохранения кривой — следующий драфт возьмёт свежие. */
+export const reloadDraftKb = () => void (kbLoad = null);

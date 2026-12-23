@@ -28,14 +28,14 @@ export function RoleFilter({ role, setRole, counts, withAll }: RoleFilterProps) 
         {withAll && (
           <FilterChip active={role === "all"} onClick={() => setRole("all")}>
             Все
-            <span className="tnum hidden pl-1 text-sm opacity-60 @[36rem]:inline">{counts.all}</span>
+            <span className="tnum pl-1 text-sm opacity-60">{counts.all}</span>
           </FilterChip>
         )}
         {ROLES.map((r) => (
           <FilterChip
             key={r.key}
             className="!w-full @[36rem]:!w-auto"
-            collapse
+            iconOnly
             active={role === r.key}
             onClick={() => setRole(r.key)}
             icon={<RoleIcon role={r.key} />}

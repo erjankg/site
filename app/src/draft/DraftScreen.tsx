@@ -5,19 +5,15 @@
 //  • фирлес-серия до 7 карт: сыгранные чемпионы полоской сверху, после драфта — «Карта N →»;
 //  • «Подготовка капитана» (кнопка с людьми): пулы своих игроков и соперника, свой тир-лист компета.
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
-import { memo, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check, Sparkles } from "lucide-react";
 import { ChampionIcon } from "@/components/ChampionIcon";
 import { RoleIcon } from "@/components/RoleIcon";
 import { CHAMPIONS, CHAMPION_BY_ID } from "@/data/champions";
 import { normalizeSearch } from "@/lib/normalizeSearch";
 import { cn } from "@/lib/utils";
-import { LANE_LABEL, LANE_ROLE, RANK_LABEL } from "@/live/resolve";
-import { legQClass, textOnlyRank } from "@/components/rankOption";
-import { RankIcon } from "@/components/RankIcon";
-import type { RankKey } from "@/data/tierStats";
-import type { TRank } from "@/live/types";
-import { useDraft, MAX_MAPS, type Level, type PlayedMap, type CaptainSetup } from "./useDraft";
+import { LANE_LABEL, LANE_ROLE } from "@/live/resolve";
+import { useDraft, MAX_MAPS, type PlayedMap, type CaptainSetup } from "./useDraft";
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
@@ -28,12 +24,6 @@ const champOf = (key: string) => CHAMPION_BY_ID[key] ?? BY_LOOSE[loose(key)];
 const ruName = (key: string) => champOf(key)?.ru ?? key;
 setNameFn(ruName);
 
-const RANK_OPTS: TRank[] = ["challenger", "master_plus", "diamond_plus", "apex"];
-const LEVELS: { v: Level; l: string }[] = [
-  { v: 1, l: "Новичок" },
-  { v: 2, l: "Средний" },
-  { v: 3, l: "Сильный кэп" },
-];
 const VERDICT: Record<Comment["verdict"], string> = { best: "Лучший ход", good: "Хороший ход", ok: "Нормально", weak: "Слабый ход" };
 const fmt = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
 const SIDE_RU: Record<Side, string> = { blue: "Синие", red: "Красные" };
@@ -91,11 +81,21 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
   </button>
 );
 
-export function DraftScreen({ onExit }: { onExit?: () => void }) {
+// mode: "cap" — драфт кэп (ИИ-помощник: советы, баны, разбор; подготовка — пулы и тир-листы);
+//       "ai"  — против ИИ без помощника, в конце только оценка ИИ («Итог»).
+export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mode?: "ai" | "cap" }) {
   const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup } = useDraft();
+  // Всегда максимум: данные «Челленджер», ИИ «Сильный кэп» (выбора на экране нет).
+  // Claude Code: можно сделать это значениями по умолчанию в useDraft и убрать эффект.
+  useEffect(() => {
+    if (level !== 3) setLevel(3);
+    if (rank !== "challenger") setRank("challenger");
+  }, [level, setLevel, rank, setRank]);
   const [showSettings, setShowSettings] = useState(false);
   const [prep, setPrep] = useState(false); // экран «Подготовка капитана» вместо доски
-  const [aiOn, setAiOn] = useAiHelper();
+  const cap = mode === "cap";
+  const [aiOnPref, setAiOn] = useAiHelper();
+  const aiOn = cap && aiOnPref; // ИИ-помощник — только у кэпа
   const date = model?.dates.matchups ? model.dates.matchups.split("-").reverse().join(".") : null;
   const myTurn = !!step && !aiTurn;
   const best = aiOn ? (options[0]?.hero ?? null) : null;
@@ -107,12 +107,13 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <ArrowLeft className="size-5" />
       </IconBtn>
       <div className="min-w-0 flex-1">
-        <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">Драфт</h1>
+        <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
         <p className="truncate text-[11px] text-txt-3">
-          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ · {LEVELS.find((x) => x.v === level)?.l} · <span className={legQClass(rank)}>{RANK_LABEL[rank]}</span>
+          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ
           {date ? ` · данные ${date}` : ""}
         </p>
       </div>
+      {cap && (
       <button
         type="button"
         onClick={() => setPrep((v) => !v)}
@@ -124,6 +125,8 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <span className="hidden sm:inline">Подготовка</span>
         {(setup.mine || setup.enemy || setup.tierSource === "captain") && !prep && <span className="size-2 rounded-full bg-gold" aria-label="подготовка задана" />}
       </button>
+      )}
+      {cap && (
       <button
         type="button"
         role="switch"
@@ -138,6 +141,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
           <span className={cn("absolute top-0.5 size-3 rounded-full bg-white transition-all", aiOn ? "left-3.5" : "left-0.5")} />
         </span>
       </button>
+      )}
       <IconBtn onClick={undo} label="Отменить ход" disabled={!canUndo}>
         <Undo2 className="size-5" />
       </IconBtn>
@@ -151,10 +155,9 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
   );
 
   const settings = showSettings && (
-    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr_auto]">
+    // Эржан: выбора ранга и силы ИИ нет — всегда максимум (данные «Челленджер», ИИ «Сильный кэп»)
+    <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-[1fr_auto] sm:items-end">
       <Seg label="Моя сторона" value={mySide} onChange={(v) => restart(v)} options={[{ v: "blue", l: "Я за синих", cls: "text-blue" }, { v: "red", l: "Я за красных", cls: "text-red" }]} />
-      <Seg label="Сила ИИ" value={level} onChange={setLevel} options={LEVELS.map((x) => ({ v: x.v, l: x.l }))} />
-      <Seg label="Чьи данные" value={rank} onChange={setRank} options={RANK_OPTS.map((r) => ({ v: r, l: textOnlyRank(r) ? RANK_LABEL[r] : <RankIcon rank={r as RankKey} size={18} />, cls: legQClass(r) }))} />
       <button
         type="button"
         onClick={() => {
@@ -210,6 +213,14 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       onSkip={() => apply(null)}
     />
   );
+  // Справа: у кэпа — ИИ-помощник; против ИИ — только оценка ИИ, когда драфт окончен
+  const side = aiOn ? "helper" : !cap && done ? "score" : null;
+  const score = (
+    <section className="surface scroll-thin flex min-h-0 min-w-0 flex-col gap-2 rounded-xl p-3 lg:flex-1 lg:overflow-y-auto">
+      <h2 className="font-display text-base font-bold">Оценка ИИ</h2>
+      {fc ? <ForecastView fc={fc} model={model} /> : <p className="text-sm text-txt-3">Считаем…</p>}
+    </section>
+  );
   const helper = <Helper done={done} aiTurn={aiTurn} kind={step?.kind} options={options} comments={comments} fc={fc} model={model} sel={sel} mySide={mySide} onPick={setSel} />;
 
   if (prep)
@@ -229,7 +240,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
       <div
         className={cn(
           "hidden min-h-0 flex-1 gap-3 lg:grid",
-          aiOn ? "lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]" : "lg:grid-cols-[minmax(210px,1fr)_minmax(0,2.6fr)_minmax(210px,1fr)]",
+          side ? "lg:grid-cols-[minmax(190px,0.9fr)_minmax(0,2.2fr)_minmax(190px,0.9fr)_minmax(270px,1.2fr)]" : "lg:grid-cols-[minmax(210px,1fr)_minmax(0,2.6fr)_minmax(210px,1fr)]",
         )}
       >
         <TeamColumn side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} />
@@ -238,7 +249,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
           {action}
         </div>
         <TeamColumn side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} mirror />
-        {aiOn && helper}
+        {side === "helper" ? helper : side === "score" ? score : null}
       </div>
       {/* Планшет и телефон: команды строками, ниже выбор */}
       <div className="flex flex-col gap-3 lg:hidden">
@@ -246,7 +257,7 @@ export function DraftScreen({ onExit }: { onExit?: () => void }) {
         <TeamStrip side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} />
         <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">{grid}</div>
         {action && <div className="sticky bottom-3 z-10">{action}</div>}
-        {aiOn && helper}
+        {side === "helper" ? helper : side === "score" ? score : null}
       </div>
     </Frame>
   );
@@ -271,7 +282,7 @@ function ForecastBar({ blue }: { blue: number }) {
 }
 
 // ── ПК: колонка команды ──
-function TeamColumn({ side, st, model, me, preview, mirror }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; mirror?: boolean }) {
+function TeamColumn({ side, st, model, me, preview, mirror, who }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; mirror?: boolean; who?: string }) {
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
@@ -281,7 +292,8 @@ function TeamColumn({ side, st, model, me, preview, mirror }: { side: Side; st: 
     <section aria-label={SIDE_RU[side]} className="surface flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl p-3">
       <header className={cn("flex items-baseline gap-2", mirror && "flex-row-reverse")}>
         <span className={cn("font-display text-lg font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
-        <span className="text-xs text-txt-3">{me ? "ты" : "ИИ"}</span>
+        {/* who — ник игрока (лобби «игрок против игрока»); в драфте против ИИ — «ты» / «ИИ» */}
+        <span className="min-w-0 truncate text-xs text-txt-3">{who ?? (me ? "ты" : "ИИ")}</span>
       </header>
       <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} mirror={mirror} size={28} />
       <div className="flex min-h-0 flex-1 flex-col gap-2">
@@ -344,7 +356,7 @@ function Bans({ bans, active, preview, model, mirror, size }: { bans: (string | 
 }
 
 // ── планшет/телефон: команда одной карточкой: имя + баны, ниже 5 пиков квадратами ──
-function TeamStrip({ side, st, model, me, preview }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null }) {
+function TeamStrip({ side, st, model, me, preview, who }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; who?: string }) {
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
@@ -354,7 +366,8 @@ function TeamStrip({ side, st, model, me, preview }: { side: Side; st: DraftStat
     <section aria-label={SIDE_RU[side]} className="surface flex flex-col gap-2 rounded-xl p-2.5">
       <div className="flex items-center gap-2">
         <span className={cn("font-display text-base font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
-        <span className="text-xs text-txt-3">{me ? "ты" : "ИИ"}</span>
+        {/* who — ник игрока (лобби «игрок против игрока»); в драфте против ИИ — «ты» / «ИИ» */}
+        <span className="min-w-0 truncate text-xs text-txt-3">{who ?? (me ? "ты" : "ИИ")}</span>
         <span className="ml-auto">
           <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} size={26} />
         </span>
@@ -1181,3 +1194,6 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
     </div>
   );
 }
+
+// Общие куски доски драфта — их же использует лобби «игрок против игрока» (src/lobby/LobbyScreen.tsx)
+export { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, ruName, champOf, SIDE_RU, sideText, ForecastView, CommentRow, ChampSheet };

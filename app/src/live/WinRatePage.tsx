@@ -89,6 +89,13 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   }, [ratings.data, byId, lane, rank, q, sort, asc]);
 
   // «Движения за сутки»: кто больше всего поднялся/опустился в рейтинге WR (wrTrend) на этой линии/ранге.
+  // Сколько чемпов на каждой линии при текущем ранге — число рядом с иконкой линии
+  const laneCount = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const x of ratings.data?.rows ?? []) if (x.rank === rank) c[x.role] = (c[x.role] ?? 0) + 1;
+    return c;
+  }, [ratings.data, rank]);
+
   const movers = useMemo(() => {
     if (!ratings.data) return { up: [] as RatingRow[], down: [] as RatingRow[] };
     const base = ratings.data.rows.filter((x) => x.role === lane && x.rank === rank && x.wrTrend);
@@ -144,14 +151,18 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 aria-pressed={lane === l.key}
                 // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются
                 disabled={!!champRoles && !champRoles.includes(l.key)}
-                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : undefined}
+                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : t("role." + l.role)}
                 className={cn(
-                  "press flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[10px] font-semibold disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
+                  "press flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-1 text-sm disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:px-2.5",
                   lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                 )}
               >
+                {/* Везде только иконка линии и число чемпов рядом; название — для читалок и в подсказке */}
                 <RoleIcon role={l.role} className="size-4 shrink-0" />
-                <span className="max-w-full truncate">{t("role." + l.role)}</span>
+                <span className="sr-only">{t("role." + l.role)}</span>
+                {laneCount[l.key] !== undefined && (
+                  <span className={cn("tnum text-sm", lane === l.key ? "opacity-60" : "text-txt-3")}>{laneCount[l.key]}</span>
+                )}
               </button>
             ))}
           </div>
@@ -169,7 +180,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                   title={t("rank." + RANK_TKEY[r.key])}
                   aria-label={t("rank." + RANK_TKEY[r.key])}
                   className={cn(
-                    "press h-9 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:flex-none sm:px-3",
+                    "press h-9 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:flex-none sm:px-3 lg:px-2.5",
                     rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                   )}
                 >
@@ -229,8 +240,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         const title = <h1 className="hidden font-display text-2xl font-extrabold tracking-tight sm:block sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
           <div className="relative flex w-full flex-col gap-3">
-            <div className="min-w-0">{lanesNode}</div>
-            <div className="min-w-0">{ranksNode}</div>
+            {/* ПК: ранги справа от линий в один ряд (Эржан); не влезут — перенесутся строкой ниже */}
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2">
+              <div className="min-w-0">{lanesNode}</div>
+              <div className="min-w-0">{ranksNode}</div>
+            </div>
             <div className="min-w-0">{listNode}</div>
             <div className="min-w-0">{moversNode}</div>
           </div>
@@ -270,7 +284,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {/* Панель на высоту экрана: вкладки и ранги стоят, прокручивается только открытая вкладка */}
             <div className="sticky top-14 mt-12 h-[calc(100dvh-4.5rem)] min-h-[420px]">
               {selRow && (
-                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill />
+                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} fill onChangeChamp={setSel} />
               )}
             </div>
           </div>
@@ -279,10 +293,13 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {title}
             {/* Фильтры одни на оба вида и стоят на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают */}
             {modeNode}
-            <div className="min-w-0">{lanesNode}</div>
-            <div className="min-w-0">{ranksNode}</div>
+            {/* С 600 px — ранги справа от линий, если влезают; телефон — двумя строками, как было */}
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-3">
+              <div className="w-full min-w-0 sm:w-auto">{lanesNode}</div>
+              <div className="w-full min-w-0 sm:w-auto">{ranksNode}</div>
+            </div>
             {mode === "champ" && selRow ? (
-              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} />
+              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} onChangeChamp={setSel} />
             ) : (
               <>
                 <div className="min-w-0">{listNode}</div>

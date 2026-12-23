@@ -1,6 +1,6 @@
 // Рельс с подписями для ПК: 240px, группы «Главное / Инструменты / Сообщество»,
 // сворачивается до 76px (подписи скрыты, остаются иконки + title). Улучшение Claude №1.
-import { Settings } from "lucide-react";
+import { CircleUser, Settings } from "lucide-react";
 import { cn } from "@/lib/utils"; // min: E
 import { MineBadge } from "@/app/lab";
 import { SECTIONS, type SectionGroup } from "./sections";
@@ -97,6 +97,8 @@ export function RailLabeled({
       </div>
       <div className="flex shrink-0 flex-col gap-0.5 border-t border-line pt-2">
         {!collapsed && <LangSwitch className="mx-1 mb-1" />}
+        {/* Профиль — рядом с настройками (слова Эржана) */}
+        {item("profile", t("nav.profile"), CircleUser)}
         {item("settings", t("nav.settings"), Settings)}
       </div>
     </nav>

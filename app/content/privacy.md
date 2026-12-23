@@ -16,6 +16,10 @@ PRO-WILDRIFT (pro-wildrift.com) — фан-сайт по Wild Rift. Здесь �
 
 Пока лобби открыто, ваш ник видят другие игроки в списке «онлайн». Этот список нигде не сохраняется.
 
+## Профиль (по желанию)
+В профиле можно указать главную роль, максимальный ранг и ники в соцсетях (YouTube, Twitch, Telegram, Instagram). Ваш ник и эти данные видят все посетители сайта во вкладке «Пользователи». Выключите «Показывать мой профиль» — тогда другим виден только ник.
+Если вы вошли через Google, ваши тир-листы хранятся в аккаунте, чтобы быть на любом устройстве. Их видите только вы.
+
 Ключ входа хранится в вашем браузере. Если очистить данные браузера, гостевой аккаунт будет потерян.
 
 ## Если вы входите через Google (по желанию)
@@ -33,7 +37,7 @@ Google передаёт нам вашу почту, имя, фото профи�
 Пока существует ваш аккаунт. Брошенные комнаты закрываются сами, история драфтов остаётся у вас.
 
 ## Как удалить
-Нажмите «Удалить аккаунт» в лобби или напишите нам: pro.wildrift.help@gmail.com (укажите ваш ник). Мы удалим аккаунт, ник, историю и оценки в течение 30 дней.
+Нажмите «Удалить аккаунт» в лобби или напишите нам: pro.wildrift.help@gmail.com (укажите ваш ник). Мы удалим аккаунт, ник, профиль, тир-листы, историю и оценки в течение 30 дней.
 Отключить доступ сайта к Google можно и самому: myaccount.google.com → «Безопасность» → «Сторонние приложения».
 
 ## Дети
@@ -64,6 +68,10 @@ Entering the lobby creates a guest account — a random ID, no name or email. Un
 
 While the lobby is open, other players can see your nickname in the "online" list. That list is not saved anywhere.
 
+## Profile (optional)
+In your profile you can add your main role, highest rank and social handles (YouTube, Twitch, Telegram, Instagram). Your nickname and these details are visible to all site visitors in the "Players" tab. Turn off "Show my profile" and others will see only your nickname.
+If you signed in with Google, your tier lists are stored in your account so they are on any device. Only you can see them.
+
 Your sign-in key is kept in your browser. If you clear your browser data, the guest account is lost.
 
 ## If you sign in with Google (optional)
@@ -81,7 +89,7 @@ We do not sell your data or share it for advertising.
 As long as your account exists. Abandoned rooms close automatically; your draft history stays.
 
 ## How to delete
-Press "Delete account" in the lobby or contact us: pro.wildrift.help@gmail.com (include your nickname). We will delete your account, nickname, history and ratings within 30 days.
+Press "Delete account" in the lobby or contact us: pro.wildrift.help@gmail.com (include your nickname). We will delete your account, nickname, profile, tier lists, history and ratings within 30 days.
 You can also remove the site's Google access yourself: myaccount.google.com → Security → Third-party apps.
 
 ## Children
@@ -112,6 +120,10 @@ Al entrar al lobby se crea una cuenta de invitado: un número aleatorio, sin nom
 
 Mientras el lobby está abierto, otros jugadores ven tu nick en la lista «en línea». Esa lista no se guarda.
 
+## Perfil (opcional)
+En tu perfil puedes indicar tu rol principal, tu rango máximo y tus usuarios en redes (YouTube, Twitch, Telegram, Instagram). Tu nick y estos datos los ven todos los visitantes del sitio en la pestaña «Jugadores». Si desactivas «Mostrar mi perfil», los demás solo verán tu nick.
+Si iniciaste sesión con Google, tus tier lists se guardan en tu cuenta para tenerlas en cualquier dispositivo. Solo tú puedes verlas.
+
 Tu clave de acceso se guarda en tu navegador. Si borras los datos del navegador, la cuenta de invitado se pierde.
 
 ## Si inicias sesión con Google (opcional)
@@ -129,7 +141,7 @@ No vendemos tus datos ni los compartimos para publicidad.
 Mientras exista tu cuenta. Las salas abandonadas se cierran solas; tu historial de drafts se mantiene.
 
 ## Cómo borrarlos
-Pulsa «Eliminar cuenta» en el lobby o escríbenos: pro.wildrift.help@gmail.com (indica tu nick). Borraremos tu cuenta, nick, historial y notas en un plazo de 30 días.
+Pulsa «Eliminar cuenta» en el lobby o escríbenos: pro.wildrift.help@gmail.com (indica tu nick). Borraremos tu cuenta, nick, perfil, tier lists, historial y notas en un plazo de 30 días.
 También puedes quitar el acceso del sitio a Google tú mismo: myaccount.google.com → Seguridad → Aplicaciones de terceros.
 
 ## Menores
@@ -160,6 +172,10 @@ Lobiye girdiğinizde bir misafir hesabı oluşturulur: rastgele bir numara, isim
 
 Lobi açıkken diğer oyuncular takma adınızı «çevrimiçi» listesinde görür. Bu liste hiçbir yerde saklanmaz.
 
+## Profil (isteğe bağlı)
+Profilinize ana rolünüzü, en yüksek rankınızı ve sosyal medya kullanıcı adlarınızı (YouTube, Twitch, Telegram, Instagram) ekleyebilirsiniz. Takma adınızı ve bu bilgileri sitedeki tüm ziyaretçiler «Oyuncular» sekmesinde görür. «Profilimi göster» seçeneğini kapatırsanız diğerleri yalnızca takma adınızı görür.
+Google ile giriş yaptıysanız tier listeleriniz her cihazda olması için hesabınızda saklanır. Onları yalnızca siz görürsünüz.
+
 Giriş anahtarınız tarayıcınızda tutulur. Tarayıcı verilerini silerseniz misafir hesabı kaybolur.
 
 ## Google ile giriş yaparsanız (isteğe bağlı)
@@ -177,7 +193,7 @@ Verilerinizi satmıyoruz ve reklam için paylaşmıyoruz.
 Hesabınız var olduğu sürece. Terk edilen odalar kendiliğinden kapanır; draft geçmişiniz kalır.
 
 ## Nasıl silinir
-Lobide «Hesabı sil» düğmesine basın ya da bize yazın: pro.wildrift.help@gmail.com (takma adınızı belirtin). Hesabınızı, takma adınızı, geçmişinizi ve puanlarınızı 30 gün içinde sileriz.
+Lobide «Hesabı sil» düğmesine basın ya da bize yazın: pro.wildrift.help@gmail.com (takma adınızı belirtin). Hesabınızı, takma adınızı, profilinizi, tier listelerinizi, geçmişinizi ve puanlarınızı 30 gün içinde sileriz.
 Sitenin Google erişimini kendiniz de kaldırabilirsiniz: myaccount.google.com → Güvenlik → Üçüncü taraf uygulamalar.
 
 ## Çocuklar
@@ -208,6 +224,10 @@ Ao entrar no lobby, é criada uma conta de convidado: um número aleatório, sem
 
 Enquanto o lobby está aberto, outros jogadores veem seu nick na lista «online». Essa lista não é salva.
 
+## Perfil (opcional)
+No seu perfil você pode informar sua função principal, seu rank máximo e seus usuários em redes sociais (YouTube, Twitch, Telegram, Instagram). Seu nick e esses dados ficam visíveis para todos os visitantes do site na aba «Jogadores». Se desligar «Mostrar meu perfil», os outros verão só seu nick.
+Se você entrou com o Google, suas tier lists ficam guardadas na sua conta para estarem em qualquer aparelho. Só você pode vê-las.
+
 Sua chave de acesso fica no seu navegador. Se você apagar os dados do navegador, a conta de convidado é perdida.
 
 ## Se você entra com o Google (opcional)
@@ -225,7 +245,7 @@ Não vendemos seus dados nem os compartilhamos para publicidade.
 Enquanto sua conta existir. Salas abandonadas fecham sozinhas; seu histórico de drafts continua.
 
 ## Como apagar
-Toque em «Excluir conta» no lobby ou escreva para: pro.wildrift.help@gmail.com (informe seu nick). Apagaremos sua conta, nick, histórico e notas em até 30 dias.
+Toque em «Excluir conta» no lobby ou escreva para: pro.wildrift.help@gmail.com (informe seu nick). Apagaremos sua conta, nick, perfil, tier lists, histórico e notas em até 30 dias.
 Você também pode remover o acesso do site ao Google: myaccount.google.com → Segurança → Apps de terceiros.
 
 ## Crianças

@@ -14,6 +14,7 @@ import { ROLES } from "@/data/roles"; // min: dt
 import { CHAMPIONS as champions } from "@/data/champions"; // min: ma
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { TIERS } from "@/data/tiers"; // min: Ht
+import { useTierSync } from "@/lobby/profile";
 import { loadMyTiers, MY_TIER_KEY, type MyTierBoard, type MyTierBoards } from "@/lib/myTierStorage"; // min: px, A5
 import { useDragToTier } from "@/hooks/useDragToTier"; // min: cx
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
@@ -42,11 +43,16 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
   const board: MyTierBoard = boards[role] ?? {};
   const setBoard = (g: MyTierBoard | ((b: MyTierBoard) => MyTierBoard)) =>
     setBoards((k) => ({ ...k, [role]: typeof g == "function" ? g(k[role] ?? {}) : g }));
+  // Тир-листы в аккаунте (только у вошедших через Google): после входа — слитые списки, дальше каждое изменение уходит в аккаунт
+  const boardsRef = useRef(boards);
+  boardsRef.current = boards;
+  const syncTiers = useTierSync(() => boardsRef.current, setBoards);
   useEffect(() => {
     try {
       localStorage.setItem(MY_TIER_KEY + "-roles", JSON.stringify(boards));
     } catch {}
-  }, [boards]);
+    syncTiers(boards);
+  }, [boards, syncTiers]);
 
   const roleRef = useRef(role);
   roleRef.current = role;
