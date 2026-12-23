@@ -88,7 +88,7 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
           <h1 className="truncate font-display text-xl font-extrabold leading-tight"><span className="hidden sm:inline">Драфт против игрока</span><span className="sm:hidden">Против игрока</span></h1>
           <p className="truncate text-xs text-txt-3">лобби · второй капитан и зрители · оценка ИИ после драфта</p>
         </div>
-        {DEMO && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-[11px] font-bold text-gold">демо — без сервера</span>}
+        {DEMO && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-xs font-bold text-gold">демо — без сервера</span>}
         {lb.me?.nick && <Account lb={lb} />}
       </div>
 
@@ -161,7 +161,7 @@ function Account({ lb }: { lb: Lobby }) {
       >
         <UserRound className="size-4 sm:hidden" />
         <span className="hidden max-w-[10rem] truncate sm:inline">{me.nick}</span>
-        <span className={cn("hidden rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold sm:inline", open ? "bg-txt-inv/10 text-txt-inv/70" : me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
+        <span className={cn("hidden rounded-[5px] px-1.5 py-0.5 text-xs font-bold sm:inline", open ? "bg-txt-inv/10 text-txt-inv/70" : me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
       </button>
       {me.guest && <GoogleButton lb={lb} compact />}
       {open && (
@@ -170,7 +170,7 @@ function Account({ lb }: { lb: Lobby }) {
           <div role="dialog" aria-label="Аккаунт" className="surface absolute right-0 top-12 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-2 rounded-xl p-3 shadow-pop">
             <div className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate font-semibold">{me.nick}</span>
-              <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
+              <span className={cn("rounded-[5px] px-1.5 py-0.5 text-xs font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
             </div>
             <p className="text-xs text-txt-3">
               {me.guest ? "Ник и история драфтов хранятся только в этом браузере." : "Вход через Google: история драфтов с тобой на любом устройстве."}
@@ -299,13 +299,13 @@ export function NickForm({ busy, onSave, google }: { busy: boolean; onSave: (n: 
       </button>
       {google && (
         <>
-          <span className="flex items-center gap-2 text-[11px] text-txt-3">
+          <span className="flex items-center gap-2 text-xs text-txt-3">
             <span className="h-px flex-1 bg-line" />
             или
             <span className="h-px flex-1 bg-line" />
           </span>
           {google}
-          <p className="text-center text-[11px] text-txt-3">С Google ник и история драфтов будут с тобой на любом устройстве.</p>
+          <p className="text-center text-xs text-txt-3">С Google ник и история драфтов будут с тобой на любом устройстве.</p>
         </>
       )}
     </form>
@@ -339,7 +339,7 @@ function SettingsCard({
     <section className="surface flex flex-col gap-3 rounded-xl p-4">
       <h2 className="font-display text-base font-bold">{title}</h2>
       <div className="grid gap-1">
-        <span className="text-[11px] text-txt-3">Кто может войти</span>
+        <span className="text-xs text-txt-3">Кто может войти</span>
         <Seg
           label="Кто может войти"
           value={vis}
@@ -352,7 +352,7 @@ function SettingsCard({
       </div>
       {side && setSide && (
         <div className="grid gap-1">
-          <span className="text-[11px] text-txt-3">Твоя сторона</span>
+          <span className="text-xs text-txt-3">Твоя сторона</span>
           <Seg
             label="Твоя сторона"
             value={side}
@@ -365,11 +365,11 @@ function SettingsCard({
         </div>
       )}
       <div className="grid gap-1">
-        <span className="text-[11px] text-txt-3">Время на ход</span>
+        <span className="text-xs text-txt-3">Время на ход</span>
         <Seg label="Время на ход" value={st.seconds ?? 0} onChange={(v) => setSt({ ...st, seconds: (v || null) as L.RoomSettings["seconds"] })} options={SECONDS.map((x) => ({ v: x.v ?? 0, l: x.l }))} />
       </div>
       <div className="grid gap-1">
-        <span className="text-[11px] text-txt-3">Глобал-бан — нельзя ни взять, ни забанить (забагован или только вышел)</span>
+        <span className="text-xs text-txt-3">Глобал-бан — нельзя ни взять, ни забанить (забагован или только вышел)</span>
         <button type="button" onClick={() => setBans(true)} className="press glass-inset flex min-h-11 items-center gap-2 rounded-md px-2 py-1.5 text-left">
           <Ban className="size-4 shrink-0 text-txt-3" />
           {st.locked.length && model ? (
@@ -656,7 +656,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
 function GlobalBans({ locked, model }: { locked: string[]; model: DraftModel }) {
   return (
     <section aria-label="Глобал-баны" className="surface flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl px-3 py-2">
-      <span className="flex items-center gap-1 text-[11px] font-semibold text-txt-3">
+      <span className="flex items-center gap-1 text-xs font-semibold text-txt-3">
         <Ban className="size-3.5" /> Глобал-баны · нельзя ни взять, ни забанить:
       </span>
       {locked.map((h) => (
@@ -731,7 +731,7 @@ function CopyLink({ link, label, icon }: { link: string; label: string; icon: Re
       <span className="shrink-0 text-txt-2">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold">{label}</span>
-        <span className="block truncate font-mono text-[11px] text-txt-3" title={link}>
+        <span className="block truncate font-mono text-xs text-txt-3" title={link}>
           {link}
         </span>
       </span>
@@ -813,7 +813,7 @@ function Waiting({ lb, room, model }: { lb: Lobby; room: L.Room; model: DraftMod
           setSt={(s) => save(vis, s)}
           footer={
             <>
-              <p className="text-[11px] text-txt-3">Поменять можно, пока соперник не пришёл.</p>
+              <p className="text-xs text-txt-3">Поменять можно, пока соперник не пришёл.</p>
               <button type="button" disabled={lb.busy} onClick={() => lb.leave(true)} className="press glass-ctl flex h-10 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-semibold text-txt-2">
                 <LogOut className="size-4" /> Закрыть комнату
               </button>

@@ -76,5 +76,5 @@ export function Chip({ on, onClick, children, title, className }: { on: boolean;
 }
 
 export function DemoTag() {
-  return DEMO ? <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-[11px] font-bold text-gold">демо — без сервера</span> : null;
+  return DEMO ? <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-xs font-bold text-gold">демо — без сервера</span> : null;
 }

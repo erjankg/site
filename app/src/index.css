@@ -672,8 +672,6 @@
   }
 
   .caps {
-    text-transform: uppercase;
-    letter-spacing: .08em;
     font-size: var(--fs-xs);
     font-weight: 600;
   }
@@ -807,12 +805,9 @@
     margin-bottom: 10px;
   }
 
+  /* Телефон: заголовок раздела отдельной строкой, кнопки под ним */
   html[data-density=compact] [data-sh-text] {
-    display: none;
-  }
-
-  html[data-density=compact] [data-sh]:not(:has([data-sh-act])) {
-    display: none;
+    flex-basis: 100%;
   }
 
   html[data-density=compact] [data-sh-act] {
@@ -857,9 +852,9 @@
   }
 
   html[data-density=compact] [data-item-grid] span[lang] {
-    -webkit-line-clamp: 1;
-    height: 16px;
-    font-size: 10.5px;
+    -webkit-line-clamp: 3;
+    height: auto;
+    font-size: 12px;
   }
 
   html[data-density=compact] [data-metrics] {

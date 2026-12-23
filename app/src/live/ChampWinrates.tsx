@@ -108,7 +108,7 @@ export function ChampWinrates({
             <h2 className="truncate font-display text-lg font-extrabold leading-tight">{name}</h2>
             {/* за какую линию и ранг эти цифры */}
             {roleObj && (
-              <span className="glass-ctl flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-txt-2" title="Цифры — за эту линию и ранг">
+              <span className="glass-ctl flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold text-txt-2" title="Цифры — за эту линию и ранг">
                 <RoleIcon role={LANE_ROLE[roleObj.role]} className="size-3.5" />
                 {t("role." + LANE_ROLE[roleObj.role])}
                 <span className="text-txt-3">·</span>
@@ -127,7 +127,7 @@ export function ChampWinrates({
             )}
           </p>
           {otherLane && (
-            <p className="truncate text-[11px] text-gold">
+            <p className="truncate text-xs text-gold">
               На линии «{t("role." + LANE_ROLE[lane])}» не играет — показано «{t("role." + LANE_ROLE[roleObj!.role])}»
             </p>
           )}
@@ -244,7 +244,7 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
   return (
     // Шапка колонки стоит на месте (вне прокрутки, без своей подложки), прокручивается только список под ней
     <div className={cn("flex min-w-0 flex-col", fill && "min-h-0")}>
-      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-[11px] text-txt-3")}>
+      <div className={cn("grid shrink-0 grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-stretch gap-1.5 border-b border-line/50 px-1 text-xs text-txt-3")}>
         <span />
         <span className="truncate py-1.5">{title}</span>
         <button
@@ -263,11 +263,11 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
       ) : (
         list.map((r, i) => (
           <div key={r.key} className="grid grid-cols-[1.1rem_minmax(0,1fr)_4.6rem] items-center gap-1.5 border-b border-line/40 px-1 py-1.5 transition-colors last:border-b-0 hover:bg-txt/[0.06] [&:last-child>[data-band]]:rounded-b-md">
-            <span className={cn("tnum text-center text-[11px] font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
+            <span className={cn("tnum text-center text-xs font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
             {r.node}
             <span data-band="" className="-my-1.5 flex flex-col items-center justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
               <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
-              <span className="tnum text-[10px] text-txt-3">{pct(r.pr, lang)}</span>
+              <span className="tnum text-xs text-txt-3">{pct(r.pr, lang)}</span>
             </span>
           </div>
         ))

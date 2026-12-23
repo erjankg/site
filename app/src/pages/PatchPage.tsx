@@ -108,12 +108,12 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
               {p.patch}
               {p.patch === current && (
                 <>
-                  <span className="hidden rounded-sm bg-good/20 px-1 text-[9px] font-bold text-good sm:inline">ТЕКУЩИЙ</span>
+                  <span className="hidden rounded-sm bg-good/20 px-1 text-xs font-bold text-good sm:inline">ТЕКУЩИЙ</span>
                   <span title="Текущий" className="size-1.5 rounded-full bg-good sm:hidden" />
                 </>
               )}
             </span>
-            <span className="text-[10px] opacity-70">{fmtDateISO(p.date)}</span>
+            <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>
           </button>
         ))}
         <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
@@ -420,7 +420,7 @@ function HistoryTab({ current }: { current: string }) {
                 )}
               >
                 <span className="text-sm font-semibold">{p.patch}</span>
-                {p.date && <span className="text-[10px] opacity-70">{fmtDateISO(p.date)}</span>}
+                {p.date && <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>}
               </button>
             ))}
             {patchesList.length > 3 && (

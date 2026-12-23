@@ -1,5 +1,6 @@
 // Пометка «фан-проект» по правилу Riot «Legal Jibber Jabber» (п. 6, riotgames.com/en/legal).
 // Английский текст Riot — дословно, как требует правило; рядом перевод на язык сайта (только для русского).
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n";
 
@@ -19,21 +20,30 @@ const PRIVACY: Record<string, string> = {
 
 export function RiotNotice({ className }: { className?: string }) {
   const lang = useLang();
+  const [ru, setRu] = useState(false);
+  // Короче, чем было: английский текст Riot — дословно и виден всегда (так требует правило Riot), ссылка на политику — в той же строке
+  // (правило Google: видимая ссылка). Русский перевод — по кнопке «Перевод».
   return (
-    <footer className={cn("text-[11px] leading-relaxed text-txt-3", className)}>
+    <footer className={cn("text-xs leading-relaxed text-txt-3", className)}>
       <p>
         {RIOT_NOTICE}{" "}
         <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
           riotgames.com/en/legal
         </a>
-      </p>
-      {lang === "ru" && <p>{RU}</p>}
-      {/* Правило Google: на главной видимая ссылка на политику. Обычная ссылка — отдельная HTML-страница, не экран приложения */}
-      <p className="mt-1">
+        {" · "}
         <a href={`/privacy/#${lang}`} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
           {PRIVACY[lang] ?? PRIVACY.en}
         </a>
+        {lang === "ru" && (
+          <>
+            {" · "}
+            <button type="button" onClick={() => setRu((v) => !v)} aria-expanded={ru} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+              {ru ? "Скрыть перевод" : "Перевод"}
+            </button>
+          </>
+        )}
       </p>
+      {lang === "ru" && ru && <p className="mt-1">{RU}</p>}
     </footer>
   );
 }

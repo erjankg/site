@@ -33,7 +33,7 @@ export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; g
                       <span className="block overflow-hidden rounded-md" data-zoom="">
                         <GameIcon kind={e} name={i.en} size={44} round={e === "runes"} />
                       </span>
-                      <span className="tnum text-[11px] text-txt-3">{i.usedN}</span>
+                      <span className="tnum text-xs text-txt-3">{i.usedN}</span>
                     </button>
                   ))
                 ) : (

@@ -164,7 +164,7 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
           {id && ITEMS_BY_ID[id] ? <GameIcon kind="items" name={ITEMS_BY_ID[id].en} size={36} className="max-w-full" /> : null}
         </span>
       ))}
-      <span className="grid aspect-square place-items-center overflow-hidden rounded-full bg-white/5 text-[9px] text-txt-3">
+      <span className="grid aspect-square place-items-center overflow-hidden rounded-full bg-white/5 text-xs text-txt-3">
         {sides[i].ks && CALC.KEYSTONES[sides[i].ks] ? CALC.KEYSTONES[sides[i].ks].n.slice(0, 3) : "—"}
       </span>
     </div>
@@ -214,7 +214,7 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
         {sides.map((s, i) => (
           <span key={i} className="min-w-0 text-right">
             <b className="block truncate text-sm">{colName(i)}</b>
-            <span className="block truncate text-[11px] text-txt-3">{stateLabel(s.patch)}</span>
+            <span className="block truncate text-xs text-txt-3">{stateLabel(s.patch)}</span>
           </span>
         ))}
       </div>
@@ -241,11 +241,11 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
                             <span key={i} className={cn("tnum border-t border-line py-1.5 text-right text-lg leading-tight", unique && Math.abs(v - best) < 0.05 ? "font-bold text-good" : "text-txt")}>
                               {f(v)}
                               {i > 0 && Math.abs(d) >= 0.05 ? (
-                                <span className={cn("block text-[11px] font-semibold", r.neutral ? "text-txt-3" : good ? "text-good" : "text-bad")}>
+                                <span className={cn("block text-xs font-semibold", r.neutral ? "text-txt-3" : good ? "text-good" : "text-bad")}>
                                   {d > 0 ? "▲" : "▼"} {f(Math.abs(d))}
                                 </span>
                               ) : (
-                                <span className="block text-[11px]">&nbsp;</span>
+                                <span className="block text-xs">&nbsp;</span>
                               )}
                             </span>
                           );

@@ -17,11 +17,11 @@ export const ItemCell = memo(function ItemCell({ it: a }: { it: CatalogItem; go?
       </span>
       <span
         lang="ru"
-        className="line-clamp-2 h-8 w-full break-words text-[11px] leading-4 text-txt-2 [hyphens:auto] sm:text-xs"
+        className="line-clamp-3 min-h-8 w-full break-words text-xs leading-4 text-txt-2 [hyphens:auto]"
       >
         {a.ru}
       </span>
-      <span className="tnum h-3.5 text-[11px] leading-[14px] text-gold">{a.price ?? ""}</span>
+      <span className="tnum h-3.5 text-xs leading-[14px] text-gold">{a.price ?? ""}</span>
     </button>
   );
 });

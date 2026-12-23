@@ -67,7 +67,7 @@ export function PatchBadge({ type, patch, size = 16, className, entity }: PatchB
             className="glass-inset pointer-events-none fixed z-[95] w-64 -translate-x-1/2 -translate-y-full rounded-lg border border-line-strong bg-[rgb(14_16_20/0.94)] p-2.5 text-left text-xs font-normal leading-snug text-txt shadow-pop backdrop-blur"
             style={{ left: Math.min(Math.max(tip.x, 140), window.innerWidth - 140), top: tip.y - 8 }}
           >
-            <b className="mb-1 block text-[11px] uppercase tracking-wide text-txt-3">{label}</b>
+            <b className="mb-1 block text-xs text-txt-3">{label}</b>
             <ul className="flex flex-col gap-1">
               {details.slice(0, 6).map((d) => (
                 <li key={d}>{d}</li>

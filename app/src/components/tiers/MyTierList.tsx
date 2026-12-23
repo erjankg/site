@@ -226,7 +226,7 @@ function RadialTiers({ cx, cy, over, board, placed }: { cx: number; cy: number; 
             ) : (
               <span className="flex flex-col items-center gap-0.5">
                 <TierBadge tier={g} size="sm" />
-                <span className="tnum text-[11px] text-txt-3">{n}</span>
+                <span className="tnum text-xs text-txt-3">{n}</span>
               </span>
             )}
           </div>

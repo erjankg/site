@@ -140,7 +140,7 @@ export function ChampCard({
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="glass-inset rounded-md px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase text-txt-3">{label}</p>
+      <p className="text-xs font-semibold text-txt-3">{label}</p>
       <p className={cn("tnum text-sm font-bold", accent && "text-good")}>{value}</p>
     </div>
   );
@@ -149,7 +149,7 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
 function Block({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <p className="caps mb-1 text-[10px] text-txt-3">{title}</p>
+      <p className="caps mb-1 text-xs text-txt-3">{title}</p>
       {children}
     </div>
   );
@@ -159,7 +159,7 @@ function WrPr({ wr, pr, lang }: { wr: number; pr: number; lang: Lang }) {
   return (
     <span className="shrink-0 text-right leading-tight">
       <span className={cn("tnum block text-sm font-bold", wr >= 50 ? "text-good" : "text-bad")}>{pct(wr, lang)}</span>
-      <span className="tnum block text-[10px] text-txt-3">
+      <span className="tnum block text-xs text-txt-3">
         {t("card.pick", lang)} {pct(pr, lang)}
       </span>
     </span>

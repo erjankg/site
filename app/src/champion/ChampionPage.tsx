@@ -96,7 +96,7 @@ export function ChampionPage({ id: e, tab: a, onTab: n, onBack: t, go: s, fav: o
                 onClick={() => n(B.value)}
                 className={cn(
                   "press flex min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] [--press-r:calc(var(--r-md)-4px)]",
-                  "h-9 flex-col gap-0 text-[10px] leading-none sm:h-10 sm:flex-row sm:gap-1.5 sm:text-sm",
+                  "h-9 flex-col gap-0 text-xs leading-none sm:h-10 sm:flex-row sm:gap-1.5 sm:text-sm",
                   H ? "bg-txt text-txt-inv" : "text-txt-2 hover:text-txt",
                 )}
               >
@@ -341,7 +341,7 @@ function Metric({
         n,
       )}
     >
-      <dt className="flex min-w-0 items-center justify-between gap-1 text-[11px] text-txt-3 sm:text-xs">
+      <dt className="flex min-w-0 items-center justify-between gap-1 text-xs text-txt-3 sm:text-xs">
         <span className="truncate">{e}</span>
         {t != null && t !== 0 && (
           <span
@@ -365,7 +365,7 @@ function TierMove({ from: e, to: a }: { from: string; to: string }) {
   return (
     <span
       title={`Было ${e} (снимок ${PREV_SNAPSHOT_DATE})`}
-      className={cn("text-[11px] font-semibold !text-[11px]", t ? "text-good" : "text-bad")}
+      className={cn("text-xs font-semibold !text-xs", t ? "text-good" : "text-bad")}
     >
       {t ? "▲" : "▼"}
       {e}

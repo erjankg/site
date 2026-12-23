@@ -165,7 +165,7 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
             )}
           >
             <span className="text-sm font-semibold">{f.patch}</span>
-            <span className="text-[10px] opacity-70">{f.date}</span>
+            <span className="text-xs opacity-70">{f.date}</span>
           </button>
         ))}
         {(found.length > fitN || !done) && (
@@ -275,7 +275,7 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
             {nameOf(tab) ? ` · ${nameOf(tab)}` : ""}
           </p>
           <p className="mt-1 text-sm leading-relaxed text-txt-2">{ru ? tx.ru ?? tx.en : tx.en ?? tx.ru}</p>
-          <p className="mt-1 text-[11px] text-txt-3">Описание — как сейчас в игре.</p>
+          <p className="mt-1 text-xs text-txt-3">Описание — как сейчас в игре.</p>
         </div>
       )}
       {list.length ? <Rows rows={list} ru={ru} /> : <p className="px-1 text-sm text-txt-3">В этом патче не менялось.</p>}

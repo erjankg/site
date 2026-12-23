@@ -11,7 +11,7 @@ export const RANK_SHORT_LABEL: Record<RankKey, string> = {
   master_plus: "Мастер+",
   challenger: "Прет.",
   apex: "Leg Q",
-  all: "Все",
+  all: "Все ранги",
 };
 
 // min: wm

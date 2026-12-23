@@ -24,6 +24,12 @@ export function MetaTierList({ view: e }: { view: string }) {
   const [role, setRole] = useState("mid");
   const live = useLiveTierRows(rank);
   const rows = useMemo(() => live.rows.filter((c) => c.role === role), [live.rows, role]);
+  // Кнопки ролей — иконка и число чемпов (как на «Винрейте»)
+  const roleCount = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const c of live.rows) m[c.role] = (m[c.role] ?? 0) + 1;
+    return m;
+  }, [live.rows]);
   const builds = useBuilds();
   const tmap = useMap();
   // Для «Все ранги» сборок нет — берём Алмаз+.
@@ -43,12 +49,10 @@ export function MetaTierList({ view: e }: { view: string }) {
             value: c.key,
             label: (
               <>
-                <span className="xl:hidden">
+                <span className="inline-flex items-center gap-1.5">
                   <RoleIcon role={c.key} />
-                </span>
-                <span className="hidden items-center gap-1.5 xl:inline-flex">
-                  <RoleIcon role={c.key} />
-                  {c.label}
+                  <span className="hidden xl:inline">{c.label}</span>
+                  {roleCount[c.key] != null && <span className="tnum text-sm opacity-70">{roleCount[c.key]}</span>}
                 </span>
               </>
             ),
@@ -109,19 +113,19 @@ export function MetaTierList({ view: e }: { view: string }) {
                         title={`${u.ru} · ${u.wr.toFixed(1)}%${u.pr < LOW_PICK_RATE ? " · мало игр, неточно" : ""}`}
                         onClick={() => setSelId(selId === u.id ? null : u.id)}
                         className={cn(
-                          "relative flex w-14 flex-col items-center gap-1",
+                          "relative flex w-14 flex-col items-center gap-1 lg:w-[68px]",
                           u.pr < LOW_PICK_RATE && selId !== u.id && "opacity-40",
                         )}
                       >
                         {/* как на вкладке «Чемпионы»: картинка приближается внутри рамки, сама иконка не растёт, без белой обводки */}
                         <span
                           data-zoom=""
-                          className={cn("block overflow-hidden rounded-md", selId === u.id && "[&_img]:![transform:translateZ(0)_scale(1.2)]")}
+                          className={cn("block overflow-hidden rounded-md lg:[&_img]:!size-16", selId === u.id && "[&_img]:![transform:translateZ(0)_scale(1.2)]")}
                         >
                           <ChampIcon id={u.id} size={48} />
                         </span>
                         <TierDeltaBadge r={u} className="absolute -right-0.5 -top-1" />
-                        <WinRate value={u.wr} className="text-[11px]" />
+                        <WinRate value={u.wr} className="text-xs" />
                       </button>
                     ))
                   ) : (

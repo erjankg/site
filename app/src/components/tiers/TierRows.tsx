@@ -32,7 +32,7 @@ export function TierRow({
     >
       <div className="flex w-10 shrink-0 flex-col items-center gap-1 pt-2 sm:w-12">
         {tier === "pool" ? <span className="text-xs text-txt-3">пул</span> : <TierBadge tier={tier} />}
-        {count !== undefined && <span className="tnum text-[11px] text-txt-3">{count}</span>}
+        {count !== undefined && <span className="tnum text-xs text-txt-3">{count}</span>}
       </div>
       <div className="flex min-h-[64px] min-w-0 flex-1 flex-wrap gap-2">{children}</div>
     </div>

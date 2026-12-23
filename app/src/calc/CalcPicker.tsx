@@ -64,7 +64,7 @@ export function CalcPicker({
             {champs.map((c) => (
               <button key={c} type="button" onClick={() => onChamp(c)} className="press flex flex-col items-center gap-1 rounded-md p-1">
                 <ChampIcon id={c} size={40} />
-                <span className="w-full truncate text-center text-[11px] text-txt-2">{CHAMP_META[c]?.ru ?? c}</span>
+                <span className="w-full truncate text-center text-xs text-txt-2">{CHAMP_META[c]?.ru ?? c}</span>
               </button>
             ))}
           </div>
@@ -79,7 +79,7 @@ export function CalcPicker({
                 className="press flex flex-col items-center gap-1 rounded-md p-1"
               >
                 <GameIcon kind="items" name={ITEMS[m.img ?? ""]?.en ?? m.img ?? ""} size={40} />
-                <span className="line-clamp-2 h-7 w-full text-center text-[10px] leading-[14px] text-txt-2">{m.n}</span>
+                <span className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-2">{m.n}</span>
               </button>
             ))}
           </div>

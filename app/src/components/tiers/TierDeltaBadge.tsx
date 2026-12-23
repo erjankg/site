@@ -18,7 +18,7 @@ export function TierDeltaBadge({
     <span
       title={title}
       className={cn(
-        "tnum inline-flex h-4 items-center rounded-[4px] px-1 text-[10px] font-bold leading-none",
+        "tnum inline-flex h-4 items-center rounded-[4px] px-1 text-xs font-bold leading-none",
         n.k === "up" ? "bg-good text-[rgb(10_20_12)]" : "bg-bad text-white",
         a,
       )}

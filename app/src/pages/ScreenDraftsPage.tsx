@@ -410,7 +410,7 @@ function Wireframe({ blocks, cols, phone }: { blocks: Block[]; cols: number; pho
             key={l}
             style={{ gridColumn: `span ${o}`, gridRow: `span ${s}` }}
             className={cn(
-              "flex items-center justify-center overflow-hidden whitespace-nowrap rounded-[4px] px-1 text-center text-[9px] leading-[11px]",
+              "flex items-center justify-center overflow-hidden whitespace-nowrap rounded-[4px] px-1 text-center text-xs leading-[11px]",
               i === "accent"
                 ? "bg-[rgb(255_255_255/0.16)] text-txt"
                 : i === "dim"
