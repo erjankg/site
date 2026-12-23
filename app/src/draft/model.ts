@@ -148,10 +148,12 @@ export const loadDraftKb = () =>
       return { c, latest: c.latestCurves(rows) };
     }).catch(() => null),
   ]).then(([kb, cur]) => {
-    if (!cur || !Object.keys(cur.latest).length) return kb;
     const champs = { ...kb.champs };
-    for (const [k, cc] of Object.entries(cur.latest)) if (champs[k]) champs[k] = cur.c.applyCurves(champs[k], cc);
+    for (const k of POINT_ENGAGE) if (champs[k]) champs[k] = { ...champs[k], pointEngage: 1 };
+    if (cur) for (const [k, cc] of Object.entries(cur.latest)) if (champs[k]) champs[k] = cur.c.applyCurves(champs[k], cc);
     return { ...kb, champs };
   }));
+/** Вход в бой прицельным умением в одну цель. Черновик Claude по механикам — ждёт проверки Эржана (2026-12-23). */
+const POINT_ENGAGE = ["Camille", "Vi", "Jax", "Irelia", "XinZhao", "Nocturne", "Pantheon", "LeeSin", "Akali", "Zed", "MonkeyKing", "Nautilus", "Mordekaiser", "Rengar"];
 /** После сохранения кривой — следующий драфт возьмёт свежие. */
 export const reloadDraftKb = () => void (kbLoad = null);
