@@ -1,0 +1,1114 @@
+{
+ "built": "2026-12-26T11:43:48.282Z",
+ "official": {
+  "patch": "7.3i",
+  "date": "2026-12-23",
+  "title": "Wild Rift Patch Notes 7.3i",
+  "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3i/"
+ },
+ "tencent": {
+  "patch": "7.3h"
+ },
+ "agree": true,
+ "announced": [
+  {
+   "patch": "8.0",
+   "date": "2026-12-14T18:00:00.000Z",
+   "title": "Wild Rift Patch 8.0: Treasure Mall Launch",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-8-0-treasure-mall-launch/",
+   "note": "анонс/статья, не патч-нот с балансом"
+  }
+ ],
+ "patches": [
+  {
+   "patch": "0.1",
+   "date": "2020-09-15",
+   "type": "notes",
+   "title": "Описание обновления 0.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-closed-beta-patch-notes/"
+  },
+  {
+   "patch": "0.5",
+   "date": "2020-10-10",
+   "type": "notes",
+   "title": "Описание обновления 0.5",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-0-5/"
+  },
+  {
+   "patch": "1.0",
+   "date": "2020-10-23",
+   "type": "notes",
+   "title": "Описание обновления 1.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-0/"
+  },
+  {
+   "patch": "1.0a",
+   "date": "2020-11-09",
+   "type": "notes",
+   "title": "Описание обновления 1.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-0a/"
+  },
+  {
+   "patch": "1.1",
+   "date": "2020-12-08",
+   "type": "notes",
+   "title": "Описание обновления 1.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-1/"
+  },
+  {
+   "patch": "2.0",
+   "date": "2021-01-05",
+   "type": "notes",
+   "title": "Описание обновления 2.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-0/"
+  },
+  {
+   "patch": "2.0a",
+   "date": "2021-01-18",
+   "type": "notes",
+   "title": "Описание обновления 2.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-0a/"
+  },
+  {
+   "patch": "2.1",
+   "date": "2021-02-01",
+   "type": "notes",
+   "title": "Описание обновления 2.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-1/"
+  },
+  {
+   "patch": "2.1a",
+   "date": "2021-03-01",
+   "type": "notes",
+   "title": "Описание обновления 2.1a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-1a/"
+  },
+  {
+   "patch": "2.1b",
+   "date": "2021-03-15",
+   "type": "notes",
+   "title": "Описание обновления 2.1b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-1b/"
+  },
+  {
+   "patch": "2.2",
+   "date": "2021-03-28",
+   "type": "notes",
+   "title": "Описание обновления 2.2",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2/"
+  },
+  {
+   "patch": "2.2a",
+   "date": "2021-04-20",
+   "type": "notes",
+   "title": "Описание обновления 2.2a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2a/"
+  },
+  {
+   "patch": "2.2b",
+   "date": "2021-04-27",
+   "type": "notes",
+   "title": "Описание обновления 2.2b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2b/"
+  },
+  {
+   "patch": "2.2c",
+   "date": "2021-05-12",
+   "type": "notes",
+   "title": "Описание обновления 2.2c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2c/"
+  },
+  {
+   "patch": "2.3",
+   "date": "2021-06-02",
+   "type": "notes",
+   "title": "Описание обновления 2.3",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-3/"
+  },
+  {
+   "patch": "2.3a",
+   "date": "2021-06-16",
+   "type": "notes",
+   "title": "Описание обновления 2.3a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-3a/"
+  },
+  {
+   "patch": "2.3b",
+   "date": "2021-06-30",
+   "type": "notes",
+   "title": "Описание обновления 2.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-3b/"
+  },
+  {
+   "patch": "2.3c",
+   "date": "2021-07-14",
+   "type": "notes",
+   "title": "Описание обновления 2.3c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-3c/"
+  },
+  {
+   "patch": "2.4",
+   "date": "2021-07-27",
+   "type": "notes",
+   "title": "Описание обновления 2.4",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/"
+  },
+  {
+   "patch": "2.4a",
+   "date": "2021-08-18",
+   "type": "notes",
+   "title": "Описание обновления 2.4a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4a/"
+  },
+  {
+   "patch": "2.4b",
+   "date": "2021-09-01",
+   "type": "notes",
+   "title": "Описание обновления 2.4b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4b/"
+  },
+  {
+   "patch": "2.4c",
+   "date": "2021-09-15",
+   "type": "notes",
+   "title": "Описание обновления 2.4c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4c/"
+  },
+  {
+   "patch": "2.4d",
+   "date": "2021-09-29",
+   "type": "notes",
+   "title": "Описание обновления 2.4d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4d/"
+  },
+  {
+   "patch": "2.5",
+   "date": "2021-10-14",
+   "type": "notes",
+   "title": "Описание обновления 2.5",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-5/"
+  },
+  {
+   "patch": "2.5a",
+   "date": "2021-10-27",
+   "type": "notes",
+   "title": "Описание обновления 2.5a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-5a/"
+  },
+  {
+   "patch": "2.6",
+   "date": "2021-12-02",
+   "type": "notes",
+   "title": "Описание обновления 2.6",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-6/"
+  },
+  {
+   "patch": "2.6a",
+   "date": "2021-12-17",
+   "type": "notes",
+   "title": "Описание обновления 2.6a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-6a/"
+  },
+  {
+   "patch": "3.0",
+   "date": "2022-01-18",
+   "type": "notes",
+   "title": "Описание обновления 3.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-0/"
+  },
+  {
+   "patch": "3.0a",
+   "date": "2022-02-16",
+   "type": "notes",
+   "title": "Описание обновления 3.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-0a/"
+  },
+  {
+   "patch": "3.0b",
+   "date": "2022-03-03",
+   "type": "notes",
+   "title": "Описание обновления 3.0b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-0b/"
+  },
+  {
+   "patch": "3.1",
+   "date": "2022-03-23",
+   "type": "notes",
+   "title": "Описание обновления 3.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/"
+  },
+  {
+   "patch": "3.1a",
+   "date": "2022-04-08",
+   "type": "notes",
+   "title": "Описание обновления 3.1a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1a/"
+  },
+  {
+   "patch": "3.1b",
+   "date": "2022-04-19",
+   "type": "notes",
+   "title": "Описание обновления 3.1b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1b/"
+  },
+  {
+   "patch": "3.2",
+   "date": "2022-05-11",
+   "type": "notes",
+   "title": "Описание обновления 3.2",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2/"
+  },
+  {
+   "patch": "3.2a",
+   "date": "2022-05-24",
+   "type": "notes",
+   "title": "Описание обновления 3.2a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2a/"
+  },
+  {
+   "patch": "3.2b",
+   "date": "2022-06-07",
+   "type": "notes",
+   "title": "Описание обновления 3.2b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2b/"
+  },
+  {
+   "patch": "3.3",
+   "date": "2022-07-13",
+   "type": "notes",
+   "title": "Описание обновления 3.3",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/"
+  },
+  {
+   "patch": "3.3a",
+   "date": "2022-07-27",
+   "type": "notes",
+   "title": "Описание обновления 3.3a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3a/"
+  },
+  {
+   "patch": "3.3b",
+   "date": "2022-08-17",
+   "type": "notes",
+   "title": "Описание обновления 3.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3b/"
+  },
+  {
+   "patch": "3.3c",
+   "date": "2022-08-31",
+   "type": "notes",
+   "title": "Описание обновления 3.3c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3c/"
+  },
+  {
+   "patch": "3.4",
+   "date": "2022-09-14",
+   "type": "notes",
+   "title": "Описание обновления 3.4",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-4/"
+  },
+  {
+   "patch": "3.4a",
+   "date": "2022-09-28",
+   "type": "notes",
+   "title": "Описание обновления 3.4a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-4a/"
+  },
+  {
+   "patch": "3.4b",
+   "date": "2022-10-19",
+   "type": "notes",
+   "title": "Описание обновления 3.4b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-4b/"
+  },
+  {
+   "patch": "3.4c",
+   "date": "2022-11-02",
+   "type": "notes",
+   "title": "Описание обновления 3.4c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-4c/"
+  },
+  {
+   "patch": "3.5",
+   "date": "2022-11-16",
+   "type": "notes",
+   "title": "Описание обновления 3.5",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/"
+  },
+  {
+   "patch": "3.5a",
+   "date": "2022-11-30",
+   "type": "notes",
+   "title": "Описание обновления 3.5a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5a/"
+  },
+  {
+   "patch": "3.5b",
+   "date": "2022-12-14",
+   "type": "notes",
+   "title": "Описание обновления 3.5b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5b/"
+  },
+  {
+   "patch": "4.0",
+   "date": "2023-01-11",
+   "type": "notes",
+   "title": "Описание обновления 4.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0/"
+  },
+  {
+   "patch": "4.0a",
+   "date": "2023-02-01",
+   "type": "notes",
+   "title": "Описание обновления 4.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0a/"
+  },
+  {
+   "patch": "4.0b",
+   "date": "2023-02-15",
+   "type": "notes",
+   "title": "Описание обновления 4.0b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0b/"
+  },
+  {
+   "patch": "4.0c",
+   "date": "2023-03-01",
+   "type": "notes",
+   "title": "Описание обновления 4.0c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0c/"
+  },
+  {
+   "patch": "4.1",
+   "date": "2023-03-15",
+   "type": "notes",
+   "title": "Описание обновления 4.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1/"
+  },
+  {
+   "patch": "4.1a",
+   "date": "2023-03-29",
+   "type": "notes",
+   "title": "Описание обновления 4.1a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1a/"
+  },
+  {
+   "patch": "4.1b",
+   "date": "2023-04-19",
+   "type": "notes",
+   "title": "Описание обновления 4.1b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1b/"
+  },
+  {
+   "patch": "4.1c",
+   "date": "2023-05-10",
+   "type": "notes",
+   "title": "Описание обновления 4.1c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1c/"
+  },
+  {
+   "patch": "4.2",
+   "date": "2023-05-25",
+   "type": "notes",
+   "title": "Описание обновления 4.2",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/"
+  },
+  {
+   "patch": "4.2a",
+   "date": "2023-06-08",
+   "type": "notes",
+   "title": "Описание обновления 4.2a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2a/"
+  },
+  {
+   "patch": "4.2b",
+   "date": "2023-06-28",
+   "type": "notes",
+   "title": "Описание обновления 4.2b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2b/"
+  },
+  {
+   "patch": "4.3",
+   "date": "2023-07-18",
+   "type": "notes",
+   "title": "Описание обновления 4.3",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/"
+  },
+  {
+   "patch": "4.3a",
+   "date": "2023-08-02",
+   "type": "notes",
+   "title": "Описание обновления 4.3a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3a/"
+  },
+  {
+   "patch": "4.3b",
+   "date": "2023-08-23",
+   "type": "notes",
+   "title": "Описание обновления 4.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3b/"
+  },
+  {
+   "patch": "4.3c",
+   "date": "2023-09-13",
+   "type": "notes",
+   "title": "Описание обновления 4.3c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3c/"
+  },
+  {
+   "patch": "4.3d",
+   "date": "2023-10-11",
+   "type": "notes",
+   "title": "Описание обновления 4.3d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3d/"
+  },
+  {
+   "patch": "4.4",
+   "date": "2023-10-24",
+   "type": "notes",
+   "title": "Описание обновления 4.4",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+  },
+  {
+   "patch": "4.4a",
+   "date": "2023-11-09",
+   "type": "notes",
+   "title": "Описание обновления 4.4a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4a/"
+  },
+  {
+   "patch": "4.4b",
+   "date": "2023-11-22",
+   "type": "notes",
+   "title": "Описание обновления 4.4b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4b/"
+  },
+  {
+   "patch": "4.4c",
+   "date": "2023-12-06",
+   "type": "notes",
+   "title": "Описание обновления 4.4c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4c/"
+  },
+  {
+   "patch": "4.4d",
+   "date": "2023-12-27",
+   "type": "notes",
+   "title": "Описание обновления 4.4d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4d/"
+  },
+  {
+   "patch": "5.0",
+   "date": "2024-01-17",
+   "type": "notes",
+   "title": "Описание обновления 5.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/"
+  },
+  {
+   "patch": "5.0a",
+   "date": "2024-01-31",
+   "type": "notes",
+   "title": "Описание обновления 5.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0a/"
+  },
+  {
+   "patch": "5.0b",
+   "date": "2024-02-21",
+   "type": "notes",
+   "title": "Описание обновления 5.0b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0b/"
+  },
+  {
+   "patch": "5.0c",
+   "date": "2024-03-13",
+   "type": "notes",
+   "title": "Описание обновления 5.0c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0c/"
+  },
+  {
+   "patch": "5.1",
+   "date": "2024-04-10",
+   "type": "notes",
+   "title": "Описание обновления 5.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/"
+  },
+  {
+   "patch": "5.1a",
+   "date": "2024-04-24",
+   "type": "notes",
+   "title": "Описание обновления 5.1a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1a/"
+  },
+  {
+   "patch": "5.1b",
+   "date": "2024-05-15",
+   "type": "notes",
+   "title": "Описание обновления 5.1b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/"
+  },
+  {
+   "patch": "5.1c",
+   "date": "2024-06-05",
+   "type": "notes",
+   "title": "Описание обновления 5.1c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1c/"
+  },
+  {
+   "patch": "5.1d",
+   "date": "2024-06-26",
+   "type": "notes",
+   "title": "Описание обновления 5.1d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-5-1d/"
+  },
+  {
+   "patch": "5.2",
+   "date": "2024-07-17",
+   "type": "notes",
+   "title": "Описание обновления 5.2",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-52/"
+  },
+  {
+   "patch": "5.2a",
+   "date": "2024-07-31",
+   "type": "notes",
+   "title": "Описание обновления 5.2a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-2a/"
+  },
+  {
+   "patch": "5.2b",
+   "date": "2024-08-14",
+   "type": "notes",
+   "title": "Описание обновления 5.2b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-2b/"
+  },
+  {
+   "patch": "5.2c",
+   "date": "2024-09-04",
+   "type": "notes",
+   "title": "Описание обновления 5.2c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-2c/"
+  },
+  {
+   "patch": "5.2d",
+   "date": "2024-09-25",
+   "type": "notes",
+   "title": "Описание обновления 5.2d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-2d/"
+  },
+  {
+   "patch": "5.3",
+   "date": "2024-10-16",
+   "type": "notes",
+   "title": "Описание обновления 5.3",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3/"
+  },
+  {
+   "patch": "5.3a",
+   "date": "2024-10-30",
+   "type": "notes",
+   "title": "Описание обновления 5.3a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3a/"
+  },
+  {
+   "patch": "5.3b",
+   "date": "2024-11-13",
+   "type": "notes",
+   "title": "Описание обновления 5.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-53b/"
+  },
+  {
+   "patch": "5.3c",
+   "date": "2024-12-04",
+   "type": "notes",
+   "title": "Описание обновления 5.3c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3c/"
+  },
+  {
+   "patch": "5.3d",
+   "date": "2024-12-25",
+   "type": "notes",
+   "title": "Описание обновления 5.3d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3d/"
+  },
+  {
+   "patch": "6.0",
+   "date": "2025-01-08",
+   "type": "notes",
+   "title": "Описание обновления 6.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/"
+  },
+  {
+   "patch": "6.0a",
+   "date": "2025-01-15",
+   "type": "notes",
+   "title": "Описание обновления 6.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0a/"
+  },
+  {
+   "patch": "6.0b",
+   "date": "2025-01-22",
+   "type": "notes",
+   "title": "Описание обновления 6.0b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0b/"
+  },
+  {
+   "patch": "6.0c",
+   "date": "2025-02-19",
+   "type": "notes",
+   "title": "Описание обновления 6.0c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0c/"
+  },
+  {
+   "patch": "6.0d",
+   "date": "2025-03-12",
+   "type": "notes",
+   "title": "Описание обновления 6.0d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0d/"
+  },
+  {
+   "patch": "6.0e",
+   "date": "2025-04-02",
+   "type": "notes",
+   "title": "Описание обновления 6.0e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0e/"
+  },
+  {
+   "patch": "6.1",
+   "date": "2025-04-16",
+   "type": "notes",
+   "title": "Описание обновления 6.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1/"
+  },
+  {
+   "patch": "6.1a",
+   "date": "2025-04-30",
+   "type": "notes",
+   "title": "Описание обновления 6.1a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1a/"
+  },
+  {
+   "patch": "6.1b",
+   "date": "2025-05-21",
+   "type": "notes",
+   "title": "Описание обновления 6.1b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1b/"
+  },
+  {
+   "patch": "6.1c",
+   "date": "2025-05-28",
+   "type": "notes",
+   "title": "Описание обновления 6.1c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1c/"
+  },
+  {
+   "patch": "6.1d",
+   "date": "2025-06-11",
+   "type": "notes",
+   "title": "Описание обновления 6.1d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1d/"
+  },
+  {
+   "patch": "6.1e",
+   "date": "2025-06-26",
+   "type": "notes",
+   "title": "Описание обновления 6.1e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1e/"
+  },
+  {
+   "patch": "6.1f",
+   "date": "2025-07-02",
+   "type": "notes",
+   "title": "Описание обновления 6.1f",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1f/"
+  },
+  {
+   "patch": "6.2",
+   "date": "2025-07-16",
+   "type": "notes",
+   "title": "Описание обновления 6.2",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/"
+  },
+  {
+   "patch": "6.2a",
+   "date": "2025-07-24",
+   "type": "notes",
+   "title": "Описание обновления 6.2a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2a/"
+  },
+  {
+   "patch": "6.2b",
+   "date": "2025-07-30",
+   "type": "notes",
+   "title": "Описание обновления 6.2b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2b/"
+  },
+  {
+   "patch": "6.2c",
+   "date": "2025-08-13",
+   "type": "notes",
+   "title": "Описание обновления 6.2c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2c-1/"
+  },
+  {
+   "patch": "6.2d",
+   "date": "2025-08-21",
+   "type": "notes",
+   "title": "Описание обновления 6.2d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2d-adventure-modes/"
+  },
+  {
+   "patch": "6.2e",
+   "date": "2025-08-27",
+   "type": "notes",
+   "title": "Описание обновления 6.2e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2e/"
+  },
+  {
+   "patch": "6.2f",
+   "date": "2025-09-05",
+   "type": "notes",
+   "title": "Описание обновления 6.2f",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2f/"
+  },
+  {
+   "patch": "6.2g",
+   "date": "2025-09-10",
+   "type": "notes",
+   "title": "Описание обновления 6.2g",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2g/"
+  },
+  {
+   "patch": "6.2h",
+   "date": "2025-09-17",
+   "type": "notes",
+   "title": "Описание обновления 6.2h",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2h/"
+  },
+  {
+   "patch": "6.2i",
+   "date": "2025-09-24",
+   "type": "notes",
+   "title": "Описание обновления 6.2i",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2i/"
+  },
+  {
+   "patch": "6.2j",
+   "date": "2025-09-28",
+   "type": "notes",
+   "title": "Описание обновления 6.2j",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2j/"
+  },
+  {
+   "patch": "6.2k",
+   "date": "2025-10-09",
+   "type": "notes",
+   "title": "Описание обновления 6.2k",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2k/"
+  },
+  {
+   "patch": "6.2l",
+   "date": "2025-10-16",
+   "type": "notes",
+   "title": "Описание обновления 6.2l",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2l/"
+  },
+  {
+   "patch": "6.3",
+   "date": "2025-10-22",
+   "type": "notes",
+   "title": "Описание обновления 6.3",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/"
+  },
+  {
+   "patch": "6.3a",
+   "date": "2025-10-24",
+   "type": "notes",
+   "title": "Описание обновления 6.3a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3a/"
+  },
+  {
+   "patch": "6.3b",
+   "date": "2025-10-29",
+   "type": "notes",
+   "title": "Описание обновления 6.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3b/"
+  },
+  {
+   "patch": "6.3c",
+   "date": "2025-11-05",
+   "type": "notes",
+   "title": "Описание обновления 6.3c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3c/"
+  },
+  {
+   "patch": "6.3d",
+   "date": "2025-11-19",
+   "type": "notes",
+   "title": "Описание обновления 6.3d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3d/"
+  },
+  {
+   "patch": "6.3e",
+   "date": "2025-12-03",
+   "type": "notes",
+   "title": "Описание обновления 6.3e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3e/"
+  },
+  {
+   "patch": "6.3f",
+   "date": "2025-12-17",
+   "type": "notes",
+   "title": "Описание обновления 6.3f",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3f/"
+  },
+  {
+   "patch": "7.0",
+   "date": "2026-01-21",
+   "type": "notes",
+   "title": "Описание обновления 7.0",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/"
+  },
+  {
+   "patch": "7.0a",
+   "date": "2026-01-28",
+   "type": "notes",
+   "title": "Описание обновления 7.0a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0a/"
+  },
+  {
+   "patch": "7.0b",
+   "date": "2026-02-03",
+   "type": "notes",
+   "title": "Описание обновления 7.0b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0b/"
+  },
+  {
+   "patch": "7.0c",
+   "date": "2026-02-11",
+   "type": "notes",
+   "title": "Описание обновления 7.0c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/"
+  },
+  {
+   "patch": "7.0d",
+   "date": "2026-03-04",
+   "type": "notes",
+   "title": "Описание обновления 7.0d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0d/"
+  },
+  {
+   "patch": "7.0e",
+   "date": "2026-03-12",
+   "type": "notes",
+   "title": "Описание обновления 7.0e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0e/"
+  },
+  {
+   "patch": "7.0f",
+   "date": "2026-03-18",
+   "type": "notes",
+   "title": "Описание обновления 7.0f",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0f/"
+  },
+  {
+   "patch": "7.0g",
+   "date": "2026-03-25",
+   "type": "notes",
+   "title": "Описание обновления 7.0g",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0g/"
+  },
+  {
+   "patch": "7.1",
+   "date": "2026-04-07",
+   "type": "notes",
+   "title": "Описание обновления 7.1",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/"
+  },
+  {
+   "patch": "7.1a",
+   "date": "2026-04-10",
+   "type": "notes",
+   "title": "Описание обновления 7.1a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-71a-/"
+  },
+  {
+   "patch": "7.1b",
+   "date": "2026-04-15",
+   "type": "notes",
+   "title": "Описание обновления 7.1b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1b/"
+  },
+  {
+   "patch": "7.1c",
+   "date": "2026-04-22",
+   "type": "notes",
+   "title": "Описание обновления 7.1c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1c/"
+  },
+  {
+   "patch": "7.1d",
+   "date": "2026-04-28",
+   "type": "notes",
+   "title": "Описание обновления 7.1d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-71d-/"
+  },
+  {
+   "patch": "7.1e",
+   "date": "2026-05-13",
+   "type": "notes",
+   "title": "Описание обновления 7.1e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1e/"
+  },
+  {
+   "patch": "7.1f",
+   "date": "2026-05-27",
+   "type": "notes",
+   "title": "Описание обновления 7.1f",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1f/"
+  },
+  {
+   "patch": "7.1g",
+   "date": "2026-06-10",
+   "type": "notes",
+   "title": "Описание обновления 7.1g",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/"
+  },
+  {
+   "patch": "7.1h",
+   "date": "2026-06-24",
+   "type": "notes",
+   "title": "Описание обновления 7.1h",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1h/"
+  },
+  {
+   "patch": "7.2",
+   "date": "2026-07-08",
+   "type": "notes",
+   "title": "Описание обновления 7.2",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+  },
+  {
+   "patch": "7.2a",
+   "date": "2026-07-15",
+   "type": "notes",
+   "title": "Описание обновления 7.2a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2a/"
+  },
+  {
+   "patch": "7.2b",
+   "date": "2026-07-29",
+   "type": "notes",
+   "title": "Описание обновления 7.2b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2b/"
+  },
+  {
+   "patch": "7.2c",
+   "date": "2026-08-12",
+   "type": "notes",
+   "title": "Описание обновления 7.2c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/"
+  },
+  {
+   "patch": "7.2d",
+   "date": "2026-08-26",
+   "type": "notes",
+   "title": "Описание обновления 7.2d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2d/"
+  },
+  {
+   "patch": "7.2e",
+   "date": "2026-09-09",
+   "type": "notes",
+   "title": "Описание обновления 7.2e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-72e/"
+  },
+  {
+   "patch": "7.3",
+   "date": "2026-09-21",
+   "type": "notes",
+   "title": "Описание обновления 7.3",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+  },
+  {
+   "patch": "7.3a",
+   "date": "2026-09-29",
+   "type": "notes",
+   "title": "Описание обновления 7.3a",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/"
+  },
+  {
+   "patch": "7.3b",
+   "date": "2026-10-14",
+   "type": "notes",
+   "title": "Описание обновления 7.3b",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/"
+  },
+  {
+   "patch": "7.3c",
+   "date": "2026-10-21",
+   "type": "notes",
+   "title": "Описание обновления 7.3c",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3c/"
+  },
+  {
+   "patch": "7.3d",
+   "date": "2026-10-28",
+   "type": "notes",
+   "title": "Описание обновления 7.3d",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/"
+  },
+  {
+   "patch": "7.3e",
+   "date": "2026-11-04",
+   "type": "notes",
+   "title": "Описание обновления 7.3e",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3e/"
+  },
+  {
+   "patch": "7.3f",
+   "date": "2026-11-11",
+   "type": "notes",
+   "title": "Описание обновления 7.3f",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/"
+  },
+  {
+   "patch": "7.3g",
+   "date": "2026-11-25",
+   "type": "notes",
+   "title": "Описание обновления 7.3g",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "patch": "7.3h",
+   "date": "2026-12-09",
+   "type": "notes",
+   "title": "Описание обновления 7.3h",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "patch": "7.3i",
+   "date": "2026-12-23",
+   "type": "notes",
+   "title": "Описание обновления 7.3i",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3i/"
+  },
+  {
+   "patch": "8.0",
+   "date": "2026-12-14",
+   "type": "article",
+   "title": "Wild Rift Patch 8.0: Treasure Mall Launch",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-8-0-treasure-mall-launch/"
+  }
+ ],
+ "snapshot": {
+  "patch": "7.3h",
+  "tencentFileTime": {
+   "heroes": "2026-12-03 15:39:51",
+   "items": "2026-12-03 15:39:59",
+   "runes": "2026-12-03 15:40:00"
+  },
+  "source": "слепок pro-wildrift.com/data/patches (Tencent + хотфиксы Riot)",
+  "missingHotfixes": [
+   "7.3i"
+  ]
+ }
+}

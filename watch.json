@@ -1,0 +1,17 @@
+{
+ "checked": "2026-12-26T11:43:50.329Z",
+ "patch": "7.3i",
+ "previous": "7.3i",
+ "newPatch": false,
+ "announced": [
+  {
+   "patch": "8.0",
+   "date": "2026-12-14T18:00:00.000Z",
+   "title": "Wild Rift Patch 8.0: Treasure Mall Launch",
+   "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-8-0-treasure-mall-launch/",
+   "note": "анонс/статья, не патч-нот с балансом"
+  }
+ ],
+ "tencentPatch": "7.3h",
+ "serversAgree": true
+}
