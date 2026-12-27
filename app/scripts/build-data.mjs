@@ -4,7 +4,7 @@
      tier-stats.json        — p3/_g (текущий снимок), u3/m3 (предыдущий), g3/A3 (история WR)
      base-stats.json        — f3/b3 (базовые статы)
      calc-champions.json    — xx/Sx/wl (данные калькулятора урона, та же логика, что build-calc-data.mjs)
-     champion-details.json  — fc (lean/abilities/qual/tags/counters/countersDate/guide по чемпиону)
+     champion-details.json  — fc (lean/abilities/tags по чемпиону)
      ability-icons.json     — Bg (иконки умений "<dd>_<slot>" → URL, вместо base64) */
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -166,9 +166,7 @@ wrt("ability-icons.json", abilityIcons);
 
 /* ── 4. per-champion details (fc) ── */
 const full = rd("champion-abilities.json").champions;
-const quals = Object.fromEntries(rd("champion-qualities.json").champions.map((q) => [q.id, q]));
 const tagsJ = rd("champion-tags.json");
-const counters = rd("counters.json").champions;
 const catalog = JSON.parse(readFileSync(join(APP, "src/data/raw/catalog.json"), "utf8"));
 const RU_BY_EN = {};
 for (const x of [...catalog.items, ...catalog.runes]) RU_BY_EN[x.en.toLowerCase()] = x.ru;
@@ -176,20 +174,11 @@ const ref = (en) => {
   const parts = String(en).split(" - ");
   return { en, ru: parts.map((p) => RU_BY_EN[p.toLowerCase()] ?? p).join(" · ") };
 };
-const guides = {};
-for (const f of readdirSync(join(PIPE, "guides"))) if (f.endsWith(".json") && f !== "_index.json") {
-  const g = JSON.parse(readFileSync(join(PIPE, "guides", f), "utf8"));
-  guides[idFromSlug(g.name || g.slug)] = g;
-}
 const KEEP_COMP = ["kind", "base", "dmgType", "adRatio", "bonusAdRatio", "apRatio", "flags"];
 const details = {};
 for (const ch of full) {
   const id = idFromSlug(ch.dd);
-  const q = quals[id] || quals[ch.dd];
   const t = tagsJ.champions[ch.dd] || tagsJ.champions[id];
-  const k = counters[ch.dd] || counters[id];
-  const wc = k?.sources?.wildriftcounter;
-  const g = guides[id];
   const rec = {
     lean: ch.lean,
     abilities: ch.abilities.map((a) => ({
@@ -199,22 +188,7 @@ for (const ch of full) {
       descEn: a.descEn ?? "", // abilities-en.json (EN descriptions) is not in the repo pipeline
     })),
   };
-  if (q) rec.qual = { damage: q.damage, difficult: q.difficult, survive: q.survive, utility: q.utility };
   if (t) rec.tags = t.tags.map((x) => tagsJ.tagNames[x] ?? x);
-  if (wc) {
-    rec.counters = Object.fromEntries(Object.entries(wc.lanes || {}).map(([lane, v]) => [lane, { by: (v.counteredBy || []).map(idFromSlug), vs: (v.strongAgainst || []).map(idFromSlug) }]));
-    rec.countersDate = wc.sourceDate;
-  }
-  if (g) rec.guide = {
-    patch: g.patch, date: g.dataDate ?? null, role: g.role,
-    builds: (g.builds || []).map((b) => ({ title: b.title, items: Object.fromEntries(["starting", "core", "boots", "finalBuild"].map((s) => [s, (b.items?.[s] || []).map(ref)])) })),
-    runes: (g.runes || []).map(ref),
-    spells: g.spells || [],
-    skillOrder: g.skillOrder || [],
-    matchups: (g.matchups || []).filter((m) => m.rank === "diamond_plus").map((m) => ({
-      lane: m.lane, best: m.best.map((x) => ({ id: idFromSlug(x.slug), wr: x.wr })), worst: m.worst.map((x) => ({ id: idFromSlug(x.slug), wr: x.wr })),
-    })),
-  };
   details[id] = rec;
 }
 wrt("champion-details.json", details);
