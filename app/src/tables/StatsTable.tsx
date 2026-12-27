@@ -13,6 +13,7 @@ import { SortHeaderButton } from "./SortHeaderButton"; // min: ym
 import { StatsRow } from "./StatsRow"; // min: gy
 import { STATS_COLUMNS, STATS_GRID, statsColsFor, statsGridStyle } from "./statsTableConfig"; // min: si, u5
 import { usePinnedRow } from "./usePinnedRow"; // min: d5
+import { byLoc } from "@/i18n";
 
 type SortKey = BaseStatKey | "name";
 
@@ -125,14 +126,14 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
   );
 
   const sorted = React.useMemo(() => {
-    if (sort.key === "name") return [...filtered].sort((a, b) => a.ru.localeCompare(b.ru, "ru") * sort.dir);
+    if (sort.key === "name") return [...filtered].sort((a, b) => byLoc(a, b) * sort.dir);
     const key = sort.key;
     // NaN (no mana) always sinks to the bottom regardless of direction.
     const val = (c: (typeof filtered)[number]) => {
       const v = statAtLevel(c, key, lvl);
       return Number.isNaN(v) ? Infinity * sort.dir : v;
     };
-    return [...filtered].sort((a, b) => (val(a) - val(b)) * sort.dir || a.ru.localeCompare(b.ru, "ru"));
+    return [...filtered].sort((a, b) => (val(a) - val(b)) * sort.dir || byLoc(a, b));
   }, [filtered, sort, lvl, statAtLevel]);
 
   const best = React.useMemo(() => {

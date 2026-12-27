@@ -8,6 +8,7 @@ import { CALC, CALC_ITEM_BY_IMG } from "@/calc/calcData";
 import { SHOP_ITEMS } from "@/calc/ItemPickerModal";
 import { itemsById, runes } from "@/data/catalog";
 import { GameIcon } from "@/components/GameIcon";
+import { loc } from "@/i18n";
 
 export const SLOT_NAMES = ["Ботинки", "1", "2", "3", "4", "5", "Актив"];
 export const BUFFS = [
@@ -174,7 +175,7 @@ export function BuildSheet({
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-2 pb-3">
               <div className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2">
                 {list.map(({ it }: any) => (
-                  <button key={it.id} type="button" title={it.ru} aria-label={it.ru} onClick={() => put(it.id)} className={cn("press glass-ctl grid aspect-square place-items-center rounded-md", items.includes(it.id) && "ring-2 ring-good")}>
+                  <button key={it.id} type="button" title={loc(it)} aria-label={loc(it)} onClick={() => put(it.id)} className={cn("press glass-ctl grid aspect-square place-items-center rounded-md", items.includes(it.id) && "ring-2 ring-good")}>
                     <GameIcon kind="items" name={it.en} size={44} />
                   </button>
                 ))}

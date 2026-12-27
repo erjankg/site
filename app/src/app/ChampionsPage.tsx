@@ -10,6 +10,7 @@ import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min
 import { RoleFilter as RoleChips } from "@/tables/RoleFilter"; // min: Ac
 import { ChampionIcon as ChampPortrait } from "@/components/ChampionIcon"; // min: Kp
 import { FeedAd } from "./AdSlot";
+import { byLoc, loc, useLang } from "@/i18n";
 
 // min: NS
 const ChampTile = ({ id }: { id: string }) => <ChampPortrait id={id} className="rounded-md" />;
@@ -19,12 +20,13 @@ export function ChampionsPage() {
   // Список и роли — из живого index.json; ключ чемпа = nameEN (иконка и ссылка #champion-<nameEN>).
   const index = useIndex();
   const live = useLiveTierRows("diamond_plus");
+  const lang = useLang();
   const CHAMPIONS = useMemo(
     () =>
       (index.data?.champions ?? [])
-        .map((c) => ({ id: c.nameEN, ru: c.nameRU || c.nameEN, roles: c.roles.map((r) => LANE_ROLE[r]) as string[] }))
-        .sort((a, b) => a.ru.localeCompare(b.ru, "ru")),
-    [index.data],
+        .map((c) => ({ id: c.nameEN, en: c.nameEN, ru: c.nameRU || c.nameEN, roles: c.roles.map((r) => LANE_ROLE[r]) as string[] }))
+        .sort(byLoc),
+    [index.data, lang],
   );
   const DATA_DATE = live.date;
 
@@ -90,7 +92,7 @@ export function ChampionsPage() {
                   </span>
                 )}
               </span>
-              <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{c.ru}</span>
+              <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{loc(c)}</span>
             </a>
           ))}
         </div>

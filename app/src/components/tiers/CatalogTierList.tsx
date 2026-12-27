@@ -7,6 +7,7 @@ import { TIERS } from "@/data/tiers"; // min: Ht
 import { entriesOf, filtersOf } from "@/data/tierFilters";
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { FilterPills } from "./FilterPills";
+import { loc } from "@/i18n";
 
 export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; go: (route: string) => void }) {
   const [filter, setFilter] = useState("all");
@@ -26,7 +27,7 @@ export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; g
                     <button
                       key={i.id}
                       type="button"
-                      title={`${i.ru} · в ${i.usedN} сборках`}
+                      title={`${loc(i)} · в ${i.usedN} сборках`}
                       onClick={() => a(`${e === "items" ? "item" : "rune"}-${i.id}`)}
                       className="flex w-14 flex-col items-center gap-1"
                     >

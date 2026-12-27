@@ -7,7 +7,7 @@ import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
 import { type CatalogItem } from "@/data/catalog";
 import { ItemStat } from "./ItemStat"; // min: w5
 import { pickDesc } from "@/components/DescText";
-import { getLang } from "@/i18n";
+import { getLang, loc } from "@/i18n";
 
 export type ItemTooltipHandle = { show: (it: CatalogItem, el: HTMLElement) => void; hide: () => void };
 
@@ -39,7 +39,7 @@ export const ItemTooltip = forwardRef<ItemTooltipHandle>(function ItemTooltip(_a
       }}
     >
       <div className="flex items-center gap-2">
-        <span className="min-w-0 flex-1 truncate font-semibold">{o.ru}</span>
+        <span className="min-w-0 flex-1 truncate font-semibold">{loc(o)}</span>
         {o.price ? (
           <span className="tnum inline-flex items-center gap-1 text-gold">
             <StatIcon stat="gold" size={14} />

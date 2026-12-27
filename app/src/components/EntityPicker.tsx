@@ -12,7 +12,7 @@ import { ITEM_CATEGORY_TABS } from "@/data/itemCategories";
 import { RUNE_TREES } from "@/data/runeTrees";
 import { useIndex } from "@/live/hooks";
 import { LANES } from "@/live/resolve";
-import { t } from "@/i18n";
+import { t, loc } from "@/i18n";
 
 export type PickKind = "champion" | "item" | "rune";
 type Opt = { id: string; name: string; en: string; groups: string[] };
@@ -29,12 +29,12 @@ function useOptions(kind: PickKind, ids?: string[]): { opts: Opt[]; filters: { k
     }
     if (kind === "item")
       return {
-        opts: catalogItems.filter((i) => !ids || ids.includes(i.id)).map((i) => ({ id: i.id, name: i.ru, en: i.en, groups: [i.cat] })),
+        opts: catalogItems.filter((i) => !ids || ids.includes(i.id)).map((i) => ({ id: i.id, name: loc(i), en: i.en, groups: [i.cat] })),
         filters: ITEM_CATEGORY_TABS.map((c) => ({ key: c.key, label: c.short, title: c.label })),
       };
     return {
-      opts: catalogRunes.filter((r) => !ids || ids.includes(r.id)).map((r) => ({ id: r.id, name: r.ru, en: r.en, groups: [r.key ? "key" : r.tree ?? ""] })),
-      filters: [{ key: "key", label: "Ключевые", title: "Ключевые руны" }, ...RUNE_TREES.map((tr) => ({ key: tr.key, label: tr.ru, title: tr.ru }))],
+      opts: catalogRunes.filter((r) => !ids || ids.includes(r.id)).map((r) => ({ id: r.id, name: loc(r), en: r.en, groups: [r.key ? "key" : r.tree ?? ""] })),
+      filters: [{ key: "key", label: "Ключевые", title: "Ключевые руны" }, ...RUNE_TREES.map((tr) => ({ key: tr.key, label: loc(tr), title: loc(tr) }))],
     };
   }, [kind, index.data, ids]);
 }

@@ -82,6 +82,17 @@ export function useLang(): Lang {
 // Локаль для чисел/дат.
 const LOCALE: Record<Lang, string> = { en: "en-US", ru: "ru-RU", es: "es-ES", tr: "tr-TR", pt: "pt-BR" };
 export const localeOf = (l: Lang = current) => LOCALE[l];
+
+// Имя чемпиона/предмета/руны/стата на текущем языке: в русском — русское, в остальных — английское;
+// если нужного нет — другое. Английское лежит в `en` (предметы, руны, статы) или в `name` (чемпионы).
+type Named = { ru?: string | null; en?: string | null; name?: string | null } | null | undefined;
+export function loc(o: Named, l: Lang = current): string {
+  const ru = o?.ru || "";
+  const en = o?.en || o?.name || "";
+  return l === "ru" ? ru || en : en || ru;
+}
+// Сортировка по имени на текущем языке (в русском — по-русски, как раньше).
+export const byLoc = (a: Named, b: Named, l: Lang = current) => loc(a, l).localeCompare(loc(b, l), LOCALE[l]);
 export function pct(n: number | null | undefined, l: Lang = current): string {
   if (n == null) return "—";
   return new Intl.NumberFormat(LOCALE[l], { maximumFractionDigits: 2 }).format(n) + "%";

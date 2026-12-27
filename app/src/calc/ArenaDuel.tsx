@@ -5,6 +5,7 @@ import { CHAMPION_BY_ID as CHAMP_META } from "@/data/champions"; // min: Se
 import { sumItemStats, computeStats } from "@/lib/calcFormulas"; // min: Xi, kl
 import { CALC, CALC_BY_ID, fmt } from "./calcData"; // min: Oa, Qi, re
 import { dpsSummary } from "./dpsSummary"; // min: Xd
+import { loc } from "@/i18n";
 
 type Summary = ReturnType<typeof dpsSummary>;
 
@@ -73,19 +74,19 @@ export function ArenaDuel({
   return (
     <Card
       title="Арена 1 на 1"
-      subtitle={`Ты (ур. ${lvl}) против ${CHAMP_META[tChamp]?.ru ?? d.ru} (ур. ${tLvl}). Модель упрощённая: без контроля, щитов, лечения и рывков.`}
+      subtitle={`Ты (ур. ${lvl}) против ${loc(CHAMP_META[tChamp] ?? d)} (ур. ${tLvl}). Модель упрощённая: без контроля, щитов, лечения и рывков.`}
     >
       <div className="mb-3 rounded-md p-3 text-center font-display text-xl font-extrabold">
         {winner === null
           ? "Ничья"
           : winner === "me"
-            ? `Побеждает ${CHAMP_META[me]?.ru ?? C.ru}`
-            : `Побеждает ${CHAMP_META[tChamp]?.ru ?? d.ru}`}{" "}
+            ? `Побеждает ${loc(CHAMP_META[me] ?? C)}`
+            : `Побеждает ${loc(CHAMP_META[tChamp] ?? d)}`}{" "}
         <span className="tnum text-base font-semibold text-txt-2">· {end === 0 ? "сразу" : `${end.toFixed(1)} с`}</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Side id={me} name={CHAMP_META[me]?.ru ?? C.ru} r={mine} k={myTtk} hpLeft={hpLeftAfter(theirs, A.hp, end)} hp={A.hp} />
-        <Side id={tChamp} name={CHAMP_META[tChamp]?.ru ?? d.ru} r={theirs} k={theirTtk} hpLeft={hpLeftAfter(mine, tA.hp, end)} hp={tA.hp} />
+        <Side id={me} name={loc(CHAMP_META[me] ?? C)} r={mine} k={myTtk} hpLeft={hpLeftAfter(theirs, A.hp, end)} hp={A.hp} />
+        <Side id={tChamp} name={loc(CHAMP_META[tChamp] ?? d)} r={theirs} k={theirTtk} hpLeft={hpLeftAfter(mine, tA.hp, end)} hp={tA.hp} />
       </div>
     </Card>
   );
