@@ -1,0 +1,37 @@
+// Оверлей для стрима: пульт (#overlay) пишет состояние на сервер, страница public/overlay в OBS читает его по ключу.
+import type { TRank, TRole } from "@/live/types";
+
+export type Block = "build" | "runes" | "counters" | "duo" | "spells" | "all";
+export type RankIconName = "Diamond" | "Master" | "Grandmaster" | "Challenger" | "Sovereign";
+export interface OverlayState {
+  me?: string | null; // heroId
+  enemy?: string | null;
+  role?: TRole | null;
+  wins?: number;
+  losses?: number;
+  points?: number | null;
+  rankIcon?: RankIconName;
+  nick?: string;
+  twitch?: string;
+  dataRank?: Exclude<TRank, "all">;
+  block?: Block;
+  showRank?: boolean;
+  showScore?: boolean;
+  showChat?: boolean;
+}
+export interface Overlay {
+  key: string;
+  state: OverlayState;
+}
+
+async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Promise<T> {
+  const { sb } = await import("@/lobby/lobby");
+  const r = await (await sb()).rpc(fn, args);
+  if (r.error) throw new Error(r.error.message);
+  return r.data as T;
+}
+export const loadOverlay = () => rpc<Overlay>("my_overlay");
+/** Меняет только присланные поля, возвращает всё состояние. */
+export const saveOverlay = (patch: OverlayState) => rpc<OverlayState>("save_overlay", { p_patch: patch });
+export const newOverlayKey = () => rpc<string>("new_overlay_key");
+export const overlayUrl = (key: string, scene: "game" | "draft") => `${location.origin}/overlay/?key=${key}${scene === "draft" ? "&scene=draft" : ""}`;

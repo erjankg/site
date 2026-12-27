@@ -1,0 +1,164 @@
+// Оверлей для OBS. Состояние (кто играет, счёт, что показывать) — с сервера по ключу, цифры — из тех же /data/, что у сайта.
+const API = "https://aovitfjtxomazvgtomqn.supabase.co"; // те же публичные адрес и ключ, что в src/lobby/lobby.ts
+const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvdml0Zmp0eG9tYXp2Z3RvbXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NTEwMzcsImV4cCI6MjExMzUyNzAzN30.xO0dK63IroHlGzvwv0zARuN4-tGiGOpMFEu6FLWI1hQ";
+const Q = new URLSearchParams(location.search);
+const DRAFT = Q.get("scene") === "draft", KEY = Q.get("key") ?? "";
+const POLL = 2000, DATA_TTL = 30 * 60e3;
+
+const $ = (s) => document.querySelector(s);
+const pct = (n) => (n == null ? "" : n.toFixed(1).replace(".", ",") + "%");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const img = (src, cls) => { const i = el("img", cls); i.src = src; i.alt = ""; return i; };
+const color = (e, n) => { if (n != null) e.style.color = n >= 50 ? "var(--good)" : "var(--bad)"; return e; };
+const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c);
+
+// ── Данные сайта ──
+const cache = new Map();
+async function data(path) {
+  const c = cache.get(path);
+  if (c && Date.now() - c.at < DATA_TTL) return c.json;
+  try {
+    const r = await fetch("/data/" + path);
+    if (!r.ok) throw new Error(path + " " + r.status);
+    const json = await r.json();
+    cache.set(path, { at: Date.now(), json });
+    return json;
+  } catch (e) {
+    if (c) return c.json; // сеть пропала — показываем последнее
+    throw e;
+  }
+}
+// Имя своей копии иконки — та же формула, что в src/lib/resolveImg.ts
+const own = (url) => "/ic/" + url.replace(/[?#].*$/, "").split("/").slice(-2).join("-").replace(/\.(png|jpe?g|webp)$/i, "").replace(/[^\w.-]/g, "_") + ".webp";
+const LANES = { Baron: "верхняя линия", Jungle: "лес", Mid: "мид", Dragon: "нижняя линия", Support: "саппорт" };
+const RANKS = { diamond_plus: "Алмаз+", master_plus: "Мастер+", challenger: "Претендент+", apex: "Высший" };
+
+async function card(s) {
+  if (!s.me) return null;
+  const [index, names, ratings, hero] = await Promise.all([data("index.json"), data("tencent-map.json"), data("ratings.json"), data(`hero-tech/hero_${s.me}_stats.json`)]);
+  const H = Object.fromEntries(index.champions.map((c) => [c.heroId, { name: c.nameRU || c.nameEN, roles: c.roles, icon: `/ic/champion-${c.nameEN}.webp` }]));
+  const role = hero.roles.find((r) => r.role === s.role) ?? hero.roles[0];
+  if (!H[s.me] || !role) return null;
+  const want = RANKS[s.dataRank] ? s.dataRank : "master_plus", ranks = [...new Set([want, "master_plus", "diamond_plus"])];
+  const first = (get) => { for (const r of ranks) { const v = role.ranks[r] && get(role.ranks[r]); if (v != null && (!Array.isArray(v) || v.length)) return v; } return null; };
+  const icons = (kind, ids) => ids.map((i) => names[kind][i]).filter(Boolean).map((e) => own(kind === "spells" ? e.icon : e.ourIcon || e.icon));
+  const champ = (r) => ({ ...H[r.heroId], wr: r.wr });
+  const mu = (first((r) => r.matchups) ?? []).filter((m) => H[m.heroId]);
+  const all = (hero.partners ?? []).filter((p) => H[p.heroId]), often = all.filter((p) => p.pr >= 1);
+  const rec = (k) => first((r) => r.recommended?.[k]);
+  const core = rec("core"), boots = rec("boots"), runes = rec("runes"), spells = rec("spells");
+  const c = {
+    ...H[s.me], wr: first((r) => r.wr), tier: first((r) => r.tier), lane: LANES[role.role], rank: RANKS[want],
+    counters: [...mu].sort((a, b) => a.wr - b.wr).slice(0, 3).map(champ),
+    duo: [...(often.length ? often : all)].sort((a, b) => b.wr - a.wr).slice(0, 3).map(champ),
+    build: core && { wr: core.wr, icons: icons("items", [...core.items, ...(boots ? [boots.item] : [])]) },
+    runes: runes && { wr: runes.wr, icons: icons("runes", runes.runes) },
+    spells: spells && { wr: spells.wr, icons: icons("spells", spells.spells) },
+    enemy: null,
+  };
+  const en = s.enemy && H[s.enemy];
+  if (en) {
+    const lane = en.roles.includes(role.role) ? role.role : en.roles[0], rows = ratings.rows.filter((r) => r.heroId === s.enemy && r.role === lane && r.wr != null);
+    c.enemy = { ...en, vs: mu.find((m) => m.heroId === s.enemy)?.wr ?? null, wr: [...ranks, "all"].map((k) => rows.find((r) => r.rank === k)).find(Boolean)?.wr ?? null };
+  }
+  return c;
+}
+
+// ── Рисование ──
+function iconSet(title, set, round) {
+  const box = el("div", "in"), lab = el("div", "lab"), row = el("div", "set" + (round ? " r" : ""));
+  lab.append(el("div", "sub", title), el("div", "pct g", pct(set.wr))); set.icons.forEach((src) => row.append(img(src)));
+  box.append(lab, row); return box;
+}
+function champSet(a, b, list) {
+  const box = el("div", "in"), lab = el("div", "lab"), row = el("div", "set");
+  lab.append(el("div", "nm", a), el("div", "sub", b));
+  list.forEach((c) => { const w = el("div", "c"); w.append(img(c.icon), color(el("div", "", pct(c.wr)), c.wr)); row.append(w); });
+  box.append(lab, row); return box;
+}
+const BLOCKS = {
+  build: (c) => c.build && iconSet("Сборка", c.build),
+  runes: (c) => c.runes && iconSet("Руны", c.runes, true),
+  counters: (c) => c.counters.length && champSet("Контрпики", "сложно против", c.counters),
+  duo: (c) => c.duo.length && champSet("Дуэт", "лучше всего с", c.duo),
+  spells: (c) => c.spells && iconSet("Заклинания", c.spells, true),
+};
+let shown = [], at = 0;
+function info(list) {
+  shown = list.filter(Boolean); at = 0;
+  $("#info").replaceChildren(...shown); shown.forEach((e, k) => e.classList.toggle("off", k > 0)); $("#info").hidden = !shown.length;
+}
+setInterval(() => { if (shown.length > 1) { shown[at].classList.add("off"); at = (at + 1) % shown.length; shown[at].classList.remove("off"); } }, DRAFT ? 8000 : 12000);
+
+function drawTop(s) {
+  const w = s.wins ?? 0, l = s.losses ?? 0;
+  $("#nick").textContent = s.nick || ""; $("#rank").src = `/icons/ranks/${s.rankIcon || "Sovereign"}.webp`; $("#points").textContent = s.points ?? "";
+  $("#rankBox").hidden = s.showRank === false; $("#score").hidden = s.showScore === false;
+  $("#wins").textContent = w; $("#winsWord").textContent = plural(w, "победа", "победы", "побед");
+  $("#losses").textContent = l; $("#lossesWord").textContent = plural(l, "поражение", "поражения", "поражений");
+}
+function drawDuel(c) {
+  const box = el("div", "in"), me = el("div", "side"), duel = $("#duel"); let bar = null;
+  me.append(el("div", "nm", c.name)); box.append(img(c.icon, "hero"), me);
+  if (c.enemy) {
+    const known = c.enemy.vs != null, a = known ? c.enemy.vs : c.wr, b = known ? 100 - c.enemy.vs : c.enemy.wr, en = el("div", "side en");
+    me.append(color(el("div", "pct", pct(a)), known ? a : null)); en.append(el("div", "nm", c.enemy.name), color(el("div", "pct", pct(b)), known ? b : null));
+    if (known) { bar = el("div", "bar"); const i = el("i"); i.style.transform = `scaleX(${a / 100})`; bar.append(i); }
+    else { const n = el("div", "sub mid"); n.append("общий", el("br"), "винрейт"); box.append(n); }
+    box.append(en, img(c.enemy.icon, "hero"));
+  } else {
+    const r = el("div", "right"); me.append(el("div", "sub", c.lane)); r.append(el("div", "sub", "Винрейт, " + c.rank), color(el("div", "pct", pct(c.wr)), c.wr)); box.append(r);
+  }
+  duel.classList.toggle("flat", !bar); duel.replaceChildren(box, ...(bar ? [bar] : []));
+}
+function drawMe(c) {
+  const box = el("div", "in"), a = el("div"), r = el("div", "right");
+  a.append(el("div", "nm", c.name), el("div", "sub", c.lane)); r.append(color(el("div", "pct", pct(c.wr)), c.wr)); if (c.tier) r.append(el("div", "tier", "Тир " + c.tier));
+  box.append(img(c.icon, "hero"), a, r); $("#me").replaceChildren(box);
+  $("#counters").replaceChildren(champSet("Сложно", "против", c.counters)); $("#duo").replaceChildren(champSet("Хорошо", "вместе с", c.duo));
+}
+let lastCard = "";
+function drawCard(s, c) {
+  const block = BLOCKS[s.block] || s.block === "all" ? s.block : "build", key = JSON.stringify([c, block]);
+  if (key === lastCard) return;
+  lastCard = key;
+  for (const id of ["#duel", "#me", "#counters", "#duo"]) $(id).hidden = !c;
+  if (!c) return info([]);
+  if (DRAFT) { drawMe(c); info([BLOCKS.build(c), BLOCKS.runes(c)]); }
+  else { drawDuel(c); info(block === "all" ? Object.values(BLOCKS).map((f) => f(c)) : [BLOCKS[block](c)]); }
+}
+
+// ── Чат Twitch: только чтение, без входа ──
+let ws = null, channel = "", retry = 0;
+function addChat(nick, text) { const c = $("#chat"), d = el("div"); d.append(el("span", "", nick), text); c.append(d); while (c.children.length > 3) c.firstChild.remove(); }
+function chat(name) {
+  name = (name || "").toLowerCase();
+  if (name === channel) return;
+  channel = name; clearTimeout(retry); if (ws) { ws.onclose = null; ws.close(); ws = null; }
+  $("#chat").replaceChildren(); if (channel && !DRAFT) join();
+}
+function join() {
+  const sock = (ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443"));
+  sock.onopen = () => { sock.send("CAP REQ :twitch.tv/tags twitch.tv/commands"); sock.send("NICK justinfan" + (10000 + Math.floor(Math.random() * 80000))); sock.send("JOIN #" + channel); };
+  sock.onmessage = (e) => {
+    for (const line of e.data.split("\r\n")) {
+      if (line.startsWith("PING")) { sock.send("PONG :tmi.twitch.tv"); continue; }
+      const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
+      if (m) addChat(m[1]?.match(/(?:^|;)display-name=([^;]+)/)?.[1] ?? m[2], m[3].replace(/^\x01ACTION (.*)\x01$/, "$1"));
+      else if (/ CLEARCHAT /.test(line)) $("#chat").replaceChildren(); // модератор убрал сообщения
+    }
+  };
+  sock.onclose = () => { retry = setTimeout(join, 5000); };
+}
+
+// ── Цикл ──
+async function tick() {
+  const r = await fetch(API + "/rest/v1/rpc/get_overlay", { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_key: KEY }) });
+  if (!r.ok) return;
+  const s = await r.json();
+  $("#scene").hidden = !s; if (!s) return; // ключ сменили — ничего не показываем
+  drawTop(s); $("#chat").hidden = s.showChat === false; chat(s.showChat === false ? "" : s.twitch);
+  drawCard(s, await card(s));
+}
+$("#scene").classList.add(DRAFT ? "draft" : "game");
+(async () => { for (;;) { try { await tick(); } catch (e) { console.warn("overlay", e); } await new Promise((ok) => setTimeout(ok, POLL)); } })();

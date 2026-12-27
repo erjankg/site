@@ -51,6 +51,7 @@ import { CoachBoard } from "@/coach/CoachBoard";
 import { PlayersPage } from "@/profile/PlayersPage";
 import { ProfilePage } from "@/profile/ProfilePage";
 import { CurvesGate } from "@/curves/CurvesGate";
+import { OverlayGate } from "@/overlay/OverlayGate";
 import { DraftPage } from "./DraftPage";
 import { Placeholder } from "./Placeholder";
 
@@ -213,6 +214,8 @@ export function Shell() {
                   <PlayersPage go={go} />
                 ) : active === "curves" ? (
                   <CurvesGate />
+                ) : active === "overlay" ? (
+                  <OverlayGate />
                 ) : active === "profile" ? (
                   <ProfilePage go={go} />
                 ) : active === "tiers" ? (

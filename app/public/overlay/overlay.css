@@ -1,0 +1,43 @@
+@font-face{font-family:Manrope;src:url(/overlay/manrope-latin.woff2);font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Manrope;src:url(/overlay/manrope-cyrillic.woff2);font-weight:200 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(/overlay/onest-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Onest;src:url(/overlay/onest-cyrillic.woff2);font-weight:100 900;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--txt:#EDEFF2;--dim:#A6ACB5;--gold:#E8B460;--good:#4CC38A;--bad:#F07A73;--ink:#0F1013}
+*{box-sizing:border-box;margin:0}
+body{font-family:Onest,sans-serif;color:var(--txt)}
+.scene{position:relative;width:1920px;height:1080px;overflow:hidden;white-space:nowrap}
+.top,.bot{position:absolute;left:0;width:1920px;overflow:hidden;background:#080A0C url(/overlay/fog.jpg)}
+.top{top:0;height:72px;background-position:0 -300px;display:flex;align-items:center;padding:0 32px;font-size:30px;font-weight:500;color:var(--dim)}
+.top::before{content:"";position:absolute;inset:0;background:rgba(10,12,15,.72)}
+.top>*{position:relative}
+.bot{top:936px;height:144px;background-position:0 -700px;padding:12px 16px;display:flex;gap:12px}
+.num{font-family:Manrope,sans-serif;font-weight:800}
+.nick{font:800 40px Manrope,sans-serif;color:var(--txt);margin-right:32px}
+.rank{display:flex;align-items:center;gap:12px;margin-right:44px}.rank img{height:66px;background:none}
+.top .num{font-size:44px;margin-right:12px}
+.w{color:var(--good)}.l{color:var(--bad);margin-left:28px}.g{color:var(--gold)}
+.site{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--txt);font-weight:600}
+.site i{font-style:normal;font-weight:500;color:var(--dim)}.site b{width:48px;height:48px;border-radius:12px;background:var(--txt);color:var(--ink);font:800 26px/48px Manrope,sans-serif;text-align:center}
+.p{height:120px;border:2px solid rgba(255,255,255,.09);border-radius:24px;background:rgba(10,12,15,.72);position:relative;overflow:hidden}
+.p .in{position:absolute;inset:0;padding:0 18px;display:flex;align-items:center;gap:16px;transition:opacity .35s}
+.off{opacity:0}
+img{display:block;background:rgba(255,255,255,.06)}
+.hero{width:92px;height:92px;border-radius:18px;flex:none}
+.nm{font-size:30px;line-height:36px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:28px;line-height:36px;color:var(--dim)}
+.pct{font:800 46px/50px Manrope,sans-serif}
+.lab{flex:none}.lab .pct{font-size:40px;line-height:46px}
+.set{margin-left:auto;display:flex;gap:10px}
+.set img{width:80px;height:80px;border-radius:16px}.set.r img{border-radius:50%}
+.set .c{width:86px;text-align:center;font:700 28px/32px Manrope,sans-serif}.set .c img{width:64px;height:64px;margin:0 auto 4px;border-radius:14px}
+.tier{font:800 32px/44px Manrope,sans-serif;padding:0 14px;border-radius:10px;background:rgba(232,180,96,.16);color:var(--gold)}
+.chat{flex:1;padding:4px 20px;font-size:28px;line-height:36px;font-weight:500}.chat div{overflow:hidden;text-overflow:ellipsis}.chat span{color:var(--dim);margin-right:10px}
+#score{display:flex;align-items:center}
+[hidden]{display:none!important}
+.duel{width:716px}.side{flex:1;min-width:0;padding-bottom:12px}.side.en{text-align:right}.flat .side{padding-bottom:0}
+.bar{position:absolute;left:130px;right:130px;bottom:10px;height:8px;border-radius:4px;background:var(--bad);overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--good);transform-origin:left;transition:transform .5s}
+.info{width:620px}.right{margin-left:auto;text-align:right;flex:none}.mid{text-align:center;flex:none}
+.game .draftonly,.draft .gameonly{display:none}
+.draft .me{width:500px}.draft .right{display:grid;justify-items:end;gap:4px}.draft .me .in>div:nth-child(2){min-width:0}.draft .me .nm{font-size:34px}
+.two{width:446px}.two .nm{font-size:28px}.draft .info{width:auto;flex:1}.draft .info .set{gap:6px}.draft .info .set img{width:58px;height:58px}.draft .info .set.r img{width:48px;height:48px}
