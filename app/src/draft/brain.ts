@@ -939,7 +939,14 @@ export interface Comment {
   /** Как взятый чемпион выигрывает игру. */
   win?: string;
   better?: { hero: string; gain: number };
+  /** Оценка хода 0–100 (как в шахматах): 100 — лучший ход по нашим данным, чем больше потеряно очков — тем ниже. */
+  score: number;
 }
+
+/** Потеря очков против лучшего варианта → оценка 0–100. 1 очко ≈ 79, 3 ≈ 50, 6 ≈ 25. */
+export const moveScore = (gain: number) => Math.max(0, Math.min(100, Math.round(100 * Math.exp(-Math.max(0, gain) / 4.3))));
+/** Буква тир-листа для оценки хода (цвет на экране). */
+export const scoreTier = (s: number): "S+" | "S" | "A" | "B" | "C" | "D" => (s >= 95 ? "S+" : s >= 85 ? "S" : s >= 70 ? "A" : s >= 50 ? "B" : s >= 30 ? "C" : "D");
 
 /** Разбор хода: сравнение с лучшим вариантом по нашим данным (варианты считаются ДО хода). */
 export function commentMove(ctx: BrainCtx, before: DraftState, hero: string | null): Comment {
@@ -966,6 +973,7 @@ export function commentMove(ctx: BrainCtx, before: DraftState, hero: string | nu
     why: (me?.parts ?? []).slice().sort((a, b) => Math.abs(b.value) - Math.abs(a.value)).slice(0, 4),
     win: s.kind === "pick" && hero ? winOf(ctx.kb.champs[ctx.model.keyOf[hero]]) : undefined,
     better: top && top.hero !== hero && gain >= 1 ? { hero: top.hero, gain: r1(gain) } : undefined,
+    score: hero && idx === 0 ? 100 : moveScore(gain),
   };
 }
 

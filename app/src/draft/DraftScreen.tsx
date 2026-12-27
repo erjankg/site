@@ -18,6 +18,7 @@ import { useDraft, MAX_MAPS, type PlayedMap, type CaptainSetup } from "./useDraf
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
+import { MoveScore, useFreshMark } from "./MoveScore";
 import { loc, byLoc } from "@/i18n";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -87,6 +88,7 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
 //       "ai"  — против ИИ без помощника, в конце только оценка ИИ («Итог»).
 export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mode?: "ai" | "cap" }) {
   const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane } = useDraft();
+  const mark = useFreshMark(comments, mySide);
   // Всегда максимум: данные «Челленджер», ИИ «Сильный кэп» (выбора на экране нет).
   // Claude Code: можно сделать это значениями по умолчанию в useDraft и убрать эффект.
   useEffect(() => {
@@ -249,6 +251,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     <Frame>
       {top}
       {settings}
+      <MoveScore mark={mark} />
       {series.length > 0 && <FearlessPool series={series} model={model} />}
       {/* ПК: всё в один экран, страница не прокручивается — Синие | выбор | Красные | помощник */}
       <div
