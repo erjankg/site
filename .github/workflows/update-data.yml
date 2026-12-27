@@ -2,13 +2,14 @@ name: Update Wild Rift data
 
 # Каждый день тянет свежую стату:
 #  • fetch-wr-stats.mjs  — WR/PR/BR/тир всех чемпионов (источник Tencent CN: mlol.qt.qq.com)
-#  • fetch-all.mjs       — гайды по всем чемпионам: матчапы/предметы/руны/заклинания/прокачка
 #  • fetch-hero-tech.mjs — полная стата Tencent для НОВОГО сайта → ветка-ящик data-hero-tech (не в main)
 # и коммитит обновлённые JSON в data-pipeline/. Данные публичные, секреты не нужны.
 # Запускается по расписанию и вручную (кнопкой Run workflow).
 #
 # 2026-12-18: недельные роботы старого сайта (update-matchups — скрейп чужих трекеров, seo — статичные
 # страницы старого сайта) удалены: новый сайт берёт матчапы/дуэты из hero-tech Tencent, каждый день.
+# 2026-12-27: гайды с wildriftallstats.ru (fetch-all) удалены — данные апреля, 24.12 сайт сменил разметку
+# и падение шага 3 дня стопорило весь робот. Только Tencent и Riot (Эржан: «нахуя мы берём оттуда»).
 
 on:
   schedule:
@@ -35,9 +36,6 @@ jobs:
 
       - name: Fetch champion base stats (Tencent + Data Dragon)
         run: node data-pipeline/fetch-base-stats.mjs
-
-      - name: Fetch all champion guides (matchups/items/runes)
-        run: node data-pipeline/fetch-all.mjs
 
       # НОВЫЙ САЙТ. Полная стата Tencent по каждому чемпиону (WR/PR/BR по линиям×рангам, матчапы,
       # дуэты, связки предметов, ботинки, руны, заклинания, рекомендуемая сборка). ~3 минуты.
@@ -152,7 +150,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data-pipeline/wr-stats.json data-pipeline/base-stats.json data-pipeline/guides \
+          git add data-pipeline/wr-stats.json data-pipeline/base-stats.json \
                   data-pipeline/abilities.json data-pipeline/champion-qualities.json \
                   data-pipeline/champion-abilities.json data-pipeline/champion-tags.json \
                   data-pipeline/patch-watch.json data-pipeline/jungle-economy.json

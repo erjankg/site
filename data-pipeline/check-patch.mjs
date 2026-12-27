@@ -9,8 +9,9 @@
 //   Поэтому робот не выдумывает числа, а СТОРОЖИТ: вышел новый патч →
 //   помечает тайминги «требуют сверки» и печатает чек-лист что перепроверить.
 //
-//   ИСТОЧНИК ВЕРСИИ: страницы гайдов wildriftallstats (в описании стоит
-//   «Патч: 7.2c»). Официальные патч-ноуты версию машиночитаемо не отдают.
+//   ИСТОЧНИК ВЕРСИИ: наш слепок патча (patches.json → current), который робот собрал
+//   из данных Tencent шагом раньше. Путь — аргумент или $RUNNER_TEMP/data-patches/patches.json;
+//   нет файла — берём с нашего сайта. Чужие трекеры не используем (Эржан 2026-12-27).
 //
 //   Запуск:  node data-pipeline/check-patch.mjs
 //   Выход:   data-pipeline/patch-watch.json   (что за патч, когда замечен, что сверить)
@@ -25,8 +26,8 @@ const DIR = dirname(fileURLToPath(import.meta.url));
 const WATCH_FILE = join(DIR, 'patch-watch.json');
 const ECON_FILE = join(DIR, 'jungle-economy.json');
 
-// Несколько чемпионов на случай, если одна страница временно легла.
-const PROBES = ['aatrox', 'garen', 'jax'].map((s) => `https://wildriftallstats.ru/guides/${s}`);
+const LOCAL = process.argv[2] || (process.env.RUNNER_TEMP ? join(process.env.RUNNER_TEMP, 'data-patches', 'patches.json') : '');
+const SITE = 'https://pro-wildrift.com/data/patches.json';
 
 // Числа, которые робот скачать не может — только глазами в игре.
 // Каждый пункт: что сверить и где это лежит у нас.
@@ -43,15 +44,19 @@ const RECHECK = [
 ];
 
 async function readPatch() {
-  for (const url of PROBES) {
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-      if (!res.ok) continue;
-      const html = await res.text();
-      const m = html.match(/[Пп]атч:?\s*([0-9]{1,2}\.[0-9][a-z]?)/);
-      if (m) return { patch: m[1], from: url };
-    } catch { /* пробуем следующую страницу */ }
-  }
+  try {
+    if (LOCAL && existsSync(LOCAL)) {
+      const p = JSON.parse(readFileSync(LOCAL, 'utf8')).current;
+      if (p) return { patch: p, from: 'patches.json (Tencent)' };
+    }
+  } catch { /* ниже — с сайта */ }
+  try {
+    const res = await fetch(SITE);
+    if (res.ok) {
+      const p = (await res.json()).current;
+      if (p) return { patch: p, from: SITE };
+    }
+  } catch { /* версии нет */ }
   return null;
 }
 
@@ -61,8 +66,8 @@ const found = await readPatch();
 // Код возврата ставим через exitCode, а не process.exit(): на Windows принудительный
 // выход при живых сетевых сокетах роняет Node с assertion в libuv — и код теряется.
 if (!found) {
-  console.error('✗ Версию патча определить не удалось — все страницы-пробы молчат.');
-  console.error('  Данные НЕ трогаем. Если источник переехал, поправь PROBES в этом файле.');
+  console.error('✗ Версию патча определить не удалось — слепка патча нет ни у робота, ни на сайте.');
+  console.error('  Данные НЕ трогаем. Проверь шаг «Слепок патча» в update-data.yml.');
   process.exitCode = 2;
 }
 
