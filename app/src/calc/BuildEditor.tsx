@@ -7,6 +7,7 @@ import { itemsById as ITEMS } from "@/data/catalog";
 import { itemPrice } from "@/calc/calcCatalog"; // min: Mn, Pc
 import { Pencil as PencilIcon, ArrowLeftRight as BootIcon, Sparkles as SparkIcon } from "lucide-react"; // min: Fg, I2, Dt
 import { recommendedBuild, SLOT_LABELS } from "./buildPresets"; // min: Hd, Uo
+import { loc } from "@/i18n";
 
 export type Build = { name: string; items: (string | null)[] };
 
@@ -78,8 +79,8 @@ export function BuildEditor({
               key={i}
               type="button"
               onClick={() => onSlot(i)}
-              title={item?.ru ?? SLOT_LABELS[i]}
-              aria-label={item ? `${SLOT_LABELS[i]}: ${item.ru}` : `Слот ${SLOT_LABELS[i]}`}
+              title={item ? loc(item) : SLOT_LABELS[i]}
+              aria-label={item ? `${SLOT_LABELS[i]}: ${loc(item)}` : `Слот ${SLOT_LABELS[i]}`}
               className={cn(
                 "press relative grid aspect-square place-items-center overflow-hidden rounded-md",
                 item ? "" : "glass-ctl border border-dashed border-line-strong",

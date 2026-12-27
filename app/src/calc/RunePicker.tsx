@@ -6,7 +6,7 @@ import { RUNE_TREES } from "@/data/runeTrees"; // min: at
 import { KEYSTONES, treeRows, type RunePage } from "./runePresets"; // min: X5, U5
 import { runesById } from "@/data/catalog";
 import { pickShort } from "@/components/DescText";
-import { getLang } from "@/i18n";
+import { getLang, loc } from "@/i18n";
 
 type Rune = { id: string; en: string; ru: string; tree?: string | null };
 
@@ -19,7 +19,7 @@ export function RunePicker({ value, onChange }: { value: RunePage; onChange: (v:
     <button
       type="button"
       aria-pressed={on}
-      title={r.ru}
+      title={loc(r)}
       onClick={() => {
         onClick();
         setInfo(r);
@@ -53,7 +53,7 @@ export function RunePicker({ value, onChange }: { value: RunePage; onChange: (v:
                 role="radio"
                 aria-checked={tree === c.key}
                 disabled={blocked}
-                title={blocked ? "Нельзя: это основная ветка" : c.ru}
+                title={blocked ? "Нельзя: это основная ветка" : loc(c)}
                 onClick={() => {
                   onChange(
                     which === "primary"
@@ -73,7 +73,7 @@ export function RunePicker({ value, onChange }: { value: RunePage; onChange: (v:
                   tree === c.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
                 )}
               >
-                {c.ru}
+                {loc(c)}
               </button>
             );
           })}
@@ -134,8 +134,8 @@ export function RunePicker({ value, onChange }: { value: RunePage; onChange: (v:
       <div className="glass-inset min-h-[64px] rounded-md p-3 text-sm">
         {info ? (
           <>
-            <b>{info.ru}</b>{" "}
-            <span className="text-txt-3">· {RUNE_TREES.find((d) => d.key === info.tree)?.ru ?? "ключевая"}</span>
+            <b>{loc(info)}</b>{" "}
+            <span className="text-txt-3">· {loc(RUNE_TREES.find((d) => d.key === info.tree)) || "ключевая"}</span>
             <p className="mt-1 text-txt-3">{pickShort(runesById[info.id]?.short, getLang())}</p>
           </>
         ) : (

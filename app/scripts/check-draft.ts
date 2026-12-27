@@ -6,6 +6,10 @@
 import { type BrainCtx, aiMove, forecast, rankMoves } from "../src/draft/brain";
 import { loadDraftKb, loadDraftModel } from "../src/draft/model";
 import { type DraftState, type Lane, type Side, newDraft, isDone } from "../src/draft/rules";
+import { setLang } from "../src/i18n";
+
+// Проверки ниже сверяют русские подсказки ИИ
+setLang("ru");
 
 let bad = 0;
 const ok = (c: boolean, m: string) => {

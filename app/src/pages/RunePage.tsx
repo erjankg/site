@@ -1,6 +1,6 @@
 // min: vx — single rune page (hash route #rune-<id>)
 import { cn } from "@/lib/utils"; // min: E
-import { useLang } from "@/i18n";
+import { useLang, loc } from "@/i18n";
 import { pickShort } from "@/components/DescText";
 import { Button } from "@/components/ui/button"; // min: Z
 import { Panel as Card } from "@/components/Panel"; // min: q
@@ -27,9 +27,9 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
         <div className="flex flex-wrap items-center gap-4">
           <GameIcon kind="runes" name={n.en} size={88} round />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{n.ru}</h1>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{loc(n)}</h1>
             <p className={cn("mt-1 text-base", t?.color ?? "text-txt-3")}>
-              {t ? t.ru : n.key ? "любая ветка" : "вне веток"} · {n.key ? "ключевая руна" : "обычная руна"}
+              {t ? loc(t) : n.key ? "любая ветка" : "вне веток"} · {n.key ? "ключевая руна" : "обычная руна"}
             </p>
             {n.short && <p className="mt-2 text-base text-txt-2">{pickShort(n.short, lang)}</p>}
           </div>
@@ -58,7 +58,7 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
                 <span data-zoom="">
                   <GameIcon kind="runes" name={o.en} size={40} round patch />
                 </span>
-                <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{o.ru}</span>
+                <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{loc(o)}</span>
               </button>
             ))}
           </div>

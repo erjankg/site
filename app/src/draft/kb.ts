@@ -37,6 +37,7 @@ export interface ChampKb {
   invadeRisk?: number;
   /** Как чемпион выигрывает игру, одной фразой. */
   win?: string;
+  winEn?: string;
   /** Убивает танков (урон от здоровья, чистый урон). */
   shred?: boolean;
   /** Антищит ложится в его сборку: easy — без потерь, hard — жертвует уроном, no — не может. */
@@ -46,6 +47,7 @@ export interface ChampKb {
 export interface Setup {
   champs: string[];
   why: string;
+  whyEn?: string;
   /** Чем ломается. */
   by: string[];
   /** Сила связки 1–3. */
@@ -56,6 +58,7 @@ export interface MatchRule {
   b: string;
   lane: Lane;
   why: string;
+  whyEn?: string;
   /** Насколько a лучше b, 1–3. */
   w: number;
 }
@@ -64,6 +67,7 @@ export interface Counter {
   a: string;
   b: string;
   why: string;
+  whyEn?: string;
   w: number;
 }
 export interface DraftKb {

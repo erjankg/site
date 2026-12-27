@@ -5,6 +5,7 @@
 //  patches/<to>/changes.json + champions.json/items.json двух патчей — сравнение в цифрах через wr-calc.mjs.
 import { useEffect, useState } from "react";
 import { loadPatchFile } from "./store";
+import { getLang } from "@/i18n";
 
 export interface PatchNoteRef {
   patch: string;
@@ -203,9 +204,9 @@ export const TAG_LABEL: Record<NoteTag, string> = {
 };
 export const TAG_ORDER = Object.keys(TAG_LABEL) as NoteTag[];
 
-// Строка «Название: было → стало» на русском (из lineRu, иначе line). Старый формат «A :: b >>> c» приводим к общему.
+// Строка «Название: было → стало» на текущем языке (русский — lineRu, иначе line). Старый формат «A :: b >>> c» приводим к общему.
 export function splitLine(r: NoteRow): { text: string; label?: string; before?: string; after?: string } {
-  const text = (r.lineRu || r.line).replace(/\s*::\s*/, ": ").replace(/\s*>>>\s*/, " → ");
+  const text = (getLang() === "ru" ? r.lineRu || r.line : r.line || r.lineRu || "").replace(/\s*::\s*/, ": ").replace(/\s*>>>\s*/, " → ");
   if (r.before === undefined && r.after === undefined) return { text };
   const ai = text.lastIndexOf(" → ");
   if (ai < 0) return { text };

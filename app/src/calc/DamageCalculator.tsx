@@ -32,6 +32,7 @@ import { BuildCompare } from "./BuildCompare"; // min: V9
 import { ArenaDuel } from "./ArenaDuel"; // min: O9
 import { SoonTab } from "./SoonTab"; // min: W9
 import { CalcPicker, type PickState } from "./CalcPicker"; // min: F9
+import { loc } from "@/i18n";
 
 export function DamageCalculator() {
   const [tab, setTab] = useState("dmg");
@@ -97,7 +98,7 @@ export function DamageCalculator() {
       hpCur: (hp * hpPct) / 100,
       armor: statAtLevel(tc.ar_b, tc.ar_g, tLvl) + (st.armor || 0),
       mr: statAtLevel(tc.mr_b, tc.mr_g, tLvl) + (st.mr || 0),
-      name: CHAMP_META[tChamp]?.ru ?? tc.ru,
+      name: loc(CHAMP_META[tChamp] ?? tc),
       demo: !!st.demo,
     };
   }, [tMode, dummy, tChamp, tLvl, tItems, hpPct]);
@@ -132,7 +133,7 @@ export function DamageCalculator() {
             >
               <ChampIcon id={champ} size={48} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-lg font-bold">{CHAMP_META[champ]?.ru ?? C.ru}</span>
+                <span className="block truncate font-display text-lg font-bold">{loc(CHAMP_META[champ] ?? C)}</span>
                 <span className="text-sm text-txt-3">сменить чемпиона</span>
               </span>
             </button>
@@ -235,7 +236,7 @@ export function DamageCalculator() {
                   className="press glass-ctl mt-3 flex w-full items-center gap-3 rounded-md border border-line-strong p-2 text-left"
                 >
                   <ChampIcon id={tChamp} size={40} />
-                  <span className="min-w-0 flex-1 truncate font-semibold">{CHAMP_META[tChamp]?.ru ?? tChamp}</span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{CHAMP_META[tChamp] ? loc(CHAMP_META[tChamp]) : tChamp}</span>
                 </button>
                 <LevelSlider className="mt-3" value={tLvl} onChange={setTLvl} />
                 <div className="mt-3 grid grid-cols-6 gap-1.5">
@@ -272,7 +273,7 @@ export function DamageCalculator() {
                 <RunePicker value={runes} onChange={setRunes} />
               </Card>
               <Card
-                title={`Все статы · ${CHAMP_META[champ]?.ru ?? C.ru}, уровень ${lvl}`}
+                title={`Все статы · ${loc(CHAMP_META[champ] ?? C)}, уровень ${lvl}`}
                 subtitle="Меняются от уровня (ползунок слева) и сборки. «—» — данных пока нет."
               >
                 <FullStats

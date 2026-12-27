@@ -891,3 +891,32 @@
   html[data-wr-zoom="f"] :is(a,button):hover [data-zoom] img { transform: translateZ(0) scale(1); }
   @media (prefers-reduced-motion: reduce) { [data-zoom] img { transition: none; } }
 }
+
+/* Оценка своего хода в драфте (draft/MoveScore.tsx): всплыло → постояло → исчезло. Один раз, без повторов. */
+@keyframes move-score {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(.92);
+  }
+  12%,
+  70% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(1);
+  }
+}
+.move-score {
+  transform: translateX(-50%);
+  text-shadow: 0 2px 18px rgb(0 0 0 / .55);
+  animation: move-score 2.2s var(--ease-out) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes move-score-fade {
+    0%, 70% { opacity: 1; }
+    to { opacity: 0; }
+  }
+  .move-score { animation: move-score-fade 2.2s linear forwards; }
+}

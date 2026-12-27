@@ -8,8 +8,10 @@ import { AppToaster as Toaster } from "@/components/AppToaster"; // min: ay
 import { installPressFx as bootstrap } from "@/lib/press-fx"; // min: S4
 import { Shell } from "@/app/Shell"; // min: jS
 import { loadImgPack } from "@/lib/resolveImg";
+import { useLang } from "@/i18n";
 
 export function App() {
+  useLang(); // смена языка перерисовывает всё (без пересоздания: состояние драфта и т.п. сохраняется)
   return (
     <TooltipProvider delayDuration={250}>
       <Shell />

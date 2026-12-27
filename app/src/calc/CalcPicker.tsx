@@ -9,6 +9,7 @@ import { CHAMPION_BY_ID as CHAMP_META } from "@/data/champions"; // min: Se
 import { itemsById as ITEMS } from "@/data/catalog"; // min: Mn
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { CALC, CALC_IDS } from "./calcData"; // min: Oa, C9
+import { loc } from "@/i18n";
 
 export type PickState =
   | { kind: "champ" }
@@ -64,7 +65,7 @@ export function CalcPicker({
             {champs.map((c) => (
               <button key={c} type="button" onClick={() => onChamp(c)} className="press flex flex-col items-center gap-1 rounded-md p-1">
                 <ChampIcon id={c} size={40} />
-                <span className="w-full truncate text-center text-xs text-txt-2">{CHAMP_META[c]?.ru ?? c}</span>
+                <span className="w-full truncate text-center text-xs text-txt-2">{CHAMP_META[c] ? loc(CHAMP_META[c]) : c}</span>
               </button>
             ))}
           </div>

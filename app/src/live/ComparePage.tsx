@@ -12,6 +12,7 @@ import { PatchBadge } from "@/components/PatchBadge";
 import { EntityPicker } from "@/components/EntityPicker";
 import { loadCalc } from "./baseStatsLive";
 import { loadHistory, loadPatches, loadSnapChampions, loadSnapItems, loadSnapRunes, useLoad, type HistoryFile, type SnapChampion, type SnapItem, type SnapRune } from "./patchLive";
+import { getLang } from "@/i18n";
 
 type Verdict = "better" | "worse" | "same";
 interface CmpRow {
@@ -46,7 +47,7 @@ interface Calc {
 type Kind = "champion" | "item" | "rune";
 const MAX_EXTRA = 5;
 const ruName = (x: { names?: Partial<Record<string, string>>; nameEN?: string; nameCN?: string } | undefined) =>
-  x?.names?.ru || x?.names?.en || x?.nameEN || x?.nameCN || "—";
+  (getLang() === "ru" ? x?.names?.ru || x?.names?.en : x?.names?.en || x?.names?.ru) || x?.nameEN || x?.nameCN || "—";
 
 type Tag = "buff" | "nerf" | "adjust" | "new";
 const TYPE_LABEL: Record<Tag, string> = { buff: "баф", nerf: "нерф", adjust: "правка", new: "новое" };
@@ -280,8 +281,8 @@ export function ComparePage() {
               <ul className="flex flex-col gap-0.5">
                 {(allText ? view.text : view.text.slice(0, 6)).map((o, i) => (
                   <li key={i} className="text-[13px] leading-snug text-txt-2">
-                    {o.partRu || o.part ? <span className="font-semibold">{o.partRu || o.part}: </span> : null}
-                    {o.lineRu || o.line} <span className="text-txt-3">({o.p})</span>
+                    {o.partRu || o.part ? <span className="font-semibold">{getLang() === "ru" ? o.partRu || o.part : o.part || o.partRu}: </span> : null}
+                    {getLang() === "ru" ? o.lineRu || o.line : o.line || o.lineRu} <span className="text-txt-3">({o.p})</span>
                   </li>
                 ))}
               </ul>

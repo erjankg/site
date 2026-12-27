@@ -17,6 +17,7 @@ import { TOURNAMENT, currentStep, picksOf, type DraftState, type Side } from "@/
 import { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, SIDE_RU, sideText, ForecastView, CommentRow, ChampSheet, ruName, champOf } from "@/draft/DraftScreen";
 import { useLobby, useSecondsLeft } from "./useLobby";
 import { useLobbyReview, type LobbyReview } from "./review";
+import { MoveScore, useOwnMoveMark } from "@/draft/MoveScore";
 import * as L from "./lobby";
 
 const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
@@ -558,6 +559,7 @@ export function HistoryRows({ items, model, busy, onOpen }: { items: L.HistoryIt
 
 // ── Комната ──
 function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: DraftState; model: DraftModel | null }) {
+  const mark = useOwnMoveMark(draft, model, lb.mySide);
   const [sel, setSel] = useState<string | null>(null);
   const step = currentStep(draft);
   const spectator = !lb.mySide;
@@ -633,6 +635,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
   return (
     <>
       {head}
+      <MoveScore mark={mark} />
       {room.locked.length > 0 && <GlobalBans locked={room.locked} model={model} />}
       {/* ПК: Синие | выбор (или разбор) | Красные — в один экран */}
       <div className={cn("hidden min-h-0 flex-1 gap-3 lg:grid", middle ? "lg:grid-cols-[minmax(210px,1fr)_minmax(0,2.6fr)_minmax(210px,1fr)]" : "lg:grid-cols-2")}>

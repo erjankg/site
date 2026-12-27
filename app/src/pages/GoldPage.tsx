@@ -7,6 +7,7 @@ import { items } from "@/data/catalog";
 import { ITEM_CATEGORY_LABEL } from "@/data/itemCategories";
 import { calc } from "@/components/items/GoldEfficiency";
 import { PATCHES, stateLabel } from "@/lib/patchHistory";
+import { loc } from "@/i18n";
 
 const STATES = [-1, ...PATCHES.map((_, i) => i)];
 const CATS = ["all", "AD", "AP", "Защита", "Поддержка", "Ботинки"] as const;
@@ -83,7 +84,7 @@ export function GoldPage({ go }: { go: (r: string) => void }) {
               className="press flex items-center gap-3 border-t border-line py-2 text-left first:border-t-0"
             >
               <GameIcon kind="items" name={i.en} size={36} />
-              <span className="min-w-0 flex-1 truncate text-sm">{i.ru}</span>
+              <span className="min-w-0 flex-1 truncate text-sm">{loc(i)}</span>
               <span className="tnum w-12 text-right text-xs text-txt-3">{now.price}</span>
               <span className="tnum w-14 text-right text-sm font-semibold">{now.eff.toFixed(0)}%</span>
               <span

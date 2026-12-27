@@ -18,11 +18,13 @@ import { useDraft, MAX_MAPS, type PlayedMap, type CaptainSetup } from "./useDraf
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
+import { MoveScore, useFreshMark } from "./MoveScore";
+import { loc, byLoc } from "@/i18n";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
 const champOf = (key: string) => CHAMPION_BY_ID[key] ?? BY_LOOSE[loose(key)];
-const ruName = (key: string) => champOf(key)?.ru ?? key;
+const ruName = (key: string) => (champOf(key) ? loc(champOf(key)) : key);
 setNameFn(ruName);
 
 const VERDICT: Record<Comment["verdict"], string> = { best: "Лучший ход", good: "Хороший ход", ok: "Нормально", weak: "Слабый ход" };
@@ -86,6 +88,7 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
 //       "ai"  — против ИИ без помощника, в конце только оценка ИИ («Итог»).
 export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mode?: "ai" | "cap" }) {
   const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane } = useDraft();
+  const mark = useFreshMark(comments, mySide);
   // Всегда максимум: данные «Челленджер», ИИ «Сильный кэп» (выбора на экране нет).
   // Claude Code: можно сделать это значениями по умолчанию в useDraft и убрать эффект.
   useEffect(() => {
@@ -248,6 +251,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     <Frame>
       {top}
       {settings}
+      <MoveScore mark={mark} />
       {series.length > 0 && <FearlessPool series={series} model={model} />}
       {/* ПК: всё в один экран, страница не прокручивается — Синие | выбор | Красные | помощник */}
       <div
@@ -540,7 +544,7 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
     return model.heroes
       .map((h) => ({ h, c: champOf(model.keyOf[h]) }))
       .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
-      .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
+      .sort((a, b) => byLoc(a.c, b.c));
   }, [model, q, lane]);
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
@@ -573,7 +577,7 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
       <div className="scroll-thin h-[44vh] min-h-[260px] overflow-y-auto pr-1 lg:h-auto lg:min-h-0 lg:flex-1">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(58px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(66px,1fr))]">
           {list.map(({ h, c }) => (
-            <Cell key={h} h={h} id={c!.id} ru={c!.ru} off={taken.has(h)} on={sel === h} star={best === h} locked={locked} onSelect={onSelect} />
+            <Cell key={h} h={h} id={c!.id} ru={loc(c)} off={taken.has(h)} on={sel === h} star={best === h} locked={locked} onSelect={onSelect} />
           ))}
         </div>
       </div>
@@ -1074,7 +1078,7 @@ function ChampSheet({
     return model.heroes
       .map((h) => ({ h, c: champOf(model.keyOf[h]) }))
       .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
-      .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
+      .sort((a, b) => byLoc(a.c, b.c));
   }, [model, q, lane]);
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
@@ -1116,11 +1120,11 @@ function ChampSheet({
               const other = !on && badge?.[h];
               return (
                 <div key={h} className={cn("relative flex min-w-0 flex-col items-center gap-1 rounded-md p-1", on && "bg-txt")}>
-                  <button type="button" onClick={() => onToggle(h)} aria-pressed={on} title={c!.ru} className="press flex w-full min-w-0 flex-col items-center gap-1">
+                  <button type="button" onClick={() => onToggle(h)} aria-pressed={on} title={loc(c)} className="press flex w-full min-w-0 flex-col items-center gap-1">
                     <span className="block w-full overflow-hidden rounded-md">
                       <ChampionIcon id={c!.id} size={56} className={cn("!size-full aspect-square", !on && picked.length > 0 && "opacity-70")} />
                     </span>
-                    <span className={cn("w-full truncate text-center text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                    <span className={cn("w-full truncate text-center text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{loc(c)}</span>
                   </button>
                   {other && (
                     <span className="pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/70 px-1 text-xs font-extrabold text-txt">{other}</span>
@@ -1244,7 +1248,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
     return model.heroes
       .map((h) => ({ h, c: champOf(model.keyOf[h]) }))
       .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
-      .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
+      .sort((a, b) => byLoc(a.c, b.c));
   }, [model, q, lane]);
   const onDrop = (g: Grade) => (e: React.DragEvent) => {
     e.preventDefault();
@@ -1337,13 +1341,13 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
                   data-champ=""
                   {...drag(h)}
                   onClick={() => (g === row ? drop(h) : put(h, row))}
-                  title={g ? `${c!.ru} — сейчас ${g}` : `${c!.ru} — в ${row}`}
+                  title={g ? `${loc(c)} — сейчас ${g}` : `${loc(c)} — в ${row}`}
                   className={cn("press relative flex min-w-0 cursor-grab flex-col items-center gap-1 rounded-md p-1", g === row && "bg-txt")}
                 >
                   <span className="block w-full overflow-hidden rounded-md">
                     <ChampionIcon id={c!.id} size={52} className={cn("!size-full aspect-square", g && g !== row && "opacity-50")} />
                   </span>
-                  <span className={cn("w-full truncate text-center text-xs", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                  <span className={cn("w-full truncate text-center text-xs", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{loc(c)}</span>
                   {g && <span className={cn("pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/75 px-1 text-xs font-extrabold", GRADE_CLS[g])}>{g}</span>}
                 </button>
               );

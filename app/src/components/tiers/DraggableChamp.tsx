@@ -6,6 +6,7 @@ import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { CHAMPION_BY_ID as championsById } from "@/data/champions"; // min: Se
 import { GameIcon } from "@/components/GameIcon";
 import { itemsById, runesById } from "@/data/catalog";
+import { loc, useLang } from "@/i18n";
 
 export const DraggableChamp = memo(function DraggableChamp({
   id: a,
@@ -19,7 +20,8 @@ export const DraggableChamp = memo(function DraggableChamp({
   kind?: "champs" | "items" | "runes";
 }) {
   const ent = kind === "items" ? itemsById[a] : kind === "runes" ? runesById[a] : null;
-  const label = ent ? ent.ru : championsById[a]?.ru;
+  useLang();
+  const label = loc(ent ?? championsById[a]);
   return (
     <button
       type="button"

@@ -17,6 +17,7 @@ import { exportPng } from "./exportPng";
 import { COLORS, COLOR_NAMES, MAX_STEPS, inMap, newBoard, readBoard, shapeDist, uid, type Board, type Color, type Shape, type Step } from "./model";
 import { decodeBoard, encodeBoard } from "./shareCodec";
 import { useBoardHistory } from "./useBoardHistory";
+import { loc } from "@/i18n";
 
 type Tool = "move" | "pen" | "arrow" | "zone" | "ward" | "text" | "erase";
 const TOOLS: { k: Tool; label: string; icon: LucideIcon; code: string }[] = [
@@ -508,7 +509,7 @@ function Editor({ init, autosave, onKeep, onBack }: { init: () => Board; autosav
             {steps}
             <div className="grid grid-cols-5 gap-1 landscape:grid-flow-col landscape:grid-cols-2 landscape:grid-rows-5">
               {board.toks.map((t) => {
-                const name = t.champ ? CHAMPION_BY_ID[t.champ]?.ru ?? t.champ : null;
+                const name = t.champ ? (CHAMPION_BY_ID[t.champ] ? loc(CHAMPION_BY_ID[t.champ]) : t.champ) : null;
                 return (
                   <button
                     key={t.id}

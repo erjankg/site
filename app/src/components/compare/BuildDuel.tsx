@@ -21,6 +21,7 @@ import { applyChampion, applyItem } from "@/lib/patchApply";
 import { PATCHES, stateLabel } from "@/lib/patchHistory";
 import { GameIcon } from "@/components/GameIcon";
 import { itemsById as ITEMS_BY_ID } from "@/data/catalog";
+import { loc } from "@/i18n";
 
 interface Side {
   patch: number;
@@ -63,7 +64,7 @@ function compute(champId: string, side: Side, lvl: number, T: any) {
     const cd = ab.cd?.length ? cdWithHaste(at(ab.cd), A.ah) : 0;
     const sh = at(ab.fx?.shield);
     const hl = at(ab.fx?.heal) + (h?.heal ?? 0);
-    abs[ab.k] = { name: ab.ru || ab.name, dmg, cd, shield: sh, heal: hl, mana: at(ab.mp) };
+    abs[ab.k] = { name: loc(ab) || ab.name, dmg, cd, shield: sh, heal: hl, mana: at(ab.mp) };
     burst += dmg;
     if (cd > 0) perSec += dmg / cd;
     heal += hl;
