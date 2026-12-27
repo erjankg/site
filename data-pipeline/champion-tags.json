@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23",
+ "built": "2026-12-27",
  "source": "abilities.json (Tencent CN) + base-stats.json + champion-qualities.json",
  "note": "Теги механик для (а) текста «почему» в матчапах, (б) 6 функций состава ИИ-судьи. Каждый тег несёт src — цитату из умения. manual:[...] = размечено руками (механика-однодневка). ПАРЫ «кто кого контрит» здесь НЕ живут — они в counters.json (скрейп). См. DRAFT-AI.md.",
  "tagNames": {
@@ -238,7 +238,7 @@
    "src": {
     "cc_hard": "PASSIVE «凯旋怒吼»: 击晕",
     "cc_knockup": "PASSIVE «凯旋怒吼»: 击飞",
-    "heal_sustain": "PASSIVE «凯旋怒吼»: 回复27生命",
+    "heal_sustain": "PASSIVE «凯旋怒吼»: 回复30生命",
     "cc_self_aoe": "PASSIVE «凯旋怒吼»: 附近",
     "cc_knockback": "W «野蛮冲撞»: 击退",
     "dash": "W «野蛮冲撞»: 冲向",
@@ -1544,7 +1544,7 @@
    ],
    "src": {
     "as_scaling": "PASSIVE «艾欧尼亚热诚»: 攻速",
-    "heal_sustain": "Q «利刃冲击»: 回复6生命",
+    "heal_sustain": "Q «利刃冲击»: 回复7生命",
     "waveclear": "Q «利刃冲击»: 对小兵造成",
     "dmg_reduction": "W «距破之舞»: 受到的伤害减免",
     "cc_hard": "E «比翼双刃»: 晕眩",
@@ -4419,7 +4419,7 @@
     "crit_scaling": "PASSIVE «破敌禁法»: 暴击",
     "as_scaling": "PASSIVE «破敌禁法»: 攻击速度",
     "cc_slow": "Q «锁链鞭击»: 减速",
-    "waveclear": "Q «锁链鞭击»: 小兵仅造成30%伤害",
+    "waveclear": "Q «锁链鞭击»: 小兵仅造成35%伤害",
     "heal_sustain": "W «弑君突刺»: 回复回复30生命",
     "dash": "W «弑君突刺»: 跃向",
     "gap_close": "W «弑君突刺»: 跃向目标敌人",
@@ -4879,7 +4879,7 @@
     "dash": "Q «闪避突袭»: 翻滚",
     "stealth": "Q «闪避突袭»: 隐形",
     "heal_sustain": "W «圣银弩箭»: 全能吸血",
-    "pct_maxhp": "W «圣银弩箭»: 其6%最大生命值的真实伤害",
+    "pct_maxhp": "W «圣银弩箭»: 其5.5%最大生命值的真实伤害",
     "true_dmg": "W «圣银弩箭»: 真实伤害",
     "as_scaling": "W «圣银弩箭»: 攻击速度",
     "cc_hard": "E «恶魔审判»: 晕眩",
