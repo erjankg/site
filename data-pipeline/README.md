@@ -15,7 +15,6 @@
 | `fetch-base-stats.mjs` | Базовые статы: AD/HP/мана/броня/MR (+рост), скорость, дальность, роли | Tencent + Riot Data Dragon |
 | `fetch-abilities.mjs`, `parse-abilities.mjs` | Умения чемпионов с формулами | Tencent |
 | `build-champion-tags.mjs` | Теги механик (уклонение от автоатак, %HP-урон, антихил…) — читает сайт и ИИ драфтера | локально, из умений |
-| `fetch-champion-qualities.mjs` | Оси «живучесть / урон» — нужны тегу «фронтлайн» | ry2x (открытые данные; заменить на Riot) |
 | `build-patch-snapshot.mjs`, `publish-patches.mjs` | Слепок патча → ветка `data-patches` (история не стирается) | Tencent |
 | `patch-notes-archive.mjs` | Патч-ноты Riot по каждому патчу | wildrift.leagueoflegends.com |
 | `build-history.mjs` | Цифры всех патчей с 7.0 (сравнение «до/после») | локально, из патч-нотов |

@@ -8,7 +8,7 @@
    ИСТОЧНИКИ (все локальные, сеть не нужна):
      abilities.json          — CN-текст умений Tencent (главный источник тегов)
      base-stats.json         — дальность атаки, роли/линии
-     champion-qualities.json — оси survive/damage (танк ли это)
+     base-stats.json: Q_Survive/Q_Damage/Class_CN — оценки и класс героя от Tencent (танк ли это)
      champion-abilities.json — разобранные компоненты (onHit, тип урона)
 
    ЧЕСТНОСТЬ: каждый авто-тег несёт `src` — ЦИТАТУ из умения, откуда он взялся.
@@ -33,11 +33,9 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 
 const AB = read('abilities.json');
 const BS = read('base-stats.json');
-const QL = read('champion-qualities.json');
 const CA = read('champion-abilities.json');
 
 const bs = {}; for (const c of BS.champions) bs[c.Champion] = c;
-const ql = {}; for (const c of QL.champions) ql[c.name] = c;
 /* ⚠️ abilities.json держит КОРОТКИЕ имена («Au. Sol», «Trynda», «Mundo»), а
    champion-abilities.json — полные ddragon-имена. Сшивать их по имени НЕЛЬЗЯ:
    ~11 чемпионов молча теряли ru/dd/lean. Единственный надёжный ключ — heroId. */
@@ -140,7 +138,7 @@ Object.assign(TAG_RU, {
 
 /* ── ПРОИЗВОДНЫЕ ТЕГИ (из статов и сочетаний, не из текста) ────────────── */
 function derive(name, tags, src) {
-  const b = bs[name], q = ql[name];
+  const b = bs[name];
   if (!b) return;
   const add = (t, why) => { if (!tags.has(t)) { tags.add(t); src[t] = why; } };
   const ranged = b.Range_Base >= 450;
@@ -154,8 +152,9 @@ function derive(name, tags, src) {
 
   // танк — по осям качеств: базовые HP/броня ближних НЕ отличают танка от брузера
   // (Jax HP690/бр46 и Malphite HP690/бр49 неразличимы, а роли разные)
-  if (q && q.survive >= 3 && q.damage <= 2 && !ranged)
-    add('frontline', 'качества: живучесть=' + q.survive + ', урон=' + q.damage);
+  if ((b.Class_CN || []).includes('坦克') && !ranged) add('frontline', 'класс Tencent: танк');
+  else if (b.Q_Survive >= 3 && b.Q_Damage <= 2 && !ranged)
+    add('frontline', 'оценки Tencent: живучесть=' + b.Q_Survive + ', урон=' + b.Q_Damage);
 
   if (b.Range_Base >= 525 && !tags.has('gap_close')) add('poke_ranged', 'дальность ' + b.Range_Base + ' без входа на цель');
   if (!tags.has('dash') && !tags.has('global_reach')) add('immobile', 'в наборе умений нет рывка');
@@ -229,7 +228,7 @@ for (const c of AB.champions) {
 
 const out = {
   built: new Date().toISOString().slice(0, 10),
-  source: 'abilities.json (Tencent CN) + base-stats.json + champion-qualities.json',
+  source: 'abilities.json (Tencent CN) + base-stats.json (Tencent)',
   note: 'Теги механик для (а) текста «почему» в матчапах, (б) 6 функций состава ИИ-судьи. '
       + 'Каждый тег несёт src — цитату из умения. manual:[...] = размечено руками (механика-однодневка). '
       + 'ПАРЫ «кто кого контрит» здесь НЕ живут — они в counters.json (скрейп). См. DRAFT-AI.md.',

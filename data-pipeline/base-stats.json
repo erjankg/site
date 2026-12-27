@@ -30,7 +30,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Ahri",
@@ -60,7 +67,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Akali",
@@ -90,7 +104,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Akshan",
@@ -120,7 +141,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Alistar",
@@ -150,7 +178,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Ambessa",
@@ -180,7 +215,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Amumu",
@@ -210,7 +252,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Annie",
@@ -240,7 +289,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Ashe",
@@ -270,7 +326,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Au. Sol",
@@ -300,7 +363,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Aurora",
@@ -330,7 +400,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Bard",
@@ -360,7 +437,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Blitzcrank",
@@ -390,7 +474,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Brand",
@@ -420,7 +511,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Braum",
@@ -450,7 +548,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Caitlyn",
@@ -480,7 +585,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Camille",
@@ -510,7 +622,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Chogath",
@@ -540,7 +659,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Corki",
@@ -570,7 +696,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Darius",
@@ -600,7 +733,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Diana",
@@ -630,7 +770,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Draven",
@@ -660,7 +807,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Ekko",
@@ -690,7 +844,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Evelynn",
@@ -720,7 +881,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Ezreal",
@@ -750,7 +918,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Fiddle",
@@ -780,7 +955,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Fiora",
@@ -810,7 +992,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Fizz",
@@ -840,7 +1029,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Galio",
@@ -870,7 +1066,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Garen",
@@ -900,7 +1103,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Gnar",
@@ -930,7 +1140,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Gragas",
@@ -960,7 +1177,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Graves",
@@ -990,7 +1214,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Gwen",
@@ -1020,7 +1251,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Hecarim",
@@ -1050,7 +1288,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Heimer",
@@ -1080,7 +1325,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Hwei",
@@ -1110,7 +1362,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Irelia",
@@ -1140,7 +1399,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Janna",
@@ -1170,7 +1436,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Jarvan",
@@ -1200,7 +1473,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Jax",
@@ -1230,7 +1510,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Jayce",
@@ -1260,7 +1547,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Jhin",
@@ -1290,7 +1584,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Jinx",
@@ -1320,7 +1621,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Kaisa",
@@ -1350,7 +1658,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Kalista",
@@ -1380,7 +1695,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Karma",
@@ -1410,7 +1732,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Kassadin",
@@ -1440,7 +1769,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Katarina",
@@ -1470,7 +1806,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Kayle",
@@ -1500,7 +1843,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Kayn",
@@ -1530,7 +1880,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Kennen",
@@ -1560,7 +1917,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Khazix",
@@ -1590,7 +1954,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Kindred",
@@ -1620,7 +1991,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Kogmaw",
@@ -1650,7 +2028,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Ksante",
@@ -1680,7 +2065,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "LeeSin",
@@ -1710,7 +2102,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Leona",
@@ -1740,7 +2139,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Lillia",
@@ -1770,7 +2176,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Lissandra",
@@ -1800,7 +2213,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Lucian",
@@ -1830,7 +2250,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Lulu",
@@ -1860,7 +2287,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Lux",
@@ -1890,7 +2324,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "M.Fortune",
@@ -1920,7 +2361,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Malphite",
@@ -1950,7 +2398,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Maokai",
@@ -1980,7 +2435,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "MasterYi",
@@ -2010,7 +2472,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Mel",
@@ -2040,7 +2509,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Milio",
@@ -2070,7 +2546,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Morde",
@@ -2100,7 +2583,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Morgana",
@@ -2130,7 +2620,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Mundo",
@@ -2160,7 +2657,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Nami",
@@ -2190,7 +2694,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Nasus",
@@ -2220,7 +2731,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Nautilus",
@@ -2250,7 +2768,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Nidalee",
@@ -2280,7 +2805,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Nilah",
@@ -2310,7 +2842,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Nocturne",
@@ -2340,7 +2879,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Norra",
@@ -2370,7 +2916,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Nunu",
@@ -2400,7 +2953,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Olaf",
@@ -2430,7 +2990,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Orianna",
@@ -2460,7 +3027,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Ornn",
@@ -2490,7 +3064,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Pantheon",
@@ -2520,7 +3101,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Poppy",
@@ -2550,7 +3138,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Pyke",
@@ -2580,7 +3175,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Rakan",
@@ -2610,7 +3212,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 2,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Rammus",
@@ -2640,7 +3249,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Reksai",
@@ -2670,7 +3286,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Rell",
@@ -2700,7 +3323,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Renekton",
@@ -2730,7 +3360,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Rengar",
@@ -2760,7 +3397,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Riven",
@@ -2790,7 +3434,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Rumble",
@@ -2820,7 +3471,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Ryze",
@@ -2850,7 +3508,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Samira",
@@ -2880,7 +3545,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Senna",
@@ -2910,7 +3582,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Seraph",
@@ -2940,7 +3619,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Sett",
@@ -2970,7 +3656,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Shen",
@@ -3000,7 +3693,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Shyvana",
@@ -3030,7 +3730,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Singed",
@@ -3060,7 +3767,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Sion",
@@ -3090,7 +3804,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Sivir",
@@ -3120,7 +3841,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Skarner",
@@ -3150,7 +3878,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 1,
+      "Q_Survive": 3,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Smolder",
@@ -3180,7 +3915,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Sona",
@@ -3210,7 +3952,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Soraka",
@@ -3240,7 +3989,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Swain",
@@ -3270,7 +4026,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Sylas",
@@ -3300,7 +4063,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Syndra",
@@ -3330,7 +4100,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Taliyah",
@@ -3360,7 +4137,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Talon",
@@ -3390,7 +4174,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Teemo",
@@ -3420,7 +4211,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Thresh",
@@ -3450,7 +4248,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 2,
+      "Q_Utility": 3,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "坦克"
+      ]
     },
     {
       "Champion": "Tristana",
@@ -3480,7 +4285,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Trynda",
@@ -3510,7 +4322,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Tw. Fate",
@@ -3540,7 +4359,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Twitch",
@@ -3570,7 +4396,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Urgot",
@@ -3600,7 +4433,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Varus",
@@ -3630,7 +4470,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Vayne",
@@ -3660,7 +4507,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Veigar",
@@ -3690,7 +4544,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Velkoz",
@@ -3720,7 +4581,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Vex",
@@ -3750,7 +4618,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Vi",
@@ -3780,7 +4655,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Viego",
@@ -3810,7 +4692,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Viktor",
@@ -3840,7 +4729,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Vladimir",
@@ -3870,7 +4766,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Volibear",
@@ -3900,7 +4803,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 3,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Warwick",
@@ -3930,7 +4840,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Wukong",
@@ -3960,7 +4877,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Xayah",
@@ -3990,7 +4914,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "XinZhao",
@@ -4020,7 +4951,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 2,
+      "Q_Survive": 2,
+      "Q_Utility": 1,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Yasuo",
@@ -4050,7 +4988,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Yone",
@@ -4080,7 +5025,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "战士"
+      ]
     },
     {
       "Champion": "Yunara",
@@ -4110,7 +5062,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 2,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Yuumi",
@@ -4140,7 +5099,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 1,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 1,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Zed",
@@ -4170,7 +5136,14 @@
       "Is_Jungle": 1,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "刺客"
+      ]
     },
     {
       "Champion": "Zeri",
@@ -4200,7 +5173,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 1,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "射手"
+      ]
     },
     {
       "Champion": "Ziggs",
@@ -4230,7 +5210,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Zilean",
@@ -4260,7 +5247,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 0,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 2,
+      "Q_Survive": 1,
+      "Q_Utility": 3,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "辅助"
+      ]
     },
     {
       "Champion": "Zoe",
@@ -4290,7 +5284,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 0
+      "Is_Support": 0,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 3,
+      "Class_CN": [
+        "法师"
+      ]
     },
     {
       "Champion": "Zyra",
@@ -4320,7 +5321,14 @@
       "Is_Jungle": 0,
       "Is_Mid": 1,
       "Is_Adc": 0,
-      "Is_Support": 1
+      "Is_Support": 1,
+      "Q_Damage": 3,
+      "Q_Survive": 1,
+      "Q_Utility": 1,
+      "Q_Difficult": 2,
+      "Class_CN": [
+        "法师"
+      ]
     }
   ]
 }

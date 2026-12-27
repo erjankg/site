@@ -123,6 +123,9 @@ async function main() {
         Resource: resource,
         Is_Top: roles.Top ? 1 : 0, Is_Jungle: roles.Jungle ? 1 : 0, Is_Mid: roles.Mid ? 1 : 0,
         Is_Adc: roles.Adc ? 1 : 0, Is_Support: roles.Support ? 1 : 0,
+        // оценки Tencent 1-3 (урон / живучесть / помощь / сложность) и класс героя (坦克 = танк)
+        Q_Damage: Number(h.damage) || 0, Q_Survive: Number(h.surviveL) || 0, Q_Utility: Number(h.assistL) || 0, Q_Difficult: Number(h.difficultyL) || 0,
+        Class_CN: Array.isArray(h.roles) ? h.roles : [],
       });
     }
   }

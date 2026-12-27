@@ -85,9 +85,6 @@ jobs:
       - name: Fetch champion abilities (Tencent)
         run: node data-pipeline/fetch-abilities.mjs
 
-      - name: Fetch champion qualities (damage/survive/utility)
-        run: node data-pipeline/fetch-champion-qualities.mjs
-
       # СЛЕПОК ПАТЧА → ветка data-patches. В отличие от ящика data-hero-tech, история здесь НЕ
       # стирается (обычный коммит, без force): каждый патч — своя папка, каждый день — в git.
       # Из слепков: вкладка «Патч» с перемоткой, сравнение «до/после», счётчик, история для ИИ.
@@ -151,7 +148,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data-pipeline/wr-stats.json data-pipeline/base-stats.json \
-                  data-pipeline/abilities.json data-pipeline/champion-qualities.json \
+                  data-pipeline/abilities.json \
                   data-pipeline/champion-abilities.json data-pipeline/champion-tags.json \
                   data-pipeline/patch-watch.json data-pipeline/jungle-economy.json
           if git diff --cached --quiet; then

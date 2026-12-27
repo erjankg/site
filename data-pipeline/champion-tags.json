@@ -1,6 +1,6 @@
 {
  "built": "2026-12-27",
- "source": "abilities.json (Tencent CN) + base-stats.json + champion-qualities.json",
+ "source": "abilities.json (Tencent CN) + base-stats.json (Tencent)",
  "note": "Теги механик для (а) текста «почему» в матчапах, (б) 6 функций состава ИИ-судьи. Каждый тег несёт src — цитату из умения. manual:[...] = размечено руками (механика-однодневка). ПАРЫ «кто кого контрит» здесь НЕ живут — они в counters.json (скрейп). См. DRAFT-AI.md.",
  "tagNames": {
   "cc_hard": "жёсткий контроль",
@@ -245,7 +245,7 @@
     "gap_close": "W «野蛮冲撞»: 冲向一名敌人",
     "dmg_reduction": "R «坚定意志»: 伤害减免",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=1"
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
     "frontline": 1,
@@ -333,7 +333,7 @@
     "cc_self_aoe": "E «阿木木的愤怒»: 附近",
     "cc_point": "R «木乃伊之咒»: 对目标",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -547,6 +547,7 @@
     "cc_slow",
     "crit_scaling",
     "empower_aa",
+    "frontline",
     "immobile",
     "melee",
     "shield",
@@ -565,11 +566,12 @@
     "cc_self_aoe": "R «静电力场»: 附近",
     "melee": "дальность атаки 125",
     "auto_carry": "крит + скор.атаки/роль стрелка",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
-    "frontline": 0,
-    "engage": 0,
+    "frontline": 1,
+    "engage": 1,
     "carry": 1,
     "waveclear": 1,
     "peel": 1,
@@ -630,6 +632,7 @@
     "cc_slow",
     "dash",
     "dmg_reduction",
+    "frontline",
     "melee"
    ],
    "src": {
@@ -641,11 +644,12 @@
     "dmg_reduction": "E «坚不可摧»: 承受的伤害将减免",
     "cc_knockup": "R «冰川裂隙»: 击飞",
     "cc_self_aoe": "R «冰川裂隙»: 范围内的敌人",
-    "melee": "дальность атаки 125"
+    "melee": "дальность атаки 125",
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
-    "frontline": 0,
-    "engage": 0,
+    "frontline": 1,
+    "engage": 1,
     "carry": 0,
     "waveclear": 0,
     "peel": 0,
@@ -757,6 +761,7 @@
     "cc_proj",
     "cc_silence",
     "cc_slow",
+    "frontline",
     "heal_sustain",
     "immobile",
     "melee",
@@ -774,11 +779,12 @@
     "cc_proj": "E «恐惧之刺»: 发射",
     "true_dmg": "R «盛宴»: 真实伤害",
     "melee": "дальность атаки 125",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
-    "frontline": 0,
-    "engage": 0,
+    "frontline": 1,
+    "engage": 1,
     "carry": 0,
     "waveclear": 1,
     "peel": 0,
@@ -1191,7 +1197,7 @@
     "gap_close": "R «英雄登场»: 跃向目标区域，并为目标",
     "cc_point": "R «英雄登场»: 跃向目标",
     "melee": "дальность атаки 150",
-    "frontline": "качества: живучесть=3, урон=2"
+    "frontline": "оценки Tencent: живучесть=3, урон=2"
    },
    "funcs": {
     "frontline": 1,
@@ -1231,7 +1237,7 @@
     "execute": "R «德玛西亚正义»: 已损失生命值15%的真实伤害",
     "true_dmg": "R «德玛西亚正义»: 真实伤害",
     "melee": "дальность атаки 175",
-    "frontline": "качества: живучесть=3, урон=2",
+    "frontline": "оценки Tencent: живучесть=3, урон=2",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -1275,7 +1281,7 @@
     "gap_close": "E «轻跳»: 跃向目标位置，在跳到首名目标",
     "cc_knockback": "R «呐啊！»: 击退",
     "melee": "дальность атаки 175",
-    "frontline": "качества: живучесть=3, урон=2"
+    "frontline": "оценки Tencent: живучесть=3, урон=2"
    },
    "funcs": {
     "frontline": 1,
@@ -1314,7 +1320,7 @@
     "empower_aa": "W «醉酒狂暴»: 强化下一次普攻",
     "cc_hard": "E «肉弹冲击»: 晕眩",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2",
+    "frontline": "оценки Tencent: живучесть=3, урон=2",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -2243,6 +2249,7 @@
     "cc_slow",
     "dash",
     "dmg_reduction",
+    "frontline",
     "heal_sustain",
     "melee",
     "pct_maxhp",
@@ -2265,11 +2272,12 @@
     "heal_sustain": "R «傲岸雄姿»: 全能吸血",
     "shred_resist": "R «傲岸雄姿»: 护甲穿透",
     "as_scaling": "R «傲岸雄姿»: 攻速",
-    "melee": "дальность атаки 150"
+    "melee": "дальность атаки 150",
+    "frontline": "оценки Tencent: живучесть=3, урон=2"
    },
    "funcs": {
-    "frontline": 0,
-    "engage": 0,
+    "frontline": 1,
+    "engage": 1,
     "carry": 0,
     "waveclear": 0,
     "peel": 1,
@@ -2349,7 +2357,7 @@
     "gap_close": "E «天顶之刃»: 冲向他。 对一条直线上的所有敌人",
     "cc_slow": "R «日炎耀斑»: 降低目标区域内敌人的移动速度",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=1"
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
     "frontline": 1,
@@ -2607,7 +2615,7 @@
     "waveclear": "E «大地震颤»: 对周围敌人造成80魔法伤害",
     "cc_knockup": "R «势不可挡»: 击飞",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=1",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -2634,6 +2642,7 @@
     "cc_self_aoe",
     "cc_slow",
     "dash",
+    "frontline",
     "gap_close",
     "heal_sustain",
     "melee",
@@ -2653,10 +2662,11 @@
     "gap_close": "W «扭曲突刺»: 突进，期间无法被选中。抵达后，对目标",
     "cc_point": "W «扭曲突刺»: 对目标",
     "waveclear": "E «树苗投掷»: 对小兵造成",
-    "melee": "дальность атаки 125"
+    "melee": "дальность атаки 125",
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
-    "frontline": 0,
+    "frontline": 1,
     "engage": 0,
     "carry": 0,
     "waveclear": 1,
@@ -2878,6 +2888,7 @@
     "cc_slow",
     "empower_aa",
     "execute",
+    "frontline",
     "heal_sustain",
     "immobile",
     "melee",
@@ -2894,11 +2905,12 @@
     "cc_knockup": "E «大力行医»: 击飞",
     "empower_aa": "E «大力行医»: 强化下一次普攻",
     "melee": "дальность атаки 125",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
-    "frontline": 0,
-    "engage": 0,
+    "frontline": 1,
+    "engage": 1,
     "carry": 0,
     "waveclear": 1,
     "peel": 1,
@@ -2966,7 +2978,7 @@
     "shred_resist": "E «灵魂烈焰»: 削弱其20%护甲",
     "pct_maxhp": "R «死神降临»: 其3%最大生命值的魔法伤害。风暴每秒伤害",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2",
+    "frontline": "оценки Tencent: живучесть=3, урон=2",
     "immobile": "в наборе умений нет рывка",
     "scaling_infinite": "Q 汲魂痛击: урон растёт НАВСЕГДА за добивания (+5 за цель)"
    },
@@ -3011,7 +3023,7 @@
     "cc_knockup": "R «深海冲击»: 击飞",
     "cc_proj": "R «深海冲击»: 发射",
     "melee": "дальность атаки 175",
-    "frontline": "качества: живучесть=3, урон=1",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -3202,6 +3214,7 @@
     "cc_root",
     "cc_self_aoe",
     "cc_slow",
+    "frontline",
     "heal_sustain",
     "immobile",
     "melee",
@@ -3224,11 +3237,12 @@
     "cc_proj": "E «雪球飞射»: 投掷",
     "shield": "R «绝对零度»: 吸收65伤害",
     "melee": "дальность атаки 125",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
-    "frontline": 0,
-    "engage": 0,
+    "frontline": 1,
+    "engage": 1,
     "carry": 0,
     "waveclear": 1,
     "peel": 1,
@@ -3334,7 +3348,7 @@
     "waveclear": "W «风箱炎息»: 小兵最低造成90魔法伤害",
     "cc_knockup": "E «炽烈冲锋»: 击飞",
     "melee": "дальность атаки 175",
-    "frontline": "качества: живучесть=3, урон=1",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -3415,7 +3429,7 @@
     "untargetable": "R «持卫的裁决»: 不可被选取",
     "cc_self_aoe": "R «持卫的裁决»: 周围",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2"
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
     "frontline": 1,
@@ -3526,7 +3540,7 @@
     "as_scaling": "E «狂乱嘲讽»: 攻击速度",
     "gap_close": "R «跃空撼地»: 跃向目标",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2"
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
     "frontline": 1,
@@ -3602,7 +3616,7 @@
     "pct_maxhp": "E «全速冲锋»: 造成5.5%目标最大生命值",
     "cc_pull": "R «极涌»: 拉向",
     "melee": "дальность атаки 175",
-    "frontline": "качества: живучесть=3, урон=1",
+    "frontline": "оценки Tencent: живучесть=3, урон=1",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -4021,7 +4035,7 @@
     "gap_close": "E «奥义！影缚»: 冲刺，对敌方英雄",
     "global_reach": "R «秘奥义！慈悲度魂落»: 传送",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2"
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
     "frontline": 1,
@@ -4096,7 +4110,7 @@
     "gap_close": "E «过肩摔»: 冲向目标，若撞到目标",
     "antiheal": "R «疯狂药剂»: 重伤",
     "melee": "дальность атаки 125",
-    "frontline": "качества: живучесть=3, урон=2"
+    "frontline": "класс Tencent: танк"
    },
    "funcs": {
     "frontline": 1,
@@ -4142,7 +4156,7 @@
     "cc_knockback": "E «杀手怒吼»: 击退",
     "cc_proj": "E «杀手怒吼»: 射出",
     "melee": "дальность атаки 175",
-    "frontline": "качества: живучесть=3, урон=2",
+    "frontline": "класс Tencent: танк",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -4221,7 +4235,7 @@
     "cc_hard": "E «以绪塔尔冲击»: 晕眩",
     "cc_pull": "E «以绪塔尔冲击»: 拖拽",
     "melee": "дальность атаки 150",
-    "frontline": "качества: живучесть=3, урон=1",
+    "frontline": "оценки Tencent: живучесть=3, урон=1",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
@@ -5189,7 +5203,7 @@
     "dmg_reduction": "R «天声震落»: 受到300物理伤害。附近敌人的移速降低",
     "cc_self_aoe": "R «天声震落»: 附近",
     "melee": "дальность атаки 150",
-    "frontline": "качества: живучесть=3, урон=2",
+    "frontline": "оценки Tencent: живучесть=3, урон=2",
     "immobile": "в наборе умений нет рывка"
    },
    "funcs": {
