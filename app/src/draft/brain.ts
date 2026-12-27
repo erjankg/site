@@ -941,6 +941,9 @@ export interface Comment {
   better?: { hero: string; gain: number };
   /** Оценка хода 0–100 (как в шахматах): 100 — лучший ход по нашим данным, чем больше потеряно очков — тем ниже. */
   score: number;
+  /** Сколько очков силы состава ход потерял против лучшего варианта (0 — лучший) и кто был лучшим. */
+  loss: number;
+  top?: string;
 }
 
 /** Потеря очков против лучшего варианта → оценка 0–100. 1 очко ≈ 79, 3 ≈ 50, 6 ≈ 25. */
@@ -974,6 +977,8 @@ export function commentMove(ctx: BrainCtx, before: DraftState, hero: string | nu
     win: s.kind === "pick" && hero ? winOf(ctx.kb.champs[ctx.model.keyOf[hero]]) : undefined,
     better: top && top.hero !== hero && gain >= 1 ? { hero: top.hero, gain: r1(gain) } : undefined,
     score: hero && idx === 0 ? 100 : moveScore(gain),
+    loss: hero && idx === 0 ? 0 : r1(gain),
+    top: top && top.hero !== hero ? top.hero : undefined,
   };
 }
 

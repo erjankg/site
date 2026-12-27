@@ -19,6 +19,8 @@ import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
 import { MoveScore, useFreshMark } from "./MoveScore";
+import { accuracy, tierText } from "./tier";
+import { L } from "./lang";
 import { loc, byLoc } from "@/i18n";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -231,12 +233,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
   );
   // Справа: у кэпа — ИИ-помощник; против ИИ — только оценка ИИ, когда драфт окончен
   const side = aiOn ? "helper" : !cap && done ? "score" : null;
-  const score = (
-    <section className="surface scroll-thin flex min-h-0 min-w-0 flex-col gap-2 rounded-xl p-3 lg:flex-1 lg:overflow-y-auto">
-      <h2 className="font-display text-base font-bold">Оценка ИИ</h2>
-      {fc ? <ForecastView fc={fc} model={model} /> : <p className="text-sm text-txt-3">Считаем…</p>}
-    </section>
-  );
+  const score = <AiScore fc={fc} comments={comments} model={model} mySide={mySide} />;
   const helper = <Helper done={done} aiTurn={aiTurn} kind={step?.kind} options={options} comments={comments} fc={fc} model={model} sel={sel} mySide={mySide} onPick={setSel} />;
 
   if (prep)
@@ -277,6 +274,29 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
         {side === "helper" ? helper : side === "score" ? score : null}
       </div>
     </Frame>
+  );
+}
+
+// Против ИИ, драфт окончен: «Оценка ИИ» и «Разбор» (во время драфта разбора нет — это были бы подсказки)
+function AiScore({ fc, comments, model, mySide }: { fc: ReturnType<typeof forecast> | null; comments: Comment[]; model: DraftModel; mySide: Side }) {
+  const [tab, setTab] = useState<"sum" | "log">("sum");
+  return (
+    <div className="flex min-h-0 min-w-0 flex-col gap-2 lg:flex-1">
+      <Seg label={L("Итог", "Result")} value={tab} onChange={setTab} options={[{ v: "sum", l: "Оценка ИИ" }, { v: "log", l: `Разбор${comments.length ? ` · ${comments.length}` : ""}` }]} />
+      <section className="surface scroll-thin flex min-h-0 min-w-0 flex-col gap-2 rounded-xl p-3 lg:flex-1 lg:overflow-y-auto">
+        {tab === "sum" ? (
+          <>
+            <h2 className="font-display text-base font-bold">Оценка ИИ</h2>
+            {fc ? <ForecastView fc={fc} model={model} /> : <p className="text-sm text-txt-3">Считаем…</p>}
+          </>
+        ) : (
+          <>
+            <h2 className="font-display text-base font-bold">Разбор ходов</h2>
+            <MoveReview comments={comments} model={model} mySide={mySide} />
+          </>
+        )}
+      </section>
+    </div>
   );
 }
 
@@ -686,15 +706,7 @@ function Helper({
   const log = (
     <section className="surface flex min-h-0 min-w-0 flex-col gap-2 rounded-xl p-3 lg:flex-1">
       <h2 className="font-display text-base font-bold">Разбор ходов</h2>
-      {comments.length === 0 ? (
-        <p className="text-sm text-txt-3">ИИ комментирует каждый ход — и твой, и соперника. Пока ходов нет.</p>
-      ) : (
-        <ol className="scroll-thin grid max-h-[420px] min-h-0 content-start gap-1.5 overflow-y-auto pr-1 lg:max-h-none">
-          {comments.map((c) => (
-            <CommentRow key={c.step} c={c} model={model} mine={c.side === mySide} />
-          ))}
-        </ol>
-      )}
+      <MoveReview comments={comments} model={model} mySide={mySide} empty="ИИ комментирует каждый ход — и твой, и соперника. Пока ходов нет." />
     </section>
   );
   // Везде вкладками; на ПК — колонкой справа на всю высоту, длинное прокручивается внутри
@@ -774,11 +786,14 @@ function Reason({ value, label, dropThem, active }: { value: number; label: stri
   );
 }
 
+// Строка разбора: оценка хода 0–100 (то же число, что всплывает после хода) + почему. Нажал — подробно:
+// все причины и сколько потеряно до лучшего варианта.
 function CommentRow({ c, model, mine }: { c: Comment; model: DraftModel; mine: boolean }) {
+  const [open, setOpen] = useState(false);
   const key = c.hero ? model.keyOf[c.hero] : null;
   const better = c.better ? model.keyOf[c.better.hero] : null;
-  return (
-    <li className="glass-inset flex gap-2.5 rounded-lg p-2">
+  const body = (
+    <>
       {key ? (
         <ChampionIcon id={champOf(key)?.id ?? key} size={36} className={c.kind === "ban" ? "grayscale" : undefined} />
       ) : (
@@ -793,7 +808,7 @@ function CommentRow({ c, model, mine }: { c: Comment; model: DraftModel; mine: b
           </span>
         </div>
         <div className="mt-1 flex flex-col gap-1">
-          {c.why.slice(0, 3).map((w) => (
+          {(open ? c.why : c.why.slice(0, 3)).map((w) => (
             <Reason key={w.label} value={w.value} label={w.label} dropThem={c.kind === "ban"} />
           ))}
         </div>
@@ -803,8 +818,63 @@ function CommentRow({ c, model, mine }: { c: Comment; model: DraftModel; mine: b
             Лучше было: {ruName(better)} ({fmt(c.better.gain)})
           </div>
         )}
+        {open && (
+          <div className="mt-1 leading-snug text-txt-2">
+            {c.loss <= 0 || !c.top
+              ? L(`Оценка ${c.score}: лучший вариант по нашим данным.`, `Score ${c.score}: the best option by our data.`)
+              : L(
+                  `Оценка ${c.score}: лучшим был ${ruName(model.keyOf[c.top])} (= 100); этот ход слабее на ${c.loss.toFixed(1)} очк. силы состава.`,
+                  `Score ${c.score}: the best was ${ruName(model.keyOf[c.top])} (= 100); this move is ${c.loss.toFixed(1)} draft-strength points behind.`,
+                )}
+          </div>
+        )}
       </div>
+      <span className={cn("shrink-0 self-start font-display text-xl font-extrabold tabular-nums", tierText(c.score))} aria-label={L(`Оценка хода: ${c.score} из 100`, `Move score: ${c.score} of 100`)}>
+        {c.score}
+      </span>
+    </>
+  );
+  return (
+    <li className="glass-inset rounded-lg">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="press flex w-full gap-2.5 rounded-lg p-2 text-left">
+        {body}
+      </button>
     </li>
+  );
+}
+
+// Разбор ходов: точность сторон за драфт (среднее оценок, как в шахматах) — нажал на сторону, остались её ходы.
+function MoveReview({ comments, model, mySide, empty }: { comments: Comment[]; model: DraftModel; mySide: Side | null; empty?: string }) {
+  const [only, setOnly] = useState<Side | null>(null);
+  if (comments.length === 0) return <p className="text-sm text-txt-3">{empty}</p>;
+  const list = only ? comments.filter((c) => c.side === only) : comments;
+  return (
+    <div className="flex min-h-0 flex-col gap-2">
+      <div className="grid grid-cols-2 gap-1.5" role="group" aria-label={L("Точность за драфт", "Draft accuracy")}>
+        {(["blue", "red"] as const).map((s) => {
+          const a = accuracy(comments, s);
+          return (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={only === s}
+              disabled={a == null}
+              onClick={() => setOnly(only === s ? null : s)}
+              title={L("Точность: среднее оценок ходов стороны. Нажми — только её ходы", "Accuracy: average move score of the side. Tap to show only its moves")}
+              className={cn("press flex items-baseline justify-between gap-2 rounded-lg px-2.5 py-1.5", only === s ? "bg-txt text-txt-inv" : "glass-inset")}
+            >
+              <span className={cn("text-sm font-bold", only === s ? "" : sideText(s))}>{SIDE_RU[s]}</span>
+              <span className={cn("font-display text-xl font-extrabold tabular-nums", only === s || a == null ? "" : tierText(a))}>{a ?? "—"}</span>
+            </button>
+          );
+        })}
+      </div>
+      <ol className="scroll-thin grid max-h-[420px] min-h-0 content-start gap-1.5 overflow-y-auto pr-1 lg:max-h-none">
+        {list.map((c) => (
+          <CommentRow key={c.step} c={c} model={model} mine={c.side === mySide} />
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -1360,4 +1430,4 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
 }
 
 // Общие куски доски драфта — их же использует лобби «игрок против игрока» (src/lobby/LobbyScreen.tsx)
-export { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, ruName, champOf, SIDE_RU, sideText, ForecastView, CommentRow, ChampSheet };
+export { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, ruName, champOf, SIDE_RU, sideText, ForecastView, CommentRow, MoveReview, ChampSheet };
