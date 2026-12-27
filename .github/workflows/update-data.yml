@@ -160,3 +160,17 @@ jobs:
             git commit -m "chore(data): daily Wild Rift stats refresh [skip ci]"
             git push
           fi
+
+      # Сбой → Эржану в личку Telegram (Эржан 2026-12-27: «робот молчал 3 дня»). Секреты репо:
+      # TG_BOT_TOKEN — бот @prowildriftbot, TG_ALERT_CHAT — номер личного чата (команда боту /id).
+      - name: Сбой → Эржану в Telegram
+        if: failure() || steps.herotech.outcome != 'success'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ALERT_CHAT: ${{ secrets.TG_ALERT_CHAT }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$TG_BOT_TOKEN" ] || [ -z "$TG_ALERT_CHAT" ]; then echo "::warning::нет секретов TG_BOT_TOKEN / TG_ALERT_CHAT — оповещение не отправлено"; exit 0; fi
+          curl -fsS "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TG_ALERT_CHAT}" \
+            --data-urlencode "text=⚠ Ежедневный робот данных (винрейты Tencent) — сбой. Данные на сайте не обновились. Лог: ${RUN_URL}" > /dev/null

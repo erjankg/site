@@ -5,7 +5,7 @@
 //   Запуск:  node data-pipeline/fetch-hero-tech.mjs 10054 10001   — выбранные hero_id
 //            node data-pipeline/fetch-hero-tech.mjs               — ВСЕ чемпионы (hero_list.js)
 //   Выход:   data-pipeline/hero-tech/hero_<id>_stats.json  (UTF-8, indent 2)
-//   Ещё вызывается из fetch-all.mjs (ежедневный CI).
+//   Вызывается ежедневным роботом (.github/workflows/update-data.yml).
 //   Имена по id (предметы/руны/заклинания/чемпионы) — в tencent-map.json (build-tencent-map.mjs).
 //
 // Источники (все https://mlol.qt.qq.com/go/lgame_battle_info/…; найдены в js страницы
@@ -371,7 +371,7 @@ async function main() {
   if (!ok.length) process.exit(1);
 }
 
-// main() только при прямом запуске, не при import из fetch-all.mjs
+// main() только при прямом запуске, не при import
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] || '')).href) {
   main().catch((e) => { console.error('✗ Ошибка:', e.message); process.exit(1); });
 }
