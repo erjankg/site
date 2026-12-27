@@ -18,7 +18,14 @@ export interface OverlayState {
   showRank?: boolean;
   showScore?: boolean;
   showChat?: boolean;
+  topic?: string;
+  nextStream?: string;
+  /** Когда таймер дойдёт до нуля, мс. null — заставка считает 5 минут от своего открытия. */
+  timerEnd?: number | null;
+  /** Очки в начале эфира: на «Конце» видно, сколько прибавилось. */
+  startPoints?: number | null;
 }
+export type Scene = "game" | "draft" | "start" | "talk" | "break" | "end";
 export interface Overlay {
   key: string;
   state: OverlayState;
@@ -34,4 +41,5 @@ export const loadOverlay = () => rpc<Overlay>("my_overlay");
 /** Меняет только присланные поля, возвращает всё состояние. */
 export const saveOverlay = (patch: OverlayState) => rpc<OverlayState>("save_overlay", { p_patch: patch });
 export const newOverlayKey = () => rpc<string>("new_overlay_key");
-export const overlayUrl = (key: string, scene: "game" | "draft") => `${location.origin}/overlay/?key=${key}${scene === "draft" ? "&scene=draft" : ""}`;
+export const overlayUrl = (key: string, scene: Scene) =>
+  `${location.origin}/overlay/${scene === "game" ? `?key=${key}` : scene === "draft" ? `?key=${key}&scene=draft` : `${scene}.html?key=${key}`}`;

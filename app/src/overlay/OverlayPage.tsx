@@ -11,12 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useIndex } from "@/live/hooks";
 import type { TRole } from "@/live/types";
-import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type OverlayState, type RankIconName } from "./overlay";
+import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type OverlayState, type RankIconName, type Scene } from "./overlay";
 
 const LANE: Record<TRole, string> = { Baron: "Топ", Jungle: "Лес", Mid: "Мид", Dragon: "АДК", Support: "Сапп" };
 const RANK_ICONS: [RankIconName, string][] = [["Diamond", "Алмаз"], ["Master", "Мастер"], ["Grandmaster", "Грандмастер"], ["Challenger", "Претендент"], ["Sovereign", "Суверен"]];
 const BLOCKS: [Block, string][] = [["build", "Сборка"], ["runes", "Руны"], ["counters", "Контрпики"], ["duo", "Дуэты"], ["spells", "Заклинания"], ["all", "Все по очереди"]];
 const DATA_RANKS = [["diamond_plus", "Алмаз+"], ["master_plus", "Мастер+"], ["challenger", "Прет.+"], ["apex", "Высший"]] as const;
+const SCENES: [Scene, string][] = [["start", "Скоро начнём"], ["game", "Игра"], ["draft", "Драфт"], ["talk", "Общение"], ["break", "Перерыв"], ["end", "Конец"]];
 const btn = "press glass-ctl flex h-12 items-center justify-center gap-2 rounded-md px-3 text-base font-semibold";
 const on = "bg-txt text-txt-inv";
 
@@ -27,7 +28,7 @@ export function OverlayPage() {
   const [s, setS] = useState<OverlayState>({});
   const [note, setNote] = useState("");
   const [picker, setPicker] = useState<"me" | "enemy" | null>(null);
-  const [scene, setScene] = useState<"game" | "draft">("game");
+  const [scene, setScene] = useState<Scene>("game");
   const pending = useRef(0);
 
   const load = useCallback(async () => {
@@ -93,9 +94,19 @@ export function OverlayPage() {
           <Panel title="Счёт за эфир">
             <Counter label="Победы" value={s.wins ?? 0} tone="text-good" onChange={(wins) => set({ wins })} />
             <Counter label="Поражения" value={s.losses ?? 0} tone="text-bad" onChange={(losses) => set({ losses })} />
-            <button type="button" className={cn(btn, "mt-3 w-full")} onClick={() => confirm("Обнулить победы и поражения?") && set({ wins: 0, losses: 0 })}>
+            <button type="button" className={cn(btn, "mt-3 w-full")} onClick={() => confirm("Обнулить победы и поражения?") && set({ wins: 0, losses: 0, startPoints: s.points ?? null })}>
               Новый эфир: обнулить счёт
             </button>
+          </Panel>
+          <Panel title="Заставки">
+            <p className="mb-2 text-sm text-txt-2">Таймер для «Скоро начнём» и «Перерыв»: запустить на</p>
+            <div className="grid grid-cols-4 gap-2">
+              {[3, 5, 10, 15].map((m) => (
+                <button key={m} type="button" className={btn} onClick={() => set({ timerEnd: Date.now() + m * 60_000 })}>{m} мин</button>
+              ))}
+            </div>
+            <Field label="Тема эфира" value={s.topic ?? ""} max={42} onSave={(topic) => set({ topic })} />
+            <Field label="Следующий стрим" value={s.nextStream ?? ""} max={40} onSave={(nextStream) => set({ nextStream })} />
           </Panel>
           <Panel title="Ранг и очки">
             <div role="radiogroup" aria-label="Ранг" className="grid grid-cols-5 gap-2">
@@ -105,13 +116,19 @@ export function OverlayPage() {
                 </button>
               ))}
             </div>
-            <Field label="Очки" value={s.points == null ? "" : String(s.points)} numeric onSave={(v) => set({ points: v === "" ? null : Math.min(99999, Number(v)) })} />
+            <Field label="Очки" value={s.points == null ? "" : String(s.points)} numeric onSave={(v) => { const points = v === "" ? null : Math.min(99999, Number(v)); set(s.startPoints == null ? { points, startPoints: points } : { points }); }} />
           </Panel>
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title="Как видно на стриме">
-            <SegmentedControl className="mb-3" fullWidth label="Сцена" value={scene} onChange={setScene} options={[{ value: "game", label: "Игра" }, { value: "draft", label: "Драфт" }]} />
+            <div role="radiogroup" aria-label="Сцена" className="mb-3 grid grid-cols-3 gap-2">
+              {SCENES.map(([k, name]) => (
+                <button key={k} type="button" role="radio" aria-checked={scene === k} onClick={() => setScene(k)} className={cn("press h-11 rounded-md px-2 text-sm font-semibold", scene === k ? on : "glass-ctl text-txt-2")}>
+                  {name}
+                </button>
+              ))}
+            </div>
             <Preview url={overlayUrl(key, scene)} />
           </Panel>
           <Panel title="Что показывать">
@@ -134,8 +151,9 @@ export function OverlayPage() {
           </Panel>
           <Panel title="Ссылки для OBS">
             <p className="mb-3 text-sm text-txt-2">Источник «Браузер», 1920 на 1080. Не показывай ссылки на стриме.</p>
-            <CopyLink label="Сцена «Игра»" url={overlayUrl(key, "game")} />
-            <CopyLink label="Сцена «Драфт»" url={overlayUrl(key, "draft")} />
+            {SCENES.map(([k, name]) => (
+              <CopyLink key={k} label={`Сцена «${name}»`} url={overlayUrl(key, k)} />
+            ))}
             <button
               type="button"
               className={cn(btn, "mt-2 w-full text-txt-2")}

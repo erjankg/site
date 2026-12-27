@@ -3,7 +3,7 @@ const API = "https://aovitfjtxomazvgtomqn.supabase.co"; // те же публи�
 const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvdml0Zmp0eG9tYXp2Z3RvbXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NTEwMzcsImV4cCI6MjExMzUyNzAzN30.xO0dK63IroHlGzvwv0zARuN4-tGiGOpMFEu6FLWI1hQ";
 const Q = new URLSearchParams(location.search);
 const DRAFT = Q.get("scene") === "draft", KEY = Q.get("key") ?? "";
-const POLL = 2000, DATA_TTL = 30 * 60e3;
+const CHAT_MAX = 3, POLL = 2000, DATA_TTL = 30 * 60e3;
 
 const $ = (s) => document.querySelector(s);
 const pct = (n) => (n == null ? "" : n.toFixed(1).replace(".", ",") + "%");
@@ -102,7 +102,7 @@ function drawTop(s) {
 }
 function drawDuel(c) {
   const box = el("div", "in"), me = el("div", "side"), duel = $("#duel"); let bar = null;
-  me.append(el("div", "nm", c.name)); box.append(img(c.icon, "hero"), me);
+  me.append(Object.assign(el("div", "nm", c.name), { id: "champion" })); box.append(img(c.icon, "hero"), me);
   if (c.enemy) {
     const known = c.enemy.vs != null, a = known ? c.enemy.vs : c.wr, b = known ? 100 - c.enemy.vs : c.enemy.wr, en = el("div", "side en");
     me.append(color(el("div", "pct", pct(a)), known ? a : null)); en.append(el("div", "nm", c.enemy.name), color(el("div", "pct", pct(b)), known ? b : null));
@@ -116,7 +116,7 @@ function drawDuel(c) {
 }
 function drawMe(c) {
   const box = el("div", "in"), a = el("div"), r = el("div", "right");
-  a.append(el("div", "nm", c.name), el("div", "sub", c.lane)); r.append(color(el("div", "pct", pct(c.wr)), c.wr)); if (c.tier) r.append(el("div", "tier", "Тир " + c.tier));
+  a.append(Object.assign(el("div", "nm", c.name), { id: "champion" }), el("div", "sub", c.lane)); r.append(Object.assign(color(el("div", "pct", pct(c.wr)), c.wr), { id: "winrate" })); if (c.tier) r.append(el("div", "tier", "Тир " + c.tier));
   box.append(img(c.icon, "hero"), a, r); $("#me").replaceChildren(box);
   $("#counters").replaceChildren(champSet("Сложно", "против", c.counters)); $("#duo").replaceChildren(champSet("Хорошо", "вместе с", c.duo));
 }
@@ -140,7 +140,7 @@ function drawCard(s, c) {
 let ws = null, channel = "", retry = 0, heard = 0;
 // Twitch пишет PING раз в ~5 минут. Молчит дольше 7 — связь оборвалась незаметно, подключаемся заново
 setInterval(() => { if (ws && Date.now() - heard > 7 * 60e3) { const old = ws; old.onclose = old.onmessage = null; old.close(); join(); } }, 30e3);
-function addChat(nick, text) { const c = $("#chat"), d = el("div"); d.append(el("span", "", nick), text); c.append(d); while (c.children.length > 3) c.firstChild.remove(); }
+function addChat(nick, text, id) { const c = $("#chat"), d = el("div"); if (id) d.dataset.id = id; d.append(el("span", "", nick), text); c.append(d); while (c.children.length > CHAT_MAX) c.firstChild.remove(); }
 function chat(name) {
   name = (name || "").toLowerCase();
   if (name === channel) return;
@@ -156,8 +156,9 @@ function join() {
     for (const line of e.data.split("\r\n")) {
       if (line.startsWith("PING")) { sock.send("PONG :tmi.twitch.tv"); continue; }
       const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
-      if (m) addChat(m[1]?.match(/(?:^|;)display-name=([^;]+)/)?.[1] ?? m[2], m[3].replace(/^\x01ACTION (.*)\x01$/, "$1"));
-      else if (/ CLEARCHAT /.test(line)) $("#chat").replaceChildren(); // модератор убрал сообщения
+      if (m) addChat(m[1]?.match(/(?:^|;)display-name=([^;]+)/)?.[1] ?? m[2], m[3].replace(/^\x01ACTION (.*)\x01$/, "$1"), m[1]?.match(/(?:^|;)id=([^;]+)/)?.[1]);
+      else if (/^\S+ :\S+ CLEARMSG /.test(line)) { const id = line.match(/[@;]target-msg-id=([^; ]+)/)?.[1]; for (const d of $("#chat").children) if (d.dataset.id === id) { d.remove(); break; } } // удалено одно сообщение
+      else if (/^\S+ :\S+ CLEARCHAT /.test(line)) $("#chat").replaceChildren(); // модератор убрал сообщения
     }
   };
   sock.onclose = () => { retry = setTimeout(join, 5000); };
