@@ -18,7 +18,7 @@ async function data(path) {
   const c = cache.get(path);
   if (c && Date.now() - c.at < DATA_TTL) return c.json;
   try {
-    const r = await fetch("/data/" + path);
+    const r = await fetch("/data/" + path, { signal: AbortSignal.timeout(10000) }); // связь зависла — не ждём вечно
     if (!r.ok) throw new Error(path + " " + r.status);
     const json = await r.json();
     cache.set(path, { at: Date.now(), json });
@@ -31,7 +31,7 @@ async function data(path) {
 // Имя своей копии иконки — та же формула, что в src/lib/resolveImg.ts
 const own = (url) => "/ic/" + url.replace(/[?#].*$/, "").split("/").slice(-2).join("-").replace(/\.(png|jpe?g|webp)$/i, "").replace(/[^\w.-]/g, "_") + ".webp";
 const LANES = { Baron: "верхняя линия", Jungle: "лес", Mid: "мид", Dragon: "нижняя линия", Support: "саппорт" };
-const RANKS = { diamond_plus: "Алмаз+", master_plus: "Мастер+", challenger: "Претендент+", apex: "Высший" };
+const RANKS = { diamond_plus: "Алмаз+", master_plus: "Мастер+", challenger: "Претендент+", apex: "Высший", all: "все ранги" };
 
 async function card(s) {
   if (!s.me) return null;
@@ -39,7 +39,9 @@ async function card(s) {
   const H = Object.fromEntries(index.champions.map((c) => [c.heroId, { name: c.nameRU || c.nameEN, roles: c.roles, icon: `/ic/champion-${c.nameEN}.webp` }]));
   const role = hero.roles.find((r) => r.role === s.role) ?? hero.roles[0];
   if (!H[s.me] || !role) return null;
-  const want = RANKS[s.dataRank] ? s.dataRank : "master_plus", ranks = [...new Set([want, "master_plus", "diamond_plus"])];
+  const want = RANKS[s.dataRank] ? s.dataRank : "master_plus";
+  // Редкая роль: в нужном ранге цифр может не быть — берём ближайший, где они есть
+  const ranks = [...new Set([want, "master_plus", "diamond_plus", "challenger", "apex", "all"])];
   const first = (get) => { for (const r of ranks) { const v = role.ranks[r] && get(role.ranks[r]); if (v != null && (!Array.isArray(v) || v.length)) return v; } return null; };
   const icons = (kind, ids) => ids.map((i) => names[kind][i]).filter(Boolean).map((e) => own(kind === "spells" ? e.icon : e.ourIcon || e.icon));
   const champ = (r) => ({ ...H[r.heroId], wr: r.wr });
@@ -47,8 +49,9 @@ async function card(s) {
   const all = (hero.partners ?? []).filter((p) => H[p.heroId]), often = all.filter((p) => p.pr >= 1);
   const rec = (k) => first((r) => r.recommended?.[k]);
   const core = rec("core"), boots = rec("boots"), runes = rec("runes"), spells = rec("spells");
+  const wrRank = ranks.find((r) => role.ranks[r]?.wr != null) ?? want; // подписываем тот ранг, откуда взята цифра
   const c = {
-    ...H[s.me], wr: first((r) => r.wr), tier: first((r) => r.tier), lane: LANES[role.role], rank: RANKS[want],
+    ...H[s.me], wr: first((r) => r.wr), tier: first((r) => r.tier), lane: LANES[role.role], rank: RANKS[wrRank],
     counters: [...mu].sort((a, b) => a.wr - b.wr).slice(0, 3).map(champ),
     duo: [...(often.length ? often : all)].sort((a, b) => b.wr - a.wr).slice(0, 3).map(champ),
     build: core && { wr: core.wr, icons: icons("items", [...core.items, ...(boots ? [boots.item] : [])]) },
@@ -59,7 +62,7 @@ async function card(s) {
   const en = s.enemy && H[s.enemy];
   if (en) {
     const lane = en.roles.includes(role.role) ? role.role : en.roles[0], rows = ratings.rows.filter((r) => r.heroId === s.enemy && r.role === lane && r.wr != null);
-    c.enemy = { ...en, vs: mu.find((m) => m.heroId === s.enemy)?.wr ?? null, wr: [...ranks, "all"].map((k) => rows.find((r) => r.rank === k)).find(Boolean)?.wr ?? null };
+    c.enemy = { ...en, vs: mu.find((m) => m.heroId === s.enemy)?.wr ?? null, wr: ranks.map((k) => rows.find((r) => r.rank === k)).find(Boolean)?.wr ?? null };
   }
   return c;
 }
@@ -117,6 +120,10 @@ function drawMe(c) {
   box.append(img(c.icon, "hero"), a, r); $("#me").replaceChildren(box);
   $("#counters").replaceChildren(champSet("Сложно", "против", c.counters)); $("#duo").replaceChildren(champSet("Хорошо", "вместе с", c.duo));
 }
+// Длинное имя (Нуну и Виллумп) уменьшаем, чтобы влезло целиком
+function fitNames() {
+  for (const n of document.querySelectorAll(".nm")) for (let px = parseFloat(getComputedStyle(n).fontSize); n.offsetWidth && n.scrollWidth > n.clientWidth && px > 18; ) n.style.fontSize = --px + "px";
+}
 let lastCard = "";
 function drawCard(s, c) {
   const block = BLOCKS[s.block] || s.block === "all" ? s.block : "build", key = JSON.stringify([c, block]);
@@ -126,10 +133,13 @@ function drawCard(s, c) {
   if (!c) return info([]);
   if (DRAFT) { drawMe(c); info([BLOCKS.build(c), BLOCKS.runes(c)]); }
   else { drawDuel(c); info(block === "all" ? Object.values(BLOCKS).map((f) => f(c)) : [BLOCKS[block](c)]); }
+  fitNames(); document.fonts.ready.then(fitNames);
 }
 
 // ── Чат Twitch: только чтение, без входа ──
-let ws = null, channel = "", retry = 0;
+let ws = null, channel = "", retry = 0, heard = 0;
+// Twitch пишет PING раз в ~5 минут. Молчит дольше 7 — связь оборвалась незаметно, подключаемся заново
+setInterval(() => { if (ws && Date.now() - heard > 7 * 60e3) { const old = ws; old.onclose = old.onmessage = null; old.close(); join(); } }, 30e3);
 function addChat(nick, text) { const c = $("#chat"), d = el("div"); d.append(el("span", "", nick), text); c.append(d); while (c.children.length > 3) c.firstChild.remove(); }
 function chat(name) {
   name = (name || "").toLowerCase();
@@ -138,9 +148,11 @@ function chat(name) {
   $("#chat").replaceChildren(); if (channel && !DRAFT) join();
 }
 function join() {
+  heard = Date.now();
   const sock = (ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443"));
   sock.onopen = () => { sock.send("CAP REQ :twitch.tv/tags twitch.tv/commands"); sock.send("NICK justinfan" + (10000 + Math.floor(Math.random() * 80000))); sock.send("JOIN #" + channel); };
   sock.onmessage = (e) => {
+    heard = Date.now();
     for (const line of e.data.split("\r\n")) {
       if (line.startsWith("PING")) { sock.send("PONG :tmi.twitch.tv"); continue; }
       const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
@@ -153,7 +165,7 @@ function join() {
 
 // ── Цикл ──
 async function tick() {
-  const r = await fetch(API + "/rest/v1/rpc/get_overlay", { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_key: KEY }) });
+  const r = await fetch(API + "/rest/v1/rpc/get_overlay", { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_key: KEY }), signal: AbortSignal.timeout(8000) });
   if (!r.ok) return;
   const s = await r.json();
   $("#scene").hidden = !s; if (!s) return; // ключ сменили — ничего не показываем
