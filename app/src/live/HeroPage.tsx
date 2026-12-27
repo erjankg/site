@@ -13,7 +13,7 @@ import { TierBadge } from "@/components/TierBadge";
 import type { RankKey } from "@/data/tierStats";
 import { useHero, useMap, useIndex } from "./hooks";
 import { LANE_ROLE, RANKS, nameOf, iconOf } from "./resolve";
-import { t, pct as fmtPct, fmtDateISO, useLang, getLang } from "@/i18n";
+import { t, pct as fmtPct, fmtDateISO, useLang, getLang, loc } from "@/i18n";
 
 const RANK_TKEY: Record<TRank, string> = {
   diamond_plus: "diamond",
@@ -85,7 +85,7 @@ export function HeroPage({
 
   const d = hero.data;
   const champ = index.data?.champions.find((c) => c.heroId === id);
-  const name = (getLang() === "ru" ? champ?.nameRU : champ?.nameEN) || champ?.nameEN || champ?.nameRU || d.nameEN;
+  const name = loc({ ru: champ?.nameRU, en: champ?.nameEN || d.nameEN });
   const src = d.sources ?? {};
 
   const shown = rk && !rk.notInRating;
