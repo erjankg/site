@@ -35,7 +35,6 @@ export function OverlayPage() {
   const [s, setS] = useState<OverlayState>({});
   const [note, setNote] = useState("");
   const [picker, setPicker] = useState<"me" | "enemy" | null>(null);
-  const [scene, setScene] = useState<Scene>("game");
   const [tab, setTab] = useState<Tab>("match");
   const [undo, setUndo] = useState<{ what: string; patch: OverlayState }[]>([]);
   const pending = useRef(0);
@@ -128,7 +127,7 @@ export function OverlayPage() {
     <section>
       {/* Всегда на виду: что сейчас на стриме */}
       <div className="sticky top-0 z-20 -mx-3 bg-bg/85 px-3 pb-3 pt-3 sm:-mx-5 sm:px-5">
-        <Preview url={overlayUrl(key, scene)} strips={scene === "game" || scene === "draft"} />
+        <Preview url={overlayUrl(key, "game")} />
         <div className="mt-2 flex items-center gap-2">
           <div role="tablist" aria-label="Разделы пульта" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
             {TABS.map(([k, name]) => (
@@ -246,14 +245,6 @@ export function OverlayPage() {
                 <button key={m} type="button" className={btn} onClick={() => set({ timerEnd: Date.now() + m * 60_000 })}>{m} мин</button>
               ))}
             </div>
-            <p className="mb-2 mt-5 text-sm text-txt-2">Посмотреть сцену сверху, на стрим не влияет</p>
-            <div role="radiogroup" aria-label="Сцена" className="grid grid-cols-3 gap-2">
-              {SCENES.map(([k, name]) => (
-                <button key={k} type="button" role="radio" aria-checked={scene === k} onClick={() => setScene(k)} className={cn("press h-11 rounded-md px-2 text-sm font-semibold", scene === k ? on : "glass-ctl text-txt-2")}>
-                  {name}
-                </button>
-              ))}
-            </div>
           </Panel>
         </div>
       )}
@@ -355,8 +346,8 @@ function CopyLink({ label, url }: { label: string; url: string }) {
     </button>
   );
 }
-/** Та же страница, что в OBS, уменьшенная. У «Игры» и «Драфта» только полосы: место под игру в пульте не нужно. */
-function Preview({ url, strips }: { url: string; strips: boolean }) {
+/** Сцена «Игра», как в OBS, уменьшенная. Только полосы: место под игру в пульте не нужно. */
+function Preview({ url }: { url: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
   useEffect(() => {
@@ -364,11 +355,11 @@ function Preview({ url, strips }: { url: string; strips: boolean }) {
     o.observe(box.current!);
     return () => o.disconnect();
   }, []);
-  const h = strips ? 216 : 1080;
-  const k = strips ? w / 1920 : Math.min(w / 1920, 240 / 1080);
+  const h = 216;
+  const k = w / 1920;
   return (
     <div ref={box} className="relative w-full overflow-hidden rounded-md" style={{ height: h * k }}>
-      {k > 0 && <iframe key={url} title="Как видно на стриме" src={url + (strips ? "&compact" : "")} tabIndex={-1} className="pointer-events-none absolute left-0 top-0 w-[1920px] origin-top-left border-0" style={{ height: h, transform: `scale(${k})`, colorScheme: "light" }} />}
+      {k > 0 && <iframe key={url} title="Как видно на стриме" src={`${url}&compact`} tabIndex={-1} className="pointer-events-none absolute left-0 top-0 w-[1920px] origin-top-left border-0" style={{ height: h, transform: `scale(${k})`, colorScheme: "light" }} />}
     </div>
   );
 }
