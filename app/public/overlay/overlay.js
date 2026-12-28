@@ -167,7 +167,8 @@ function nextDon() {
 }
 let lastCard = "";
 function drawCard(s, c) {
-  const blocks = queue(s), key = JSON.stringify([c, blocks]);
+  // Враг выбран — идёт матч, крутим выбранное в пульте. Врага нет — между матчами, показываем о чемпионе всё
+  const blocks = c && !c.enemy ? Object.keys(BLOCKS) : queue(s), key = JSON.stringify([c, blocks]);
   if (key === lastCard) return;
   lastCard = key;
   for (const id of ["#duel", "#me", "#counters", "#duo"]) $(id).hidden = !c;

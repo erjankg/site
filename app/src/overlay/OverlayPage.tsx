@@ -36,6 +36,7 @@ export function OverlayPage() {
   const [note, setNote] = useState("");
   const [picker, setPicker] = useState<"me" | "enemy" | null>(null);
   const [tab, setTab] = useState<Tab>("match");
+  const [links, setLinks] = useState(false);
   const [undo, setUndo] = useState<{ what: string; patch: OverlayState }[]>([]);
   const pending = useRef(0);
 
@@ -167,7 +168,6 @@ export function OverlayPage() {
                 }}
               >
                 <Input type="search" aria-label="Найти врага" placeholder="Имя, потом Enter" value={q} onChange={(e) => setQ(e.target.value)} />
-                <button type="button" disabled={!s.enemy} onClick={() => pickEnemy(null)} className="press glass-ctl h-11 shrink-0 rounded-md px-3 text-sm font-semibold disabled:opacity-40">Убрать</button>
               </form>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-1.5">
                 {found.map((c) => (
@@ -201,10 +201,17 @@ export function OverlayPage() {
       {tab === "show" && (
         <div className="mt-2 grid items-start gap-3 md:grid-cols-2">
           <Panel title="Рядом с матчапом">
-            <p className="text-sm text-txt-2">Включённые сменяют друг друга каждые 12 секунд</p>
-            {BLOCKS.map(([k, name]) => (
-              <Toggle key={k} label={name} checked={blocksOf(s).includes(k)} onChange={(v) => set({ blocks: BLOCKS.map(([b]) => b).filter((b) => (b === k ? v : blocksOf(s).includes(b))) })} />
-            ))}
+            <p className="mb-2 text-sm text-txt-2">Во время матча по очереди. Между матчами показывается всё</p>
+            <div className="grid grid-cols-3 gap-2">
+              {BLOCKS.map(([k, name]) => {
+                const checked = blocksOf(s).includes(k);
+                return (
+                  <button key={k} type="button" aria-pressed={checked} onClick={() => set({ blocks: BLOCKS.map(([b]) => b).filter((b) => (b === k ? !checked : blocksOf(s).includes(b))) })} className={cn("press min-h-11 rounded-md px-2 py-2 text-sm font-semibold", checked ? on : "glass-ctl text-txt-2")}>
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
           </Panel>
           <Panel title="Включить и убрать">
             <Toggle label="Ранг и очки" checked={s.showRank !== false} onChange={(showRank) => set({ showRank })} />
@@ -212,18 +219,6 @@ export function OverlayPage() {
             <Toggle label="Цель эфира" checked={s.showGoal !== false} onChange={(showGoal) => set({ showGoal })} />
             <Toggle label="Донаты" checked={s.showDonation !== false} onChange={(showDonation) => set({ showDonation })} />
             <Toggle label="Чат" checked={s.showChat !== false} onChange={(showChat) => set({ showChat })} />
-          </Panel>
-          <Panel title="Ранг">
-            <div role="radiogroup" aria-label="Ранг" className="grid grid-cols-5 gap-2">
-              {RANK_ICONS.map(([k, name]) => (
-                <button key={k} type="button" role="radio" aria-checked={(s.rankIcon ?? "Sovereign") === k} aria-label={name} title={name} onClick={() => set({ rankIcon: k })} className={cn("press grid h-14 place-items-center rounded-md", (s.rankIcon ?? "Sovereign") === k ? on : "glass-ctl")}>
-                  <img src={`/icons/ranks/${k}.webp`} alt="" className="h-11 w-11 object-contain" />
-                </button>
-              ))}
-            </div>
-          </Panel>
-          <Panel title="По каким играм считать винрейт">
-            <SegmentedControl fullWidth label="Ранг данных" value={s.dataRank ?? "master_plus"} onChange={(dataRank) => set({ dataRank })} options={DATA_RANKS.map(([value, label]) => ({ value, label }))} />
           </Panel>
         </div>
       )}
@@ -256,8 +251,22 @@ export function OverlayPage() {
             <Field label="Ник на экране" value={s.nick ?? ""} max={16} onSave={(nick) => set({ nick })} />
             <Field label="Канал Twitch для чата" value={s.twitch ?? ""} max={60} onSave={(v) => set({ twitch: v.replace(/^.*twitch\.tv\//i, "").replace(/\W/g, "") })} />
           </Panel>
+          <Panel title="Ранг">
+            <div role="radiogroup" aria-label="Ранг" className="grid grid-cols-5 gap-2">
+              {RANK_ICONS.map(([k, name]) => (
+                <button key={k} type="button" role="radio" aria-checked={(s.rankIcon ?? "Sovereign") === k} aria-label={name} title={name} onClick={() => set({ rankIcon: k })} className={cn("press grid h-14 place-items-center rounded-md", (s.rankIcon ?? "Sovereign") === k ? on : "glass-ctl")}>
+                  <img src={`/icons/ranks/${k}.webp`} alt="" className="h-11 w-11 object-contain" />
+                </button>
+              ))}
+            </div>
+          </Panel>
+          <Panel title="По каким играм считать винрейт">
+            <SegmentedControl fullWidth label="Ранг данных" value={s.dataRank ?? "master_plus"} onChange={(dataRank) => set({ dataRank })} options={DATA_RANKS.map(([value, label]) => ({ value, label }))} />
+          </Panel>
           <Panel title="Ссылки для OBS">
-            <p className="mb-3 text-sm text-txt-2">Источник «Браузер», 1920 на 1080. Не показывай ссылки на стриме.</p>
+            <button type="button" aria-expanded={links} onClick={() => setLinks(!links)} className={cn(btn, "w-full")}>{links ? "Спрятать" : "Показать ссылки"}</button>
+            {links && <>
+            <p className="mb-3 mt-3 text-sm text-txt-2">Источник «Браузер», 1920 на 1080. Не показывай ссылки на стриме.</p>
             {SCENES.map(([k, name]) => (
               <CopyLink key={k} label={`Сцена «${name}»`} url={overlayUrl(key, k)} />
             ))}
@@ -268,6 +277,7 @@ export function OverlayPage() {
             >
               Сделать новые ссылки
             </button>
+            </>}
           </Panel>
         </div>
       )}
