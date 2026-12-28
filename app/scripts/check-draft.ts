@@ -124,6 +124,7 @@ console.log("— 3б. Мост в раннюю игру (P237 + Zerg: Kayle и S
   const best = opts[0];
   const early = (h: string) => (kb.champs[model.keyOf[h]]?.curve[0] ?? 0) >= 2;
   console.log("  лучшие:", opts.slice(0, 5).map((o) => `${model.keyOf[o.hero]}(${kb.champs[model.keyOf[o.hero]]?.curve.join("")})`).join(" "));
+  console.log("  доводы лучшего:", best?.parts.map((p) => `${p.label.slice(0, 40)} ${p.value.toFixed(2)}`).join(" · "));
   ok(!!best && early(best.hero), `четвёртый пик синих — ранний чемпион (${best && model.keyOf[best.hero]})`);
   ok(!!best && best.parts.some((p) => /Мост в раннюю игру/.test(p.label)), "у него довод «мост в раннюю игру»");
   const late = opts.find((o) => !early(o.hero));

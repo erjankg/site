@@ -267,11 +267,13 @@ export function bridgeNote(mine: ChampKb[], enemy: ChampKb[], me: ChampKb): Note
   const before = bridgeGap(mine, enemy);
   if (!before) return null;
   const after = bridgeGap([...mine, me], enemy);
+  // Чем больше у соперника ранних, тем дороже дыра: двое — ×1, четверо — ×2
+  const k = Math.min(2, 1 + 0.5 * (enemy.filter((c) => c.curve[0] >= 3).length - 2));
   if (after < before)
-    return { id: "bridge", label: L("Мост в раннюю игру: у соперника сильное начало, а ранних у вас почти нет", "A bridge to the early game: the opponent starts strong and you have almost no early champions"), value: 0.6 * (before - after) };
+    return { id: "bridge", label: L("Мост в раннюю игру: у соперника сильное начало, а ранних у вас почти нет", "A bridge to the early game: the opponent starts strong and you have almost no early champions"), value: 0.6 * k * (before - after) };
   const left = 5 - mine.length - 1;
   if (after > left)
-    return { id: "bridge", label: L("Ранних уже не добрать: соперник сильнее в начале и задавит до 2–3 предметов", "No room left for early champions: the opponent is stronger early and will crush you before 2–3 items"), value: -0.6 * (after - left) };
+    return { id: "bridge", label: L("Ранних уже не добрать: соперник сильнее в начале и задавит до 2–3 предметов", "No room left for early champions: the opponent is stronger early and will crush you before 2–3 items"), value: -0.6 * k * (after - left) };
   return null;
 }
 
