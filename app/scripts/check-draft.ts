@@ -131,6 +131,39 @@ console.log("— 3б. Мост в раннюю игру (P237 + Zerg: Kayle и S
   ok(!!late && late.parts.some((p) => /Ранних уже не добрать/.test(p.label)), `поздний вариант (${late && model.keyOf[late.hero]}) получает «ранних уже не добрать»`);
 }
 
+console.log("— 3в. Простой состав: чем дальше в серии, тем проще (P353; Эржан: «чем глубже, тем проще») —");
+{
+  const ctx = ctxOf();
+  const sk = (h: string) => kb.champs[model.keyOf[h]]?.skill ?? 2;
+  const hard = (map: number) => {
+    // ИИ против ИИ на карте №map: заблокированы 10×(map−1) случайных чемпионов, как в фирлесе
+    let n = 0, all = 0;
+    const pool = Object.keys(model.keyOf);
+    for (let g = 0; g < 40; g++) {
+      const seed = (g * 2654435761 + map) >>> 0;
+      const locked = pool.filter((_, i) => ((i * 7919 + seed) % pool.length) < 10 * (map - 1)).slice(0, 10 * (map - 1));
+      let st = { ...newDraft(locked), seed };
+      while (!isDone(st)) st = { ...st, actions: [...st.actions, aiMove(ctx, st, 3)] };
+      for (const s of ["blue", "red"] as const) for (const h of picksOf(st, s)) (all++, sk(h) >= 3 && n++);
+    }
+    return n / all;
+  };
+  const m1 = hard(1), m5 = hard(5);
+  console.log(`  доля сложных (skill 3) в пиках ИИ: карта 1 — ${(m1 * 100).toFixed(1)}%, карта 5 — ${(m5 * 100).toFixed(1)}%`);
+  console.log("  (для справки: на 5-й карте заблокировано 40 чемпионов, поэтому доли сравнивать с прошлой версией ИИ, а не между собой)");
+  // Прямая проверка веса: сложный чемпион (skill 3) на 1-й и на 5-й карте. Блокируем 40 самых редких на турнирах — на выбор почти не влияет
+  const rare = Object.keys(model.keyOf).sort((x, y) => (kb.pro.presence[model.keyOf[x]] ?? 0) - (kb.pro.presence[model.keyOf[y]] ?? 0));
+  const val = (locked: string[]) => {
+    const opts = rankMoves(ctx, { ...newDraft(locked), actions: Array(6).fill(null) });
+    const o = opts.find((x) => sk(x.hero) >= 3 && !locked.includes(x.hero));
+    return { h: o && model.keyOf[o.hero], v: o?.parts.find((x) => /Сложен в исполнении/.test(x.label))?.value ?? 0, l: o?.parts.find((x) => /Сложен в исполнении/.test(x.label))?.label };
+  };
+  const v1 = val([]), v5 = val(rare.slice(0, 40));
+  console.log(`  ${v1.h}: карта 1 → ${v1.v}; ${v5.h}: карта 5 → ${v5.v} «${v5.l}»`);
+  ok(v1.v < 0 && v5.v < v1.v, "штраф сложному на 5-й карте больше, чем на 1-й");
+  ok(/5-й карте/.test(v5.l ?? ""), "на 5-й карте довод называет номер карты");
+}
+
 console.log("— 4. Порядок пиков (Эржан 2026-12-23) —");
 {
   const ctx = ctxOf();

@@ -594,6 +594,19 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
       else if (early && counterAvg < 0.4 && meta) parts.push({ label: L(`Контрпика нет — ${pl.nick} можно брать сразу`, `No counterpick — ${pl.nick} can take it right away`), value: 0.4 });
     }
   }
+  // P353 (Aspira: финал Wild Rounds Bo7; SamCro: WCS Вьетнам; Эржан: «чем глубже, тем проще… если мета похожа — чем легче, тем лучше»):
+  // простой в исполнении чемпион ценнее; на первой карте — чуть-чуть, с каждой картой фирлеса сильнее (сыгранные: 10 на карту)
+  const skill = ctx.kb.champs[ctx.model.keyOf[h]]?.skill;
+  if (skill != null && skill !== 2) {
+    const map = Math.floor(p.st.locked.length / 10) + 1;
+    const w = Math.min(1, 0.2 + 0.15 * (map - 1));
+    const deep = map >= 3;
+    parts.push(
+      skill < 2
+        ? { label: deep ? L(`Прост в исполнении — на ${map}-й карте серии это особенно ценно`, `Easy to execute — especially valuable on map ${map} of the series`) : L("Прост в исполнении: план легче реализовать", "Easy to execute: the plan is easier to carry out"), value: w * (2 - skill) }
+        : { label: deep ? L(`Сложен в исполнении — на ${map}-й карте серии ошибки дороже`, `Hard to execute — mistakes cost more on map ${map} of the series`) : L("Сложен в исполнении: план труднее реализовать", "Hard to execute: the plan is harder to carry out"), value: -w * (skill - 2) },
+    );
+  }
 
   // Отказ сопернику: этот чемпион нужен и им — по их составу и по их пулам
   if (opts.deny) {
