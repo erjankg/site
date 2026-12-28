@@ -14,7 +14,7 @@ import { ChampionIcon } from "@/components/ChampionIcon";
 import type { TRank } from "@/live/types";
 import { loadDraftModel, type DraftModel } from "@/draft/model";
 import { TOURNAMENT, currentStep, picksOf, type DraftState, type Side } from "@/draft/rules";
-import { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, SIDE_RU, sideText, ForecastView, CommentRow, ChampSheet, ruName, champOf } from "@/draft/DraftScreen";
+import { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, SIDE_RU, sideText, ForecastView, MoveReview, ChampSheet, ruName, champOf } from "@/draft/DraftScreen";
 import { useLobby, useSecondsLeft } from "./useLobby";
 import { useLobbyReview, type LobbyReview } from "./review";
 import { MoveScore, useOwnMoveMark } from "@/draft/MoveScore";
@@ -859,11 +859,7 @@ function Review({ room, draft, model, mySide }: { room: L.Room; draft: DraftStat
             <RateRow label="Как тебе разбор ИИ?" value={rv.ratings.overall?.score} busy={rv.busy} onRate={(n) => rv.rate("overall", n)} />
           </div>
         ) : (
-          <ol className="grid gap-1.5">
-            {rv.comments.map((c, i) => (
-              <CommentRow key={i} c={c} model={model} mine={c.side === mySide} />
-            ))}
-          </ol>
+          <MoveReview comments={rv.comments} model={model} mySide={mySide} />
         )}
         {rv.error && <p className="mt-2 text-xs text-bad">{ERR_RU[rv.error] ?? ERR_RU.bad_args}</p>}
       </div>

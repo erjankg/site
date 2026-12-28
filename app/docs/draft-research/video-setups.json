@@ -3191,5 +3191,23 @@
   "source": "https://www.youtube.com/watch?v=TQL71Szl6hM&t=1350s",
   "timestamp": "22:30",
   "game": "PC"
+ },
+ {
+  "type": "tag",
+  "champ": "Poppy",
+  "tag": "anti_engage",
+  "why": "Лес против состава на заход (Akali, Ambessa, Pyke, Yone): W не даёт им долететь до своих дальних (Ezreal, Karma) — сама ничего не начинает, просто стоит впереди",
+  "source": "https://www.youtube.com/watch?v=wkQUOfiFZH4&t=11s",
+  "timestamp": "0:11",
+  "game": "WR"
+ },
+ {
+  "type": "tag",
+  "champ": "Poppy",
+  "tag": "anti_dash",
+  "why": "W держит рывки Ambessa и Akali в драке за объекты",
+  "source": "https://www.youtube.com/watch?v=wkQUOfiFZH4&t=420s",
+  "timestamp": "7:00",
+  "game": "WR"
  }
 ]

@@ -2,19 +2,11 @@
 // Слой fixed и прозрачен для мыши — раскладку драфта не двигает. Ходы соперника не оцениваются.
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { type BrainCtx, commentMove, scoreTier } from "./brain";
+import { type BrainCtx, commentMove } from "./brain";
+import { tierText } from "./tier";
 import { loadDraftKb, type DraftModel } from "./model";
 import { type DraftState, type Side } from "./rules";
 import { lobbyCtx } from "@/lobby/review";
-
-const TIER_TEXT: Record<ReturnType<typeof scoreTier>, string> = {
-  "S+": "text-tier-splus",
-  S: "text-tier-s",
-  A: "text-tier-a",
-  B: "text-tier-b",
-  C: "text-tier-c",
-  D: "text-tier-d",
-};
 
 export interface MoveMark {
   /** Номер хода — новый ход = новое всплытие. */
@@ -29,7 +21,7 @@ export function MoveScore({ mark }: { mark: MoveMark | null }) {
       key={mark.step}
       role="status"
       aria-label={`Оценка хода: ${mark.score} из 100`}
-      className={cn("move-score pointer-events-none fixed left-1/2 top-[40%] z-[var(--z-toast)] font-display text-6xl font-extrabold tabular-nums", TIER_TEXT[scoreTier(mark.score)])}
+      className={cn("move-score pointer-events-none fixed left-1/2 top-[40%] z-[var(--z-toast)] font-display text-6xl font-extrabold tabular-nums", tierText(mark.score))}
     >
       {mark.score}
     </div>
