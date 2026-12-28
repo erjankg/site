@@ -5,7 +5,8 @@
 //   node <папка>/check-draft.mjs
 import { type BrainCtx, aiMove, forecast, rankMoves } from "../src/draft/brain";
 import { loadDraftKb, loadDraftModel } from "../src/draft/model";
-import { type DraftState, type Lane, type Side, newDraft, isDone } from "../src/draft/rules";
+import { type DraftState, type Lane, type Side, newDraft, isDone, picksOf } from "../src/draft/rules";
+import { bridgeGap } from "../src/draft/comp";
 import { setLang } from "../src/i18n";
 
 // Проверки ниже сверяют русские подсказки ИИ
@@ -81,7 +82,7 @@ console.log("— 2б. Чемпион без своей линии в разбо�
 
 console.log("— 3. ИИ против ИИ: 150 драфтов, никто не встаёт не на свою линию —");
 {
-  let off = 0, n = 0, late = 0, inv = 0, cam1 = 0;
+  let off = 0, n = 0, late = 0, inv = 0, cam1 = 0, noBridge = 0;
   const ctx = ctxOf();
   for (let g = 0; g < 150; g++) {
     let st = { ...newDraft(), seed: (g * 2654435761) >>> 0 };
@@ -97,12 +98,36 @@ console.log("— 3. ИИ против ИИ: 150 драфтов, никто не 
       }
       if (has(fc.teams[s].holes, /весь состав поздний/)) late++;
       if (has(fc.teams[s].links, /1 уровня/)) inv++;
+      const kbs = (side: Side) => picksOf(st, side).map((h) => kb.champs[model.keyOf[h]]).filter(Boolean);
+      if (bridgeGap(kbs(s), kbs(s === "blue" ? "red" : "blue")) > 0) noBridge++;
     }
   }
   ok(off === 0, `составов с чемпионом не на своей линии: ${off} из ${n * 2}`);
   ok(late <= Math.ceil(n * 2 * 0.02), `полностью поздних составов у ИИ: ${late} из ${n * 2} (норма — не больше 2%)`);
+  ok(noBridge <= Math.ceil(n * 2 * 0.05), `составов ИИ без моста против раннего соперника: ${noBridge} из ${n * 2} (норма — не больше 5%)`);
   ok(cam1 <= n * 0.25, `Камилла первым пиком: ${cam1} из ${n} (её жёстко контрят — норма не больше 25%)`);
   console.log(`  (для справки) ИИ собрал вторжение на 1 уровне в ${inv} составах из ${n * 2}`);
+}
+
+console.log("— 3б. Мост в раннюю игру (P237 + Zerg: Kayle и Shyvana в одном составе; Эржан: жадный поздний состав «рано застомпят») —");
+{
+  const ctx = ctxOf();
+  // Синие: Кейл, Шивана, Владимир — все поздние. Красные: Дариус, Ли Син, Дрейвен — сильны с первых минут
+  const q = { blue: ["Kayle", "Shyvana", "Vladimir"].map(id), red: ["Darius", "LeeSin", "Draven"].map(id) };
+  const st = newDraft();
+  const actions: (string | null)[] = [];
+  for (const s of st.steps) {
+    if (s.kind === "pick" && s.side === "blue" && !q.blue.length) break;
+    actions.push(s.kind === "pick" ? q[s.side].shift() ?? null : null);
+  }
+  const opts = rankMoves(ctx, { ...st, actions });
+  const best = opts[0];
+  const early = (h: string) => (kb.champs[model.keyOf[h]]?.curve[0] ?? 0) >= 2;
+  console.log("  лучшие:", opts.slice(0, 5).map((o) => `${model.keyOf[o.hero]}(${kb.champs[model.keyOf[o.hero]]?.curve.join("")})`).join(" "));
+  ok(!!best && early(best.hero), `четвёртый пик синих — ранний чемпион (${best && model.keyOf[best.hero]})`);
+  ok(!!best && best.parts.some((p) => /Мост в раннюю игру/.test(p.label)), "у него довод «мост в раннюю игру»");
+  const late = opts.find((o) => !early(o.hero));
+  ok(!!late && late.parts.some((p) => /Ранних уже не добрать/.test(p.label)), `поздний вариант (${late && model.keyOf[late.hero]}) получает «ранних уже не добрать»`);
 }
 
 console.log("— 4. Порядок пиков (Эржан 2026-12-23) —");

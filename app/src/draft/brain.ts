@@ -6,7 +6,7 @@ import { LANE_LABEL } from "@/live/resolve";
 import type { DraftModel } from "./model";
 import type { ChampKb, DraftKb } from "./kb";
 import { L, laneName, whyOf, winOf } from "./lang";
-import { type Tempo, compScore, fitNotes, holesOf, inits, invadeNote, mech, planOf, planScores, setupsOf, setupsWith, strongStart, tag, tempoOf, versusNotes, weakStart } from "./comp";
+import { type Tempo, bridgeNote, compScore, fitNotes, holesOf, inits, invadeNote, mech, planOf, planScores, setupsOf, setupsWith, strongStart, tag, tempoOf, versusNotes, weakStart } from "./comp";
 import { LANES, type DraftState, type Lane, type Side, currentStep, other, picksLeft, picksOf, unavailable } from "./rules";
 
 /** Игрок команды: линия, пул (null = играет всё), уровень 1..5 (3 = средний). */
@@ -511,6 +511,8 @@ function pickParts(ctx: BrainCtx, p: Pov, h: string, lane: Lane, opts: { deny?: 
   if (meKb) {
     for (const n of fitNotes(kbOf(ctx, p.myPicks), meKb)) parts.push({ label: n.label, value: n.value });
     for (const n of versusNotes(kbOf(ctx, p.enPicks), meKb)) parts.push({ ...(n.id === "ccImmune" ? { k: "ccImmune" } : {}), label: n.label, value: n.value });
+    const br = bridgeNote(kbOf(ctx, p.myPicks), kbOf(ctx, p.enPicks), meKb);
+    if (br) parts.push({ label: br.label, value: br.value });
     // Эржан: лес + саппорт + ещё один сильны на 1 уровне — «пипец для энеми». Пик, который ЗАМЫКАЕТ такой сетап, — плюс
     if (p.myPicks.length >= 2 && strongStart(meKb)) {
       const en = other(p.side);

@@ -252,11 +252,35 @@ export function tempoOf(cs: ChampKb[]): Tempo | null {
   return d >= 0.6 ? "early" : d <= -0.6 ? "late" : null;
 }
 
+/** Ранний чемпион: в начале игры не слабее среднего (кривая ≥ 2). */
+const isEarly = (c: ChampKb) => c.curve[0] >= 2;
+/** P237 «мост»: поздний состав держится, если в нём 2–3 ранних. Против соперника с сильным началом (≥ 2 чемпа с кривой 3 в начале)
+ *  без моста его задавят до 2–3 предметов (Zerg: Kayle + Shyvana в одном составе; Эржан: жадный поздний состав «рано застомпят»).
+ *  Сколько ранних не хватает до двух: 0 — мост есть или соперник не ранний. */
+export function bridgeGap(mine: ChampKb[], enemy: ChampKb[]): number {
+  if (enemy.filter((c) => c.curve[0] >= 3).length < 2) return 0;
+  return Math.max(0, 2 - mine.filter(isEarly).length);
+}
+/** Пик и мост: ранний закрывает дыру — плюс; поздний, когда ранних уже не успеть добрать, — минус. */
+export function bridgeNote(mine: ChampKb[], enemy: ChampKb[], me: ChampKb): Note | null {
+  if (mine.length < 2 || enemy.length < 2) return null;
+  const before = bridgeGap(mine, enemy);
+  if (!before) return null;
+  const after = bridgeGap([...mine, me], enemy);
+  if (after < before)
+    return { id: "bridge", label: L("Мост в раннюю игру: у соперника сильное начало, а ранних у вас почти нет", "A bridge to the early game: the opponent starts strong and you have almost no early champions"), value: 0.6 * (before - after) };
+  const left = 5 - mine.length - 1;
+  if (after > left)
+    return { id: "bridge", label: L("Ранних уже не добрать: соперник сильнее в начале и задавит до 2–3 предметов", "No room left for early champions: the opponent is stronger early and will crush you before 2–3 items"), value: -0.6 * (after - left) };
+  return null;
+}
+
 /** Сила состава: сам по себе + против соперника. */
 export function compScore(mine: ChampKb[], enemy: ChampKb[]): number {
   let s = 0;
   teamNotes(mine).forEach((v) => (s += v));
   for (const c of mine) for (const n of versusNotes(enemy, c)) s += n.value * 0.6;
+  if (mine.length >= 4 && enemy.length >= 4) s -= 1.5 * bridgeGap(mine, enemy);
   return s + 0.8 * planEdge(planOf(mine), planOf(enemy));
 }
 
