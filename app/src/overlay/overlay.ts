@@ -1,7 +1,7 @@
 // Оверлей для стрима: пульт (#overlay) пишет состояние на сервер, страница public/overlay в OBS читает его по ключу.
 import type { TRank, TRole } from "@/live/types";
 
-export type Block = "build" | "runes" | "counters" | "duo" | "spells" | "all" | "swap";
+export type Block = "build" | "runes" | "counters" | "duo" | "spells";
 export type RankIconName = "Diamond" | "Master" | "Grandmaster" | "Challenger" | "Sovereign";
 export interface OverlayState {
   me?: string | null; // heroId
@@ -16,7 +16,10 @@ export interface OverlayState {
   nick?: string;
   twitch?: string;
   dataRank?: Exclude<TRank, "all">;
-  block?: Block;
+  /** Что показывать по очереди рядом с матчапом */
+  blocks?: Block[];
+  /** Старый выбор одного варианта: читаем, пока нет blocks */
+  block?: Block | "all" | "swap";
   showRank?: boolean;
   showScore?: boolean;
   showChat?: boolean;

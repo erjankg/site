@@ -98,6 +98,8 @@ const BLOCKS = {
   duo: (c) => c.duo.length && champSet("Дуэт", "лучше всего с", c.duo),
   spells: (c) => c.spells && iconSet("Заклинания", c.spells, true),
 };
+// Что крутится рядом с матчапом: тумблеры пульта (s.blocks). Пульт их ещё не менял — старый выбор одного варианта (s.block)
+const queue = (s) => Array.isArray(s.blocks) ? Object.keys(BLOCKS).filter((k) => s.blocks.includes(k)) : s.block === "all" ? Object.keys(BLOCKS) : BLOCKS[s.block] ? [s.block] : ["build", "runes"];
 let shown = [], at = 0;
 function info(list) {
   shown = list.filter(Boolean); at = 0;
@@ -165,13 +167,13 @@ function nextDon() {
 }
 let lastCard = "";
 function drawCard(s, c) {
-  const block = BLOCKS[s.block] || s.block === "all" ? s.block : "swap", key = JSON.stringify([c, block]);
+  const blocks = queue(s), key = JSON.stringify([c, blocks]);
   if (key === lastCard) return;
   lastCard = key;
   for (const id of ["#duel", "#me", "#counters", "#duo"]) $(id).hidden = !c;
   if (!c) return info([]);
   if (DRAFT) { drawMe(c); info([BLOCKS.build(c), BLOCKS.runes(c)]); }
-  else { drawDuel(c); info(block === "all" ? Object.values(BLOCKS).map((f) => f(c)) : block === "swap" ? [BLOCKS.build(c), BLOCKS.runes(c)] : [BLOCKS[block](c)]); }
+  else { drawDuel(c); info(blocks.map((k) => BLOCKS[k](c))); }
   fitNames(); document.fonts.ready.then(fitNames);
 }
 

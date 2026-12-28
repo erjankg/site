@@ -15,7 +15,9 @@ import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type D
 
 const LANE: Record<TRole, string> = { Baron: "Топ", Jungle: "Лес", Mid: "Мид", Dragon: "АДК", Support: "Сапп" };
 const RANK_ICONS: [RankIconName, string][] = [["Diamond", "Алмаз"], ["Master", "Мастер"], ["Grandmaster", "Грандмастер"], ["Challenger", "Претендент"], ["Sovereign", "Суверен"]];
-const BLOCKS: [Block, string][] = [["swap", "Меняются: сборка и руны"], ["build", "Сборка"], ["runes", "Руны"], ["counters", "Контрпики"], ["duo", "Дуэты"], ["spells", "Заклинания"], ["all", "Все пять по очереди"]];
+const BLOCKS: [Block, string][] = [["build", "Сборка"], ["runes", "Руны"], ["counters", "Контрпики"], ["duo", "Дуэты"], ["spells", "Заклинания"]];
+/** Включённые блоки. То же правило в public/overlay/overlay.js (queue) */
+const blocksOf = (s: OverlayState): Block[] => s.blocks ?? (s.block === "all" ? BLOCKS.map(([k]) => k) : s.block && s.block !== "swap" ? [s.block] : ["build", "runes"]);
 const DATA_RANKS = [["diamond_plus", "Алмаз+"], ["master_plus", "Мастер+"], ["challenger", "Прет.+"], ["apex", "Высший"]] as const;
 const SCENES: [Scene, string][] = [["start", "Скоро начнём"], ["game", "Игра"], ["draft", "Драфт"], ["talk", "Общение"], ["break", "Перерыв"], ["end", "Конец"]];
 const btn = "press glass-ctl flex h-12 items-center justify-center gap-2 rounded-md px-3 text-base font-semibold";
@@ -200,13 +202,10 @@ export function OverlayPage() {
       {tab === "show" && (
         <div className="mt-2 grid items-start gap-3 md:grid-cols-2">
           <Panel title="Рядом с матчапом">
-            <div role="radiogroup" aria-label="Блок рядом с матчапом" className="grid grid-cols-2 gap-2">
-              {BLOCKS.map(([k, name]) => (
-                <button key={k} type="button" role="radio" aria-checked={(s.block ?? "swap") === k} onClick={() => set({ block: k })} className={cn("press min-h-11 rounded-md px-2 py-2 text-sm font-semibold first:col-span-2", (s.block ?? "swap") === k ? on : "glass-ctl text-txt-2")}>
-                  {name}
-                </button>
-              ))}
-            </div>
+            <p className="text-sm text-txt-2">Включённые сменяют друг друга каждые 12 секунд</p>
+            {BLOCKS.map(([k, name]) => (
+              <Toggle key={k} label={name} checked={blocksOf(s).includes(k)} onChange={(v) => set({ blocks: BLOCKS.map(([b]) => b).filter((b) => (b === k ? v : blocksOf(s).includes(b))) })} />
+            ))}
           </Panel>
           <Panel title="Включить и убрать">
             <Toggle label="Ранг и очки" checked={s.showRank !== false} onChange={(showRank) => set({ showRank })} />
