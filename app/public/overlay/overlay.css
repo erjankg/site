@@ -17,7 +17,7 @@ body{font-family:Onest,sans-serif;color:var(--txt)}
 .top .num{font-size:44px;margin-right:12px}
 .w{color:var(--good)}.l{color:var(--bad);margin-left:28px}.g{color:var(--gold)}
 .site{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--txt);font-weight:600}
-.site i{font-style:normal;font-weight:500;color:var(--dim)}.site b{width:48px;height:48px;border-radius:12px;background:var(--txt);color:var(--ink);font:800 26px/48px Manrope,sans-serif;text-align:center}
+.site i{font-style:normal;font-weight:500;color:var(--dim)}.site img{width:52px;height:52px;background:none}
 .p{height:120px;border:2px solid rgba(255,255,255,.09);border-radius:24px;background:rgba(10,12,15,.72);position:relative;overflow:hidden}
 .p .in{position:absolute;inset:0;padding:0 18px;display:flex;align-items:center;gap:16px;transition:opacity .35s}
 .off{opacity:0}
@@ -35,8 +35,8 @@ img{display:block;background:rgba(255,255,255,.06)}
 #score{display:flex;align-items:center}
 [hidden]{display:none!important}
 .duel{width:716px}.side{flex:1;min-width:0;padding-bottom:12px}.side.en{text-align:right}.flat .side{padding-bottom:0}
-.bar{position:absolute;left:130px;right:130px;bottom:10px;height:8px;border-radius:4px;background:var(--bad);overflow:hidden}
-.bar i{position:absolute;inset:0;background:var(--good);transform-origin:left;transition:transform .5s}
+.bar{position:absolute;left:130px;right:130px;bottom:10px;height:8px;border-radius:4px;overflow:hidden}
+.bar i{position:absolute;inset:0;transition:transform .5s}
 .info{width:620px}.right{margin-left:auto;text-align:right;flex:none}.mid{text-align:center;flex:none}
 .game .draftonly,.draft .gameonly{display:none}
 .draft .me{width:500px}.draft .right{display:grid;justify-items:end;gap:4px}.draft .me .in>div:nth-child(2){min-width:0}.draft .me .nm{font-size:34px}
@@ -50,3 +50,6 @@ img{display:block;background:rgba(255,255,255,.06)}
 .alertbox{position:absolute;left:744px;top:940px;width:1176px;height:140px;overflow:hidden;pointer-events:none}
 .alert{position:absolute;left:0;top:8px;width:1160px;height:120px;border:2px solid rgba(255,255,255,.14);border-radius:24px;background:linear-gradient(90deg,rgba(10,12,15,.55),rgba(10,12,15,.35)),url(/overlay/fog.jpg) 60% 80%/1920px 1080px #0c1a1a;display:flex;align-items:center;gap:32px;padding:0 32px;opacity:0;transform:translateY(130px);transition:transform .35s cubic-bezier(.2,0,0,1),opacity .35s}
 .alert.on{opacity:1;transform:none}.alert .body{flex:1;min-width:0}.alert .name,.alert .text{overflow:hidden;text-overflow:ellipsis}.alert .name{font:800 40px/50px Manrope,sans-serif}.alert .text{font-size:30px;line-height:40px;font-weight:500;color:var(--dim)}.alert .sum{font:800 60px/70px Manrope,sans-serif;flex:none}
+.mid{padding-bottom:10px;font-size:26px;line-height:30px}
+/* Вид для пульта: полосы вплотную, без места под игру */
+.compact .scene{height:216px}.compact .bot{top:72px}.compact .alertbox{top:76px}

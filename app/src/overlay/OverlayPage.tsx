@@ -1,35 +1,48 @@
-// «Пульт стрима» (#overlay?edit=1) — только для Эржана. Слева кнопки, справа живой вид того, что сейчас в OBS.
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Copy, Minus, Plus } from "lucide-react";
+// «Пульт стрима» (#overlay?edit=1, коротко /pult/) — только для Эржана, своя страница без меню сайта.
+// Сверху всегда живой вид стрима, под ним раздел «Матч»: всё, что меняется между играми, в одно нажатие.
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Copy, Minus, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { EntityPickerDialog } from "@/components/EntityPicker";
 import { Panel } from "@/components/Panel";
-import { SectionHeader } from "@/components/SectionHeader";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { useIndex } from "@/live/hooks";
+import { useIndex, useRatings } from "@/live/hooks";
 import type { TRole } from "@/live/types";
 import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type Donation, type OverlayState, type RankIconName, type Scene } from "./overlay";
 
 const LANE: Record<TRole, string> = { Baron: "Топ", Jungle: "Лес", Mid: "Мид", Dragon: "АДК", Support: "Сапп" };
 const RANK_ICONS: [RankIconName, string][] = [["Diamond", "Алмаз"], ["Master", "Мастер"], ["Grandmaster", "Грандмастер"], ["Challenger", "Претендент"], ["Sovereign", "Суверен"]];
-const BLOCKS: [Block, string][] = [["build", "Сборка"], ["runes", "Руны"], ["counters", "Контрпики"], ["duo", "Дуэты"], ["spells", "Заклинания"], ["all", "Все по очереди"]];
+const BLOCKS: [Block, string][] = [["swap", "Меняются: сборка и руны"], ["build", "Сборка"], ["runes", "Руны"], ["counters", "Контрпики"], ["duo", "Дуэты"], ["spells", "Заклинания"], ["all", "Все пять по очереди"]];
 const DATA_RANKS = [["diamond_plus", "Алмаз+"], ["master_plus", "Мастер+"], ["challenger", "Прет.+"], ["apex", "Высший"]] as const;
 const SCENES: [Scene, string][] = [["start", "Скоро начнём"], ["game", "Игра"], ["draft", "Драфт"], ["talk", "Общение"], ["break", "Перерыв"], ["end", "Конец"]];
 const btn = "press glass-ctl flex h-12 items-center justify-center gap-2 rounded-md px-3 text-base font-semibold";
 const on = "bg-txt text-txt-inv";
 
+const MINE = ["Volibear", "Sion", "Fiora"]; // пока нет своих последних
+const TABS = [["match", "Матч"], ["show", "Что показывать"], ["scenes", "Заставки"], ["obs", "Настройки и OBS"]] as const;
+type Tab = (typeof TABS)[number][0];
+
 export function OverlayPage() {
   const index = useIndex();
+  const ratings = useRatings();
   const champs = index.data?.champions ?? [];
   const [key, setKey] = useState<string | null>(null);
   const [s, setS] = useState<OverlayState>({});
   const [note, setNote] = useState("");
   const [picker, setPicker] = useState<"me" | "enemy" | null>(null);
   const [scene, setScene] = useState<Scene>("game");
+  const [tab, setTab] = useState<Tab>("match");
+  const [undo, setUndo] = useState<{ what: string; patch: OverlayState }[]>([]);
   const pending = useRef(0);
+
+  useEffect(() => {
+    const old = document.title;
+    document.title = "Пульт стрима";
+    return () => void (document.title = old);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -67,52 +80,142 @@ export function OverlayPage() {
       },
     );
   };
-  const pick = (who: "me" | "enemy", id: string | null) => {
-    if (who === "enemy") set({ enemy: id });
-    else set({ me: id, enemy: null, role: champs.find((c) => c.heroId === id)?.roles[0] ?? null });
-    setPicker(who === "me" && id ? "enemy" : null);
+  /** То же, но с возможностью отменить */
+  const act = (what: string, patch: OverlayState) => {
+    const before = Object.fromEntries(Object.keys(patch).map((k) => [k, s[k as keyof OverlayState] ?? null])) as OverlayState;
+    setUndo((u) => [...u.slice(-9), { what, patch: before }]);
+    set(patch);
   };
-  const me = champs.find((c) => c.heroId === s.me);
-  const enemy = champs.find((c) => c.heroId === s.enemy);
+  const back = () => {
+    const last = undo[undo.length - 1];
+    if (!last) return;
+    setUndo((u) => u.slice(0, -1));
+    set(last.patch);
+  };
+
+  const byId = (id?: string | null) => champs.find((c) => c.heroId === id);
+  const nameOf = (c: { nameRU: string | null; nameEN: string }) => c.nameRU || c.nameEN;
+  const me = byId(s.me);
+  const role = s.role ?? me?.roles[0] ?? "Baron";
+  const pickMe = (id: string | null) => {
+    setPicker(null);
+    act("чемпион", { me: id, enemy: null, role: byId(id)?.roles[0] ?? null, ...(id && { recent: [id, ...(s.recent ?? []).filter((x) => x !== id)].slice(0, 6) }) });
+  };
+  const pickEnemy = (id: string | null) => {
+    setPicker(null);
+    act("враг", { enemy: id });
+  };
+  // Мои: последние сыгранные, потом постоянные
+  const mine = [...new Set([...(s.recent ?? []), ...champs.filter((c) => MINE.includes(c.nameEN)).map((c) => c.heroId)])].slice(0, 6).map(byId);
+  // Враги: все с моей линии, самые частые первыми
+  const foes = useMemo(() => {
+    const pr = new Map<string, number>();
+    for (const r of ratings.data?.rows ?? []) if (r.role === role && r.rank === (s.dataRank ?? "master_plus")) pr.set(r.heroId, r.pr ?? 0);
+    return champs.filter((c) => c.roles.includes(role) && c.heroId !== s.me).sort((a, b) => (pr.get(b.heroId) ?? 0) - (pr.get(a.heroId) ?? 0));
+  }, [champs, ratings.data, role, s.me, s.dataRank]);
+  const [q, setQ] = useState("");
+  const query = q.trim().toLowerCase();
+  const found = query ? champs.filter((c) => c.heroId !== s.me && `${c.nameRU} ${c.nameEN}`.toLowerCase().includes(query)) : foes;
+
+  // Конец матча: счёт и чистый враг одним нажатием
+  const finish = (win: boolean) => act(win ? "победа" : "поражение", win ? { wins: (s.wins ?? 0) + 1, enemy: null } : { losses: (s.losses ?? 0) + 1, enemy: null });
 
   if (!key) return <p className="p-4 text-base text-txt-2">{note || "Загружаем пульт…"}</p>;
+  const last = undo[undo.length - 1];
   return (
-    <section className="mx-auto flex w-full max-w-[1280px] flex-col gap-4">
-      <SectionHeader title="Пульт стрима" />
-      <p role="status" className={cn("text-base text-bad", !note && "sr-only")}>{note}</p>
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-4">
-          <Panel title="Матч">
-            <div className="grid grid-cols-2 gap-2">
-              <ChampButton label="Я" name={me?.nameRU || me?.nameEN} icon={me?.nameEN} onClick={() => setPicker("me")} />
-              <ChampButton label="Враг" name={enemy?.nameRU || enemy?.nameEN} icon={enemy?.nameEN} onClick={() => setPicker("enemy")} />
+    <section>
+      {/* Всегда на виду: что сейчас на стриме */}
+      <div className="sticky top-0 z-20 -mx-3 bg-bg/85 px-3 pb-3 pt-3 sm:-mx-5 sm:px-5">
+        <Preview url={overlayUrl(key, scene)} strips={scene === "game" || scene === "draft"} />
+        <div className="mt-2 flex items-center gap-2">
+          <div role="tablist" aria-label="Разделы пульта" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+            {TABS.map(([k, name]) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("press h-11 shrink-0 rounded-md px-3 text-sm font-semibold sm:px-4", tab === k ? on : "glass-ctl text-txt-2")}>
+                {name}
+              </button>
+            ))}
+          </div>
+          <button type="button" disabled={!last} onClick={back} aria-label={last ? `Отменить: ${last.what}` : "Отменить"} className="press glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-semibold disabled:opacity-40">
+            <Undo2 className="size-5" />
+            <span className="hidden sm:inline">{last ? `Отменить: ${last.what}` : "Отменить"}</span>
+          </button>
+        </div>
+        <p role="status" className={cn("mt-2 text-base text-bad", !note && "sr-only")}>{note}</p>
+      </div>
+
+      {/* Телефон: сначала конец матча, потом выбор */}
+      {tab === "match" && (
+        <div className="mt-2 grid grid-cols-[minmax(0,1fr)] items-start gap-3 md:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="contents min-w-0 flex-col gap-3 md:flex">
+            <div className="order-2 min-w-0"><Panel title="Я">
+              <div className="flex flex-wrap gap-2">
+                {mine.map((c) => c && <Face key={c.heroId} id={c.nameEN} name={nameOf(c)} size={56} active={c.heroId === s.me} onClick={() => pickMe(c.heroId)} />)}
+                <button type="button" onClick={() => setPicker("me")} className="press glass-ctl h-[60px] rounded-md px-4 text-sm font-semibold">Другой</button>
+              </div>
+              {me && me.roles.length > 1 && (
+                <SegmentedControl className="mt-3" fullWidth label="Линия" value={role} onChange={(r) => set({ role: r })} options={me.roles.map((r) => ({ value: r, label: LANE[r] }))} />
+              )}
+            </Panel>
             </div>
-            {me && me.roles.length > 1 && (
-              <SegmentedControl className="mt-2" fullWidth label="Линия" value={s.role ?? me.roles[0]} onChange={(role) => set({ role })} options={me.roles.map((r) => ({ value: r, label: LANE[r] }))} />
-            )}
-          </Panel>
-          <Panel title="Счёт за эфир">
-            <Counter label="Победы" value={s.wins ?? 0} tone="text-good" onChange={(wins) => set({ wins })} />
-            <Counter label="Поражения" value={s.losses ?? 0} tone="text-bad" onChange={(losses) => set({ losses })} />
-            <button type="button" className={cn(btn, "mt-3 w-full")} onClick={() => confirm("Обнулить победы и поражения?") && set({ wins: 0, losses: 0, startPoints: s.points ?? null })}>
-              Новый эфир: обнулить счёт
-            </button>
-          </Panel>
-          <Panel title="Цель и донат">
-            <Field label="Цель: сколько побед за эфир" value={String(s.goal ?? 10)} numeric onSave={(v) => set({ goal: Math.min(99, Number(v)) })} />
-            <DonationForm last={s.donation} onShow={(donation) => set({ donation })} onClear={() => set({ donation: null })} />
-          </Panel>
-          <Panel title="Заставки">
-            <p className="mb-2 text-sm text-txt-2">Таймер для «Скоро начнём» и «Перерыв»: запустить на</p>
-            <div className="grid grid-cols-4 gap-2">
-              {[3, 5, 10, 15].map((m) => (
-                <button key={m} type="button" className={btn} onClick={() => set({ timerEnd: Date.now() + m * 60_000 })}>{m} мин</button>
+            <div className="order-3 min-w-0"><Panel title={me ? `Враг, ${LANE[role].toLowerCase()}` : "Враг"}>
+              <form
+                className="mb-3 flex gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (query && found[0]) pickEnemy(found[0].heroId), setQ("");
+                }}
+              >
+                <Input type="search" aria-label="Найти врага" placeholder="Имя, потом Enter" value={q} onChange={(e) => setQ(e.target.value)} />
+                <button type="button" disabled={!s.enemy} onClick={() => pickEnemy(null)} className="press glass-ctl h-11 shrink-0 rounded-md px-3 text-sm font-semibold disabled:opacity-40">Убрать</button>
+              </form>
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-1.5">
+                {found.map((c) => (
+                  <Face key={c.heroId} id={c.nameEN} name={nameOf(c)} size={48} active={c.heroId === s.enemy} onClick={() => (pickEnemy(c.heroId === s.enemy ? null : c.heroId), setQ(""))} />
+                ))}
+              </div>
+              {!found.length && <p className="text-base text-txt-3">Никого не нашли</p>}
+            </Panel></div>
+          </div>
+          <div className="contents min-w-0 flex-col gap-3 md:flex">
+            <div className="order-1 min-w-0"><Panel title="Матч закончился">
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => finish(true)} className="press h-16 rounded-md bg-good text-lg font-extrabold text-txt-inv">Победа</button>
+                <button type="button" onClick={() => finish(false)} className="press h-16 rounded-md bg-bad text-lg font-extrabold text-txt-inv">Поражение</button>
+              </div>
+              <div className="tnum mt-3 flex items-center justify-between font-display text-3xl font-extrabold">
+                <button type="button" aria-label="Победы: минус один" disabled={!s.wins} onClick={() => act("счёт", { wins: (s.wins ?? 0) - 1 })} className={cn(btn, "w-12 disabled:opacity-40")}><Minus className="size-5" /></button>
+                <p><span className="text-good">{s.wins ?? 0}</span> <span className="text-txt-3">:</span> <span className="text-bad">{s.losses ?? 0}</span></p>
+                <button type="button" aria-label="Поражения: минус один" disabled={!s.losses} onClick={() => act("счёт", { losses: (s.losses ?? 0) - 1 })} className={cn(btn, "w-12 disabled:opacity-40")}><Minus className="size-5" /></button>
+              </div>
+              <Field label="Очки" value={s.points == null ? "" : String(s.points)} numeric onSave={(v) => { const points = v === "" ? null : Math.min(99999, Number(v)); act("очки", s.startPoints == null ? { points, startPoints: points } : { points }); }} />
+            </Panel>
+            </div>
+            <div className="order-4 min-w-0"><Panel title="Донат">
+              <DonationForm last={s.donation} onShow={(donation) => set({ donation })} onClear={() => set({ donation: null })} />
+            </Panel></div>
+          </div>
+        </div>
+      )}
+
+      {tab === "show" && (
+        <div className="mt-2 grid items-start gap-3 md:grid-cols-2">
+          <Panel title="Рядом с матчапом">
+            <div role="radiogroup" aria-label="Блок рядом с матчапом" className="grid grid-cols-2 gap-2">
+              {BLOCKS.map(([k, name]) => (
+                <button key={k} type="button" role="radio" aria-checked={(s.block ?? "swap") === k} onClick={() => set({ block: k })} className={cn("press min-h-11 rounded-md px-2 py-2 text-sm font-semibold first:col-span-2", (s.block ?? "swap") === k ? on : "glass-ctl text-txt-2")}>
+                  {name}
+                </button>
               ))}
             </div>
-            <Field label="Тема эфира" value={s.topic ?? ""} max={42} onSave={(topic) => set({ topic })} />
-            <Field label="Следующий стрим" value={s.nextStream ?? ""} max={40} onSave={(nextStream) => set({ nextStream })} />
           </Panel>
-          <Panel title="Ранг и очки">
+          <Panel title="Включить и убрать">
+            <Toggle label="Ранг и очки" checked={s.showRank !== false} onChange={(showRank) => set({ showRank })} />
+            <Toggle label="Победы и поражения" checked={s.showScore !== false} onChange={(showScore) => set({ showScore })} />
+            <Toggle label="Цель эфира" checked={s.showGoal !== false} onChange={(showGoal) => set({ showGoal })} />
+            <Toggle label="Донаты" checked={s.showDonation !== false} onChange={(showDonation) => set({ showDonation })} />
+            <Toggle label="Чат" checked={s.showChat !== false} onChange={(showChat) => set({ showChat })} />
+          </Panel>
+          <Panel title="Ранг">
             <div role="radiogroup" aria-label="Ранг" className="grid grid-cols-5 gap-2">
               {RANK_ICONS.map(([k, name]) => (
                 <button key={k} type="button" role="radio" aria-checked={(s.rankIcon ?? "Sovereign") === k} aria-label={name} title={name} onClick={() => set({ rankIcon: k })} className={cn("press grid h-14 place-items-center rounded-md", (s.rankIcon ?? "Sovereign") === k ? on : "glass-ctl")}>
@@ -120,41 +223,48 @@ export function OverlayPage() {
                 </button>
               ))}
             </div>
-            <Field label="Очки" value={s.points == null ? "" : String(s.points)} numeric onSave={(v) => { const points = v === "" ? null : Math.min(99999, Number(v)); set(s.startPoints == null ? { points, startPoints: points } : { points }); }} />
+          </Panel>
+          <Panel title="По каким играм считать винрейт">
+            <SegmentedControl fullWidth label="Ранг данных" value={s.dataRank ?? "master_plus"} onChange={(dataRank) => set({ dataRank })} options={DATA_RANKS.map(([value, label]) => ({ value, label }))} />
           </Panel>
         </div>
+      )}
 
-        <div className="flex min-w-0 flex-col gap-4">
-          <Panel title="Как видно на стриме">
-            <div role="radiogroup" aria-label="Сцена" className="mb-3 grid grid-cols-3 gap-2">
+      {tab === "scenes" && (
+        <div className="mt-2 grid items-start gap-3 md:grid-cols-2">
+          <Panel title="Перед эфиром">
+            <button type="button" className={cn(btn, "w-full")} onClick={() => act("новый эфир", { wins: 0, losses: 0, enemy: null, startPoints: s.points ?? null, donation: null })}>
+              Новый эфир: обнулить счёт
+            </button>
+            <Field label="Цель: сколько побед за эфир, 0 убирает" value={String(s.goal ?? 10)} numeric onSave={(v) => set({ goal: Math.min(99, Number(v)) })} />
+            <Field label="Тема эфира" value={s.topic ?? ""} max={42} onSave={(topic) => set({ topic })} />
+            <Field label="Следующий стрим" value={s.nextStream ?? ""} max={40} onSave={(nextStream) => set({ nextStream })} />
+          </Panel>
+          <Panel title="Таймер">
+            <p className="mb-2 text-sm text-txt-2">Для «Скоро начнём» и «Перерыв»: запустить на</p>
+            <div className="grid grid-cols-4 gap-2">
+              {[3, 5, 10, 15].map((m) => (
+                <button key={m} type="button" className={btn} onClick={() => set({ timerEnd: Date.now() + m * 60_000 })}>{m} мин</button>
+              ))}
+            </div>
+            <p className="mb-2 mt-5 text-sm text-txt-2">Посмотреть сцену сверху, на стрим не влияет</p>
+            <div role="radiogroup" aria-label="Сцена" className="grid grid-cols-3 gap-2">
               {SCENES.map(([k, name]) => (
                 <button key={k} type="button" role="radio" aria-checked={scene === k} onClick={() => setScene(k)} className={cn("press h-11 rounded-md px-2 text-sm font-semibold", scene === k ? on : "glass-ctl text-txt-2")}>
                   {name}
                 </button>
               ))}
             </div>
-            <Preview url={overlayUrl(key, scene)} />
           </Panel>
-          <Panel title="Что показывать">
-            <div role="radiogroup" aria-label="Блок рядом с матчапом" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {BLOCKS.map(([k, name]) => (
-                <button key={k} type="button" role="radio" aria-checked={(s.block ?? "build") === k} onClick={() => set({ block: k })} className={cn("press h-11 rounded-md px-2 text-sm font-semibold", (s.block ?? "build") === k ? on : "glass-ctl text-txt-2")}>
-                  {name}
-                </button>
-              ))}
-            </div>
-            <Toggle label="Ранг и очки" checked={s.showRank !== false} onChange={(showRank) => set({ showRank })} />
-            <Toggle label="Победы и поражения" checked={s.showScore !== false} onChange={(showScore) => set({ showScore })} />
-            <Toggle label="Цель эфира" checked={s.showGoal !== false} onChange={(showGoal) => set({ showGoal })} />
-            <Toggle label="Донаты" checked={s.showDonation !== false} onChange={(showDonation) => set({ showDonation })} />
-            <Toggle label="Чат" checked={s.showChat !== false} onChange={(showChat) => set({ showChat })} />
-          </Panel>
+        </div>
+      )}
+
+      {tab === "obs" && (
+        <div className="mt-2 grid items-start gap-3 md:grid-cols-2">
           <Panel title="Настройки">
             {!s.twitch && <p className="mb-1 text-sm text-warn">Впиши канал Twitch: без него чата на стриме нет.</p>}
             <Field label="Ник на экране" value={s.nick ?? ""} max={16} onSave={(nick) => set({ nick })} />
             <Field label="Канал Twitch для чата" value={s.twitch ?? ""} max={60} onSave={(v) => set({ twitch: v.replace(/^.*twitch\.tv\//i, "").replace(/\W/g, "") })} />
-            <p className="mb-2 mt-4 text-sm text-txt-2">По каким играм считать винрейт</p>
-            <SegmentedControl fullWidth label="Ранг данных" value={s.dataRank ?? "master_plus"} onChange={(dataRank) => set({ dataRank })} options={DATA_RANKS.map(([value, label]) => ({ value, label }))} />
           </Panel>
           <Panel title="Ссылки для OBS">
             <p className="mb-3 text-sm text-txt-2">Источник «Браузер», 1920 на 1080. Не показывай ссылки на стриме.</p>
@@ -170,33 +280,17 @@ export function OverlayPage() {
             </button>
           </Panel>
         </div>
-      </div>
-      {picker && (
-        <EntityPickerDialog key={picker} kind="champion" title={picker === "me" ? "Мой чемпион" : "Враг на линии"} value={(picker === "me" ? s.me : s.enemy) ?? null} onPick={(id) => pick(picker, id)} onClose={() => setPicker(null)} onClear={() => pick(picker, null)} />
       )}
+      {picker && <EntityPickerDialog kind="champion" title="Мой чемпион" value={s.me ?? null} onPick={pickMe} onClose={() => setPicker(null)} onClear={() => pickMe(null)} />}
     </section>
   );
 }
 
-function ChampButton({ label, name, icon, onClick }: { label: string; name?: string | null; icon?: string; onClick: () => void }) {
+function Face({ id, name, size, active, onClick }: { id: string; name: string; size: number; active: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="press glass-ctl flex min-w-0 items-center gap-3 rounded-md p-2 text-left">
-      {icon ? <ChampAvatar id={icon} size={52} /> : <span className="grid size-[52px] shrink-0 place-items-center rounded-md bg-surface-3 text-txt-3"><Plus className="size-6" /></span>}
-      <span className="min-w-0">
-        <span className="block text-sm text-txt-3">{label}</span>
-        <span className="block truncate text-base font-semibold">{name ?? "Выбрать"}</span>
-      </span>
+    <button type="button" aria-pressed={active} aria-label={name} title={name} onClick={onClick} className={cn("press grid place-items-center rounded-md p-0.5", active && "bg-txt")}>
+      <ChampAvatar id={id} size={size} />
     </button>
-  );
-}
-function Counter({ label, value, tone, onChange }: { label: string; value: number; tone: string; onChange: (v: number) => void }) {
-  return (
-    <div className="mt-2 flex items-center gap-2 first:mt-0">
-      <span className="flex-1 text-base">{label}</span>
-      <button type="button" aria-label={`${label}: минус один`} disabled={!value} onClick={() => onChange(value - 1)} className={cn(btn, "w-14 disabled:opacity-40")}><Minus className="size-5" /></button>
-      <span className={cn("tnum w-12 text-center font-display text-2xl font-extrabold", tone)}>{value}</span>
-      <button type="button" aria-label={`${label}: плюс один`} onClick={() => onChange(value + 1)} className={cn(btn, "w-14")}><Plus className="size-5" /></button>
-    </div>
   );
 }
 function Field({ label, value, numeric, max, onSave }: { label: string; value: string; numeric?: boolean; max?: number; onSave: (v: string) => void }) {
@@ -223,7 +317,7 @@ function DonationForm({ last, onShow, onClear }: { last?: Donation | null; onSho
   const ready = !!name.trim() && !!sum.trim();
   return (
     <form
-      className="mt-4 flex flex-col gap-2"
+      className="flex flex-col gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         if (!ready) return;
@@ -262,18 +356,20 @@ function CopyLink({ label, url }: { label: string; url: string }) {
     </button>
   );
 }
-/** Та же страница, что в OBS, уменьшенная. Серое посередине — место игры. */
-function Preview({ url }: { url: string }) {
+/** Та же страница, что в OBS, уменьшенная. У «Игры» и «Драфта» только полосы: место под игру в пульте не нужно. */
+function Preview({ url, strips }: { url: string; strips: boolean }) {
   const box = useRef<HTMLDivElement>(null);
-  const [k, setK] = useState(0);
+  const [w, setW] = useState(0);
   useEffect(() => {
-    const o = new ResizeObserver(([e]) => setK(e.contentRect.width / 1920));
+    const o = new ResizeObserver(([e]) => setW(e.contentRect.width));
     o.observe(box.current!);
     return () => o.disconnect();
   }, []);
+  const h = strips ? 216 : 1080;
+  const k = strips ? w / 1920 : Math.min(w / 1920, 240 / 1080);
   return (
-    <div ref={box} className="relative w-full overflow-hidden rounded-md bg-surface-3" style={{ height: 1080 * k }}>
-      {k > 0 && <iframe key={url} title="Как видно на стриме" src={url} tabIndex={-1} className="pointer-events-none absolute left-0 top-0 h-[1080px] w-[1920px] origin-top-left border-0" style={{ transform: `scale(${k})`, colorScheme: "light" }} />}
+    <div ref={box} className="relative w-full overflow-hidden rounded-md" style={{ height: h * k }}>
+      {k > 0 && <iframe key={url} title="Как видно на стриме" src={url + (strips ? "&compact" : "")} tabIndex={-1} className="pointer-events-none absolute left-0 top-0 w-[1920px] origin-top-left border-0" style={{ height: h, transform: `scale(${k})`, colorScheme: "light" }} />}
     </div>
   );
 }

@@ -33,6 +33,17 @@ const own = (url) => "/ic/" + url.replace(/[?#].*$/, "").split("/").slice(-2).jo
 const LANES = { Baron: "верхняя линия", Jungle: "лес", Mid: "мид", Dragon: "нижняя линия", Support: "саппорт" };
 const RANKS = { diamond_plus: "Алмаз+", master_plus: "Мастер+", challenger: "Претендент+", apex: "Высший", all: "все ранги" };
 
+// Матчап пары: сначала файл выбранного ранга, потом соседние. Пара записана не у обоих, поэтому смотрим и с другой стороны: 100 − винрейт врага
+async function matchups(me, lane, ranks) {
+  const out = new Map();
+  for (const rank of ranks) {
+    if (rank === "all") continue;
+    const rows = (await data(`draft/${rank}.json`).catch(() => null))?.m?.[lane] ?? [], mirror = new Map();
+    for (const [a, b, wr] of rows) { if (a === me && !out.has(b)) out.set(b, wr); else if (b === me) mirror.set(a, 100 - wr); }
+    for (const [id, wr] of mirror) if (!out.has(id)) out.set(id, wr);
+  }
+  return out;
+}
 async function card(s) {
   if (!s.me) return null;
   const [index, names, ratings, hero] = await Promise.all([data("index.json"), data("tencent-map.json"), data("ratings.json"), data(`hero-tech/hero_${s.me}_stats.json`)]);
@@ -45,6 +56,7 @@ async function card(s) {
   const first = (get) => { for (const r of ranks) { const v = role.ranks[r] && get(role.ranks[r]); if (v != null && (!Array.isArray(v) || v.length)) return v; } return null; };
   const icons = (kind, ids) => ids.map((i) => names[kind][i]).filter(Boolean).map((e) => own(kind === "spells" ? e.icon : e.ourIcon || e.icon));
   const champ = (r) => ({ ...H[r.heroId], wr: r.wr });
+  const pairs = await matchups(s.me, role.role, ranks);
   const mu = (first((r) => r.matchups) ?? []).filter((m) => H[m.heroId]);
   const all = (hero.partners ?? []).filter((p) => H[p.heroId]), often = all.filter((p) => p.pr >= 1);
   const rec = (k) => first((r) => r.recommended?.[k]);
@@ -62,7 +74,7 @@ async function card(s) {
   const en = s.enemy && H[s.enemy];
   if (en) {
     const lane = en.roles.includes(role.role) ? role.role : en.roles[0], rows = ratings.rows.filter((r) => r.heroId === s.enemy && r.role === lane && r.wr != null);
-    c.enemy = { ...en, vs: mu.find((m) => m.heroId === s.enemy)?.wr ?? null, wr: ranks.map((k) => rows.find((r) => r.rank === k)).find(Boolean)?.wr ?? null };
+    c.enemy = { ...en, vs: pairs.get(s.enemy) ?? null, wr: ranks.map((k) => rows.find((r) => r.rank === k)).find(Boolean)?.wr ?? null };
   }
   return c;
 }
@@ -105,9 +117,15 @@ function drawDuel(c) {
   me.append(Object.assign(el("div", "nm", c.name), { id: "champion" })); box.append(img(c.icon, "hero"), me);
   if (c.enemy) {
     const known = c.enemy.vs != null, a = known ? c.enemy.vs : c.wr, b = known ? 100 - c.enemy.vs : c.enemy.wr, en = el("div", "side en");
-    me.append(color(el("div", "pct", pct(a)), known ? a : null)); en.append(el("div", "nm", c.enemy.name), color(el("div", "pct", pct(b)), known ? b : null));
-    if (known) { bar = el("div", "bar"); const i = el("i"); i.style.transform = `scaleX(${a / 100})`; bar.append(i); }
-    else { const n = el("div", "sub mid"); n.append("общий", el("br"), "винрейт"); box.append(n); }
+    // У кого меньше — красный, у кого больше — зелёный, и цифра, и его часть полоски
+    const tone = (x, y) => (x === y || x == null || y == null ? "var(--txt)" : x > y ? "var(--good)" : "var(--bad)");
+    const num = (x, y) => { const e = el("div", "pct", pct(x)); e.style.color = tone(x, y); return e; };
+    me.append(num(a, b)); en.append(el("div", "nm", c.enemy.name), num(b, a));
+    if (a != null && b != null) {
+      bar = el("div", "bar"); const l = el("i"), r = el("i"), k = a / (a + b);
+      l.style.cssText = `transform-origin:left;transform:scaleX(${k});background:${tone(a, b)}`; r.style.cssText = `transform-origin:right;transform:scaleX(${1 - k});background:${tone(b, a)}`; bar.append(l, r);
+    }
+    if (!known) { const n = el("div", "sub mid"); n.append("общий", el("br"), "винрейт"); box.append(n); }
     box.append(en, img(c.enemy.icon, "hero"));
   } else {
     const r = el("div", "right"); me.append(el("div", "sub", c.lane)); r.append(el("div", "sub", "Винрейт, " + c.rank), color(el("div", "pct", pct(c.wr)), c.wr)); box.append(r);
@@ -147,13 +165,13 @@ function nextDon() {
 }
 let lastCard = "";
 function drawCard(s, c) {
-  const block = BLOCKS[s.block] || s.block === "all" ? s.block : "build", key = JSON.stringify([c, block]);
+  const block = BLOCKS[s.block] || s.block === "all" ? s.block : "swap", key = JSON.stringify([c, block]);
   if (key === lastCard) return;
   lastCard = key;
   for (const id of ["#duel", "#me", "#counters", "#duo"]) $(id).hidden = !c;
   if (!c) return info([]);
   if (DRAFT) { drawMe(c); info([BLOCKS.build(c), BLOCKS.runes(c)]); }
-  else { drawDuel(c); info(block === "all" ? Object.values(BLOCKS).map((f) => f(c)) : [BLOCKS[block](c)]); }
+  else { drawDuel(c); info(block === "all" ? Object.values(BLOCKS).map((f) => f(c)) : block === "swap" ? [BLOCKS.build(c), BLOCKS.runes(c)] : [BLOCKS[block](c)]); }
   fitNames(); document.fonts.ready.then(fitNames);
 }
 
@@ -198,4 +216,5 @@ async function tick() {
   drawCard(s, await card(s));
 }
 $("#scene").classList.add(DRAFT ? "draft" : "game");
+if (Q.has("compact")) document.body.classList.add("compact");
 (async () => { for (;;) { try { await tick(); } catch (e) { console.warn("overlay", e); } await new Promise((ok) => setTimeout(ok, POLL)); } })();
