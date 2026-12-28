@@ -124,6 +124,27 @@ function drawMe(c) {
 function fitNames() {
   for (const n of document.querySelectorAll(".nm")) for (let px = parseFloat(getComputedStyle(n).fontSize); n.offsetWidth && n.scrollWidth > n.clientWidth && px > 18; ) n.style.fontSize = --px + "px";
 }
+// ── Цель и донат. Чемпион выбран — они в верхней полосе, не выбран — внизу рядом с чатом ──
+function drawExtras(s, hasCard) {
+  const target = s.goal ?? 10, w = s.wins ?? 0, goal = s.showGoal !== false && target > 0, d = s.donation, don = s.showDonation !== false;
+  $("#goalTop").hidden = !goal || !hasCard; $("#goal").hidden = !goal || hasCard;
+  for (const e of [$("#goalTop .num"), $("#goal .num")]) e.textContent = `${w} из ${target}`;
+  $("#goal i").style.transform = `scaleX(${Math.min(1, w / (target || 1))})`;
+  $("#donTop").hidden = !don || !d || !hasCard; $("#don").hidden = !don || hasCard;
+  for (const id of ["#donTop", "#don"]) { $(id + " .who").textContent = d ? d.name : "пока нет"; $(id + " .num").textContent = d ? d.sum : ""; }
+}
+// Новый донат всплывает на 3,5 секунды, несколько подряд встают в очередь
+let lastDon, donQueue = [], donBusy = false;
+function donation(d) {
+  const id = d?.id ?? null;
+  if (lastDon !== undefined && id && id !== lastDon) { donQueue.push(d); if (!donBusy) nextDon(); }
+  lastDon = id; // первый раз после открытия не показываем: этот донат уже был
+}
+function nextDon() {
+  const d = donQueue.shift(), a = $("#alert"); donBusy = !!d; if (!d) return;
+  a.querySelector(".name").textContent = d.name; a.querySelector(".text").textContent = d.text || ""; a.querySelector(".text").hidden = !d.text; a.querySelector(".sum").textContent = d.sum;
+  a.classList.add("on"); setTimeout(() => { a.classList.remove("on"); setTimeout(nextDon, 450); }, 3500);
+}
 let lastCard = "";
 function drawCard(s, c) {
   const block = BLOCKS[s.block] || s.block === "all" ? s.block : "build", key = JSON.stringify([c, block]);
@@ -140,7 +161,7 @@ function drawCard(s, c) {
 let ws = null, channel = "", retry = 0, heard = 0;
 // Twitch пишет PING раз в ~5 минут. Молчит дольше 7 — связь оборвалась незаметно, подключаемся заново
 setInterval(() => { if (ws && Date.now() - heard > 7 * 60e3) { const old = ws; old.onclose = old.onmessage = null; old.close(); join(); } }, 30e3);
-function addChat(nick, text, id) { const c = $("#chat"), d = el("div"); if (id) d.dataset.id = id; d.append(el("span", "", nick), text); c.append(d); while (c.children.length > CHAT_MAX) c.firstChild.remove(); }
+function addChat(nick, text, id) { const c = $("#chat"), d = el("div"); if (id) d.dataset.id = id; d.append(el("span", "", nick), text); c.append(d); c.classList.remove("empty"); while (c.children.length > CHAT_MAX) c.firstChild.remove(); }
 function chat(name) {
   name = (name || "").toLowerCase();
   if (name === channel) return;
@@ -170,7 +191,10 @@ async function tick() {
   if (!r.ok) return;
   const s = await r.json();
   $("#scene").hidden = !s; if (!s) return; // ключ сменили — ничего не показываем
-  drawTop(s); $("#chat").hidden = s.showChat === false; chat(s.showChat === false ? "" : s.twitch);
+  const chatOn = s.showChat !== false && !!s.twitch;
+  drawTop(s); $("#chat").hidden = !chatOn; $(".bot").classList.toggle("nochat", !chatOn); chat(chatOn ? s.twitch : "");
+  $("#chat").classList.toggle("empty", !$("#chat").children.length);
+  if (!DRAFT) { drawExtras(s, !!s.me); if (s.showDonation !== false) donation(s.donation); }
   drawCard(s, await card(s));
 }
 $("#scene").classList.add(DRAFT ? "draft" : "game");

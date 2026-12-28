@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useIndex } from "@/live/hooks";
 import type { TRole } from "@/live/types";
-import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type OverlayState, type RankIconName, type Scene } from "./overlay";
+import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type Donation, type OverlayState, type RankIconName, type Scene } from "./overlay";
 
 const LANE: Record<TRole, string> = { Baron: "Топ", Jungle: "Лес", Mid: "Мид", Dragon: "АДК", Support: "Сапп" };
 const RANK_ICONS: [RankIconName, string][] = [["Diamond", "Алмаз"], ["Master", "Мастер"], ["Grandmaster", "Грандмастер"], ["Challenger", "Претендент"], ["Sovereign", "Суверен"]];
@@ -98,6 +98,10 @@ export function OverlayPage() {
               Новый эфир: обнулить счёт
             </button>
           </Panel>
+          <Panel title="Цель и донат">
+            <Field label="Цель: сколько побед за эфир" value={String(s.goal ?? 10)} numeric onSave={(v) => set({ goal: Math.min(99, Number(v)) })} />
+            <DonationForm last={s.donation} onShow={(donation) => set({ donation })} onClear={() => set({ donation: null })} />
+          </Panel>
           <Panel title="Заставки">
             <p className="mb-2 text-sm text-txt-2">Таймер для «Скоро начнём» и «Перерыв»: запустить на</p>
             <div className="grid grid-cols-4 gap-2">
@@ -141,9 +145,12 @@ export function OverlayPage() {
             </div>
             <Toggle label="Ранг и очки" checked={s.showRank !== false} onChange={(showRank) => set({ showRank })} />
             <Toggle label="Победы и поражения" checked={s.showScore !== false} onChange={(showScore) => set({ showScore })} />
+            <Toggle label="Цель эфира" checked={s.showGoal !== false} onChange={(showGoal) => set({ showGoal })} />
+            <Toggle label="Донаты" checked={s.showDonation !== false} onChange={(showDonation) => set({ showDonation })} />
             <Toggle label="Чат" checked={s.showChat !== false} onChange={(showChat) => set({ showChat })} />
           </Panel>
           <Panel title="Настройки">
+            {!s.twitch && <p className="mb-1 text-sm text-warn">Впиши канал Twitch: без него чата на стриме нет.</p>}
             <Field label="Ник на экране" value={s.nick ?? ""} max={16} onSave={(nick) => set({ nick })} />
             <Field label="Канал Twitch для чата" value={s.twitch ?? ""} max={60} onSave={(v) => set({ twitch: v.replace(/^.*twitch\.tv\//i, "").replace(/\W/g, "") })} />
             <p className="mb-2 mt-4 text-sm text-txt-2">По каким играм считать винрейт</p>
@@ -205,6 +212,36 @@ function Field({ label, value, numeric, max, onSave }: { label: string; value: s
           <button type="submit" disabled={v.trim() === value} className="press h-11 shrink-0 rounded-md bg-txt px-4 text-base font-bold text-txt-inv disabled:opacity-40">Сохранить</button>
         </span>
       </label>
+    </form>
+  );
+}
+/** Донат вручную: всплывает на стриме и остаётся последним. Когда подключим сервис донатов, он будет писать сюда же. */
+function DonationForm({ last, onShow, onClear }: { last?: Donation | null; onShow: (d: Donation) => void; onClear: () => void }) {
+  const [name, setName] = useState("");
+  const [sum, setSum] = useState("");
+  const [text, setText] = useState("");
+  const ready = !!name.trim() && !!sum.trim();
+  return (
+    <form
+      className="mt-4 flex flex-col gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!ready) return;
+        onShow({ id: Date.now(), name: name.trim(), sum: sum.trim(), text: text.trim() });
+        setName(""), setSum(""), setText("");
+      }}
+    >
+      <div className="grid grid-cols-2 gap-2">
+        <Input aria-label="От кого донат" placeholder="От кого" value={name} maxLength={22} onChange={(e) => setName(e.target.value)} />
+        <Input aria-label="Сумма доната" placeholder="200 сом" value={sum} maxLength={10} onChange={(e) => setSum(e.target.value)} />
+      </div>
+      <Input aria-label="Текст доната" placeholder="Сообщение, можно пусто" value={text} maxLength={60} onChange={(e) => setText(e.target.value)} />
+      <button type="submit" disabled={!ready} className={cn(btn, "disabled:opacity-40")}>Показать донат на стриме</button>
+      {last && (
+        <button type="button" className={cn(btn, "text-txt-2")} onClick={onClear}>
+          <span className="truncate">Убрать последний: {last.name}, {last.sum}</span>
+        </button>
+      )}
     </form>
   );
 }

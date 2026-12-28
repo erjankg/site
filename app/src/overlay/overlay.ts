@@ -18,12 +18,24 @@ export interface OverlayState {
   showRank?: boolean;
   showScore?: boolean;
   showChat?: boolean;
+  /** Цель по победам за эфир, 0 — без цели */
+  goal?: number;
+  showGoal?: boolean;
+  showDonation?: boolean;
+  /** Последний донат. Новый id — оверлей показывает оповещение. */
+  donation?: Donation | null;
   topic?: string;
   nextStream?: string;
   /** Когда таймер дойдёт до нуля, мс. null — заставка считает 5 минут от своего открытия. */
   timerEnd?: number | null;
   /** Очки в начале эфира: на «Конце» видно, сколько прибавилось. */
   startPoints?: number | null;
+}
+export interface Donation {
+  id: number;
+  name: string;
+  sum: string;
+  text: string;
 }
 export type Scene = "game" | "draft" | "start" | "talk" | "break" | "end";
 export interface Overlay {
