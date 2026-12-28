@@ -60,7 +60,9 @@ async function card(s) {
   const mu = (first((r) => r.matchups) ?? []).filter((m) => H[m.heroId]);
   const all = (hero.partners ?? []).filter((p) => H[p.heroId]), often = all.filter((p) => p.pr >= 1);
   const rec = (k) => first((r) => r.recommended?.[k]);
-  const core = rec("core"), boots = rec("boots"), runes = rec("runes"), spells = rec("spells");
+  // Своя сборка или руны из пульта; такого варианта в данных больше нет — лучшие
+  const pick = s.picks?.[`${s.me}|${role.role}`] ?? {}, chosen = (k, ids, id) => (id && first((r) => r[k]?.find((x) => x[ids].join("-") === id))) || rec(k);
+  const core = chosen("core", "items", pick.build), boots = rec("boots"), runes = chosen("runes", "runes", pick.runes), spells = rec("spells");
   const wrRank = ranks.find((r) => role.ranks[r]?.wr != null) ?? want; // подписываем тот ранг, откуда взята цифра
   const c = {
     ...H[s.me], wr: first((r) => r.wr), tier: first((r) => r.tier), lane: LANES[role.role], rank: RANKS[wrRank],

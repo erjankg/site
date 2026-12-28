@@ -20,6 +20,8 @@ export interface OverlayState {
   blocks?: Block[];
   /** Старый выбор одного варианта: читаем, пока нет blocks */
   block?: Block | "all" | "swap";
+  /** Свои сборка и руны на «чемпион|линия»: id через дефис. Нет — лучшие по данным */
+  picks?: Record<string, Pick>;
   showRank?: boolean;
   showScore?: boolean;
   showChat?: boolean;
@@ -35,6 +37,10 @@ export interface OverlayState {
   timerEnd?: number | null;
   /** Очки в начале эфира: на «Конце» видно, сколько прибавилось. */
   startPoints?: number | null;
+}
+export interface Pick {
+  build?: string;
+  runes?: string;
 }
 export interface Donation {
   id: number;

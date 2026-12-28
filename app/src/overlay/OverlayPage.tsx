@@ -11,7 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useIndex, useRatings } from "@/live/hooks";
 import type { TRole } from "@/live/types";
-import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type Donation, type OverlayState, type RankIconName, type Scene } from "./overlay";
+import { BuildPick } from "./BuildPick";
+import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type Donation, type OverlayState, type Pick, type RankIconName, type Scene } from "./overlay";
 
 const LANE: Record<TRole, string> = { Baron: "Топ", Jungle: "Лес", Mid: "Мид", Dragon: "АДК", Support: "Сапп" };
 const RANK_ICONS: [RankIconName, string][] = [["Diamond", "Алмаз"], ["Master", "Мастер"], ["Grandmaster", "Грандмастер"], ["Challenger", "Претендент"], ["Sovereign", "Суверен"]];
@@ -103,6 +104,8 @@ export function OverlayPage() {
     setPicker(null);
     act("чемпион", { me: id, enemy: null, role: byId(id)?.roles[0] ?? null, ...(id && { recent: [id, ...(s.recent ?? []).filter((x) => x !== id)].slice(0, 6) }) });
   };
+  // Свежий выбор последним; храним 12 — у состояния на сервере предел 4000 байт
+  const pickBuild = (k: string, p: Pick) => act("сборка и руны", { picks: Object.fromEntries([...Object.entries(s.picks ?? {}).filter(([x]) => x !== k), [k, p] as const].filter(([, x]) => x.build || x.runes).slice(-12)) });
   const pickEnemy = (id: string | null) => {
     setPicker(null);
     act("враг", { enemy: id });
@@ -157,6 +160,7 @@ export function OverlayPage() {
               {me && me.roles.length > 1 && (
                 <SegmentedControl className="mt-3" fullWidth label="Линия" value={role} onChange={(r) => set({ role: r })} options={me.roles.map((r) => ({ value: r, label: LANE[r] }))} />
               )}
+              {me && <BuildPick key={me.heroId} heroId={me.heroId} role={role} rank={s.dataRank ?? "master_plus"} picks={s.picks} onPick={pickBuild} />}
             </Panel>
             </div>
             <div className="order-3 min-w-0"><Panel title={me ? `Враг, ${LANE[role].toLowerCase()}` : "Враг"}>
