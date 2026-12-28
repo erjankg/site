@@ -144,7 +144,7 @@ export function Shell() {
           <PageErrorBoundary key="overlay">
             <OverlayGate />
           </PageErrorBoundary>
-          <RiotNotice className="mt-6 text-xs leading-snug" />
+          <RiotNotice newTab className="mt-6 text-xs leading-snug" />
         </main>
       </>
     );
