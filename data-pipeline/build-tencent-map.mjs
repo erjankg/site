@@ -35,11 +35,19 @@ const OUT = `${__dirname}/tencent-map.json`;
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const fileOf = (url) => String(url || '').split('/').pop().replace(/\.(png|jpg|webp|mp4)$/i, '');
 
-async function getLib(path) {
-  const res = await fetch(`${LIB}/${path}.js`, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://lolm.qq.com/' }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  const t = await res.text();
-  return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+// 5 попыток: 30–31.12.2026 одна неудача с сервером Tencent оставила весь сайт без имён.
+async function getLib(path, tries = 5) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(`${LIB}/${path}.js`, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://lolm.qq.com/' }, signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const t = await res.text();
+      return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    } catch (e) {
+      if (i >= tries) throw new Error(`${path}: ${e.message} (после ${tries} попыток)`);
+      await new Promise((r) => setTimeout(r, i * 3000));
+    }
+  }
 }
 
 function loadCatalog() {

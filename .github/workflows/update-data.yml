@@ -44,19 +44,24 @@ jobs:
         continue-on-error: true
         run: node data-pipeline/fetch-hero-tech.mjs
 
+      # СЛОВАРЬ ИМЁН. Нужен и ящику, и слепку патча, поэтому собирается всегда. Сервер Tencent не ответил →
+      # берём вчерашний из ящика (restore-names.mjs). Нет и вчерашнего → следующие шаги сами откажутся
+      # публиковать: 30–31.12.2026 снимок без словаря оставил сайт без страниц чемпионов.
       - name: Build Tencent id map
-        if: steps.herotech.outcome == 'success'
+        id: names
         continue-on-error: true
         run: |
           git fetch --depth=1 origin new-site:refs/remotes/origin/new-site || true
-          node data-pipeline/build-tencent-map.mjs
-          node data-pipeline/build-i18n-names.mjs || echo "::warning::названия на 5 языках не собрались — в ящике останутся вчерашние"
+          node data-pipeline/build-tencent-map.mjs || echo "::warning::словарь id не собрался"
+          node data-pipeline/build-i18n-names.mjs || echo "::warning::названия на 5 языках не собрались"
+          node data-pipeline/restore-names.mjs
 
       # ЯЩИК ДАННЫХ. hero-tech (~13 МБ) в main не коммитим — история репо пухла бы на ~13 МБ в день.
       # Кладём в отдельную ветку data-hero-tech ОДНИМ коммитом через force-push: новое затирает
       # старое. Сайт читает через jsDelivr: https://cdn.jsdelivr.net/gh/<repo>@data-hero-tech/index.json
       # publish-hero-tech.mjs сам отказывается публиковать, если чемпионов < 100 (плохие данные не затрут хорошие).
       - name: Publish hero-tech → ветка data-hero-tech (всегда один снимок)
+        id: box
         if: steps.herotech.outcome == 'success'
         continue-on-error: true
         env:
@@ -161,7 +166,7 @@ jobs:
       # Сбой → Эржану в личку Telegram (Эржан 2026-12-27: «робот молчал 3 дня»). Секреты репо:
       # TG_BOT_TOKEN — бот @prowildriftbot, TG_ALERT_CHAT — номер личного чата (команда боту /id).
       - name: Сбой → Эржану в Telegram
-        if: failure() || steps.herotech.outcome != 'success'
+        if: failure() || steps.herotech.outcome != 'success' || steps.names.outcome != 'success' || steps.box.outcome != 'success'
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_ALERT_CHAT: ${{ secrets.TG_ALERT_CHAT }}

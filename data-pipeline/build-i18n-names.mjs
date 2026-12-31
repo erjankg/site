@@ -32,10 +32,17 @@ const OLD_SLUG_ALIASES = {
 };
 const SLUG_OVERRIDE = { Nunu: 'nunu' }; // «Nunu & Willump» → короткий адрес, как искали на старом сайте
 
-const getJSON = async (url) => {
-  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.json();
+const getJSON = async (url, tries = 5) => {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      if (i >= tries) throw new Error(`${url}: ${e.message} (после ${tries} попыток)`);
+      await new Promise((res) => setTimeout(res, i * 2000));
+    }
+  }
 };
 const key = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
 const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/['’.]/g, '').replace(/&/g, ' ')

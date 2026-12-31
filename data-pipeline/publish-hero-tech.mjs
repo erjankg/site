@@ -31,7 +31,9 @@ if (!existsSync(SRC)) { console.error(`✗ Нет ${SRC} — сначала fetc
 const files = readdirSync(SRC).filter((f) => /^hero_\d+_stats\.json$/.test(f));
 if (files.length < MIN_HEROES) { console.error(`✗ Чемпионов всего ${files.length} (< ${MIN_HEROES}) — прогон неполный, публиковать не буду`); process.exit(1); }
 
-const map = existsSync(`${__dirname}/tencent-map.json`) ? JSON.parse(readFileSync(`${__dirname}/tencent-map.json`, 'utf8')) : null;
+// Без словаря сайт не откроет ни одного чемпиона → лучше оставить вчерашний ящик целиком.
+for (const f of ['tencent-map.json', 'i18n-names.json']) if (!existsSync(`${__dirname}/${f}`)) { console.error(`✗ Нет ${f} — публиковать не буду, в ящике останется вчерашнее`); process.exit(1); }
+const map = JSON.parse(readFileSync(`${__dirname}/tencent-map.json`, 'utf8'));
 mkdirSync(`${out}/hero-tech`, { recursive: true });
 
 // Вчерашний тир → prevTier («поднялся/упал»). Ящик хранит один снимок, поэтому спрашиваем его до перезаписи.

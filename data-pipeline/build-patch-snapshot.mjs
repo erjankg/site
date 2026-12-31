@@ -135,7 +135,9 @@ async function main() {
     console.warn(`⚠ версии расходятся: героев ${patch}, предметов ${equipLib.version}`);
   }
 
-  const i18n = existsSync(join(INPUT, 'i18n-names.json')) || existsSync(join(HERE, 'i18n-names.json')) ? readLocal('i18n-names.json') : {};
+  // Без названий слепок не пишем: 30–31.12.2026 так пропали имена всех предметов, рун и чемпионов патча.
+  if (!existsSync(join(INPUT, 'i18n-names.json')) && !existsSync(join(HERE, 'i18n-names.json'))) throw new Error('нет i18n-names.json — слепок без названий не собираю');
+  const i18n = readLocal('i18n-names.json');
   const names = (group, id) => i18n[group]?.[id]?.names || null;
 
   const base = new Map(asList(readLocal('base-stats.json').champions).map((c) => [String(c.heroId), c]));
