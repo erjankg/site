@@ -387,7 +387,7 @@ function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
             )}
           >
             <SkillIcon src={det ? ABILITY_ICONS[`${det.key}_${sl}`] : undefined} letter={SLOT_KEY[sl]} />
-            <span className="hidden max-w-[10rem] truncate text-sm font-semibold lg:inline">{nameOf(sl) ?? SLOT_KEY[sl]}</span>
+            <span data-skill-name="" className="hidden min-w-0 max-w-[10rem] text-left text-sm font-semibold leading-tight lg:block">{nameOf(sl) ?? SLOT_KEY[sl]}</span>
           </button>
         ))}
       </div>
@@ -567,7 +567,7 @@ export function TabBody({
           </span>
         </button>
       ))}
-      <span className="hidden truncate text-right md:block">{date ? `данные ${date}` : ""}</span>
+      <span data-date="" className="hidden truncate text-right md:block">{date ? `данные ${date}` : ""}</span>
     </div>
   );
 

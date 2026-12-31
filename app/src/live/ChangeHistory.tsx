@@ -230,7 +230,7 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
             ) : (
               <SkillImg src={det ? ABILITY_ICONS[`${det.key}_${t}`] : undefined} letter={SLOT_KEY[t]} />
             )}
-            {t !== "stats" && t !== "other" && nameOf(t) && <span className="ml-1.5 hidden min-w-0 truncate text-xs font-semibold lg:inline">{nameOf(t)}</span>}
+            {t !== "stats" && t !== "other" && nameOf(t) && <span data-skill-name="" className="ml-1.5 hidden min-w-0 text-left text-xs font-semibold leading-tight lg:block">{nameOf(t)}</span>}
             {bySlot.has(t) && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-gold" aria-label="есть изменения" />}
           </button>
         ))}

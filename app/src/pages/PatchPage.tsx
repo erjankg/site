@@ -95,9 +95,9 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
       <PatchRow list={newestFirst} value={sel} onPick={setSel} current={current} title="Все патчи" button={<><span className="sm:hidden">Все</span><span className="hidden sm:inline">Все патчи</span></>} />
 
       {ref && (
-        <div data-onart="" className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-txt-3">
+        <div data-onart="" className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-txt-2">
           <span>
-            Патч <b className="text-txt-2">{ref.patch}</b> · {fmtDateISO(ref.date)}
+            Патч <b className="text-txt">{ref.patch}</b> · {fmtDateISO(ref.date)}
             {ref.count ? ` · изменений: ${ref.count}` : ""}
           </span>
           {ref.url && (

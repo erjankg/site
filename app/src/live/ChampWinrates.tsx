@@ -71,7 +71,7 @@ export function ChampWinrates({
   const shown = rk && !rk.notInRating;
 
   return (
-    <section ref={card} aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
+    <section ref={card} data-narrow={narrow ? "" : undefined} aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
       {/* Шапка — «витрина»: арт чемпа за шапкой, цифры плитками */}
       <header className="nw-hero nw-hero-in">
         <ChampArt id={c?.nameEN ?? d?.nameEN ?? ""} />
@@ -239,7 +239,7 @@ function TwoCols({ left, right, lang, fill, narrow }: { left: Side2; right: Side
   // Тесно: обе колонки рядом, но имя целиком и цифры под ним (раньше имя сжималось до 1–3 букв)
   if (narrow)
     return (
-      <div className={cn("grid grid-cols-2", fill ? "h-full min-h-0 gap-4" : "gap-2.5")}>
+      <div className={cn("grid grid-cols-2 gap-[clamp(10px,3%,16px)]", fill && "h-full min-h-0")}>
         <Duo {...left} lang={lang} fill={fill} />
         <Duo {...right} lang={lang} fill={fill} />
       </div>
@@ -270,7 +270,7 @@ function Duo({ title, short, rows, lang, fill }: Side2 & { lang: import("@/i18n"
             <>
               <span className="nw-duo-face">{r.face}</span>
               <span className="min-w-0">
-                {r.name && <span className="nw-duo-name">{r.name}</span>}
+                {r.name && <span lang={lang} className="nw-duo-name">{r.name}</span>}
                 <span className="nw-duo-num tnum">
                   <b className={wrTone(r.wr)}>{fix(r.wr, 2, lang)}%</b>
                   <span>{fix(r.pr, 2, lang)}%</span>

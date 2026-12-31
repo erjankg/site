@@ -11,6 +11,7 @@ import { catalog, items, itemsById, type ItemCategory } from "@/data/catalog"; /
 import { ITEM_CATEGORY_TABS } from "@/data/itemCategories"; // min: rx
 import { ItemCell } from "@/components/items/ItemCell"; // min: bx
 import { ItemTooltip, type ItemTooltipHandle } from "@/components/items/ItemTooltip"; // min: wx
+import { useNarrow } from "@/look/parts";
 
 export function ItemsPage({ go: e }: { go: (route: string) => void }) {
   const [cat, setCat] = useState<ItemCategory>("AD");
@@ -38,6 +39,8 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
     return { full: sel.filter((d) => !isComp(d)).sort(byPrice), comps: sel.filter(isComp).sort(byPrice) };
   }, [cat, query, desc]);
   const tip = useRef<ItemTooltipHandle>(null);
+  // полные названия видов — только если влезают в сам ряд (на узком планшете ряд уже, чем на большом телефоне)
+  const [catRow, tight] = useNarrow<HTMLDivElement>(530);
 
   return (
     <>
@@ -48,7 +51,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
       <div className="sticky top-[var(--sticky-top)] z-[6]">
         <div className="surface flex flex-col gap-1 rounded-lg p-1 shadow-raised">
           <SearchField value={query} onValueChange={setQuery} label="Поиск предмета" placeholder="Найти предмет…" />
-          <div role="group" aria-label="Категория" data-tray="" className="grid grid-cols-5 gap-0.5 sm:flex sm:flex-wrap sm:gap-1.5">
+          <div ref={catRow} role="group" aria-label="Категория" data-tray="" className="grid grid-cols-5 gap-0.5 sm:flex sm:flex-wrap sm:gap-1.5">
             {ITEM_CATEGORY_TABS.map((l) => (
               <Chip
                 key={l.key}
@@ -56,8 +59,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
                 active={cat === l.key}
                 onClick={() => (cat === l.key ? setDesc((v) => !v) : setCat(l.key))}
               >
-                <span className="sm:hidden">{l.short}</span>
-                <span className="hidden sm:inline">{l.label}</span>
+                <span>{tight ? l.short : l.label}</span>
                 {cat !== l.key && <span className="tnum hidden pl-1 text-sm opacity-60 md:inline">{counts[l.key] ?? 0}</span>}
                 {cat === l.key && (desc ? <ArrowDown className="ml-0.5 inline size-3.5 shrink-0" /> : <ArrowUp className="ml-0.5 inline size-3.5 shrink-0" />)}
               </Chip>
