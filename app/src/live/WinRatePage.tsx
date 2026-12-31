@@ -18,7 +18,7 @@ import { fix } from "@/look/parts";
 // ПК от 1200px (lg): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
 // Уже 1200 — тумблер «Общий винрейт / Винрейт чемпа»; клик по строке открывает винрейт этого чемпа.
 function useWide() {
-  const q = "(min-width: 1200px)";
+  const q = "(min-width: 1100px)"; // планшет боком (iPad 1180) — уже с карточкой чемпа справа
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
   useEffect(() => {
     const m = window.matchMedia(q);
@@ -278,7 +278,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         // Липнет к той же высоте, на которой стоит изначально, поэтому при прокрутке вообще не сдвигается.
         // Верх карточки — на уровне кнопок линий (под заголовком), а не вровень с заголовком: mt-12 и top-14 (8+48 px) идут парой.
         return wide ? (
-          <div className="grid grid-cols-[minmax(0,600px)_minmax(320px,1fr)] items-start gap-5">
+          <div data-wr-two="" className="grid grid-cols-[minmax(0,600px)_minmax(320px,1fr)] items-start gap-5">
             <div className="flex min-w-0 flex-col gap-3">
               {title}
               {layout}

@@ -337,8 +337,11 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       </div>
       {/* Планшет и телефон: команды строками, ниже выбор */}
       <div className="flex flex-col gap-3 lg:hidden">
-        <TeamStrip side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} lanes={myLanes} onLane={setLane} />
-        <TeamStrip side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} lanes={myLanes} onLane={setLane} />
+        {/* планшет боком: команды рядом — сетке чемпов больше места */}
+        <div className="grid gap-3 md:grid-cols-2">
+          <TeamStrip side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} lanes={myLanes} onLane={setLane} />
+          <TeamStrip side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} lanes={myLanes} onLane={setLane} />
+        </div>
         <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">{grid}</div>
         {action && <div className="sticky bottom-3 z-10">{action}</div>}
         {side === "helper" ? helper : side === "score" ? score : null}

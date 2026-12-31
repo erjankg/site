@@ -7,12 +7,10 @@ import { GameIcon } from "@/components/GameIcon"; // min: be
 import { StatIcon } from "@/components/StatIcon"; // min: cn
 import { BackLink } from "@/components/BackLink"; // min: kc
 import { StatText } from "@/components/StatText"; // min: b5
+import { ItemStatTiles } from "@/components/items/ItemStatTiles";
 import { itemsById } from "@/data/catalog"; // min: Mn
-import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
-import { STAT_BY_KEY, STAT_TEXT_CLASS } from "@/data/statCatalog";
 import { DescText } from "@/components/DescText";
 import { ChangeHistory } from "@/live/ChangeHistory";
-import { Tile } from "@/look/parts";
 import { isHidden } from "@/nav/hidden";
 import { loc } from "@/i18n";
 
@@ -24,7 +22,6 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
         <EmptyState title="Предмет не найден" action={<Button onClick={() => a("items")}>К предметам</Button>} />
       </Card>
     );
-  const stats = Object.entries(n.stats ?? {}).filter(([k]) => STAT_FORMATTERS[k]);
 
   return (
     <>
@@ -46,26 +43,7 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
             ) : null}
           </div>
         </div>
-        {stats.length > 0 && (
-          <dl className="nw-tiles" data-wrap="">
-            {stats.map(([k, v]) => {
-              const def = STAT_BY_KEY[STAT_FORMATTERS[k].stat];
-              return (
-                <Tile
-                  key={k}
-                  label={loc(def)}
-                  tone={STAT_TEXT_CLASS[def?.color ?? ""]}
-                  value={
-                    <span className="inline-flex items-center gap-1.5">
-                      <StatIcon stat={STAT_FORMATTERS[k].stat} size={16} />
-                      {STAT_FORMATTERS[k].fmt(v!)}
-                    </span>
-                  }
-                />
-              );
-            })}
-          </dl>
-        )}
+        <ItemStatTiles it={n} />
       </section>
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="flex min-w-0 flex-col gap-3 sm:gap-4">

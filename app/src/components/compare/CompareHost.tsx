@@ -14,9 +14,8 @@ import { EntIcon, findEnt } from "./shared";
 import { GameIcon } from "@/components/GameIcon";
 import { StatText } from "@/components/StatText";
 import { StatIcon } from "@/components/StatIcon";
-import { ItemStat } from "@/components/items/ItemStat";
+import { hasStats, ItemStatTiles } from "@/components/items/ItemStatTiles";
 import { itemsById, runesById } from "@/data/catalog";
-import { STAT_FORMATTERS } from "@/data/statFormatters";
 import { RUNE_TREES } from "@/data/runeTrees";
 import { DescText } from "@/components/DescText";
 import { ChangeHistory } from "@/live/ChangeHistory";
@@ -45,7 +44,7 @@ function Shell({ title, onClose, children, wide }: { title: React.ReactNode; onC
         )}
       >
         <div className="flex items-center gap-2">
-          <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
+          <h2 className="min-w-0 flex-1 font-display text-lg font-bold">{title}</h2>
           <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-9 place-items-center rounded-md">
             <X className="size-4" />
           </button>
@@ -110,27 +109,21 @@ export function CompareHost() {
           <Shell
             onClose={() => setQuick(null)}
             title={
-              <span className="flex items-center gap-2.5">
-                <GameIcon kind="items" name={it.en} size={36} />
-                <span className="min-w-0 truncate">{loc(it)}</span>
+              <span className="flex items-center gap-3">
+                <GameIcon kind="items" name={it.en} size={48} />
+                <span className="min-w-0">
+                  <span className="block leading-tight">{loc(it)}</span>
+                  {it.price ? (
+                    <span className="tnum mt-1 flex items-center gap-1.5 text-sm font-semibold text-gold">
+                      <StatIcon stat="gold" size={14} />
+                      {it.price}
+                    </span>
+                  ) : null}
+                </span>
               </span>
             }
           >
-            <div className="flex flex-wrap items-center gap-2">
-              {it.price ? (
-                <span className="tnum inline-flex h-8 items-center gap-1.5 rounded-sm bg-gold/15 px-2.5 font-semibold text-gold">
-                  <StatIcon stat="gold" size={16} />
-                  {it.price}
-                </span>
-              ) : null}
-            </div>
-            {it.stats && Object.keys(it.stats).length ? (
-              <div className="flex flex-col gap-2">
-                {Object.entries(it.stats).map(([s, o]) => STAT_FORMATTERS[s] && <ItemStat key={s} k={s} v={o!} />)}
-              </div>
-            ) : (
-              <p className="text-sm text-txt-2">Без прибавки к характеристикам.</p>
-            )}
+            {hasStats(it) ? <ItemStatTiles it={it} /> : <p className="text-sm text-txt-2">Без прибавки к характеристикам.</p>}
             {/* Описание — в своём блоке, чтобы было видно, где оно начинается и кончается */}
             {(it.desc.ru.length > 0 || it.act) && (
             <div className="glass-inset flex flex-col gap-2 rounded-lg p-3">
@@ -164,15 +157,17 @@ export function CompareHost() {
           <Shell
             onClose={() => setQuick(null)}
             title={
-              <span className="flex items-center gap-2.5">
-                <GameIcon kind="runes" name={r.en} size={36} round />
-                <span className="min-w-0 truncate">{loc(r)}</span>
+              <span className="flex items-center gap-3">
+                <GameIcon kind="runes" name={r.en} size={48} round />
+                <span className="min-w-0">
+                  <span className="block leading-tight">{loc(r)}</span>
+                  <span className={cn("mt-0.5 block font-sans text-[13px] font-medium", tree?.color ?? "text-txt-3")}>
+                    {tree ? `${loc(tree)} · ` : ""}{r.key ? "ключевая руна" : "обычная руна"}
+                  </span>
+                </span>
               </span>
             }
           >
-            <p className={cn("text-sm", tree?.color ?? "text-txt-3")}>
-              {tree ? `${loc(tree)} · ` : ""}{r.key ? "ключевая руна" : "обычная руна"}
-            </p>
             {r.desc.ru.length > 0 && (
               <div className="glass-inset flex flex-col gap-2 rounded-lg p-3">
                 <p className="caps text-txt-3">Описание</p>

@@ -128,6 +128,22 @@ export function PickSheet({
 }
 export const patchTiles = (list: { patch: string; date?: string }[]) => list.map((p) => ({ key: p.patch, label: p.patch, sub: p.date ? fmtDateISO(p.date) : undefined }));
 
+/** Ширина блока меньше px? Меряем сам блок, а не экран: на ноутбуке карточка чемпа бывает теснее, чем на планшете. */
+export function useNarrow<T extends HTMLElement>(px: number) {
+  const ref = useRef<T>(null);
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.innerWidth < px);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const upd = () => setNarrow(el.clientWidth < px);
+    upd();
+    const ro = new ResizeObserver(upd);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [px]);
+  return [ref, narrow] as const;
+}
+
 /** Ряд патчей: сколько влезает по ширине самого ряда — кнопками, остальные — в окне. Выбранный старый патч тоже виден кнопкой. */
 export function PatchRow({
   list,

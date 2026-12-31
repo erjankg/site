@@ -1,9 +1,10 @@
 // Left navigation rail: expanded (labels) / compact (icon + caption, 92px) / mini (2-col icon grid, 100px).
 // min: $6. Bundle line 1449.
 import { type LucideIcon } from "lucide-react";
-import { Settings } from "lucide-react"; // min: Ou
+import { CircleUser, Settings } from "lucide-react"; // min: Ou
 import { cn } from "@/lib/utils"; // min: E
 import { SECTIONS } from "./sections"; // min: Sd
+import { t, useLang } from "@/i18n";
 
 export type RailMode = "expanded" | "compact" | "mini";
 
@@ -16,6 +17,7 @@ interface RailProps {
 
 // min: $6
 export function Rail({ active, onSelect, mode, className }: RailProps) {
+  useLang(); // перерисовать при смене языка
   const groups = ["main", "tools", "social"] as const;
   const expanded = mode === "expanded";
   const width = expanded ? "var(--rail-w)" : mode === "compact" ? "92px" : "100px";
@@ -38,6 +40,7 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
     <button
       key={k}
       type="button"
+      data-rail-item=""
       onClick={onClick}
       aria-current={on ? "page" : undefined}
       aria-label={mode === "mini" ? label : undefined}
@@ -91,16 +94,17 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
         <div className="grid grid-cols-2 gap-1">
           {[
             ...SECTIONS,
-            { key: "settings", label: "Настройки", icon: Settings },
+            { key: "profile", icon: CircleUser },
+            { key: "settings", icon: Settings },
           ].map((s) =>
-            item({ k: s.key, label: s.label, Icon: s.icon, on: s.key === active, onClick: () => onSelect?.(s.key) }),
+            item({ k: s.key, label: t("nav." + s.key), Icon: s.icon, on: s.key === active, onClick: () => onSelect?.(s.key) }),
           )}
         </div>
       ) : (
         groups.map((g, gi) => (
           <div key={g} className={cn("flex flex-col gap-1", gi > 0 && "mt-1 border-t border-line pt-2")}>
             {SECTIONS.filter((s) => s.group === g).map((s) =>
-              item({ k: s.key, label: s.label, Icon: s.icon, on: s.key === active, onClick: () => onSelect?.(s.key) }),
+              item({ k: s.key, label: t("nav." + s.key), Icon: s.icon, on: s.key === active, onClick: () => onSelect?.(s.key) }),
             )}
           </div>
         ))
@@ -108,7 +112,8 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
 
       {mode !== "mini" && (
         <div className="mt-auto flex flex-col gap-1 pt-2">
-          {item({ k: "settings", label: "Настройки", Icon: Settings, on: active === "settings", onClick: () => onSelect?.("settings") })}
+          {item({ k: "profile", label: t("nav.profile"), Icon: CircleUser, on: active === "profile", onClick: () => onSelect?.("profile") })}
+          {item({ k: "settings", label: t("nav.settings"), Icon: Settings, on: active === "settings", onClick: () => onSelect?.("settings") })}
         </div>
       )}
     </nav>

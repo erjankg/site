@@ -17,8 +17,7 @@ import { IdIcon, TabBody, type Tab } from "./HeroPage";
 import { nameOf } from "./resolve";
 import type { MatchupRow, TencentMap } from "./types";
 import type { IndexChampion, TRank, TRole } from "./types";
-import { useMediaQuery } from "@/app/useRailMode";
-import { ChampArt, fix, Tile, WrBar, wrTone } from "@/look/parts";
+import { ChampArt, fix, Tile, useNarrow, WrBar, wrTone } from "@/look/parts";
 
 // Матчапы+Дуэты и Сборки+Ботинки — по одной вкладке, внутри две колонки рядом (Эржан 2026-12-23: вариант из макета — на сайт).
 type View = Tab | "champs" | "build";
@@ -28,7 +27,7 @@ const VIEWS: { key: View; label: string }[] = [
   { key: "runes", label: "tab.runes" },
   { key: "spells", label: "tab.spells" },
 ];
-// Телефон: четыре вкладки в один ряд — подписи короче, внутри то же самое
+// Тесная карточка (телефон, небольшой ноутбук): четыре вкладки в один ряд — подписи короче, внутри то же самое
 const SHORT: Partial<Record<View, string>> = { champs: "Матчапы", build: "Сборки" };
 
 export function ChampWinrates({
@@ -53,6 +52,7 @@ export function ChampWinrates({
   onChangeChamp?: (heroId: string) => void;
 }) {
   const [picking, setPicking] = useState(false);
+  const [card, narrow] = useNarrow<HTMLElement>(545);
   const lang = useLang();
   const hero = useHero(heroId);
   const map = useMap();
@@ -71,7 +71,7 @@ export function ChampWinrates({
   const shown = rk && !rk.notInRating;
 
   return (
-    <section aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
+    <section ref={card} aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
       {/* Шапка — «витрина»: арт чемпа за шапкой, цифры плитками */}
       <header className="nw-hero nw-hero-in">
         <ChampArt id={c?.nameEN ?? d?.nameEN ?? ""} />
@@ -144,12 +144,7 @@ export function ChampWinrates({
             onClick={() => setView(v.key)}
             className={cn("press h-9 min-w-0 truncate rounded-md px-1.5 text-xs font-semibold sm:text-[13px]", view === v.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
           >
-            {SHORT[v.key] ? (
-              <>
-                <span className="sm:hidden">{SHORT[v.key]}</span>
-                <span className="hidden sm:inline">{v.label}</span>
-              </>
-            ) : v.label.startsWith("tab.") ? t(v.label) : v.label}
+            {(narrow && SHORT[v.key]) || (v.label.startsWith("tab.") ? t(v.label) : v.label)}
           </button>
         ))}
       </div>
@@ -164,6 +159,7 @@ export function ChampWinrates({
         ) : (
           view === "champs" ? (
             <TwoCols
+              narrow={narrow}
               left={{ title: "Против кого (матчапы)", short: "Против кого", rows: [...(rk?.matchups ?? [])].sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               right={{ title: "С кем (дуэты)", short: "С кем", rows: [...(d.partners ?? [])].filter((p) => (p.pr ?? 0) >= 1).sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               lang={lang}
@@ -171,6 +167,7 @@ export function ChampWinrates({
             />
           ) : view === "build" ? (
             <TwoCols
+              narrow={narrow}
               left={{
                 title: "Сборки (3 предмета)",
                 short: "3 предмета",
@@ -238,14 +235,13 @@ function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Lin
     ),
   };
 }
-function TwoCols({ left, right, lang, fill }: { left: Side2; right: Side2; lang: import("@/i18n").Lang; fill?: boolean }) {
-  const phone = useMediaQuery("(max-width: 599px)");
-  // Телефон: обе колонки рядом, но имя целиком и цифры под ним (раньше имя сжималось до 1–3 букв)
-  if (phone)
+function TwoCols({ left, right, lang, fill, narrow }: { left: Side2; right: Side2; lang: import("@/i18n").Lang; fill?: boolean; narrow: boolean }) {
+  // Тесно: обе колонки рядом, но имя целиком и цифры под ним (раньше имя сжималось до 1–3 букв)
+  if (narrow)
     return (
-      <div className="grid grid-cols-2 gap-2.5">
-        <Duo {...left} lang={lang} />
-        <Duo {...right} lang={lang} />
+      <div className={cn("grid grid-cols-2", fill ? "h-full min-h-0 gap-4" : "gap-2.5")}>
+        <Duo {...left} lang={lang} fill={fill} />
+        <Duo {...right} lang={lang} fill={fill} />
       </div>
     );
   return (
@@ -255,16 +251,17 @@ function TwoCols({ left, right, lang, fill }: { left: Side2; right: Side2; lang:
     </div>
   );
 }
-// Телефон: колонка карточки чемпа. Иконка → имя целиком → WR цветом и пик.
-function Duo({ title, short, rows, lang }: Side2 & { lang: import("@/i18n").Lang }) {
+// Колонка тесной карточки. Иконка → имя целиком → WR цветом и пик.
+function Duo({ title, short, rows, lang, fill }: Side2 & { lang: import("@/i18n").Lang; fill?: boolean }) {
   const [asc, setAsc] = useState(false);
   const list = asc ? [...rows].reverse() : rows;
   return (
-    <div className="min-w-0">
-      <button type="button" onClick={() => setAsc((v) => !v)} title="Win rate · pick rate" className="press nw-duo-head">
+    <div className={cn("min-w-0", fill && "flex min-h-0 flex-col")}>
+      <button type="button" onClick={() => setAsc((v) => !v)} title="Win rate · pick rate" className="press nw-duo-head shrink-0">
         <span className="min-w-0 truncate">{short ?? title}</span>
         <span>WR {asc ? "↑" : "↓"}</span>
       </button>
+      <div className={cn(fill && "min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
       {list.length === 0 ? (
         <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
       ) : (
@@ -292,6 +289,7 @@ function Duo({ title, short, rows, lang }: Side2 & { lang: import("@/i18n").Lang
           );
         })
       )}
+      </div>
     </div>
   );
 }

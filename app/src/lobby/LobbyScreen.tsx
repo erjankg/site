@@ -671,8 +671,11 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
       {!picker && <div className="hidden lg:block">{action}</div>}
       {/* Планшет и телефон */}
       <div className="flex flex-col gap-3 lg:hidden">
-        <TeamStrip side="blue" st={draft} model={model} who={who("blue")} me={lb.mySide === "blue"} preview={prev("blue")} />
-        <TeamStrip side="red" st={draft} model={model} who={who("red")} me={lb.mySide === "red"} preview={prev("red")} />
+        {/* планшет боком: команды рядом — сетке чемпов больше места */}
+        <div className="grid gap-3 md:grid-cols-2">
+          <TeamStrip side="blue" st={draft} model={model} who={who("blue")} me={lb.mySide === "blue"} preview={prev("blue")} />
+          <TeamStrip side="red" st={draft} model={model} who={who("red")} me={lb.mySide === "red"} preview={prev("red")} />
+        </div>
         {picker && <div className="surface flex min-w-0 flex-col gap-3 rounded-xl p-3">{picker}</div>}
         {done && <Review room={room} draft={draft} model={model} mySide={lb.mySide} />}
         <div className="sticky bottom-3 z-10">{action}</div>
