@@ -25,6 +25,7 @@ export function TierRow({
     <div
       onDragOver={onDrop ? (o) => o.preventDefault() : undefined}
       onDrop={onDrop}
+      data-tier-row={count === 0 ? "empty" : ""}
       className={cn(
         "flex items-start gap-3 border-t border-line py-3 first:border-t-0 first:pt-0 sm:gap-4",
         dropOn && "rounded-md bg-surface-2",
@@ -34,7 +35,7 @@ export function TierRow({
         {tier === "pool" ? <span className="text-xs text-txt-3">пул</span> : <TierBadge tier={tier} />}
         {count !== undefined && <span className="tnum text-xs text-txt-3">{count}</span>}
       </div>
-      <div className="flex min-h-[64px] min-w-0 flex-1 flex-wrap gap-2">{children}</div>
+      <div data-tier-items="" className="flex min-h-[64px] min-w-0 flex-1 flex-wrap gap-2">{children}</div>
     </div>
   );
 }

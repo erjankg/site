@@ -18,8 +18,11 @@ import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { BuildPreview } from "./BuildPreview"; // min: lx
 import { TierListRow } from "./TierListRow"; // min: dx
+import { useNew } from "@/look/look";
+import { fix } from "@/look/parts";
 
 export function MetaTierList({ view: e }: { view: string }) {
+  const nw = useNew(); // «Новый вид» — только в макете
   const [rank, setRank] = useState<TRank>("diamond_plus");
   const [role, setRole] = useState("mid");
   const live = useLiveTierRows(rank);
@@ -42,6 +45,8 @@ export function MetaTierList({ view: e }: { view: string }) {
     <>
       <div className="grid gap-2 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
         <Segmented
+          fullWidth={nw}
+          className={nw ? "md:w-max" : undefined}
           label="Роль"
           value={role}
           onChange={setRole}
@@ -59,12 +64,12 @@ export function MetaTierList({ view: e }: { view: string }) {
             ariaLabel: c.label,
           }))}
         />
-        <Segmented fullWidth label="Ранг" value={rank} onChange={(v) => setRank(v as TRank)} options={RANKS.map(rankOption)} />
+        <Segmented fullWidth className={nw ? "md:max-w-[440px]" : undefined} label="Ранг" value={rank} onChange={(v) => setRank(v as TRank)} options={RANKS.map(rankOption)} />
       </div>
       {/* Полоса выбранного чемпа — только когда чемп выбран (пустое поле-подсказку убрали по просьбе владельца) */}
       {d && (
       <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">
+        <div data-float="" className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">
           {d ? (
             <>
               <ChampIcon id={d.id} size={40} />
@@ -78,8 +83,8 @@ export function MetaTierList({ view: e }: { view: string }) {
                   <span>
                     WR <WinRate value={d.wr} className="text-xs" />
                   </span>
-                  <span>пик {d.pr}%</span>
-                  <span>бан {d.br}%</span>
+                  <span>{nw ? `Пик ${fix(d.pr, 1)}` : `пик ${d.pr}`}%</span>
+                  <span>{nw ? `Бан ${fix(d.br, 1)}` : `бан ${d.br}`}%</span>
                 </span>
               </span>
               <BuildPreview build={buildOf(d)} map={tmap.data} />
@@ -92,7 +97,7 @@ export function MetaTierList({ view: e }: { view: string }) {
       )}
       <Card>
         {/* Откуда тир: это не наш расчёт, а «сила чемпиона» из официального приложения Tencent */}
-        <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold">Тир-лист от Tencent</p>
+        <p data-src="" className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold">Тир-лист от Tencent</p>
         {(live.loading || live.error) && (
           <p className={cn("mb-2 text-sm", live.error ? "text-bad" : "text-txt-3")}>
             {live.error ? "Не удалось загрузить рейтинг. Обнови страницу чуть позже." : "Загружаю рейтинг…"}

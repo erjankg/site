@@ -27,7 +27,7 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
       className="press flex w-full flex-col items-center gap-1 rounded-md p-0.5"
     >
       <GameIcon kind="runes" name={p.en} size={c} round patch />
-      <span lang="ru" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2 [hyphens:auto]">
+      <span lang="ru" data-rune-name="" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2 [hyphens:auto]">
         {p.ru}
       </span>
     </button>
@@ -37,7 +37,7 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
     <>
       <PageHeader title="Руны" subtitle="Как в игре: ключевые сверху, ветки ниже. Нажми на руну — откроется её описание." />
       <Card title="Ключевые руны">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-center gap-x-2 gap-y-3">
+        <div data-key-runes="" className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-center gap-x-2 gap-y-3">
           {keystones.map((p) => runeBtn(p, 42))}
         </div>
       </Card>

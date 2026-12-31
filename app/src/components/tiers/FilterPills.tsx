@@ -13,7 +13,7 @@ export function FilterPills({
   label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
+    <div role="group" aria-label={label} data-tray="wrap" className="flex flex-wrap gap-1.5">
       {options.map((o) => (
         <button
           key={o.key}

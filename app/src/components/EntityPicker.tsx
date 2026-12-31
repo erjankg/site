@@ -2,7 +2,7 @@
 // Нажал на поле → открывается окно (на телефоне — на весь экран) с иконками и фильтром → выбрал → окно закрылось.
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
@@ -13,6 +13,9 @@ import { RUNE_TREES } from "@/data/runeTrees";
 import { useIndex } from "@/live/hooks";
 import { LANES } from "@/live/resolve";
 import { t } from "@/i18n";
+import { normalizeSearch } from "@/lib/normalizeSearch";
+import { useNew } from "@/look/look";
+import { nameFit } from "@/look/parts";
 
 export type PickKind = "champion" | "item" | "rune";
 type Opt = { id: string; name: string; en: string; groups: string[] };
@@ -57,6 +60,7 @@ export function EntityPicker({
 }) {
   const [open, setOpen] = useState(false);
   const { opts, filters } = useOptions(kind, ids);
+  const nw = useNew();
   const cur = opts.find((o) => o.id === value);
   return (
     <>
@@ -65,7 +69,7 @@ export function EntityPicker({
         <span className="ml-auto flex min-w-0 items-center gap-2">
           {cur && <Icon kind={kind} o={cur} size={28} />}
           <span className="min-w-0 truncate text-sm font-semibold">{cur?.name ?? "Выбрать"}</span>
-          <span className="text-xs text-txt-3">▾</span>
+          {nw ? <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-txt-3" /> : <span className="text-xs text-txt-3">▾</span>}
         </span>
       </button>
       {open && (
@@ -120,16 +124,21 @@ function PickerSheet({
   onClear?: () => void;
 }) {
   const [f, setF] = useState<string | null>(null);
-  const list = useMemo(
-    () => opts.filter((o) => !f || o.groups.includes(f)).sort((a, b) => a.name.localeCompare(b.name, "ru")),
-    [opts, f],
-  );
+  const nw = useNew();
+  const [q, setQ] = useState(""); // новый вид: поиск по имени (рус/англ) — раньше в этом окне его не было
+  const list = useMemo(() => {
+    const n = normalizeSearch(q);
+    return opts
+      .filter((o) => (n ? normalizeSearch(o.name).includes(n) || normalizeSearch(o.en).includes(n) : !f || o.groups.includes(f)))
+      .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+  }, [opts, f, q]);
   return (
-    <div className="fixed inset-0 z-[75] flex items-stretch justify-center bg-black/60 sm:items-center sm:p-6" onClick={onClose}>
+    <div data-scrim="" className="fixed inset-0 z-[75] flex items-stretch justify-center bg-black/60 sm:items-center sm:p-6" onClick={onClose}>
       {/* Высота окна постоянная (не зависит от длины списка) — при смене фильтра оно не прыгает */}
       <div
         role="dialog"
         aria-label={title}
+        data-sheet="tall"
         onClick={(e) => e.stopPropagation()}
         className="surface pb-safe flex h-[100dvh] w-full flex-col gap-3 border border-line-strong p-3 shadow-pop sm:h-[min(86dvh,760px)] sm:max-w-3xl sm:rounded-xl sm:p-4"
       >
@@ -144,8 +153,19 @@ function PickerSheet({
             <X className="size-4" />
           </button>
         </div>
+        {nw && (
+          <label className="glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3">
+            <Search className="size-4 shrink-0 text-txt-3" aria-hidden="true" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={kind === "champion" ? "Поиск: ари, ahri…" : "Поиск по названию…"} aria-label="Поиск" className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-txt-3" />
+            {q && (
+              <button type="button" aria-label="Стереть" onClick={() => setQ("")} className="press -mr-1.5 grid size-8 place-items-center rounded-sm text-txt-3">
+                <X className="size-4" />
+              </button>
+            )}
+          </label>
+        )}
         {/* Фильтр: роли / виды предметов / ветки рун. Без прокрутки вбок — переносится */}
-        <div className="flex flex-wrap gap-1.5">
+        <div data-tray={kind === "champion" ? "all" : "wrap"} className="flex flex-wrap gap-1.5">
           <button
             type="button"
             onClick={() => setF(null)}
@@ -167,7 +187,8 @@ function PickerSheet({
           ))}
         </div>
         <div className="scroll-thin -mx-1 min-h-0 flex-1 overflow-y-auto px-1">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
+        <div data-champ-grid="win" className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
+          {nw && list.length === 0 && <p className="col-span-full py-10 text-center text-sm text-txt-3">Ничего не нашлось — попробуй другое слово.</p>}
           {list.map((o) => (
             <button
               key={o.id}
@@ -179,7 +200,7 @@ function PickerSheet({
               <span data-zoom="" className="block overflow-hidden rounded-md">
                 <Icon kind={kind} o={o} size={48} />
               </span>
-              <span className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-2">{o.name}</span>
+              <span data-name={nameFit(o.name)} className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-2">{o.name}</span>
               {mark?.(o.id) && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-gold" aria-label="менялся в последнем патче" />}
             </button>
           ))}

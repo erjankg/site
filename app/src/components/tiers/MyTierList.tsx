@@ -23,10 +23,12 @@ import { GameIcon } from "@/components/GameIcon";
 import { itemsById, runesById } from "@/data/catalog";
 import { entriesOf, filtersOf } from "@/data/tierFilters";
 import { FilterPills } from "./FilterPills";
+import { useNew } from "@/look/look";
 
 // kind: champs — доски по ролям; items/runes — доски по фильтру (вид предметов / мейн-доп рун).
 // Ключ доски: роль для чемпов ("top"), "items:AD", "runes:main" и т.п. для остальных.
 export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "runes" }) {
+  const nw = useNew(); // «Новый вид» — только в макете
   const [boards, setBoards] = useState<MyTierBoards>(loadMyTiers);
   const [role, setRole] = useState<string>(() => {
     try {
@@ -97,9 +99,10 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
   return (
     <>
       {kind === "champs" ? (
-        <div className="surface rounded-lg p-1 shadow-raised">
+        <div data-tray-wrap="" className="surface rounded-lg p-1 shadow-raised">
           <Segmented
             fullWidth
+            className={nw ? "md:max-w-[440px]" : undefined}
             label="Роль"
             value={role}
             onChange={(g) => setRole(g)}
@@ -135,7 +138,7 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
                   {k.length ? (
                     k.map((y) => <DraggableChamp key={y} id={y} kind={kind} start={start} ghost={drag?.id === y} />)
                   ) : (
-                    <span className="py-4 text-sm text-txt-3">перетащи сюда</span>
+                    <span className="py-4 text-sm text-txt-3">{nw ? "пусто" : "перетащи сюда"}</span>
                   )}
                 </TierRow>
               </div>
@@ -143,9 +146,17 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
           })}
         </TierRows>
       </Card>
+      {nw && (
+        // Подсказка, как расставлять: раньше на телефоне было не понять, что иконку надо зажать
+        <p className="nw-hint">
+          <span className="sm:hidden">Зажми иконку пальцем и потяни на букву тира.</span>
+          <span className="hidden sm:inline">Перетащи иконку в ряд или зажми её и потяни на букву тира.</span>
+        </p>
+      )}
       <Card>
         <div
           data-drop="pool"
+          data-pool=""
           className={cn(
             "grid grid-cols-6 gap-1.5 rounded-md sm:grid-cols-[repeat(auto-fill,minmax(56px,1fr))]",
             over === "pool" && "bg-surface-2",

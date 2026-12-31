@@ -32,6 +32,7 @@ export function RailLabeled({
         type="button"
         onClick={() => onSelect(k)}
         aria-current={on ? "page" : undefined}
+        data-rail-item=""
         aria-label={collapsed ? label : undefined}
         title={collapsed ? label : undefined}
         className={cn(
@@ -84,6 +85,7 @@ export function RailLabeled({
             )}
           >
             <div
+              data-rail-title=""
               aria-hidden={collapsed || undefined}
               className={cn("px-3 pb-1 text-xs transition-opacity duration-200 font-semibold text-txt-3", collapsed && "overflow-hidden whitespace-nowrap opacity-0")}
             >

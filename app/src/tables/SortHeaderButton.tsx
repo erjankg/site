@@ -35,7 +35,7 @@ export function SortHeaderButton({ on, dir, onClick, title, children, stack }: S
       )}
     >
       {children}
-      {stack ? <span className={cn("leading-none", !on && "opacity-0 sm:opacity-100")}>{arrow}</span> : arrow}
+      {stack ? <span data-arrow={on ? "on" : ""} className={cn("leading-none", !on && "opacity-0 sm:opacity-100")}>{arrow}</span> : arrow}
     </button>
   );
 }

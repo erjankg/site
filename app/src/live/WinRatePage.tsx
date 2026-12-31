@@ -13,6 +13,8 @@ import { LANES, RANKS, LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
 import { ChampWinrates } from "./ChampWinrates";
+import { useNew } from "@/look/look";
+import { fix } from "@/look/parts";
 
 // ПК от 1200px (lg): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
 // Уже 1200 — тумблер «Общий винрейт / Винрейт чемпа»; клик по строке открывает винрейт этого чемпа.
@@ -40,6 +42,7 @@ const RANK_TKEY: Record<TRank, string> = {
 
 export function WinRatePage({ go }: { go: (r: string) => void }) {
   const lang = useLang();
+  const nw = useNew(); // «Новый вид» — только в макете
   const ratings = useRatings();
   const index = useIndex();
   const [lane, setLane] = useState<TRole>("Baron");
@@ -142,7 +145,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
       {(() => {
         const lanesNode = (
           // Правило: без горизонтальной прокрутки. Телефон — 5 равных кнопок (иконка над подписью), с 600 px — как было.
-          <div className="flex flex-wrap gap-1.5">
+          <div data-tray="" className="flex flex-wrap gap-1.5">
             {LANES.map((l) => (
               <button
                 key={l.key}
@@ -170,7 +173,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         const ranksNode = (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             {/* без горизонтальной прокрутки; телефон — только иконки рангов («Все» — текстом) */}
-            <div className="flex min-w-0 flex-wrap gap-1.5">
+            <div data-tray="" className="flex min-w-0 flex-wrap gap-1.5">
               {/* В «Винрейт чемпа» (телефон/планшет) ранга «Все ранги» нет: по чемпу данные только по рангам */}
               {RANKS.filter((r) => !(champMode && r.key === "all")).map((r) => (
                 <button
@@ -204,7 +207,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             ) : (
               <div className={cn("surface rounded-xl", wide ? "overflow-clip" : "overflow-hidden")}>
                 {/* ПК: шапка колонок липнет к верху при прокрутке (как в Stats), сортировка подсвечивается при наведении */}
-                <div className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-xs font-semibold text-txt-3 sm:text-xs", wide && "sticky top-[var(--sticky-top)] z-[5] bg-[#0b0e12]/90 backdrop-blur", COLS)}>
+                <div data-wr-row="head" className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-xs font-semibold text-txt-3 sm:text-xs", wide && "sticky top-[var(--sticky-top)] z-[5] bg-[#0b0e12]/90 backdrop-blur", COLS)}>
                   <span className="text-center">#</span>
                   <span>{t("col.champion")}</span>
                   {(["wr", "pr", "br"] as SortKey[]).map((k) => (
@@ -212,7 +215,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                       {/* подпись строго по центру столбца; стрелка висит слева от неё и ничего не сдвигает */}
                       <span className="relative">
                         {sort === k && (asc ? <ArrowUp className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" /> : <ArrowDown className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" />)}
-                        {k}
+                        {nw ? <span className="normal-case">{t({ wr: "stat.wr", pr: "stat.pick", br: "stat.ban" }[k])}</span> : k}
                       </span>
                     </button>
                   ))}
@@ -222,7 +225,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 ) : (
                   <ol className="[&>li:last-child_[data-band]]:rounded-b-md">
                     {visible.map((x) => (
-                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
+                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} nw={nw} />
                     ))}
                   </ol>
                 )}
@@ -289,12 +292,12 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             </div>
           </div>
         ) : (
-          <div className="flex w-full flex-col gap-3">
+          <div data-stack="" className="flex w-full flex-col gap-3">
             {title}
             {/* Фильтры одни на оба вида и стоят на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают */}
             {modeNode}
             {/* С 600 px — ранги справа от линий, если влезают; телефон — двумя строками, как было */}
-            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-3">
+            <div data-stack="" className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-3">
               <div className="w-full min-w-0 sm:w-auto">{lanesNode}</div>
               <div className="w-full min-w-0 sm:w-auto">{ranksNode}</div>
             </div>
@@ -376,8 +379,9 @@ function Trend({ t }: { t: number }) {
   );
 }
 
-function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; sortKey: SortKey; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang }) {
-  const num = (n: number | null) => pct(n, lang);
+function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang, nw }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; sortKey: SortKey; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang; nw?: boolean }) {
+  // Новый вид: всегда два знака (7,00%, а не 7%) — цифры в столбце стоят ровно
+  const num = (n: number | null) => (nw && n != null ? fix(n, 2, lang) + "%" : pct(n, lang));
   const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || c?.nameRU || x.heroId;
   const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
   return (
@@ -386,6 +390,7 @@ function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x:
         type="button"
         onClick={() => pick(x.heroId)}
         aria-pressed={active || undefined}
+        data-wr-row=""
         className={cn("grid w-full items-center gap-1 border-b border-line/40 px-2.5 py-1.5 text-left transition-colors hover:bg-txt/[0.06]", active && "bg-txt/[0.09]", cols)}
       >
         {/* место + под ним сдвиг за сутки (↑1 зелёный / ↓2 красный) — в колонке номера, а не у винрейта */}

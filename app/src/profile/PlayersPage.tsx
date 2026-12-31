@@ -99,8 +99,8 @@ function PlayerCard({ p, online, busy, needNick, onInvite, onClose, go }: { p: P
   }, [onClose]);
   const nets = NET_LIST.filter((n) => p.socials[n]);
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
-      <div role="dialog" aria-label={`Профиль: ${p.nick}`} onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-sm flex-col gap-3 rounded-xl p-4 shadow-pop sm:p-5">
+    <div data-scrim="" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
+      <div data-sheet="auto" role="dialog" aria-label={`Профиль: ${p.nick}`} onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-sm flex-col gap-3 rounded-xl p-4 shadow-pop sm:p-5">
         <div className="flex items-center gap-3">
           <span className="relative grid size-12 shrink-0 place-items-center rounded-full bg-surface-3 text-txt-2">
             <UserRound className="size-6" />

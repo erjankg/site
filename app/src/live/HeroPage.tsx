@@ -31,8 +31,13 @@ import { itemsById, runesById } from "@/data/catalog";
 import { openQuick } from "@/lib/compareBus";
 import { resolveImg } from "@/lib/resolveImg";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
+import { useNew } from "@/look/look";
+import { ChampArt, fix, Tile, WrBar, wrTone } from "@/look/parts";
 
 const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
+// короткая шапка таблицы: по-русски своими словами, на других языках — начало готового перевода («Matchups · WR vs…» → «Matchups»)
+const shortSub = (key: string, ru: string) => (getLang() === "ru" ? ru : t(key).split(" · ")[0]);
+const pct2 = (n: number | null | undefined, nw: boolean) => (nw && n != null ? fix(n) + "%" : pct(n)); // новый вид: всегда два знака
 
 // Временно скрываем рекомендуемую сборку (просьба Эржана) — поставить true, чтобы вернуть.
 const SHOW_RECOMMENDED = false;
@@ -55,6 +60,7 @@ export function HeroPage({
   back?: { label: string; route: string };
 }) {
   useLang(); // перерисовка при смене языка
+  const nw = useNew(); // «Новый вид» — только в макете
   const hero = useHero(id);
   const map = useMap();
   const index = useIndex();
@@ -107,8 +113,51 @@ export function HeroPage({
     <div className="flex flex-col gap-3">
       <BackLink fallback={back.label} onFallback={() => go(back.route)} />
 
+      {/* Новый вид: одна «витрина» вместо двух блоков — арт чемпа, имя, линии, тир и цифры плитками */}
+      {nw && (
+        <section aria-label={name} className="surface nw-hero nw-hero-page">
+          <ChampArt id={d.nameEN} />
+          <div className="nw-hero-row">
+            <ChampAvatar id={d.nameEN} size={64} />
+            <div className="min-w-0 flex-1">
+              <h1 className="truncate font-display text-2xl font-extrabold leading-tight tracking-tight">{name}</h1>
+              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] font-medium text-txt-2">
+                {roles.map((r) => (
+                  <span key={r.role} className="flex items-center gap-1.5">
+                    <RoleIcon role={LANE_ROLE[r.role]} className="size-4" />
+                    {t("role." + LANE_ROLE[r.role])}
+                  </span>
+                ))}
+              </p>
+            </div>
+            {rk?.tier && (
+              <span className="nw-tier">
+                <TierBadge tier={rk.tier} />
+                <small>{getLang() === "ru" ? "тир" : "tier"}</small>
+              </span>
+            )}
+          </div>
+          {shown && rk && (
+            <dl className="nw-tiles">
+              <Tile label={getLang() === "ru" ? "Винрейт" : t("stat.wr")} value={fix(rk.wr) + "%"} tone={rk.wr == null ? undefined : wrTone(rk.wr)}>
+                {rk.wr != null && <WrBar v={rk.wr} />}
+              </Tile>
+              <Tile label={t("stat.pick")} value={fix(rk.pr) + "%"} />
+              <Tile label={t("stat.ban")} value={fix(rk.br) + "%"} />
+              {rk.wrRank != null && (
+                <Tile
+                  label={t("stat.place")}
+                  value={`#${rk.wrRank}`}
+                  tone={rk.wrRank <= 3 ? "text-gold" : undefined}
+                  sub={rk.wrTrend ? <span className={rk.wrTrend > 0 ? "text-good" : "text-bad"} title="за сутки">{rk.wrTrend > 0 ? "↑" : "↓"}{Math.abs(rk.wrTrend)}</span> : undefined}
+                />
+              )}
+            </dl>
+          )}
+        </section>
+      )}
       {/* Шапка. На ПК сводка WR/Пик/Бан/Место стоит прямо в шапке справа от имени. */}
-      <div className="surface flex items-center gap-3 rounded-xl p-3">
+      {!nw && <div className="surface flex items-center gap-3 rounded-xl p-3">
         <ChampAvatar id={d.nameEN} size={56} className="!size-16" />
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-xl font-extrabold tracking-tight sm:text-2xl">{name}</h1>
@@ -126,21 +175,21 @@ export function HeroPage({
         {rates && <div className="hidden items-center gap-6 md:flex">{rates}</div>}
         {place && <div className="flex items-center gap-3 pr-1 md:gap-6">{place}</div>}
         {rk?.tier && <TierBadge tier={rk.tier} />}
-      </div>
+      </div>}
 
-      {rates && <div className="surface flex items-center justify-around gap-2 rounded-lg px-3 py-2 md:hidden">{rates}</div>}
+      {!nw && rates && <div className="surface flex items-center justify-around gap-2 rounded-lg px-3 py-2 md:hidden">{rates}</div>}
       {rk?.notInRating && (
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">{t("hero.notInRating")}</p>
       )}
 
       {/* Главные вкладки */}
-      <div role="tablist" aria-label="Разделы чемпиона" className="surface grid grid-cols-4 gap-1 rounded-lg p-1 shadow-raised">
+      <div role="tablist" aria-label="Разделы чемпиона" data-tray="" className="surface grid grid-cols-4 gap-1 rounded-lg p-1 shadow-raised">
         {(
           [
             ["overview", "Обзор"],
             ["wr", "Винрейты"],
             ["stats", "Статы"],
-            ["patch", "Patch"],
+            ["patch", nw ? t("nav.patch") : "Patch"],
           ] as const
         ).map(([k, label]) => (
           <button
@@ -160,7 +209,44 @@ export function HeroPage({
       </div>
 
       {/* Линия + ранг — один ряд, без горизонтальной прокрутки (если не влезет — перенос). Телефон: у рангов только иконки. Для «Статов» не нужен */}
-      {main === "wr" && (
+      {/* Новый вид: линии и ранги — те же «лотки», что на «Винрейте» */}
+      {nw && main === "wr" && (
+        <div data-stack="" className="flex flex-wrap items-center gap-2">
+          {roles.length > 1 && (
+            <div data-tray="" role="group" aria-label="Линия" className="nw-lanes">
+              {roles.map((r) => (
+                <button
+                  key={r.role}
+                  type="button"
+                  aria-pressed={lane === r.role}
+                  onClick={() => setLaneSel(r.role)}
+                  title={t("role." + LANE_ROLE[r.role])}
+                  className={cn("press flex items-center justify-center gap-1.5 text-sm font-semibold", lane === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+                >
+                  <RoleIcon role={LANE_ROLE[r.role]} className="size-4" />
+                  {t("role." + LANE_ROLE[r.role])}
+                </button>
+              ))}
+            </div>
+          )}
+          <div data-tray="" role="group" aria-label="Ранг" className="nw-ranks">
+            {RANKS.filter((r) => r.key !== "all" && rankKeys.includes(r.key)).map((r) => (
+              <button
+                key={r.key}
+                type="button"
+                aria-pressed={rank === r.key}
+                onClick={() => setRank(r.key)}
+                title={t("rank." + RANK_TKEY[r.key])}
+                aria-label={t("rank." + RANK_TKEY[r.key])}
+                className={cn("press flex items-center justify-center text-sm font-semibold", rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+              >
+                {!textOnlyRank(r.key) ? <RankIcon rank={r.key as RankKey} size={18} /> : <span className={legQClass(r.key, rank === r.key)}>{t("rank." + RANK_TKEY[r.key])}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {!nw && main === "wr" && (
       <div className="flex flex-wrap items-center gap-1.5">
         {roles.map((r) => (
           <button
@@ -224,7 +310,7 @@ export function HeroPage({
               node: (
                 <div className="surface flex min-w-0 flex-col gap-2 rounded-xl p-2">
                   {/* Подвкладки — внутри той же карточки, что и таблица: верх ровно с соседними таблицами. */}
-                  <div className="flex flex-wrap gap-1">
+                  <div data-tray="" className="flex flex-wrap gap-1">
                     {TABS.map((tb) => (
                       <button
                         key={tb.key}
@@ -278,7 +364,7 @@ function AdaptiveTables({ blocks }: { blocks: { id: string; title: string; node:
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <div role="tablist" className="surface grid gap-1 rounded-lg p-1 shadow-raised" style={{ gridTemplateColumns: `repeat(${blocks.length}, minmax(0, 1fr))` }}>
+          <div role="tablist" data-tray="" className="surface grid gap-1 rounded-lg p-1 shadow-raised" style={{ gridTemplateColumns: `repeat(${blocks.length}, minmax(0, 1fr))` }}>
             {blocks.map((b) => (
               <button
                 key={b.id}
@@ -345,15 +431,16 @@ function Num({ n }: { n: number }) {
   return <span className={cn("tnum text-center text-sm font-bold", n <= 3 ? "text-gold" : "text-txt-2")}>{n}</span>;
 }
 function WrPr({ wr, pr, tight }: { wr: number; pr: number; tight?: boolean }) {
+  const nw = useNew();
   const band = tight ? "-my-1.5 py-1.5" : "-my-2 py-2";
   return (
     <>
       <span data-band="" className={cn("tnum flex items-center justify-center self-stretch px-1.5 text-sm font-bold", band, "group-data-[sort=wr]/tb:bg-txt/[0.06]")}>
         {/* блок фиксированной ширины по центру столбца, цифры в нём вправо — стоят ровно одна под другой (как в главной таблице) */}
-        <span className="w-[3.4rem] text-right">{pct(wr)}</span>
+        <span className={cn("w-[3.4rem] text-right", nw && wrTone(wr))}>{pct2(wr, nw)}</span>
       </span>
       <span data-band="" className={cn("tnum flex items-center justify-center self-stretch px-1.5 text-xs text-txt-3", band, "group-data-[sort=pr]/tb:bg-txt/[0.06] group-data-[sort=pr]/tb:text-txt")}>
-        <span className="w-[2.9rem] text-right">{pct(pr)}</span>
+        <span className="w-[2.9rem] text-right">{pct2(pr, nw)}</span>
       </span>
     </>
   );
@@ -384,7 +471,7 @@ function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
   return (
     // Пять кнопок-вкладок P · Q · W · E · R; по умолчанию открыта Q. Ниже — название и описание выбранного умения.
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label="Умения" className="grid grid-cols-5 gap-1.5 sm:flex">
+      <div role="tablist" aria-label="Умения" data-tray="skills" className="grid grid-cols-5 gap-1.5 sm:flex">
         {avail.map((sl) => (
           <button
             key={sl}
@@ -551,12 +638,13 @@ export function TabBody({
   /** показать все строки сразу (без «Показать все») — для панели на главной, где список прокручивается внутри */
   all?: boolean;
 }) {
+  const nw = useNew();
   const [asc, setAsc] = useState(false);
   const [by, setBy] = useState<"wr" | "pr">("wr");
   const sortRows = <T extends { wr: number; pr: number }>(rows: T[]) => [...rows].sort((a, b) => (a[by] - b[by]) * (asc ? 1 : -1));
 
   const Header = ({ label, date }: { label: string; date?: string }) => (
-    <div className={cn(ROW, "px-1 text-xs text-txt-3")}>
+    <div data-tb-head="" className={cn(ROW, "px-1 text-xs text-txt-3")}>
       <span className="text-center">#</span>
       <span className="flex min-w-0 items-center gap-1.5 py-1.5">
         <span className="truncate">{label}</span>
@@ -589,7 +677,7 @@ export function TabBody({
     const rows = sortRows((hero.partners ?? []).filter((p) => (p.pr ?? 0) >= 1));
     return (
       <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
-        <Header label={t("hero.partnersSub")} date={dataDate(src.partners)} />
+        <Header label={nw ? shortSub("hero.partnersSub", "С кем") : t("hero.partnersSub")} date={dataDate(src.partners)} />
         <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
     );
@@ -602,7 +690,7 @@ export function TabBody({
     if (!rows.length) return <Empty />;
     return (
       <div data-sort={by} className={cn("group/tb [&>:last-child_[data-band]]:rounded-b-md", bare ? "" : "surface rounded-xl p-2")}>
-        <Header label={t("hero.matchupsSub")} date={dataDate(src.matchups)} />
+        <Header label={nw ? shortSub("hero.matchupsSub", "Против кого") : t("hero.matchupsSub")} date={dataDate(src.matchups)} />
         <CappedRows rows={rows} map={map} go={go} limit={all ? Infinity : 15} />
       </div>
     );
@@ -658,7 +746,7 @@ export function TabBody({
         {rows.map((r: RuneRow, i) => (
           <div key={i} className={cn(ROW, "border-t border-line/50 px-1 py-2 transition-colors hover:bg-txt/[0.06]")}>
             <Num n={i + 1} />
-            <span className="flex min-w-0 flex-wrap items-center gap-1">
+            <span data-runes="" className="flex min-w-0 flex-wrap items-center gap-1">
               {r.runes.map((it, k) => (
                 <IdIcon key={k} kind="runes" id={it} map={map} size={26} go={go} />
               ))}

@@ -11,6 +11,9 @@ import { loadNotes, loadPatches, useLoad, type NoteRow, type PatchNoteRef } from
 import { useSpellTexts } from "./spellTexts";
 import { useLang } from "@/i18n";
 import { ABILITY_ICONS } from "@/data/abilityIcons";
+import { fmtDateISO } from "@/i18n";
+import { useNew } from "@/look/look";
+import { Chev, patchTiles, PickSheet } from "@/look/parts";
 import { resolveImg } from "@/lib/resolveImg";
 
 // Иконка умения; если картинки нет (у Tencent у пары чемпионов битые ссылки) — буква P/Q/W/E/R.
@@ -129,6 +132,8 @@ function useChangeSearch(kind: ChangeKind, id: string, nameEn: string) {
 
 export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: string; nameEn: string }) {
   const lang = useLang();
+  const nw = useNew();
+  const [all, setAll] = useState(false); // новый вид: окно «Все патчи» вместо системного списка
   const ru = lang === "ru";
   const { found, busy, done, more } = useChangeSearch(kind, id, nameEn);
   const [sel, setSel] = useState<string | null>(null);
@@ -152,7 +157,7 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
   return (
     <div className="flex flex-col gap-3">
       {/* Патчи, где менялось: последние — кнопками (сколько влезет), остальные — в шторке «Ранее» */}
-      <div ref={rowRef} className="flex items-stretch gap-1.5">
+      <div ref={rowRef} data-tray="patches" className="flex items-stretch gap-1.5">
         {found.map((f, i) => (
           <button
             key={f.patch}
@@ -165,10 +170,32 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
             )}
           >
             <span className="text-sm font-semibold">{f.patch}</span>
-            <span className="text-xs opacity-70">{f.date}</span>
+            <span className="text-xs opacity-70">{nw ? fmtDateISO(f.date) : f.date}</span>
           </button>
         ))}
-        {(found.length > fitN || !done) && (
+        {nw && (found.length > fitN || !done) && (
+          <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
+            Ранее
+            <Chev />
+          </button>
+        )}
+        {all && (
+          <PickSheet
+            title="Когда менялось"
+            list={patchTiles(found)}
+            value={cur?.patch ?? ""}
+            onPick={setSel}
+            onClose={() => setAll(false)}
+            more={
+              done ? undefined : (
+                <button type="button" disabled={busy} onClick={more} className="press glass-ctl h-11 rounded-md text-sm font-semibold text-txt disabled:opacity-50">
+                  {busy ? "Ищу…" : "Искать в более старых патчах"}
+                </button>
+              )
+            }
+          />
+        )}
+        {!nw && (found.length > fitN || !done) && (
           <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
             <span className="pointer-events-none">Ранее ▾</span>
             <select
@@ -244,7 +271,7 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
 
   return (
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label="Умения" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <div role="tablist" aria-label="Умения" data-tray="skills" data-word={tabs[0] === "stats" ? "" : undefined} className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((t) => (
           <button
             key={t}

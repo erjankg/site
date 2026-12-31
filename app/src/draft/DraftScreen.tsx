@@ -18,6 +18,9 @@ import { useDraft, MAX_MAPS, type PlayedMap, type CaptainSetup } from "./useDraf
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
+import { useNew } from "@/look/look";
+import { nameFit, shortName } from "@/look/parts";
+import { useMediaQuery } from "@/app/useRailMode";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
@@ -55,6 +58,7 @@ function useAiHelper() {
 }
 
 // ── маленькие общие кусочки ──
+const inBody = (nw: boolean, node: React.ReactElement) => (nw ? createPortal(node, document.body) : node);
 function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { v: T; l: React.ReactNode; cls?: string }[]; onChange: (v: T) => void; label: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="glass-ctl grid gap-1 rounded-md p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
@@ -93,6 +97,10 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     if (rank !== "challenger") setRank("challenger");
   }, [level, setLevel, rank, setRank]);
   const [showSettings, setShowSettings] = useState(false);
+  // «Новый вид», телефон (только макет): весь драфт в один экран, как на ПК — команды, вкладки «Чемпионы / Совет ИИ / Разбор», кнопка хода внизу
+  const nw = useNew();
+  const board = useMediaQuery("(max-width: 599px)") && nw;
+  const [pane, setPane] = useState<"pick" | "tips" | "log">("pick");
   const [prep, setPrep] = useState(false); // экран «Подготовка капитана» вместо доски
   const cap = mode === "cap";
   const [aiOnPref, setAiOn] = useAiHelper();
@@ -110,11 +118,11 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
         <p className="truncate text-xs text-txt-3">
-          Карта {mapNo} из {MAX_MAPS} · фирлес · против ИИ
-          {date ? ` · данные ${date}` : ""}
+          Карта {mapNo} из {MAX_MAPS}{board ? " · фирлес" : " · фирлес · против ИИ"}
+          {date && !board ? nw ? <span className="hidden lg:inline"> · данные {date}</span> : ` · данные ${date}` : ""}
         </p>
       </div>
-      {cap && (
+      {cap && !board && (
       <button
         type="button"
         onClick={() => setPrep((v) => !v)}
@@ -127,7 +135,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
         {(setup.mine || setup.enemy || setup.tierSource === "captain") && !prep && <span className="size-2 rounded-full bg-gold" aria-label="подготовка задана" />}
       </button>
       )}
-      {cap && (
+      {cap && !board && (
       <button
         type="button"
         role="switch"
@@ -153,6 +161,33 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
         <Settings2 className="size-5" />
       </IconBtn>
     </header>
+  );
+
+  // Телефон, новый вид: «Подготовка» и «ИИ-помощник» — своей строкой с подписями (в шапке от названия оставалось «Др…»)
+  const capRow = cap && board && (
+    <div className="grid shrink-0 grid-cols-2 gap-2">
+      <button
+        type="button"
+        onClick={() => setPrep((v) => !v)}
+        aria-pressed={prep}
+        className={cn("press flex h-11 min-w-0 items-center justify-center gap-2 rounded-md text-sm font-semibold", prep ? "bg-txt text-txt-inv" : "glass-ctl text-txt")}
+      >
+        <Users className="size-[18px]" /> Подготовка
+        {(setup.mine || setup.enemy || setup.tierSource === "captain") && !prep && <span className="size-2 rounded-full bg-gold" aria-label="подготовка задана" />}
+      </button>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={aiOn}
+        onClick={() => setAiOn(!aiOn)}
+        className="press glass-ctl flex h-11 min-w-0 items-center justify-center gap-2 rounded-md text-sm font-semibold text-txt"
+      >
+        <Sparkles className="size-[18px]" /> Советы ИИ
+        <span className={cn("relative h-[18px] w-8 shrink-0 rounded-full transition-colors", aiOn ? "bg-good" : "bg-txt/25")} aria-hidden>
+          <span className={cn("absolute top-0.5 size-3.5 rounded-full bg-white transition-all", aiOn ? "left-4" : "left-0.5")} />
+        </span>
+      </button>
+    </div>
   );
 
   const settings = showSettings && (
@@ -187,9 +222,9 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       </Frame>
     );
 
-  const grid = <Picker st={st} model={model} locked={!myTurn} sel={sel} best={best} onSelect={setSel} />;
+  const grid = <Picker st={st} model={model} locked={!myTurn} sel={sel} best={best} onSelect={setSel} compact={board} />;
   const action = done ? (
-    <div className="surface flex shrink-0 flex-wrap items-center gap-2.5 rounded-xl p-2 shadow-pop">
+    <div data-float="" className="surface flex shrink-0 flex-wrap items-center gap-2.5 rounded-xl p-2 shadow-pop">
       <span className="min-w-0 flex-1 basis-full px-1 text-sm font-bold sm:basis-0">
         Карта {mapNo} — драфт готов{mapNo >= MAX_MAPS ? " · серия закончена" : ""}
       </span>
@@ -240,9 +275,46 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     return (
       <Frame>
         {top}
+        {capRow}
         <CaptainPrep setup={setup} setSetup={setSetup} model={model} onDone={() => setPrep(false)} />
       </Frame>
     );
+
+  if (board) {
+    const tabs = aiOn
+      ? done
+        ? [{ v: "tips" as const, l: "Итог" }, { v: "log" as const, l: "Разбор ходов" }]
+        : [{ v: "pick" as const, l: "Чемпионы" }, { v: "tips" as const, l: "Совет ИИ" }, { v: "log" as const, l: `Разбор${comments.length ? ` · ${comments.length}` : ""}` }]
+      : null;
+    const cur = done && pane === "pick" ? "tips" : pane;
+    return (
+      <Frame className="nw-frame">
+        {top}
+        {capRow}
+        {settings}
+        {series.length > 0 && <FearlessPool series={series} model={model} />}
+        <TeamStrip side="blue" st={st} model={model} me={mySide === "blue"} preview={step?.side === "blue" ? sel : null} lanes={myLanes} onLane={setLane} />
+        <TeamStrip side="red" st={st} model={model} me={mySide === "red"} preview={step?.side === "red" ? sel : null} lanes={myLanes} onLane={setLane} />
+        {tabs && <Seg label="Что показать" value={cur} onChange={setPane} options={tabs} />}
+        {tabs && cur !== "pick" ? (
+          <Helper only={cur} done={done} aiTurn={aiTurn} kind={step?.kind} options={options} comments={comments} fc={fc} model={model} sel={sel} mySide={mySide} onPick={setSel} />
+        ) : done ? (
+          score
+        ) : (
+          <section className="surface nw-pane">{grid}</section>
+        )}
+        {/* Место кнопки хода не пропадает, пока ходит ИИ, — экран не дёргается */}
+        {action || (
+          <div data-float="" className="surface flex h-[60px] shrink-0 items-center gap-3 rounded-xl px-4">
+            <span className="nw-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span className="text-sm text-txt-2">
+              {step ? <><b className={sideText(step.side)}>{SIDE_RU[step.side]}</b> {step.kind === "ban" ? "выбирают бан" : "выбирают пик"}</> : "Считаем…"}
+            </span>
+          </div>
+        )}
+      </Frame>
+    );
+  }
 
   return (
     <Frame>
@@ -277,19 +349,21 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
 }
 
 // Вся страница: без меню сайта, по центру, с отступами
-function Frame({ children }: { children: React.ReactNode }) {
-  return <div className="pb-safe mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:h-full lg:py-3">{children}</div>;
+function Frame({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("pb-safe mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:h-full lg:py-3", className)}>{children}</div>;
 }
 
 function ForecastBar({ blue }: { blue: number }) {
+  const nw = useNew();
+  const b = Math.round(blue); // новый вид: вместе всегда 100% (было «49% и 52%»)
   return (
     <div className="flex items-center gap-2 text-xs font-bold tabular-nums">
-      <span className="text-blue">{blue.toFixed(0)}%</span>
+      <span className="text-blue">{nw ? b : blue.toFixed(0)}%</span>
       <div className="flex h-1.5 flex-1 overflow-hidden rounded-pill" aria-label="Перевес драфта">
         <span className="h-full bg-blue" style={{ width: `${blue}%` }} />
         <span className="h-full flex-1 bg-red" />
       </div>
-      <span className="text-red">{(100 - blue).toFixed(0)}%</span>
+      <span className="text-red">{nw ? 100 - b : (100 - blue).toFixed(0)}%</span>
     </div>
   );
 }
@@ -302,13 +376,13 @@ function TeamColumn({ side, st, model, me, preview, mirror, who, lanes, onLane }
   const activePick = step?.side === side && step.kind === "pick" ? picks.length : -1;
   const activeBan = step?.side === side && step.kind === "ban" ? bans.length : -1;
   return (
-    <section aria-label={SIDE_RU[side]} className="surface flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl p-3">
+    <section aria-label={SIDE_RU[side]} data-team={side} className="surface flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl p-3">
       <header className={cn("flex items-baseline gap-2", mirror && "flex-row-reverse")}>
         <span className={cn("font-display text-lg font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
         {/* who — ник игрока (лобби «игрок против игрока»); в драфте против ИИ — «ты» / «ИИ» */}
         <span className="min-w-0 truncate text-xs text-txt-3">{who ?? (me ? "ты" : "ИИ")}</span>
       </header>
-      {me && onLane && picks.length > 0 && <p className={cn("-mt-1 text-xs text-txt-3", mirror && "text-right")}>Линию своему чемпу выбери нажатием</p>}
+      {me && onLane && picks.length > 0 && <p data-lane-hint="" className={cn("-mt-1 text-xs text-txt-3", mirror && "text-right")}>Линию своему чемпу выбери нажатием</p>}
       <Bans bans={bans} active={activeBan} preview={activeBan >= 0 ? preview : null} model={model} mirror={mirror} size={28} />
       <div className="flex min-h-0 flex-1 flex-col gap-2">
         {Array.from({ length: 5 }, (_, i) => {
@@ -404,6 +478,7 @@ function LaneSlot({ hero, lanes, onLane, model, mirror, wrap, className, childre
         createPortal(
         <div
           ref={pop}
+          data-pop=""
           role="dialog"
           aria-label={`Линия: ${ruName(model.keyOf[hero])}`}
           style={{ left: pos.left, top: pos.top }}
@@ -485,13 +560,14 @@ function Bans({ bans, active, preview, model, mirror, size }: { bans: (string | 
 
 // ── планшет/телефон: команда одной карточкой: имя + баны, ниже 5 пиков квадратами ──
 function TeamStrip({ side, st, model, me, preview, who, lanes, onLane }: { side: Side; st: DraftState; model: DraftModel; me: boolean; preview: string | null; who?: string } & LaneProps) {
+  const nw = useNew();
   const picks = picksOf(st, side);
   const bans = bansOf(st, side);
   const step = currentStep(st);
   const activePick = step?.side === side && step.kind === "pick" ? picks.length : -1;
   const activeBan = step?.side === side && step.kind === "ban" ? bans.length : -1;
   return (
-    <section aria-label={SIDE_RU[side]} className="surface flex flex-col gap-2 rounded-xl p-2.5">
+    <section aria-label={SIDE_RU[side]} data-team={side} data-strip="" className="surface flex flex-col gap-2 rounded-xl p-2.5">
       <div className="flex items-center gap-2">
         <span className={cn("font-display text-base font-extrabold", sideText(side))}>{SIDE_RU[side]}</span>
         {/* who — ник игрока (лобби «игрок против игрока»); в драфте против ИИ — «ты» / «ИИ» */}
@@ -520,8 +596,14 @@ function TeamStrip({ side, st, model, me, preview, who, lanes, onLane }: { side:
                 ) : (
                   <span className="text-xs text-txt-3">{i + 1}</span>
                 )}
+                {/* новый вид: кружок со стрелкой, как на карточке чемпа, — «нажми, можно выбрать» (вместо строки-подсказки) */}
+                {nw && canLane && (
+                  <span aria-hidden="true" className="nw-pickable">
+                    <ChevronDown strokeWidth={2.75} />
+                  </span>
+                )}
               </span>
-              <span className={cn("w-full truncate text-center text-xs", key && !isPrev ? "text-txt-2" : "text-txt-3")}>{key ? ruName(key) : i === activePick ? "выбирает" : ""}</span>
+              <span data-name={key ? nameFit(ruName(key)) : ""} className={cn("w-full truncate text-center text-xs", key && !isPrev ? "text-txt-2" : "text-txt-3")}>{key ? (nw ? shortName(ruName(key)) : ruName(key)) : i === activePick ? "выбирает" : ""}</span>
             </LaneSlot>
           );
         })}
@@ -531,7 +613,9 @@ function TeamStrip({ side, st, model, me, preview, who, lanes, onLane }: { side:
 }
 
 // ── выбор чемпиона: поиск + линия, сетка фиксированной высоты (фильтр не двигает блок) ──
-function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; model: DraftModel; locked: boolean; sel: string | null; best: string | null; onSelect: (h: string) => void }) {
+function Picker({ st, model, locked, sel, best, onSelect, compact }: { st: DraftState; model: DraftModel; locked: boolean; sel: string | null; best: string | null; onSelect: (h: string) => void; compact?: boolean }) {
+  const nw = useNew();
+  const [searching, setSearching] = useState(false); // compact (телефон, новый вид): поиск открывается лупой в ряду линий
   const [q, setQ] = useState("");
   const [lane, setLane] = useState<"all" | Lane>("Baron"); // по умолчанию выбран Топ
   const taken = useMemo(() => unavailable(st), [st]);
@@ -539,11 +623,50 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
     const n = normalizeSearch(q);
     return model.heroes
       .map((h) => ({ h, c: champOf(model.keyOf[h]) }))
-      .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
+      // новый вид: ищешь по имени — линия не мешает (раньше «ари» при выбранном «Топ» ничего не находило)
+      .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || (nw && n) || model.lanes(h).includes(lane)))
       .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
-  }, [model, q, lane]);
+  }, [model, q, lane, nw]);
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+      {compact ? (
+        searching ? (
+          <label className="glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3">
+            <Search className="size-4 shrink-0 text-txt-3" />
+            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: ари, ahri…" aria-label="Поиск чемпиона" className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-txt-3" />
+            <button
+              type="button"
+              aria-label="Закрыть поиск"
+              onClick={() => {
+                setQ("");
+                setSearching(false);
+              }}
+              className="press -mr-1.5 grid size-9 place-items-center rounded-sm text-txt-2"
+            >
+              <X className="size-4" />
+            </button>
+          </label>
+        ) : (
+          <div role="group" data-tray="" aria-label="Поиск и линия (нажми линию ещё раз — снова все)" className="shrink-0">
+            <button type="button" aria-label="Поиск чемпиона" onClick={() => setSearching(true)} className="press glass-ctl grid place-items-center text-txt-2">
+              <Search className="size-[18px]" />
+            </button>
+            {LANES.map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={lane === l}
+                title={LANE_LABEL[l]}
+                aria-label={LANE_LABEL[l]}
+                onClick={() => setLane(lane === l ? "all" : l)}
+                className={cn("press grid place-items-center", lane === l ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+              >
+                <RoleIcon role={LANE_ROLE[l]} className="size-[18px]" />
+              </button>
+            ))}
+          </div>
+        )
+      ) : (
       <div className="flex flex-wrap items-center gap-2">
         <label className="glass-ctl flex h-10 min-w-0 basis-full items-center gap-2 rounded-md px-3 sm:basis-auto sm:flex-1">
           <Search className="size-4 shrink-0 text-txt-3" />
@@ -554,7 +677,7 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
             </button>
           )}
         </label>
-        <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" aria-label="Линия (нажми ещё раз — снова все)">
+        <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" data-tray="" aria-label="Линия (нажми ещё раз — снова все)">
           {/* кнопки «Все» нет: нажал роль — фильтр, нажал её же ещё раз — снова все чемпионы */}
           {LANES.map((l) => (
             <button
@@ -570,8 +693,9 @@ function Picker({ st, model, locked, sel, best, onSelect }: { st: DraftState; mo
           ))}
         </div>
       </div>
-      <div className="scroll-thin h-[44vh] min-h-[260px] overflow-y-auto pr-1 lg:h-auto lg:min-h-0 lg:flex-1">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(58px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(66px,1fr))]">
+      )}
+      <div data-champ-list="" className="scroll-thin h-[44vh] min-h-[260px] overflow-y-auto pr-1 lg:h-auto lg:min-h-0 lg:flex-1">
+        <div data-champ-grid="win" className="grid grid-cols-[repeat(auto-fill,minmax(58px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(66px,1fr))]">
           {list.map(({ h, c }) => (
             <Cell key={h} h={h} id={c!.id} ru={c!.ru} off={taken.has(h)} on={sel === h} star={best === h} locked={locked} onSelect={onSelect} />
           ))}
@@ -593,7 +717,7 @@ const Cell = memo(function Cell({ h, id, ru, off, on, star, locked, onSelect }: 
       <span data-zoom="" className="block w-full overflow-hidden rounded-md">
         <ChampionIcon id={id} size={56} className={cn("!size-full aspect-square", off && "grayscale")} />
       </span>
-      <span className={cn("w-full truncate text-center text-xs sm:text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{ru}</span>
+      <span data-name={nameFit(ru)} className={cn("w-full truncate text-center text-xs sm:text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{ru}</span>
       {star && !off && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-gold ring-2 ring-black/40" aria-label="совет ИИ" />}
     </button>
   );
@@ -601,13 +725,14 @@ const Cell = memo(function Cell({ h, id, ru, off, on, star, locked, onSelect }: 
 
 // ── кнопка хода: выбранный чемпион + «Забанить / Взять» ──
 function ActionBar({ kind, side, sel, opt, model, onLock, onSkip }: { kind: "ban" | "pick"; side: Side; sel: string | null; opt?: Option; model: DraftModel; onLock: () => void; onSkip: () => void }) {
+  const nw = useNew();
   const key = sel ? model.keyOf[sel] : null;
   return (
-    <div className="surface flex items-center gap-2.5 rounded-xl p-2 shadow-pop">
+    <div data-float="" className="surface flex items-center gap-2.5 rounded-xl p-2 shadow-pop">
       {key ? (
         <ChampionIcon id={champOf(key)?.id ?? key} size={40} />
       ) : (
-        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-xs text-txt-3">?</span>
+        <span data-empty="" className="grid size-10 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-xs text-txt-3">?</span>
       )}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-bold">{key ? ruName(key) : kind === "ban" ? "Кого банишь?" : "Кого берёшь?"}</span>
@@ -618,7 +743,7 @@ function ActionBar({ kind, side, sel, opt, model, onLock, onSkip }: { kind: "ban
             </>
           ) : (
             <>
-              <span className={sideText(side)}>{SIDE_RU[side]}</span> · выбери в сетке
+              <span className={sideText(side)}>{SIDE_RU[side]}</span> · {nw ? <><span className="sm:hidden">выбери</span><span className="hidden sm:inline">выбери в сетке</span></> : "выбери в сетке"}
             </>
           )}
         </span>
@@ -647,7 +772,10 @@ function Helper({
   sel,
   mySide,
   onPick,
+  only,
 }: {
+  /** новый вид, телефон: показать только эту вкладку — переключатель стоит выше, общий с «Чемпионами» */
+  only?: "tips" | "log";
   done: boolean;
   aiTurn: boolean;
   kind?: "ban" | "pick";
@@ -693,6 +821,7 @@ function Helper({
       )}
     </section>
   );
+  if (only) return <div className="nw-helper scroll-thin">{only === "tips" ? tips : log}</div>;
   // Везде вкладками; на ПК — колонкой справа на всю высоту, длинное прокручивается внутри
   return (
     <div className="flex min-h-0 min-w-0 flex-col gap-2">
@@ -756,7 +885,7 @@ function Reason({ value, label, dropThem, active }: { value: number; label: stri
       <span
         aria-label={up ? "за" : "против"}
         className={cn(
-          "mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full text-[10px] font-black leading-none",
+          "nw-sign mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full text-[10px] font-black leading-none",
           active ? "bg-txt-inv/15" : up ? "bg-good/20 text-good" : "bg-bad/20 text-bad",
         )}
       >
@@ -814,9 +943,9 @@ function ForecastView({ fc, model }: { fc: ReturnType<typeof forecast>; model: D
         {fc.lanes.map((l) => (
           <li key={l.lane} className="glass-inset grid grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-1.5">
             <RoleIcon role={LANE_ROLE[l.lane]} className="size-4 text-txt-3" />
-            <span className="truncate text-blue">{nm(l.blue)}</span>
+            <span data-full="" className="truncate text-blue">{nm(l.blue)}</span>
             <span className="text-xs text-txt-3">vs</span>
-            <span className="truncate text-red">{nm(l.red)}</span>
+            <span data-full="" className="truncate text-red">{nm(l.red)}</span>
             <span className={cn("tabular-nums text-xs font-bold", l.value > 0 ? "text-blue" : l.value < 0 ? "text-red" : "text-txt-3")}>{fmt(l.value)}</span>
           </li>
         ))}
@@ -971,7 +1100,7 @@ function TeamPools({ enemy, team, model, onChange }: { enemy: boolean; team: Pla
               aria-label="Ник игрока"
               className="glass-ctl h-10 w-full min-w-0 rounded-md px-3 text-sm font-bold outline-none"
             />
-            <div role="radiogroup" aria-label="Линия" className="grid grid-cols-5 gap-1">
+            <div role="radiogroup" aria-label="Линия" data-tray="" className="grid grid-cols-5 gap-1">
               {LANES.map((l) => (
                 <button
                   key={l}
@@ -1067,6 +1196,7 @@ function ChampSheet({
   onToggle: (h: string) => void;
   onClose: () => void;
 }) {
+  const nw = useNew();
   const [q, setQ] = useState("");
   const [lane, setLane] = useState<"all" | Lane>(lane0 ?? "all");
   const list = useMemo(() => {
@@ -1076,9 +1206,10 @@ function ChampSheet({
       .filter(({ h, c }) => c && (!n || c.search.includes(n)) && (lane === "all" || model.lanes(h).includes(lane)))
       .sort((a, b) => a.c!.ru.localeCompare(b.c!.ru, "ru"));
   }, [model, q, lane]);
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
-      <div role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()} className="surface flex h-[min(86dvh,760px)] w-full max-w-3xl flex-col gap-2.5 rounded-xl p-3 shadow-pop sm:p-4">
+  // новый вид: окно в body — внутри карточки со стеклом «на весь экран» сжимается до размера карточки
+  return inBody(nw,
+    <div data-scrim="" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
+      <div data-sheet="tall" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()} className="surface flex h-[min(86dvh,760px)] w-full max-w-3xl flex-col gap-2.5 rounded-xl p-3 shadow-pop sm:p-4">
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <h3 className="truncate font-display text-base font-bold">{title}</h3>
@@ -1094,7 +1225,7 @@ function ChampSheet({
             <Search className="size-4 shrink-0 text-txt-3" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: ари, ahri…" aria-label="Поиск чемпиона" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3" />
           </label>
-          <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" aria-label="Линия (нажми ещё раз — снова все)">
+          <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" data-tray="" aria-label="Линия (нажми ещё раз — снова все)">
             {LANES.map((l) => (
               <button
                 key={l}
@@ -1110,7 +1241,7 @@ function ChampSheet({
           </div>
         </div>
         <div className="scroll-thin min-h-0 flex-1 overflow-y-auto pr-1">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
+          <div data-champ-grid="win" className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
             {list.map(({ h, c }) => {
               const on = picked.includes(h);
               const other = !on && badge?.[h];
@@ -1120,7 +1251,7 @@ function ChampSheet({
                     <span className="block w-full overflow-hidden rounded-md">
                       <ChampionIcon id={c!.id} size={56} className={cn("!size-full aspect-square", !on && picked.length > 0 && "opacity-70")} />
                     </span>
-                    <span className={cn("w-full truncate text-center text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                    <span data-name={nameFit(c!.ru)} className={cn("w-full truncate text-center text-xs", on ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
                   </button>
                   {other && (
                     <span className="pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/70 px-1 text-xs font-extrabold text-txt">{other}</span>
@@ -1131,7 +1262,7 @@ function ChampSheet({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
   );
 }
 
@@ -1174,7 +1305,7 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
         </div>
         <div className="grid gap-1">
           <span className="text-xs text-txt-3">Линия</span>
-          <div role="radiogroup" aria-label="Линия тир-листа" className="grid grid-cols-6 gap-1">
+          <div role="radiogroup" aria-label="Линия тир-листа" data-tray="" className="grid grid-cols-6 gap-1">
             {(["any", ...LANES] as const).map((l) => (
               <button
                 key={l}
@@ -1228,6 +1359,7 @@ function TierEditor({ setup, setSetup, model }: { setup: CaptainSetup; setSetup:
 // ПК: перетащи чемпа из сетки в ряд или между рядами. Везде: выбери ряд кнопкой-буквой и нажимай на чемпов в сетке.
 // Нажатие на чемпа в ряду убирает его из пула.
 function PoolTierList({ player, model, onChange, onClose }: { player: Player; model: DraftModel; onChange: (g: Record<string, Grade>) => void; onClose: () => void }) {
+  const nw = useNew();
   const grades = gradesOf(player);
   const [row, setRow] = useState<Grade>("S"); // куда кладём по нажатию
   const [q, setQ] = useState("");
@@ -1254,9 +1386,9 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
   };
   const drag = (h: string) => ({ draggable: true, onDragStart: (e: React.DragEvent) => e.dataTransfer.setData("text/hero", h) });
   const count = Object.keys(grades).length;
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
-      <div role="dialog" aria-label={`Пул: ${player.nick}`} onClick={(e) => e.stopPropagation()} className="surface flex h-[min(90dvh,820px)] w-full max-w-4xl flex-col gap-2.5 rounded-xl p-3 shadow-pop sm:p-4">
+  return inBody(nw,
+    <div data-scrim="" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">
+      <div data-sheet="tall" role="dialog" aria-label={`Пул: ${player.nick}`} onClick={(e) => e.stopPropagation()} className="surface flex h-[min(90dvh,820px)] w-full max-w-4xl flex-col gap-2.5 rounded-xl p-3 shadow-pop sm:p-4">
         <div className="flex items-center gap-2">
           <RoleIcon role={LANE_ROLE[player.lane]} className="size-5 shrink-0 text-txt-2" />
           <div className="min-w-0 flex-1">
@@ -1294,7 +1426,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
                   {g}
                 </button>
                 <div className="flex min-w-0 flex-1 flex-wrap gap-1">
-                  {hs.length === 0 && <span className="px-1 text-xs text-txt-3">перетащи сюда или выбери ряд и нажми на чемпа ниже</span>}
+                  {hs.length === 0 && <span className="px-1 text-xs text-txt-3">{nw ? (row === g ? "нажми на чемпа ниже — встанет сюда" : "пусто") : "перетащи сюда или выбери ряд и нажми на чемпа ниже"}</span>}
                   {hs.map((h) => (
                     <button key={h} type="button" {...drag(h)} onClick={() => drop(h)} title={`${ruName(model.keyOf[h])} — нажми, чтобы убрать`} className="press cursor-grab">
                       <PoolIcon h={h} model={model} size={36} />
@@ -1311,7 +1443,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
             <Search className="size-4 shrink-0 text-txt-3" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: ари, ahri…" aria-label="Поиск чемпиона" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-txt-3" />
           </label>
-          <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" aria-label="Линия (нажми ещё раз — снова все)">
+          <div className="grid w-full grid-cols-5 gap-1 sm:w-auto" role="group" data-tray="" aria-label="Линия (нажми ещё раз — снова все)">
             {LANES.map((l) => (
               <button
                 key={l}
@@ -1327,7 +1459,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
           </div>
         </div>
         <div className="scroll-thin min-h-0 flex-1 overflow-y-auto pr-1">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1.5">
+          <div data-champ-grid="win" className="grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1.5">
             {list.map(({ h, c }) => {
               const g = grades[h];
               return (
@@ -1343,7 +1475,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
                   <span className="block w-full overflow-hidden rounded-md">
                     <ChampionIcon id={c!.id} size={52} className={cn("!size-full aspect-square", g && g !== row && "opacity-50")} />
                   </span>
-                  <span className={cn("w-full truncate text-center text-xs", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
+                  <span data-name={nameFit(c!.ru)} className={cn("w-full truncate text-center text-xs", g === row ? "font-semibold text-txt-inv" : "text-txt-2")}>{c!.ru}</span>
                   {g && <span className={cn("pointer-events-none absolute right-0.5 top-0.5 rounded-[5px] bg-black/75 px-1 text-xs font-extrabold", GRADE_CLS[g])}>{g}</span>}
                 </button>
               );
@@ -1351,7 +1483,7 @@ function PoolTierList({ player, model, onChange, onClose }: { player: Player; mo
           </div>
         </div>
       </div>
-    </div>
+    </div>,
   );
 }
 

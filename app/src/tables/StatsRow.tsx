@@ -28,6 +28,7 @@ export const StatsRow = memo(function StatsRow({
   return (
     <div
       role="row"
+      data-stat-row=""
       data-id={r.id}
       data-pin={pin ? "" : undefined}
       style={statsGridStyle(n, wide)}

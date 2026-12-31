@@ -11,11 +11,13 @@ import { DeleteConfirm, ERR_RU, HistoryRows, NickForm } from "@/lobby/LobbyScree
 import { Chip, DEMO, DemoTag, NET_LIST, RANK_LIST, RankMark, ROLE_KEYS, roleRu, SOCIAL } from "./bits";
 import { RoleIcon } from "@/components/RoleIcon";
 import { useProfileDemo } from "./demo";
+import { useNew } from "@/look/look";
 
 const useP = DEMO ? useProfileDemo : useProfile;
 
 export function ProfilePage({ go }: { go: (route: string) => void }) {
   const p = useP();
+  const nw = useNew(); // «Новый вид» — только в макете
   const [model, setModel] = useState<DraftModel | null>(null);
   useEffect(() => {
     loadDraftModel("challenger").then(setModel, () => {});
@@ -23,7 +25,7 @@ export function ProfilePage({ go }: { go: (route: string) => void }) {
   const me = p.me;
   const signedIn = !!me?.nick;
   return (
-    <section className="mx-auto flex w-full max-w-[1040px] flex-col gap-4">
+    <section className={cn("mx-auto flex w-full flex-col gap-4", nw && !signedIn ? "max-w-md" : "max-w-[1040px]")}>
       <div className="flex items-center gap-2">
         <h1 className="min-w-0 flex-1 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Профиль</h1>
         <DemoTag />
@@ -278,7 +280,7 @@ function ProfileForm({ p }: { p: P }) {
 
       <fieldset className="flex flex-col gap-1.5">
         <legend className="mb-1.5 text-xs text-txt-3">Главная роль</legend>
-        <div className="grid grid-cols-6 gap-1">
+        <div data-tray="" className="grid grid-cols-6 gap-1">
           <Chip on={role === null} onClick={() => setRole(null)} title="Не указывать" className="px-1">
             —
           </Chip>

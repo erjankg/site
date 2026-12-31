@@ -10,12 +10,15 @@ import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min
 import { RoleFilter as RoleChips } from "@/tables/RoleFilter"; // min: Ac
 import { ChampionIcon as ChampPortrait } from "@/components/ChampionIcon"; // min: Kp
 import { FeedAd } from "./AdSlot";
+import { useNew } from "@/look/look";
+import { fix, nameFit } from "@/look/parts";
 
 // min: NS
 const ChampTile = ({ id }: { id: string }) => <ChampPortrait id={id} className="rounded-md" />;
 
 export function ChampionsPage() {
   const [role, setRole] = useState<string>("top");
+  const nw = useNew(); // «Новый вид» — только в макете
   // Список и роли — из живого index.json; ключ чемпа = nameEN (иконка и ссылка #champion-<nameEN>).
   const index = useIndex();
   const live = useLiveTierRows("diamond_plus");
@@ -58,7 +61,7 @@ export function ChampionsPage() {
         meta={DATA_DATE ? `WR Алмаз+ · данные ${DATA_DATE}` : "WR Алмаз+"}
       />
       <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div className="surface rounded-lg p-1 shadow-raised">
+        <div data-tray-wrap="" className="surface rounded-lg p-1 shadow-raised">
           <RoleChips role={role} setRole={setRole} counts={counts} />
         </div>
       </div>
@@ -69,7 +72,7 @@ export function ChampionsPage() {
           </p>
         )}
         {/* Сетка сама подстраивается под ширину: чем шире экран, тем больше чемпов в строке. */}
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(72px,1fr))] sm:gap-2 lg:grid-cols-[repeat(auto-fill,minmax(84px,1fr))]">
+        <div data-champ-grid="" className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(72px,1fr))] sm:gap-2 lg:grid-cols-[repeat(auto-fill,minmax(84px,1fr))]">
           {list.map((c) => (
             <a
               key={c.id}
@@ -86,11 +89,11 @@ export function ChampionsPage() {
                       wr[c.id] > 51 ? "text-good" : wr[c.id] < 49 ? "text-bad" : "text-gold",
                     )}
                   >
-                    {wr[c.id].toFixed(1)}
+                    {nw ? fix(wr[c.id], 1) : wr[c.id].toFixed(1)}
                   </span>
                 )}
               </span>
-              <span className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{c.ru}</span>
+              <span data-name={nameFit(c.ru)} className="line-clamp-2 h-8 w-full text-xs leading-4 text-txt-2">{c.ru}</span>
             </a>
           ))}
         </div>

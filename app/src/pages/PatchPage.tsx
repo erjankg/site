@@ -29,6 +29,9 @@ import {
   type NoteTag,
   type NotesFile,
 } from "@/live/patchLive";
+import { useNew } from "@/look/look";
+import { Chev, patchTiles, PickSheet } from "@/look/parts";
+import { useMediaQuery } from "@/app/useRailMode";
 
 // Патчи, для которых есть сравнение в цифрах (слепки 7.3 и 7.3h).
 const COMPARABLE = new Set(["7.3h"]);
@@ -47,7 +50,7 @@ export function PatchPage({ go }: { go?: (r: string) => void }) {
   return (
     <section className="mx-auto flex w-full max-w-[860px] flex-col gap-3">
       <PageHeader title="Патч" />
-      <div className="flex gap-1.5">
+      <div data-tray="" className="flex gap-1.5">
         {(
           [
             { k: "notes", l: "Изменения патча" },
@@ -86,12 +89,14 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
   const ref = newestFirst.find((p) => p.patch === sel);
   const notes = useLoad(sel ? `notes:${sel}` : null, () => loadNotes(sel));
   const map = useMap();
+  const nw = useNew(); // «Новый вид» — только в макете
+  const [all, setAll] = useState(false); // окно «Все патчи»
 
   return (
     <>
       {/* Без горизонтальной прокрутки: последние патчи кнопками (телефон — 3, планшет — 5, ПК — 8),
           остальные — в списке «Все патчи». Выбранный старый патч тоже показывается кнопкой. */}
-      <div className="flex items-stretch gap-1.5">
+      <div data-tray="patches" className="flex items-stretch gap-1.5">
         {newestFirst.map((p, i) => (
           <button
             key={p.patch}
@@ -108,15 +113,23 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
               {p.patch}
               {p.patch === current && (
                 <>
-                  <span className="hidden rounded-sm bg-good/20 px-1 text-xs font-bold text-good sm:inline">ТЕКУЩИЙ</span>
-                  <span title="Текущий" className="size-1.5 rounded-full bg-good sm:hidden" />
+                  {!nw && <span className="hidden rounded-sm bg-good/20 px-1 text-xs font-bold text-good sm:inline">ТЕКУЩИЙ</span>}
+                  <span title="Текущий" className={cn("size-1.5 rounded-full bg-good", !nw && "sm:hidden")} />
                 </>
               )}
             </span>
             <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>
           </button>
         ))}
-        <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
+        {nw && (
+          <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
+            <span className="sm:hidden">Все</span>
+            <span className="hidden sm:inline">Все патчи</span>
+            <Chev />
+          </button>
+        )}
+        {all && <PickSheet title="Все патчи" list={patchTiles(newestFirst)} value={sel} onPick={setSel} onClose={() => setAll(false)} />}
+        {!nw && <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
           <span className="pointer-events-none">Все патчи ▾</span>
           <select
             aria-label="Все патчи"
@@ -130,17 +143,17 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
               </option>
             ))}
           </select>
-        </label>
+        </label>}
       </div>
 
       {ref && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-txt-3">
+        <div data-onart="" className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-txt-3">
           <span>
             Патч <b className="text-txt-2">{ref.patch}</b> · {fmtDateISO(ref.date)}
             {ref.count ? ` · изменений: ${ref.count}` : ""}
           </span>
           {ref.url && (
-            <a href={ref.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-txt">
+            <a data-hit="" href={ref.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-txt">
               Патчноут Riot
             </a>
           )}
@@ -209,7 +222,7 @@ function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div data-tray="wrap" className="flex flex-wrap items-center gap-1.5">
         <Chip on={kind === "all"} onClick={() => setKind("all")} label="Все" />
         {KIND_ORDER.filter((k) => counts[k]).map((k) => (
           <Chip key={k} on={kind === k} onClick={() => setKind(k)} label={KIND_LABEL[k]} n={counts[k]} />
@@ -292,6 +305,7 @@ function ObjIcon({ g, map }: { g: { kind: NoteKind; id?: string; name: string };
 
 function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why"]; map: TencentMap | null; startOpen: boolean }) {
   const [open, setOpen] = useState(startOpen);
+  const nw = useNew();
   // Подразделы (умение / раздел предмета) в порядке появления.
   const parts = useMemo(() => {
     const m = new Map<string, NoteRow[]>();
@@ -308,12 +322,19 @@ function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why
 
   return (
     <div className="px-3 py-2.5">
-      <button type="button" onClick={() => setOpen((v) => !v)} className="flex w-full items-center gap-2.5 text-left" aria-expanded={open}>
+      <button type="button" onClick={() => setOpen((v) => !v)} className={cn("flex w-full items-center gap-2.5 text-left", nw && "-my-1 min-h-11")} aria-expanded={open}>
         <ObjIcon g={g} map={map} />
         <span className="min-w-0 flex-1 truncate text-sm font-semibold">{g.title}</span>
-        <span className="shrink-0 text-xs text-txt-3">
-          {g.rows.length} {open ? "▴" : "▾"}
-        </span>
+        {nw ? (
+          <span className="flex shrink-0 items-center gap-1 text-[13px] text-txt-3">
+            {g.rows.length}
+            <Chev open={open} />
+          </span>
+        ) : (
+          <span className="shrink-0 text-xs text-txt-3">
+            {g.rows.length} {open ? "▴" : "▾"}
+          </span>
+        )}
       </button>
       {open && (
         <div className="mt-1.5 flex flex-col gap-1.5">
@@ -374,6 +395,10 @@ function HistoryTab({ current }: { current: string }) {
   // ниже — все изменения карты этого патча, по темам (Барон, драконы, лес…). Фильтр темы — по желанию.
   const [tag, setTag] = useState<NoteTag | "all">("all");
   const [sel, setSel] = useState<string | null>(null);
+  const nw = useNew();
+  const [all, setAll] = useState(false); // окно «Все патчи»
+  const phone = useMediaQuery("(max-width: 599px)");
+  const [topics, setTopics] = useState(false); // окно «Темы»
   const mech = useLoad(current ? `mech:${current}` : null, () => loadMechanics(current));
   const rowsAll = Array.isArray(mech.data?.rows) ? mech.data!.rows : [];
   const patchesList = useMemo(() => {
@@ -407,7 +432,7 @@ function HistoryTab({ current }: { current: string }) {
       {mech.loading && !mech.data && <p className="py-6 text-center text-sm text-txt-3">Загружаю историю…</p>}
       {mech.data && (
         <>
-          <div className="flex items-stretch gap-1.5">
+          <div data-tray="patches" className="flex items-stretch gap-1.5">
             {patchesList.map((p, i) => (
               <button
                 key={p.patch}
@@ -423,7 +448,15 @@ function HistoryTab({ current }: { current: string }) {
                 {p.date && <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>}
               </button>
             ))}
-            {patchesList.length > 3 && (
+            {nw && patchesList.length > 3 && (
+              <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
+                <span className="sm:hidden">Все</span>
+                <span className="hidden sm:inline">Все патчи</span>
+                <Chev />
+              </button>
+            )}
+            {all && <PickSheet title="Все патчи" list={patchTiles(patchesList)} value={cur?.patch ?? ""} onPick={setSel} onClose={() => setAll(false)} />}
+            {!nw && patchesList.length > 3 && (
               <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
                 <span className="pointer-events-none">Ранее ▾</span>
                 <select aria-label="Ранние патчи" value={cur?.patch ?? ""} onChange={(e) => setSel(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0">
@@ -437,12 +470,38 @@ function HistoryTab({ current }: { current: string }) {
               </label>
             )}
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          {/* Новый вид, телефон: 13 тем занимали 5 рядов — теперь один ряд: первые темы и «Темы», остальные в окне плиткой */}
+          {nw && phone && (
+            <div data-tray="fit" role="group" aria-label="Тема">
+              {(["all", ...TAG_ORDER.filter((t) => counts[t])] as (NoteTag | "all")[])
+                .filter((t, i) => (tag === "all" || TAG_ORDER.indexOf(tag as NoteTag) < 2 ? i < 3 : t === "all" || t === tag))
+                .map((t) => (
+                  <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={cn("press text-[13px] font-semibold", tag === t ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}>
+                    {t === "all" ? "Всё" : TAG_LABEL[t]} <span className="opacity-60">{t === "all" ? rowsAll.length : counts[t]}</span>
+                  </button>
+                ))}
+              <button type="button" aria-haspopup="dialog" onClick={() => setTopics(true)} className="press glass-ctl flex items-center justify-center gap-0.5 text-[13px] font-semibold text-txt-2">
+                Темы
+                <Chev />
+              </button>
+            </div>
+          )}
+          {topics && (
+            <PickSheet
+              title="Темы"
+              cols="grid-cols-2 sm:grid-cols-3"
+              value={tag}
+              list={[{ key: "all", label: "Всё", sub: `${rowsAll.length} изменений` }, ...TAG_ORDER.filter((t) => counts[t]).map((t) => ({ key: t, label: TAG_LABEL[t], sub: String(counts[t]) }))]}
+              onPick={(k) => setTag(k as NoteTag | "all")}
+              onClose={() => setTopics(false)}
+            />
+          )}
+          {!(nw && phone) && <div data-tray="wrap" className="flex flex-wrap gap-1.5">
             <Chip on={tag === "all"} onClick={() => setTag("all")} label="Всё" n={rowsAll.length} />
             {TAG_ORDER.filter((t) => counts[t]).map((t) => (
               <Chip key={t} on={tag === t} onClick={() => setTag(t)} label={TAG_LABEL[t]} n={counts[t] ?? 0} />
             ))}
-          </div>
+          </div>}
           {!cur ? (
             <p className="surface rounded-xl py-8 text-center text-sm text-txt-3">Изменений нет.</p>
           ) : (

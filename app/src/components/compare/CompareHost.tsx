@@ -32,10 +32,11 @@ function useEsc(on: boolean, close: () => void) {
 
 function Shell({ title, onClose, children, wide }: { title: React.ReactNode; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" onClick={onClose}>
+    <div data-scrim="" className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-label="Окно"
+        data-sheet={wide ? "tall" : "auto"}
         onClick={(e) => e.stopPropagation()}
         className={cn(
           "surface pb-safe scroll-thin flex w-full flex-col gap-3 overflow-y-auto border border-line-strong p-4 shadow-pop sm:rounded-xl",

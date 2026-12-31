@@ -20,6 +20,7 @@ export function RoleFilter({ role, setRole, counts, withAll }: RoleFilterProps) 
       <div
         role="group"
         aria-label="Роль"
+        data-tray={withAll ? "all" : ""}
         className={cn(
           "grid gap-1 @[36rem]:flex @[36rem]:flex-wrap @[36rem]:gap-1.5",
           withAll ? "grid-cols-[auto_repeat(5,minmax(0,1fr))]" : "grid-cols-5",

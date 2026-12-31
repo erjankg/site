@@ -8,6 +8,7 @@
 //  • конец: оценка ИИ («Итог»), разбор ходов, оценка 1–10; брошенный драфт закрыт, доска видна, какой была.
 // В макете (VITE_LOCAL_IMG) сервера нет — «демо» с выдуманным соперником, помечено плашкой.
 import { memo, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Copy, Check, Eye, Lock, Globe, RefreshCw, Swords, Timer, LogOut, LogIn, Crown, Ban, Plus, History, UserPlus, UserRound, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampionIcon } from "@/components/ChampionIcon";
@@ -18,6 +19,8 @@ import { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, SIDE_RU,
 import { useLobby, useSecondsLeft } from "./useLobby";
 import { useLobbyReview, type LobbyReview } from "./review";
 import * as L from "./lobby";
+import { useNew } from "@/look/look";
+import { useMediaQuery } from "@/app/useRailMode";
 
 const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
 const RANK: TRank = "challenger";
@@ -62,6 +65,11 @@ function DemoLobby({ code, onExit }: { code: string | null; onExit: () => void }
   return <LobbyBody lb={useLobbyDemo(code)} onExit={onExit} />;
 }
 
+const useBoard = () => {
+  const phone = useMediaQuery("(max-width: 599px)");
+  return useNew() && phone;
+};
+
 function useModel() {
   const [model, setModel] = useState<DraftModel | null>(null);
   useEffect(() => {
@@ -78,17 +86,21 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
   const model = useModel();
   const exit = () => (lb.phase === "room" ? lb.leave(false) : onExit());
   const err = lb.actionError ?? (lb.phase !== "error" ? lb.error : null);
+  // «Новый вид», телефон (только макет): идущий драфт — в один экран, как в драфте против ИИ
+  const nw = useNew();
+  const phone = useMediaQuery("(max-width: 599px)");
+  const board = useBoard() && lb.phase === "room" && !!lb.room && lb.room.status !== "waiting";
   return (
-    <Frame>
+    <Frame className={board ? "nw-frame" : undefined}>
       <div className="flex shrink-0 items-center gap-2">
         <IconBtn onClick={exit} label={lb.phase === "room" ? "Выйти в лобби" : "Назад — к выбору драфта"}>
           <ArrowLeft className="size-5" />
         </IconBtn>
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-xl font-extrabold leading-tight"><span className="hidden sm:inline">Драфт против игрока</span><span className="sm:hidden">Против игрока</span></h1>
-          <p className="truncate text-xs text-txt-3">лобби · второй капитан и зрители · оценка ИИ после драфта</p>
+          <p className="truncate text-xs text-txt-3">{nw ? <><span className="sm:hidden">{DEMO ? <span className="font-semibold text-gold">демо — без сервера</span> : "оценка ИИ в конце"}</span><span className="hidden sm:inline">лобби · второй капитан и зрители · оценка ИИ после драфта</span></> : "лобби · второй капитан и зрители · оценка ИИ после драфта"}</p>
         </div>
-        {DEMO && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-xs font-bold text-gold">демо — без сервера</span>}
+        {DEMO && !(nw && phone) && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-xs font-bold text-gold">демо — без сервера</span>}
         {lb.me?.nick && <Account lb={lb} />}
       </div>
 
@@ -167,7 +179,7 @@ function Account({ lb }: { lb: Lobby }) {
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} role="presentation" />
-          <div role="dialog" aria-label="Аккаунт" className="surface absolute right-0 top-12 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-2 rounded-xl p-3 shadow-pop">
+          <div data-pop="" role="dialog" aria-label="Аккаунт" className="surface absolute right-0 top-12 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-2 rounded-xl p-3 shadow-pop">
             <div className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate font-semibold">{me.nick}</span>
               <span className={cn("rounded-[5px] px-1.5 py-0.5 text-xs font-bold", me.guest ? "bg-txt/10 text-txt-3" : "bg-good/15 text-good")}>{me.guest ? "гость" : "Google"}</span>
@@ -202,14 +214,17 @@ function Account({ lb }: { lb: Lobby }) {
 // Подтверждение: удаление навсегда. Безопасная кнопка — белая, удаление — красная.
 export function DeleteConfirm({ nick, google, onDelete, onClose }: { nick: string; google: boolean; onDelete: () => Promise<unknown>; onClose: () => void }) {
   const [busy, setBusy] = useState(false);
+  const nw = useNew();
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && !busy && onClose();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [busy, onClose]);
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-3" onClick={() => !busy && onClose()} role="presentation">
-      <div role="alertdialog" aria-modal="true" aria-labelledby="del-h" onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-md flex-col gap-3 rounded-xl p-4 shadow-pop sm:p-5">
+  // Окно стоит внутри карточки со стеклом (backdrop-filter), поэтому «на весь экран» для него — это размер карточки.
+  // Новый вид выносит его в body — встаёт поверх страницы, как остальные окна.
+  const win = (
+    <div data-scrim="" className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-3" onClick={() => !busy && onClose()} role="presentation">
+      <div data-sheet="auto" role="alertdialog" aria-modal="true" aria-labelledby="del-h" onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-md flex-col gap-3 rounded-xl p-4 shadow-pop sm:p-5">
         <div className="flex items-start gap-2">
           <h2 id="del-h" className="min-w-0 flex-1 font-display text-lg font-extrabold">Удалить аккаунт навсегда?</h2>
           <IconBtn onClick={onClose} label="Отмена">
@@ -247,6 +262,7 @@ export function DeleteConfirm({ nick, google, onDelete, onClose }: { nick: strin
       </div>
     </div>
   );
+  return nw ? createPortal(win, document.body) : win;
 }
 
 function GoogleButton({ lb, compact }: { lb: Lobby; compact?: boolean }) {
@@ -487,7 +503,7 @@ function OpenRooms({ lb }: { lb: Lobby }) {
           <li key={r.id} className="glass-inset flex items-center gap-3 rounded-lg px-3 py-2">
             <span className="min-w-0 flex-1">
               <span className="block truncate font-mono text-sm font-bold">{r.code}</span>
-              <span className="block truncate text-xs text-txt-3">
+              <span data-full="" className="block truncate text-xs text-txt-3">
                 {free ? `ждёт соперника · хозяин за ${r.blue ? "синих" : "красных"}` : r.status === "drafting" ? `идёт драфт · ход ${r.actions.length + 1} из ${TOURNAMENT.length}` : "драфт окончен"}
                 {r.move_seconds === null ? " · без таймера" : r.move_seconds ? ` · ${r.move_seconds} с на ход` : ""}
               </span>
@@ -534,7 +550,7 @@ export function HistoryRows({ items, model, busy, onOpen }: { items: L.HistoryIt
         return (
           <li key={h.id} className="glass-inset flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg px-3 py-2">
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-bold">
+              <span data-full="" className="block truncate text-sm font-bold">
                 против {h.opponentNick ?? <span className="text-txt-3">—</span>} · <span className={sideText(h.mySide)}>ты за {h.mySide === "blue" ? "синих" : "красных"}</span>
               </span>
               <span className="block truncate text-xs text-txt-3">
@@ -561,6 +577,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
   const [sel, setSel] = useState<string | null>(null);
   const step = currentStep(draft);
   const spectator = !lb.mySide;
+  const board = useBoard();
   useEffect(() => setSel(null), [draft.actions.length]);
 
   const head = <RoomHead lb={lb} room={room} />;
@@ -583,7 +600,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
   const closed = room.status === "closed";
   const finished = done || closed;
   const action = closed ? (
-    <div className="surface flex shrink-0 items-center gap-2.5 rounded-xl p-2 shadow-pop">
+    <div data-float="" className="surface flex shrink-0 items-center gap-2.5 rounded-xl p-2 shadow-pop">
       <span className="min-w-0 flex-1 px-1 text-sm">
         <b>Драфт брошен — комната закрыта.</b> <span className="text-txt-3">Доска осталась, какой была.</span>
       </span>
@@ -592,7 +609,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
       </button>
     </div>
   ) : done ? (
-    <div className="surface flex shrink-0 items-center gap-2.5 rounded-xl p-2 shadow-pop">
+    <div data-float="" className="surface flex shrink-0 items-center gap-2.5 rounded-xl p-2 shadow-pop">
       <span className="min-w-0 flex-1 truncate px-1 text-sm font-bold">Драфт окончен</span>
       <button type="button" onClick={() => lb.leave(false)} className="press h-11 shrink-0 rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
         В лобби
@@ -601,7 +618,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
   ) : lb.myTurn && step ? (
     <ActionBar kind={step.kind} side={step.side} sel={sel} model={model} onLock={() => sel && lb.pick(sel)} onSkip={() => lb.pick(null)} />
   ) : (
-    <div className="surface flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-txt-2">
+    <div data-float="" className="surface flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-txt-2">
       {spectator ? <Eye className="size-4 shrink-0" /> : <Timer className="size-4 shrink-0" />}
       <span className="min-w-0 flex-1 truncate">
         {step ? (
@@ -614,7 +631,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
       </span>
     </div>
   );
-  const picker = !spectator && !finished && <Picker st={draft} model={model} locked={!lb.myTurn || lb.busy} sel={sel} best={null} onSelect={setSel} />;
+  const picker = !spectator && !finished && <Picker st={draft} model={model} locked={!lb.myTurn || lb.busy} sel={sel} best={null} onSelect={setSel} compact={board} />;
   const prev = (s: Side) => (lb.myTurn && step?.side === s ? sel : null);
   const who = (s: Side) => {
     const id = s === "blue" ? room.blue : room.red;
@@ -630,6 +647,17 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
   ) : done ? (
     <Review room={room} draft={draft} model={model} mySide={lb.mySide} />
   ) : null;
+  if (board)
+    return (
+      <>
+        {head}
+        {room.locked.length > 0 && <GlobalBans locked={room.locked} model={model} />}
+        <TeamStrip side="blue" st={draft} model={model} who={who("blue")} me={lb.mySide === "blue"} preview={prev("blue")} />
+        <TeamStrip side="red" st={draft} model={model} who={who("red")} me={lb.mySide === "red"} preview={prev("red")} />
+        {picker ? <section className="surface nw-pane">{picker}</section> : done ? <div className="nw-helper"><Review room={room} draft={draft} model={model} mySide={lb.mySide} /></div> : <div className="flex-1" />}
+        <div className="shrink-0">{action}</div>
+      </>
+    );
   return (
     <>
       {head}
@@ -783,7 +811,7 @@ function Waiting({ lb, room, model }: { lb: Lobby; room: L.Room; model: DraftMod
         ) : (
           <ul className="scroll-thin flex min-h-0 flex-col gap-1 overflow-y-auto">
             {lb.online.map((u) => (
-              <li key={u.id} className="glass-inset flex items-center gap-2 rounded-md px-2.5 py-1.5">
+              <li key={u.id} data-invite="" className="glass-inset flex items-center gap-2 rounded-md px-2.5 py-1.5">
                 <span className="size-2 shrink-0 rounded-full bg-good" aria-hidden />
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold">{u.nick}</span>
                 {sent[u.id] ? (

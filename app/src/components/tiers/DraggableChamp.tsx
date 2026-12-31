@@ -6,6 +6,7 @@ import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { CHAMPION_BY_ID as championsById } from "@/data/champions"; // min: Se
 import { GameIcon } from "@/components/GameIcon";
 import { itemsById, runesById } from "@/data/catalog";
+import { nameFit } from "@/look/parts";
 
 export const DraggableChamp = memo(function DraggableChamp({
   id: a,
@@ -23,6 +24,7 @@ export const DraggableChamp = memo(function DraggableChamp({
   return (
     <button
       type="button"
+      data-drag={kind}
       onPointerDown={n(a)}
       onContextMenu={(i) => i.preventDefault()}
       title={label}
@@ -34,7 +36,7 @@ export const DraggableChamp = memo(function DraggableChamp({
       <span className="pointer-events-none block overflow-hidden rounded-md">
         {ent ? <GameIcon kind={kind as "items" | "runes"} name={ent.en} size={40} round={kind === "runes"} /> : <ChampIcon id={a} size={40} />}
       </span>
-      <span className="pointer-events-none w-full truncate text-center text-xs text-txt-3">
+      <span lang="ru" data-name={ent ? undefined : nameFit(label ?? "")} className="pointer-events-none w-full truncate text-center text-xs text-txt-3">
         {label}
       </span>
     </button>

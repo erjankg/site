@@ -17,6 +17,9 @@ import { IdIcon, TabBody, type Tab } from "./HeroPage";
 import { nameOf } from "./resolve";
 import type { MatchupRow, TencentMap } from "./types";
 import type { IndexChampion, TRank, TRole } from "./types";
+import { useNew } from "@/look/look";
+import { useMediaQuery } from "@/app/useRailMode";
+import { ChampArt, fix, Tile, WrBar, wrTone } from "@/look/parts";
 
 // Матчапы+Дуэты и Сборки+Ботинки — по одной вкладке, внутри две колонки рядом (Эржан 2026-12-23: вариант из макета — на сайт).
 type View = Tab | "champs" | "build";
@@ -26,6 +29,8 @@ const VIEWS: { key: View; label: string }[] = [
   { key: "runes", label: "tab.runes" },
   { key: "spells", label: "tab.spells" },
 ];
+// Новый вид, телефон: четыре вкладки в один ряд — подписи короче, внутри то же самое
+const SHORT: Partial<Record<View, string>> = { champs: "Матчапы", build: "Сборки" };
 
 export function ChampWinrates({
   heroId,
@@ -50,6 +55,7 @@ export function ChampWinrates({
 }) {
   const [picking, setPicking] = useState(false);
   const lang = useLang();
+  const nw = useNew();
   const hero = useHero(heroId);
   const map = useMap();
   const [view, setView] = useState<View>("champs");
@@ -68,7 +74,70 @@ export function ChampWinrates({
 
   return (
     <section aria-label={name} className={cn("surface flex min-w-0 flex-col gap-2.5 rounded-xl p-3", fill && "h-full min-h-0")}>
+      {/* Новый вид: «витрина» — арт чемпа за шапкой, цифры плитками */}
+      {nw && (
+        <header className="nw-hero nw-hero-in">
+          <ChampArt id={c?.nameEN ?? d?.nameEN ?? ""} />
+          <div className="nw-hero-row">
+            {onChangeChamp ? (
+              <button type="button" onClick={() => setPicking(true)} title="Сменить чемпиона" aria-label="Сменить чемпиона" className="press relative shrink-0 rounded-md">
+                <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={56} />
+                <span aria-hidden="true" className="absolute bottom-0.5 right-0.5 z-10 grid size-5 place-items-center rounded-full bg-txt text-txt-inv">
+                  <ChevronDown className="size-3.5" strokeWidth={2.5} />
+                </span>
+              </button>
+            ) : (
+              <ChampAvatar id={c?.nameEN ?? d?.nameEN ?? ""} size={56} />
+            )}
+            <div className="min-w-0 flex-1">
+              <h2 className="truncate font-display text-xl font-extrabold leading-tight">{name}</h2>
+              {roleObj && (
+                <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-txt-2" title="Цифры — за эту линию и ранг">
+                  <RoleIcon role={LANE_ROLE[roleObj.role]} className="size-4" />
+                  {t("role." + LANE_ROLE[roleObj.role])}
+                  <span className="text-txt-3">·</span>
+                  {textOnlyRank(rank) ? <span className={legQClass(rank)}>{t("rank." + RANK_TKEY[rank])}</span> : <><RankIcon rank={rank as RankKey} size={16} />{t("rank." + RANK_TKEY[rank])}</>}
+                </p>
+              )}
+            </div>
+            <button type="button" onClick={() => go(`hero-${heroId}`)} title="Открыть страницу чемпиона" aria-label="Страница чемпиона" className="press glass-ctl flex h-10 shrink-0 items-center gap-1.5 rounded-md px-3 text-[13px] font-semibold text-txt">
+              <span className="hidden sm:inline">Страница</span>
+              <ExternalLink className="size-4" />
+            </button>
+          </div>
+          {otherLane && (
+            <p className="nw-note">
+              На линии «{t("role." + LANE_ROLE[lane])}» не играет — показано «{t("role." + LANE_ROLE[roleObj!.role])}»
+            </p>
+          )}
+          {shown ? (
+            <dl className="nw-tiles">
+              <Tile label={lang === "ru" ? "Винрейт" : t("stat.wr")} value={fix(rk.wr, 2, lang) + "%"} tone={rk.wr == null ? undefined : wrTone(rk.wr)}>
+                {rk.wr != null && <WrBar v={rk.wr} />}
+              </Tile>
+              <Tile label={t("stat.pick")} value={fix(rk.pr, 2, lang) + "%"} />
+              <Tile label={t("stat.ban")} value={fix(rk.br, 2, lang) + "%"} />
+              {place ? <Tile label={t("stat.place")} value={`#${place}`} tone={place <= 3 ? "text-gold" : undefined} /> : null}
+            </dl>
+          ) : (
+            <p className="nw-note">На этой линии и ранге мало данных</p>
+          )}
+          {picking && onChangeChamp && (
+            <EntityPickerDialog
+              kind="champion"
+              title="Выбери чемпиона"
+              value={heroId}
+              onPick={(id) => {
+                onChangeChamp(id);
+                setPicking(false);
+              }}
+              onClose={() => setPicking(false)}
+            />
+          )}
+        </header>
+      )}
       {/* Шапка: чемп, место, WR/Пик/Бан, ссылка на полную страницу */}
+      {!nw && (
       <header className="flex items-center gap-2.5">
         {onChangeChamp ? (
           <button type="button" onClick={() => setPicking(true)} title="Сменить чемпиона" aria-label="Сменить чемпиона" className="press relative shrink-0 rounded-md">
@@ -126,9 +195,10 @@ export function ChampWinrates({
           <ExternalLink className="size-3.5" />
         </button>
       </header>
+      )}
 
       {/* Вид винрейта — одна вкладка открыта. 4 кнопки: телефон/узкая панель 2×2, широкая — в ряд */}
-      <div role="tablist" aria-label="Вид винрейта" className={cn("grid shrink-0 gap-1", "grid-cols-2 sm:grid-cols-4")}>
+      <div role="tablist" aria-label="Вид винрейта" data-tray="fit" className={cn("grid shrink-0 gap-1", "grid-cols-2 sm:grid-cols-4")}>
         {VIEWS.map((v) => (
           <button
             key={v.key}
@@ -138,7 +208,12 @@ export function ChampWinrates({
             onClick={() => setView(v.key)}
             className={cn("press h-9 min-w-0 truncate rounded-md px-1.5 text-xs font-semibold sm:text-[13px]", view === v.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
           >
-            {v.label.startsWith("tab.") ? t(v.label) : v.label}
+            {nw && SHORT[v.key] ? (
+              <>
+                <span className="sm:hidden">{SHORT[v.key]}</span>
+                <span className="hidden sm:inline">{v.label}</span>
+              </>
+            ) : v.label.startsWith("tab.") ? t(v.label) : v.label}
           </button>
         ))}
       </div>
@@ -153,8 +228,8 @@ export function ChampWinrates({
         ) : (
           view === "champs" ? (
             <TwoCols
-              left={{ title: "Против кого (матчапы)", rows: [...(rk?.matchups ?? [])].sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
-              right={{ title: "С кем (дуэты)", rows: [...(d.partners ?? [])].filter((p) => (p.pr ?? 0) >= 1).sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
+              left={{ title: "Против кого (матчапы)", short: "Против кого", rows: [...(rk?.matchups ?? [])].sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
+              right={{ title: "С кем (дуэты)", short: "С кем", rows: [...(d.partners ?? [])].filter((p) => (p.pr ?? 0) >= 1).sort((a, b) => b.wr - a.wr).map((r) => champLine(r, map.data!, go)) }}
               lang={lang}
               fill={fill}
             />
@@ -162,10 +237,12 @@ export function ChampWinrates({
             <TwoCols
               left={{
                 title: "Сборки (3 предмета)",
+                short: "3 предмета",
                 rows: [...(rk?.core ?? [])].sort((a, b) => b.wr - a.wr).map((r) => ({
                   key: r.items.join("-"),
                   wr: r.wr,
                   pr: r.pr,
+                  face: r.items.map((it, k) => <IdIcon key={k} kind="items" id={it} map={map.data!} size={34} go={go} />),
                   node: (
                     <span className="flex flex-wrap gap-1">
                       {r.items.map((it, k) => (
@@ -177,14 +254,17 @@ export function ChampWinrates({
               }}
               right={{
                 title: "Ботинки",
+                short: "Ботинки",
                 rows: [...(rk?.boots ?? [])].sort((a, b) => b.wr - a.wr).map((r) => ({
                   key: r.item,
                   wr: r.wr,
                   pr: r.pr,
+                  face: <IdIcon kind="items" id={r.item} map={map.data!} size={34} go={go} />,
+                  name: nameOf(map.data!.items[r.item]),
                   node: (
                     <span className="flex min-w-0 items-center gap-1.5">
                       <IdIcon kind="items" id={r.item} map={map.data!} size={28} go={go} />
-                      <span className="hidden min-w-0 truncate text-xs sm:inline">{nameOf(map.data!.items[r.item])}</span>
+                      <span data-full="" className="hidden min-w-0 truncate text-xs sm:inline">{nameOf(map.data!.items[r.item])}</span>
                     </span>
                   ),
                 })),
@@ -202,13 +282,18 @@ export function ChampWinrates({
 }
 
 // ── тестовый вариант: две колонки в одной вкладке ──
-type Line = { key: string; wr: number; pr: number; node: React.ReactNode };
+// face / name / open — для «Нового вида» на телефоне: иконка, имя целиком, нажатие по всей строке
+type Line = { key: string; wr: number; pr: number; node: React.ReactNode; face?: React.ReactNode; name?: string; open?: () => void };
+type Side2 = { title: string; short?: string; rows: Line[] };
 function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Line {
   const h = map.heroes[r.heroId];
   return {
     key: r.heroId,
     wr: r.wr,
     pr: r.pr,
+    face: <ChampAvatar id={h?.en ?? ""} size={36} />,
+    name: nameOf(h, r.heroId),
+    open: () => go(`hero-${r.heroId}`),
     node: (
       <button type="button" onClick={() => go(`hero-${r.heroId}`)} className="flex min-w-0 items-center gap-1.5 text-left">
         <ChampAvatar id={h?.en ?? ""} size={26} />
@@ -217,7 +302,17 @@ function champLine(r: MatchupRow, map: TencentMap, go: (r: string) => void): Lin
     ),
   };
 }
-function TwoCols({ left, right, lang, fill }: { left: { title: string; rows: Line[] }; right: { title: string; rows: Line[] }; lang: import("@/i18n").Lang; fill?: boolean }) {
+function TwoCols({ left, right, lang, fill }: { left: Side2; right: Side2; lang: import("@/i18n").Lang; fill?: boolean }) {
+  const nw = useNew();
+  const phone = useMediaQuery("(max-width: 599px)");
+  // Новый вид, телефон: обе колонки рядом, но имя целиком и цифры под ним (раньше имя сжималось до 1–3 букв)
+  if (nw && phone)
+    return (
+      <div className="grid grid-cols-2 gap-2.5">
+        <Duo {...left} lang={lang} />
+        <Duo {...right} lang={lang} />
+      </div>
+    );
   return (
     <div className={cn("grid grid-cols-2 gap-3", fill && "h-full min-h-0")}>
       <Col {...left} lang={lang} fill={fill} />
@@ -225,9 +320,50 @@ function TwoCols({ left, right, lang, fill }: { left: { title: string; rows: Lin
     </div>
   );
 }
+// Новый вид, телефон: колонка карточки чемпа. Иконка → имя целиком → WR цветом и пик.
+function Duo({ title, short, rows, lang }: Side2 & { lang: import("@/i18n").Lang }) {
+  const [asc, setAsc] = useState(false);
+  const list = asc ? [...rows].reverse() : rows;
+  return (
+    <div className="min-w-0">
+      <button type="button" onClick={() => setAsc((v) => !v)} title="Win rate · pick rate" className="press nw-duo-head">
+        <span className="min-w-0 truncate">{short ?? title}</span>
+        <span>WR {asc ? "↑" : "↓"}</span>
+      </button>
+      {list.length === 0 ? (
+        <p className="py-6 text-center text-xs text-txt-3">нет данных</p>
+      ) : (
+        list.map((r) => {
+          const body = (
+            <>
+              <span className="nw-duo-face">{r.face}</span>
+              <span className="min-w-0">
+                {r.name && <span className="nw-duo-name">{r.name}</span>}
+                <span className="nw-duo-num tnum">
+                  <b className={wrTone(r.wr)}>{fix(r.wr, 2, lang)}%</b>
+                  <span>{fix(r.pr, 2, lang)}%</span>
+                </span>
+              </span>
+            </>
+          );
+          return r.open ? (
+            <button key={r.key} type="button" onClick={r.open} className="press nw-duo">
+              {body}
+            </button>
+          ) : (
+            <div key={r.key} className="nw-duo" data-col={r.name ? undefined : ""}>
+              {body}
+            </div>
+          );
+        })
+      )}
+    </div>
+  );
+}
 // Одна колонка «WR · пик» — как в главной таблице: шапка с наведением (скруглена сверху), полоса через все строки
 // (скруглена снизу на последней), нажатие на шапку — сортировка ↓/↑.
-function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: import("@/i18n").Lang; fill?: boolean }) {
+function Col({ title, rows, lang, fill }: Side2 & { lang: import("@/i18n").Lang; fill?: boolean }) {
+  const nw = useNew();
   const [asc, setAsc] = useState(false);
   const list = asc ? [...rows].reverse() : rows;
   return (
@@ -255,8 +391,8 @@ function Col({ title, rows, lang, fill }: { title: string; rows: Line[]; lang: i
             <span className={cn("tnum text-center text-xs font-bold", i < 3 ? "text-gold" : "text-txt-3")}>{i + 1}</span>
             {r.node}
             <span data-band="" className="-my-1.5 flex flex-col items-center justify-center self-stretch bg-txt/[0.06] px-1.5 py-1.5 leading-tight">
-              <b className="tnum text-xs sm:text-sm">{pct(r.wr, lang)}</b>
-              <span className="tnum text-xs text-txt-3">{pct(r.pr, lang)}</span>
+              <b className={cn("tnum text-xs sm:text-sm", nw && wrTone(r.wr))}>{nw ? fix(r.wr, 2, lang) + "%" : pct(r.wr, lang)}</b>
+              <span className="tnum text-xs text-txt-3">{nw ? fix(r.pr, 2, lang) + "%" : pct(r.pr, lang)}</span>
             </span>
           </div>
         ))

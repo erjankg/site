@@ -1,0 +1,126 @@
+// Общие детали «Нового вида» (см. look.ts): арт чемпиона в шапке, плитки с цифрами, числа с ровными знаками, окно выбора патча.
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { ChevronDown, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { SPLASH_ART } from "@/data/splashArt";
+import { resolveImg } from "@/lib/resolveImg";
+import { getLang, localeOf, fmtDateISO, type Lang } from "@/i18n";
+
+const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+const ART = Object.fromEntries(Object.entries(SPLASH_ART).map(([k, v]) => [loose(k), v]));
+
+/** Арт чемпиона внутри шапки: справа, растворяется к тексту. Нет арта — просто стекло. */
+export function ChampArt({ id, className }: { id: string; className?: string }) {
+  const src = resolveImg(ART[loose(id)]);
+  const [bad, setBad] = useState(false);
+  useEffect(() => setBad(false), [src]);
+  if (!src || src === "data:," || bad) return null;
+  return (
+    <span aria-hidden="true" className={cn("nw-art", className)}>
+      <img src={src} alt="" decoding="async" onError={() => setBad(true)} />
+    </span>
+  );
+}
+
+/** Число с постоянным количеством знаков: 53,40 · 7,00 — запятые в столбце стоят ровно, точка/запятая — по языку. */
+export const fix = (n: number | null | undefined, d = 2, l: Lang = getLang()) =>
+  n == null ? "—" : new Intl.NumberFormat(localeOf(l), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+
+/** Длинное имя (Мордекайзер, Хеймердингер): CSS ужимает буквы и даёт выйти за край ячейки — имя целиком и не мельче 12. */
+export const nameFit = (n: string) => {
+  const w = Math.max(...n.split(" ").map((x) => x.length));
+  return w > 11 ? "xlong" : w > 9 ? "long" : w > 8 ? "mid" : "";
+};
+
+/** Имя в узкой полосе драфта на телефоне: как игроки и говорят. Полное имя — в «Оценке ИИ» и в сетке. */
+const SHORT_RU: Record<string, string> = { "Доктор Мундо": "Мундо", "Нуну и Виллумп": "Нуну", "Аурелион Сол": "Аурелион", "Твистед Фэйт": "Твистед", "Мисс Фортуна": "Фортуна" };
+export const shortName = (n: string) => SHORT_RU[n] ?? n;
+
+/** Больше 50,5 — зелёный, меньше 49,5 — красный (как в тир-листе). */
+export const wrTone = (v: number) => (v > 50.5 ? "text-good" : v < 49.5 ? "text-bad" : "text-txt");
+
+/** Полоска винрейта: середина — 50%, вправо выше, влево ниже (край — 6 пунктов). */
+export function WrBar({ v }: { v: number }) {
+  const p = Math.max(-1, Math.min(1, (v - 50) / 6));
+  return (
+    <span aria-hidden="true" className="nw-wrbar" data-up={p >= 0 ? "" : undefined}>
+      <i style={{ left: `${p < 0 ? 50 + p * 50 : 50}%`, width: `${Math.abs(p) * 50}%` }} />
+    </span>
+  );
+}
+
+/** Плитка с цифрой: WR, пик, бан, место. */
+export function Tile({ label, value, tone, sub, children }: { label: string; value: React.ReactNode; tone?: string; sub?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <div className="nw-tile">
+      <dt>{label}</dt>
+      <dd className={cn("tnum", tone)}>
+        {value}
+        {sub && <small>{sub}</small>}
+      </dd>
+      {children}
+    </div>
+  );
+}
+
+export const Chev = ({ open, className }: { open?: boolean; className?: string }) => (
+  <ChevronDown aria-hidden="true" className={cn("size-4 shrink-0 transition-transform duration-fast", open && "rotate-180", className)} />
+);
+
+/** Окно выбора плиткой вместо системного списка: «Все патчи», темы «Истории карты». */
+export function PickSheet({
+  title,
+  list,
+  value,
+  onPick,
+  onClose,
+  more,
+  cols = "grid-cols-3 sm:grid-cols-4",
+}: {
+  title: string;
+  list: { key: string; label: string; sub?: string }[];
+  value: string;
+  onPick: (k: string) => void;
+  onClose: () => void;
+  more?: React.ReactNode;
+  cols?: string;
+}) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", k);
+    return () => document.removeEventListener("keydown", k);
+  }, [onClose]);
+  return createPortal(
+    <div data-scrim="" className="fixed inset-0 z-[80] flex items-center justify-center p-4" onClick={onClose}>
+      <div role="dialog" aria-label={title} data-sheet="auto" onClick={(e) => e.stopPropagation()} className="surface scroll-thin flex max-h-[86dvh] w-full max-w-lg flex-col gap-3 overflow-y-auto rounded-xl p-4">
+        <div className="flex items-center gap-2">
+          <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
+          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md">
+            <X className="size-5" />
+          </button>
+        </div>
+        <div className={cn("grid gap-1.5", cols)}>
+          {list.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              aria-pressed={p.key === value}
+              onClick={() => {
+                onPick(p.key);
+                onClose();
+              }}
+              className={cn("press flex h-12 min-w-0 flex-col items-center justify-center rounded-md px-1 leading-tight", p.key === value ? "bg-txt text-txt-inv" : "glass-ctl text-txt")}
+            >
+              <span className="text-sm font-semibold">{p.label}</span>
+              {p.sub && <span className="text-xs opacity-60">{p.sub}</span>}
+            </button>
+          ))}
+        </div>
+        {more}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+export const patchTiles = (list: { patch: string; date?: string }[]) => list.map((p) => ({ key: p.patch, label: p.patch, sub: p.date ? fmtDateISO(p.date) : undefined }));

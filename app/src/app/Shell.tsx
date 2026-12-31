@@ -36,6 +36,7 @@ import { RailLabeled } from "@/nav/RailLabeled";
 import { TopNav } from "@/nav/TopNav";
 import { BackgroundArt } from "./BackgroundArt";
 import { useLab } from "./lab";
+import "@/look/look";
 import { AdSlot } from "./AdSlot";
 import { useHashRoute } from "./useHashRoute";
 import { isHidden } from "@/nav/hidden";

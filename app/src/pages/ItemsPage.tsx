@@ -48,7 +48,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
       <div className="sticky top-[var(--sticky-top)] z-[6]">
         <div className="surface flex flex-col gap-1 rounded-lg p-1 shadow-raised">
           <SearchField value={query} onValueChange={setQuery} label="Поиск предмета" placeholder="Найти предмет…" />
-          <div role="group" aria-label="Категория" className="grid grid-cols-5 gap-0.5 sm:flex sm:flex-wrap sm:gap-1.5">
+          <div role="group" aria-label="Категория" data-tray="" className="grid grid-cols-5 gap-0.5 sm:flex sm:flex-wrap sm:gap-1.5">
             {ITEM_CATEGORY_TABS.map((l) => (
               <Chip
                 key={l.key}
