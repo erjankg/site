@@ -15,7 +15,7 @@
 //   в старой Google-таблице (карта SHEET_ALIAS), чтобы не сломать иконки/винрейты/драфт.
 // ───────────────────────────────────────────────────────────────────────────
 
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,10 +74,10 @@ function rolesFromLane(lane) {
 async function main() {
   console.log('→ Тяну список героев Tencent + Data Dragon…');
   const ver = (await (await fetch(DDRAGON_VER)).json())[0];
-  const [heroListRaw, ddAll] = await Promise.all([
-    getJSON(HERO_LIST),
-    fetch(DDRAGON_ALL(ver)).then((r) => r.json()),
-  ]);
+  // Сервер имён молчит (с 30.12.2026 бывает) → оставляем вчерашний файл и не роняем остальной робот.
+  let heroListRaw;
+  try { heroListRaw = await getJSON(HERO_LIST); } catch (e) { console.log(`::warning::статы: список чемпионов не открылся (${e.message}) — остаётся вчерашний файл`); return; }
+  const ddAll = await fetch(DDRAGON_ALL(ver)).then((r) => r.json());
   console.log(`  Data Dragon ${ver}, чемпионов в DDragon: ${Object.keys(ddAll.data).length}`);
 
   // дальность + скорость атаки из DDragon по ключу
@@ -94,13 +94,20 @@ async function main() {
   // пул на 5 параллельных запросов
   const champions = [];
   const noDD = [];
+  const oldFile = new URL('./base-stats.json', import.meta.url);
+  const old = new Map((existsSync(oldFile) ? JSON.parse(readFileSync(oldFile, 'utf8')).champions : []).map((c) => [String(c.heroId), c]));
   const queue = [...ids];
   async function worker() {
     while (queue.length) {
       const { id, en } = queue.shift();
       if (!en) continue;
       let d;
-      try { d = await getJSON(HERO_ONE(id)); } catch (e) { console.warn(`  ⚠ ${en} (${id}): ${e.message}`); continue; }
+      try { d = await getJSON(HERO_ONE(id)); } catch (e) {
+        const was = old.get(String(id)); // не скачался один → берём его вчерашние статы, а не теряем чемпиона
+        console.warn(`  ⚠ ${en} (${id}): ${e.message}${was ? ' — взяты вчерашние' : ''}`);
+        if (was) champions.push(was);
+        continue;
+      }
       const h = d.hero || {};
       const sheetName = SHEET_ALIAS[en] || en;
       const ddKey = DD_ALIAS[en] || en;

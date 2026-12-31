@@ -22,7 +22,7 @@
 //   (4=Лес, 5=Саппорт). Сверено на Амуму (лес) и Жанне (сапп). Сырые индексы пишем в posRaw.
 // ───────────────────────────────────────────────────────────────────────────
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -92,9 +92,15 @@ async function api(name, params) {
   return json.data;
 }
 
-/** Все hero_id + EN/CN имена из hero_list.js. */
+/** Все hero_id + EN/CN имена из hero_list.js. Сервер имён молчит (с 30.12.2026 бывает) → вчерашний список из своих файлов. */
 export async function getAllHeroes() {
-  const j = await getJSON(HERO_URL);
+  let j;
+  try { j = await getJSON(HERO_URL); } catch (e) {
+    const own = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')).champions;
+    const cn = new Map(own('./wr-stats.json').map((c) => [String(c.heroId), c.nameCN]));
+    console.log(`::warning::список чемпионов не открылся (${e.message}) — взят вчерашний`);
+    return own('./base-stats.json').map((c) => ({ heroId: String(c.heroId), nameEN: c.nameEN ?? null, nameCN: cn.get(String(c.heroId)) ?? null }));
+  }
   return Object.values(j.heroList || j).filter(isObj).map((h) => ({
     heroId: String(h.heroId),
     nameEN: String(h.poster || '').match(/\/([A-Za-z]+)_\d+\.jpg/)?.[1] ?? null,

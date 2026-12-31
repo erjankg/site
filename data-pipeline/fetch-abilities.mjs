@@ -17,7 +17,7 @@
 //   Выход:   data-pipeline/abilities.json
 // ───────────────────────────────────────────────────────────────────────────
 
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -80,12 +80,16 @@ function mapSpell(s, slot) {
 
 async function main() {
   console.log('→ Тяну список героев Tencent…');
-  const heroListRaw = await getJSON(HERO_LIST);
+  // Сервер имён молчит (с 30.12.2026 бывает) → оставляем вчерашний файл и не роняем остальной робот.
+  let heroListRaw;
+  try { heroListRaw = await getJSON(HERO_LIST); } catch (e) { console.log(`::warning::умения: список чемпионов не открылся (${e.message}) — остаётся вчерашний файл`); return; }
   const heroList = heroListRaw.heroList || heroListRaw;
   const ids = Object.keys(heroList).map((k) => ({ id: heroList[k].heroId, en: nameFromPoster(heroList[k].poster) }));
   console.log(`  Героев у Tencent: ${ids.length}. Тяну умения…`);
 
   const champions = [];
+  const oldFile = new URL('./abilities.json', import.meta.url);
+  const old = new Map((existsSync(oldFile) ? JSON.parse(readFileSync(oldFile, 'utf8')).champions : []).map((c) => [String(c.heroId), c]));
   let noVideo = 0, totalSpells = 0;
   const queue = [...ids];
   async function worker() {
@@ -93,7 +97,12 @@ async function main() {
       const { id, en } = queue.shift();
       if (!en) continue;
       let d;
-      try { d = await getJSON(HERO_ONE(id)); } catch (e) { console.warn(`  ⚠ ${en} (${id}): ${e.message}`); continue; }
+      try { d = await getJSON(HERO_ONE(id)); } catch (e) {
+        const was = old.get(String(id)); // не скачался один → берём его вчерашние умения, а не теряем чемпиона
+        console.warn(`  ⚠ ${en} (${id}): ${e.message}${was ? ' — взяты вчерашние' : ''}`);
+        if (was) { totalSpells += was.spells.length; champions.push(was); }
+        continue;
+      }
       const spells = (d.spells || []).map((s, idx) => mapSpell(s, SLOTS[idx] || ('x' + idx)));
       spells.forEach((sp) => { totalSpells++; if (!sp.video) noVideo++; });
       champions.push({

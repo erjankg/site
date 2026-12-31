@@ -18,7 +18,7 @@
 //   Дальше: эту же логику кладём в Firebase Cloud Function со scheduled-триггером (раз в день).
 // ───────────────────────────────────────────────────────────────────────────
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // формат архивного снимка описан в одном месте — там же его читает history.mjs
@@ -112,10 +112,19 @@ function buildHeroMap(heroJson) {
   return map;
 }
 
+// game.gtimg.cn (имена, статы, умения) с 30.12.2026 отвечает машинам GitHub через раз, а винрейты идут с другого
+// сервера. Поэтому без него не падаем: берём вчерашнее из своих файлов и пишем предупреждение.
+async function getHeroMap() {
+  try { return buildHeroMap(await getJSON(HERO_URL)); } catch (e) {
+    const old = JSON.parse(readFileSync(`${dirname(fileURLToPath(import.meta.url))}/wr-stats.json`, 'utf8')).champions;
+    console.log(`::warning::список чемпионов не открылся (${e.message}) — имена из вчерашнего wr-stats.json`);
+    return Object.fromEntries(old.map((c) => [String(c.heroId), { nameEN: c.nameEN, nameCN: c.nameCN, nameRU: RU[c.nameEN] || null }]));
+  }
+}
+
 async function main() {
   console.log('→ Тяну данные Tencent…');
-  const [rank, heroes] = await Promise.all([getJSON(RANK_URL), getJSON(HERO_URL)]);
-  const heroMap = buildHeroMap(heroes);
+  const [rank, heroMap] = await Promise.all([getJSON(RANK_URL), getHeroMap()]);
 
   // rank.data = { "0": {pos: [...]}, "1": {pos: [...]} } — "0"/"1" = срезы данных (напр. ранги/режим)
   const slices = rank.data || rank;
