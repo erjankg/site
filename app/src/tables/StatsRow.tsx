@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"; // min: E
 import { formatStat, type BaseStatKey, type ChampBaseStats } from "@/data/champBaseStats";
 import { ChampLink } from "@/components/ChampLink"; // min: Zg
 import { STATS_COLUMNS, STATS_GRID, statsGridStyle } from "./statsTableConfig"; // min: si, u5
+import { loc } from "@/i18n";
 
 // min: gy
 export const StatsRow = memo(function StatsRow({
@@ -35,7 +36,7 @@ export const StatsRow = memo(function StatsRow({
       className={cn(STATS_GRID, "h-14 cursor-pointer border-t border-line px-2 transition-colors duration-fast sm:px-3")}
     >
       <div role="cell" className="relative min-w-0">
-        <ChampLink id={r.id} name={r.ru} />
+        <ChampLink id={r.id} name={loc(r)} />
       </div>
       {STATS_COLUMNS.map((col, i) => {
         const v = at(r, col.key, lvl);

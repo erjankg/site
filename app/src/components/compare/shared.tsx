@@ -13,6 +13,7 @@ import { RUNE_TREES } from "@/data/runeTrees";
 import { SearchField } from "@/components/SearchField";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
+import { loc } from "@/i18n";
 
 export interface Ent {
   id: string; // для ссылки на страницу и данных
@@ -35,9 +36,9 @@ export const KIND_ONE: Record<DiffKind, string> = {
 };
 
 export const ENTS: Record<DiffKind, Ent[]> = {
-  champions: CHAMPIONS.map((c) => ({ id: c.id, key: c.id, label: c.ru, en: c.name })),
-  items: ITEMS.map((i) => ({ id: i.id, key: i.en, label: i.ru, en: i.en })),
-  runes: RUNES.map((r) => ({ id: r.id, key: r.en, label: r.ru, en: r.en })),
+  champions: CHAMPIONS.map((c) => ({ id: c.id, key: c.id, get label() { return loc(c); }, en: c.name })),
+  items: ITEMS.map((i) => ({ id: i.id, key: i.en, get label() { return loc(i); }, en: i.en })),
+  runes: RUNES.map((r) => ({ id: r.id, key: r.en, get label() { return loc(r); }, en: r.en })),
   system: patchLog.system.map((x) => ({ id: x.title_ru, key: x.title_ru, label: x.title_ru, en: x.title_ru })),
 };
 
@@ -168,7 +169,7 @@ export function FullPicker({
       : kind === "items"
         ? ITEM_CATEGORY_TABS.map((c) => ({ value: c.key, label: c.label }))
         : kind === "runes"
-          ? RUNE_TREES.map((t) => ({ value: t.key, label: t.ru }))
+          ? RUNE_TREES.map((t) => ({ value: t.key, label: loc(t) }))
           : [];
 
   const shown = useMemo(() => {

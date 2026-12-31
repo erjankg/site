@@ -7,6 +7,7 @@ import { LOW_SAMPLE_PR as LOW_PICK_RATE } from "@/live/tierRows";
 import { IdIcon } from "@/live/IdIcon";
 import type { TencentMap, TierBuild } from "@/live/types";
 import { TierDeltaBadge } from "./TierDeltaBadge";
+import { loc } from "@/i18n";
 
 export function TierListRow({
   r: e,
@@ -35,7 +36,7 @@ export function TierListRow({
     >
       <ChampIcon id={e.id} size={40} />
       <span className="w-[72px] min-w-0 shrink-0 sm:w-28">
-        <span className="block truncate text-sm font-semibold">{e.ru}</span>
+        <span className="block truncate text-sm font-semibold">{loc(e)}</span>
         <span className="flex items-center gap-1">
           <WinRate value={e.wr} className="text-xs" />
           <TierDeltaBadge r={e} />

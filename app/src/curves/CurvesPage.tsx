@@ -10,6 +10,7 @@ import { EntityPickerDialog } from "@/components/EntityPicker";
 import { useIndex } from "@/live/hooks";
 import { PATCHES } from "@/lib/patchHistory";
 import { emptySet, listDrawn, loadCurves, MINUTES, N, saveCurves, STEP, STORAGE_NOTE, type Curve, type CurveSet, type Kind } from "./curves";
+import { loc } from "@/i18n";
 
 const KINDS: { k: Kind; title: string; hint: string }[] = [
   { k: "power", title: "Сила", hint: "насколько чемп силён в эту минуту" },
@@ -23,7 +24,7 @@ export function CurvesPage() {
   const index = useIndex();
   const champs = index.data?.champions ?? [];
   const byId = useMemo(() => Object.fromEntries(champs.map((c) => [c.heroId, c])), [champs]);
-  const nameOf = (id: string) => byId[id]?.nameRU || byId[id]?.nameEN || id;
+  const nameOf = (id: string) => loc({ ru: byId[id]?.nameRU, en: byId[id]?.nameEN }) || id;
 
   const [patch, setPatch] = useState(PATCHES[PATCHES.length - 1]);
   const [hero, setHero] = useState<string | null>(null);

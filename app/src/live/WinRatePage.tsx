@@ -10,7 +10,7 @@ import { legQClass, textOnlyRank } from "@/components/rankOption";
 import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
 import { LANES, RANKS, LANE_ROLE } from "./resolve";
-import { t, pct, fmtDateISO, useLang } from "@/i18n";
+import { t, pct, fmtDateISO, useLang, loc } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
 import { ChampWinrates } from "./ChampWinrates";
 import { useNew } from "@/look/look";
@@ -252,7 +252,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             <div className="min-w-0">{moversNode}</div>
           </div>
         );
-        const selName = selRow ? (lang === "ru" ? byId[selRow.heroId]?.nameRU : byId[selRow.heroId]?.nameEN) || byId[selRow.heroId]?.nameEN : null;
+        const selName = selRow ? loc({ ru: byId[selRow.heroId]?.nameRU, en: byId[selRow.heroId]?.nameEN }, lang) || null : null;
         const modeNode = (
           <div role="radiogroup" aria-label="Что показать" className="glass-ctl grid grid-cols-2 gap-1 rounded-md p-1">
             {(
@@ -329,7 +329,7 @@ function MoversPanel({
 }) {
   const row = (x: RatingRow) => {
     const c = byId[x.heroId];
-    const nm = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || x.heroId;
+    const nm = loc({ ru: c?.nameRU, en: c?.nameEN }, lang) || x.heroId;
     return (
       <button
         key={x.heroId}
@@ -382,7 +382,7 @@ function Trend({ t }: { t: number }) {
 function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang, nw }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; sortKey: SortKey; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang; nw?: boolean }) {
   // Новый вид: всегда два знака (7,00%, а не 7%) — цифры в столбце стоят ровно
   const num = (n: number | null) => (nw && n != null ? fix(n, 2, lang) + "%" : pct(n, lang));
-  const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || c?.nameRU || x.heroId;
+  const name = loc({ ru: c?.nameRU, en: c?.nameEN }, lang) || x.heroId;
   const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
   return (
     <li>

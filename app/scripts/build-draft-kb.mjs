@@ -118,5 +118,17 @@ const st = list.length ? proStats(list, key) : { duos: [], mus: [], roles: {} };
 const duos = st.duos.filter((d) => (d.n >= 30 && d.lift >= 1.35) || Math.abs(d.d) >= 3).map((d) => [d.a, d.b, d.n, d.lift, d.d]);
 const lanes = st.mus.filter((m) => Math.abs(m.d) >= 1).map((m) => [m.l, m.a, m.b, m.n, m.wr, m.d]);
 
-fs.writeFileSync(new URL("../src/draft/kb.json", import.meta.url), JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, roles: st.roles, duos, lanes } }) + "\n");
+// Английские пары текстов (winEn/whyEn) переведены прямо в kb.json, в исходниках их нет: переносим из прошлой сборки по русскому тексту
+const outUrl = new URL("../src/draft/kb.json", import.meta.url);
+const prev = fs.existsSync(outUrl) ? JSON.parse(fs.readFileSync(outUrl, "utf8")) : null;
+if (prev) {
+  const en = new Map();
+  for (const c of Object.values(prev.champs ?? {})) if (c.win && c.winEn) en.set(c.win, c.winEn);
+  for (const x of [...(prev.setups ?? []), ...(prev.matchups ?? []), ...(prev.counters ?? [])]) if (x.why && x.whyEn) en.set(x.why, x.whyEn);
+  for (const c of Object.values(champs)) if (c.win && en.has(c.win)) c.winEn = en.get(c.win);
+  for (const x of [...setups, ...matchups, ...counters]) if (x.why && en.has(x.why)) x.whyEn = en.get(x.why);
+  const lost = [...Object.values(champs).filter((c) => c.win && !c.winEn), ...[...setups, ...matchups, ...counters].filter((x) => x.why && !x.whyEn)].length;
+  if (lost) console.warn(`без английского текста: ${lost} (новые или изменённые — перевести)`);
+}
+fs.writeFileSync(outUrl, JSON.stringify({ champs, setups, matchups, counters, pro: { games: fresh.length, total: list.length, presence, roles: st.roles, duos, lanes } }) + "\n");
 console.log({ champs: Object.keys(champs).length, missing: index.champions.map((c) => c.nameEN).filter((k) => !champs[k]).length, setups: setups.length, matchups: matchups.length, counters: counters.length, init: Object.values(champs).filter((c) => c.init).length, mech: Object.values(champs).filter((c) => c.m).length, proAll: list.length, proFresh: fresh.length, duos: duos.length, lanes: lanes.length, unknownKeys: [...bad] });

@@ -1,6 +1,7 @@
 // Разрешение id Tencent → имя/иконка/slug и подписи линий. См. DATA-BRIEF.md раздел 4.
 import type { Role } from "@/data/roles";
 import type { MapEntry, TencentMap, TRank, TRole } from "./types";
+import { loc } from "@/i18n";
 
 // Линии: порядок и подписи как в приложении Tencent.
 export const LANES: { key: TRole; label: string; role: Role }[] = [
@@ -22,8 +23,8 @@ export const RANKS: { key: TRank; label: string }[] = [
 ];
 export const RANK_LABEL: Record<TRank, string> = Object.fromEntries(RANKS.map((r) => [r.key, r.label])) as Record<TRank, string>;
 
-// Имя: ru → en → cn.
-export const nameOf = (e: MapEntry | undefined, fallback = "—") => e?.ru || e?.en || e?.cn || fallback;
+// Имя на текущем языке (ru → en в русском, en → ru в остальных), иначе cn.
+export const nameOf = (e: MapEntry | undefined, fallback = "—") => loc(e) || e?.cn || fallback;
 // Иконка: наша, иначе Tencent.
 export const iconOf = (e: MapEntry | undefined) => e?.ourIcon || e?.icon || "";
 

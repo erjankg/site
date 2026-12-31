@@ -15,9 +15,10 @@ import { ChampionIcon } from "@/components/ChampionIcon";
 import type { TRank } from "@/live/types";
 import { loadDraftModel, type DraftModel } from "@/draft/model";
 import { TOURNAMENT, currentStep, picksOf, type DraftState, type Side } from "@/draft/rules";
-import { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, SIDE_RU, sideText, ForecastView, CommentRow, ChampSheet, ruName, champOf } from "@/draft/DraftScreen";
+import { Frame, TeamColumn, TeamStrip, Picker, ActionBar, IconBtn, Seg, SIDE_RU, sideText, ForecastView, MoveReview, ChampSheet, ruName, champOf } from "@/draft/DraftScreen";
 import { useLobby, useSecondsLeft } from "./useLobby";
 import { useLobbyReview, type LobbyReview } from "./review";
+import { MoveScore, useOwnMoveMark } from "@/draft/MoveScore";
 import * as L from "./lobby";
 import { useNew } from "@/look/look";
 import { useMediaQuery } from "@/app/useRailMode";
@@ -574,6 +575,7 @@ export function HistoryRows({ items, model, busy, onOpen }: { items: L.HistoryIt
 
 // ── Комната ──
 function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: DraftState; model: DraftModel | null }) {
+  const mark = useOwnMoveMark(draft, model, lb.mySide);
   const [sel, setSel] = useState<string | null>(null);
   const step = currentStep(draft);
   const spectator = !lb.mySide;
@@ -651,6 +653,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
     return (
       <>
         {head}
+        <MoveScore mark={mark} />
         {room.locked.length > 0 && <GlobalBans locked={room.locked} model={model} />}
         <TeamStrip side="blue" st={draft} model={model} who={who("blue")} me={lb.mySide === "blue"} preview={prev("blue")} />
         <TeamStrip side="red" st={draft} model={model} who={who("red")} me={lb.mySide === "red"} preview={prev("red")} />
@@ -661,6 +664,7 @@ function RoomView({ lb, room, draft, model }: { lb: Lobby; room: L.Room; draft: 
   return (
     <>
       {head}
+      <MoveScore mark={mark} />
       {room.locked.length > 0 && <GlobalBans locked={room.locked} model={model} />}
       {/* ПК: Синие | выбор (или разбор) | Красные — в один экран */}
       <div className={cn("hidden min-h-0 flex-1 gap-3 lg:grid", middle ? "lg:grid-cols-[minmax(210px,1fr)_minmax(0,2.6fr)_minmax(210px,1fr)]" : "lg:grid-cols-2")}>
@@ -884,11 +888,7 @@ function Review({ room, draft, model, mySide }: { room: L.Room; draft: DraftStat
             <RateRow label="Как тебе разбор ИИ?" value={rv.ratings.overall?.score} busy={rv.busy} onRate={(n) => rv.rate("overall", n)} />
           </div>
         ) : (
-          <ol className="grid gap-1.5">
-            {rv.comments.map((c, i) => (
-              <CommentRow key={i} c={c} model={model} mine={c.side === mySide} />
-            ))}
-          </ol>
+          <MoveReview comments={rv.comments} model={model} mySide={mySide} />
         )}
         {rv.error && <p className="mt-2 text-xs text-bad">{ERR_RU[rv.error] ?? ERR_RU.bad_args}</p>}
       </div>

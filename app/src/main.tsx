@@ -13,8 +13,10 @@ import { LOOK_LAB, useLookTab } from "@/look/look";
 import { LookBar } from "@/look/LookBar";
 import { AuditPage } from "@/look/AuditPage";
 import { installSheets } from "@/look/sheets";
+import { useLang } from "@/i18n";
 
 export function App() {
+  useLang(); // смена языка перерисовывает всё (без пересоздания: состояние драфта и т.п. сохраняется)
   return (
     <TooltipProvider delayDuration={250}>
       {LOOK_LAB ? <LookSwitch /> : <Shell />}

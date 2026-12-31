@@ -52,6 +52,7 @@ import { CoachBoard } from "@/coach/CoachBoard";
 import { PlayersPage } from "@/profile/PlayersPage";
 import { ProfilePage } from "@/profile/ProfilePage";
 import { CurvesGate } from "@/curves/CurvesGate";
+import { OverlayGate } from "@/overlay/OverlayGate";
 import { DraftPage } from "./DraftPage";
 import { Placeholder } from "./Placeholder";
 
@@ -135,6 +136,20 @@ export function Shell() {
       </>
     );
 
+  // Пульт стрима — своя страница без меню сайта: живёт в отдельной вкладке или в панели OBS
+  if (active === "overlay")
+    return (
+      <>
+        <BackgroundArt champ={null} />
+        <main className="relative z-[1] mx-auto min-h-dvh w-full max-w-[1500px] px-3 pb-10 sm:px-5">
+          <PageErrorBoundary key="overlay">
+            <OverlayGate />
+          </PageErrorBoundary>
+          <RiotNotice newTab className="mt-6 text-xs leading-snug" />
+        </main>
+      </>
+    );
+
   // Драфт — отдельная страница на весь экран: без меню сайта и нижних кнопок, только драфт и «Назад»
   if (active === "draft")
     return (
@@ -214,6 +229,7 @@ export function Shell() {
                   <PlayersPage go={go} />
                 ) : active === "curves" ? (
                   <CurvesGate />
+
                 ) : active === "profile" ? (
                   <ProfilePage go={go} />
                 ) : active === "tiers" ? (

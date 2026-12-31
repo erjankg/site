@@ -3,8 +3,10 @@ import { memo } from "react";
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { type CatalogItem } from "@/data/catalog";
 import { openQuick } from "@/lib/compareBus";
+import { loc, useLang } from "@/i18n";
 
 export const ItemCell = memo(function ItemCell({ it: a }: { it: CatalogItem; go?: (route: string) => void }) {
+  useLang(); // memo: перерисовать имя при смене языка
   return (
     <button
       type="button"
@@ -20,7 +22,7 @@ export const ItemCell = memo(function ItemCell({ it: a }: { it: CatalogItem; go?
         data-long={a.ru.split(/[\s-]+/).some((w) => w.length > 10) ? "" : undefined}
         className="line-clamp-3 min-h-8 w-full break-words text-xs leading-4 text-txt-2 [hyphens:auto]"
       >
-        {a.ru}
+        {loc(a)}
       </span>
       <span data-price="" className="tnum h-3.5 text-xs leading-[14px] text-gold">{a.price ?? ""}</span>
     </button>

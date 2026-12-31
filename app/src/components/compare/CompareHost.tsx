@@ -20,6 +20,7 @@ import { STAT_FORMATTERS } from "@/data/statFormatters";
 import { RUNE_TREES } from "@/data/runeTrees";
 import { DescText } from "@/components/DescText";
 import { ChangeHistory } from "@/live/ChangeHistory";
+import { loc } from "@/i18n";
 
 function useEsc(on: boolean, close: () => void) {
   useEffect(() => {
@@ -111,7 +112,7 @@ export function CompareHost() {
             title={
               <span className="flex items-center gap-2.5">
                 <GameIcon kind="items" name={it.en} size={36} />
-                <span className="min-w-0 truncate">{it.ru}</span>
+                <span className="min-w-0 truncate">{loc(it)}</span>
               </span>
             }
           >
@@ -165,12 +166,12 @@ export function CompareHost() {
             title={
               <span className="flex items-center gap-2.5">
                 <GameIcon kind="runes" name={r.en} size={36} round />
-                <span className="min-w-0 truncate">{r.ru}</span>
+                <span className="min-w-0 truncate">{loc(r)}</span>
               </span>
             }
           >
             <p className={cn("text-sm", tree?.color ?? "text-txt-3")}>
-              {tree ? `${tree.ru} · ` : ""}{r.key ? "ключевая руна" : "обычная руна"}
+              {tree ? `${loc(tree)} · ` : ""}{r.key ? "ключевая руна" : "обычная руна"}
             </p>
             {r.desc.ru.length > 0 && (
               <div className="glass-inset flex flex-col gap-2 rounded-lg p-3">

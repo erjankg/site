@@ -18,7 +18,8 @@ const PRIVACY: Record<string, string> = {
   pt: "Política de Privacidade",
 };
 
-export function RiotNotice({ className }: { className?: string }) {
+/** newTab — для пульта: у его окна нет кнопки «Назад» */
+export function RiotNotice({ className, newTab }: { className?: string; newTab?: boolean }) {
   const lang = useLang();
   const [ru, setRu] = useState(false);
   // Короче, чем было: английский текст Riot — дословно и виден всегда (так требует правило Riot), ссылка на политику — в той же строке
@@ -31,7 +32,7 @@ export function RiotNotice({ className }: { className?: string }) {
           riotgames.com/en/legal
         </a>
         {" · "}
-        <a href={`/privacy/#${lang}`} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+        <a href={`/privacy/#${lang}`} target={newTab ? "_blank" : undefined} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
           {PRIVACY[lang] ?? PRIVACY.en}
         </a>
         {lang === "ru" && (

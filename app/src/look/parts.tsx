@@ -34,8 +34,11 @@ export const nameFit = (n: string) => {
 };
 
 /** Имя в узкой полосе драфта на телефоне: как игроки и говорят. Полное имя — в «Оценке ИИ» и в сетке. */
-const SHORT_RU: Record<string, string> = { "Доктор Мундо": "Мундо", "Нуну и Виллумп": "Нуну", "Аурелион Сол": "Аурелион", "Твистед Фэйт": "Твистед", "Мисс Фортуна": "Фортуна" };
-export const shortName = (n: string) => SHORT_RU[n] ?? n;
+const SHORT: Record<string, string> = {
+  "Доктор Мундо": "Мундо", "Нуну и Виллумп": "Нуну", "Аурелион Сол": "Аурелион", "Твистед Фэйт": "Твистед", "Мисс Фортуна": "Фортуна",
+  "Dr. Mundo": "Mundo", "Nunu & Willump": "Nunu", "Aurelion Sol": "Aurelion", "Twisted Fate": "Twisted", "Miss Fortune": "Fortune",
+};
+export const shortName = (n: string) => SHORT[n] ?? n;
 
 /** Больше 50,5 — зелёный, меньше 49,5 — красный (как в тир-листе). */
 export const wrTone = (v: number) => (v > 50.5 ? "text-good" : v < 49.5 ? "text-bad" : "text-txt");

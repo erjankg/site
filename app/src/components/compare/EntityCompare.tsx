@@ -14,6 +14,7 @@ import { STAT_FORMATTERS } from "@/data/statFormatters";
 import { STAT_BY_KEY } from "@/data/statCatalog";
 import { StatText } from "@/components/StatText";
 import type { Ent } from "./shared";
+import { loc, byLoc } from "@/i18n";
 
 interface Row {
   label: string;
@@ -69,7 +70,7 @@ function itemRows(a: Ent, b: Ent): Row[] {
     const vb = (B.stats as Record<string, number> | null)?.[k];
     const f = STAT_FORMATTERS[k].fmt;
     rows.push({
-      label: STAT_BY_KEY[STAT_FORMATTERS[k].stat]?.ru ?? k,
+      label: loc(STAT_BY_KEY[STAT_FORMATTERS[k].stat]) || k,
       a: va != null ? f(va) : "—",
       b: vb != null ? f(vb) : "—",
       va: va ?? 0,
@@ -84,7 +85,7 @@ function runeRows(a: Ent, b: Ent): Row[] {
   const A = runesById[a.id];
   const B = runesById[b.id];
   if (!A || !B) return [];
-  const tree = (t: string | null) => RUNE_TREES.find((x) => x.key === t)?.ru ?? "не подтверждена";
+  const tree = (t: string | null) => loc(RUNE_TREES.find((x) => x.key === t)) || "не подтверждена";
   return [
     { label: "Ветка", a: tree(A.tree), b: tree(B.tree), va: null, vb: null, neutral: true },
     { label: "Тип", a: A.key ? "ключевая" : "обычная", b: B.key ? "ключевая" : "обычная", va: null, vb: null, neutral: true },
@@ -255,9 +256,9 @@ export function ItemOnChampion({ itemKey, from, to }: { itemKey: string; from: n
             onChange={(e) => setChampId(e.target.value)}
             className="glass-ctl h-10 w-full rounded-md border border-line-strong bg-transparent px-2 text-base text-txt"
           >
-            {[...CHAMPIONS].sort((x, y) => x.ru.localeCompare(y.ru, "ru")).map((c) => (
+            {[...CHAMPIONS].sort(byLoc).map((c) => (
               <option key={c.id} value={c.id} className="bg-[#14171c] text-white">
-                {c.ru}
+                {loc(c)}
               </option>
             ))}
           </select>

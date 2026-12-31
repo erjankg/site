@@ -106,7 +106,9 @@ export function useDraft() {
   );
   const step = currentStep(st);
   const done = isDone(st);
-  const aiTurn = !!step && step.side !== mySide;
+  // Скрытый режим для проверки ИИ (адрес с ?both): ИИ не ходит, человек выбирает за обе стороны. Посетителям не виден
+  const both = typeof location !== "undefined" && new URLSearchParams(location.search).has("both");
+  const aiTurn = !both && !!step && step.side !== mySide;
 
   const apply = useCallback(
     (hero: string | null) => {
@@ -152,11 +154,11 @@ export function useDraft() {
     setPins({});
     setSel(null);
   };
-  const canUndo = st.actions.some((_, i) => st.steps[i].side === mySide);
+  const canUndo = both ? st.actions.length > 0 : st.actions.some((_, i) => st.steps[i].side === mySide);
   // Отмена: снимаем ходы назад до последнего своего хода (включительно)
   const undo = () => {
     let n = st.actions.length;
-    while (n > 0 && st.steps[n - 1].side !== mySide) n--;
+    if (!both) while (n > 0 && st.steps[n - 1].side !== mySide) n--;
     if (n === 0) return;
     n--;
     setGame((g) => ({ st: { ...g.st, actions: g.st.actions.slice(0, n) }, comments: g.comments.filter((c) => c.step < n) }));

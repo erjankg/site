@@ -10,6 +10,7 @@ import { ItemStat } from "@/components/items/ItemStat"; // min: w5
 import { itemsById } from "@/data/catalog"; // min: Mn
 import { STAT_FORMATTERS } from "@/data/statFormatters"; // min: vt
 import { DescText } from "@/components/DescText";
+import { loc } from "@/i18n";
 
 export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => void }) {
   const n = itemsById[e];
@@ -23,7 +24,7 @@ export function ItemPage({ id: e, go: a }: { id: string; go: (route: string) => 
         <div className="flex flex-wrap items-start gap-4">
           <GameIcon kind="items" name={n.en} size={80} />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{n.ru}</h1>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{loc(n)}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {n.price ? (
                 <span className="tnum inline-flex h-8 items-center gap-1.5 rounded-sm bg-gold/15 px-2.5 font-semibold text-gold">
@@ -94,9 +95,9 @@ function ItemRow({ label, ids, go, className }: { label: string; ids: string[]; 
       <p className="mb-2 text-sm text-txt-3">{label}</p>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(72px,1fr))] gap-2">
         {list.map((s) => (
-          <button key={s.id} type="button" title={s.ru} onClick={() => go(`item-${s.id}`)} className="flex min-w-0 flex-col items-center gap-1 rounded-md p-1">
+          <button key={s.id} type="button" title={loc(s)} onClick={() => go(`item-${s.id}`)} className="flex min-w-0 flex-col items-center gap-1 rounded-md p-1">
             <GameIcon kind="items" name={s.en} size={48} />
-            <span className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-3">{s.ru}</span>
+            <span className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-3">{loc(s)}</span>
             {s.price ? <span className="tnum text-xs text-gold">{s.price}</span> : null}
           </button>
         ))}

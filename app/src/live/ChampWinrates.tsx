@@ -6,7 +6,7 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import { EntityPickerDialog } from "@/components/EntityPicker";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
-import { t, pct, useLang } from "@/i18n";
+import { loc, t, pct, useLang } from "@/i18n";
 import { RoleIcon } from "@/components/RoleIcon";
 import { RankIcon } from "@/components/RankIcon";
 import { legQClass, textOnlyRank } from "@/components/rankOption";
@@ -69,7 +69,7 @@ export function ChampWinrates({
   // Чемп не играет на выбранной слева линии — показываем его основную и честно об этом пишем
   const otherLane = !!roleObj && roleObj.role !== lane;
   const RANK_TKEY: Record<TRank, string> = { diamond_plus: "diamond", master_plus: "master", challenger: "challenger", apex: "apex", all: "all" };
-  const name = (lang === "ru" ? c?.nameRU : c?.nameEN) || c?.nameEN || d?.nameEN || heroId;
+  const name = loc({ ru: c?.nameRU, en: c?.nameEN || d?.nameEN }, lang) || heroId;
   const shown = rk && !rk.notInRating;
 
   return (

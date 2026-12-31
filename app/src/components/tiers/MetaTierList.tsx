@@ -20,6 +20,7 @@ import { BuildPreview } from "./BuildPreview"; // min: lx
 import { TierListRow } from "./TierListRow"; // min: dx
 import { useNew } from "@/look/look";
 import { fix } from "@/look/parts";
+import { loc } from "@/i18n";
 
 export function MetaTierList({ view: e }: { view: string }) {
   const nw = useNew(); // «Новый вид» — только в макете
@@ -75,7 +76,7 @@ export function MetaTierList({ view: e }: { view: string }) {
               <ChampIcon id={d.id} size={40} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5">
-                  <b className="truncate">{d.ru}</b>
+                  <b className="truncate">{loc(d)}</b>
                   <TierBadge tier={d.tier} size="sm" />
                   <TierDeltaBadge r={d} />
                 </span>
@@ -115,7 +116,7 @@ export function MetaTierList({ view: e }: { view: string }) {
                         key={u.id}
                         type="button"
                         aria-pressed={selId === u.id}
-                        title={`${u.ru} · ${u.wr.toFixed(1)}%${u.pr < LOW_PICK_RATE ? " · мало игр, неточно" : ""}`}
+                        title={`${loc(u)} · ${u.wr.toFixed(1)}%${u.pr < LOW_PICK_RATE ? " · мало игр, неточно" : ""}`}
                         onClick={() => setSelId(selId === u.id ? null : u.id)}
                         className={cn(
                           "relative flex w-14 flex-col items-center gap-1 lg:w-[68px]",

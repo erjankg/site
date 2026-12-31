@@ -25,6 +25,7 @@ import { SearchField as SearchInput } from "@/components/SearchField"; // min: J
 import { Button } from "@/components/ui/button"; // min: Z
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { itemPrice, itemStats } from "./calcCatalog"; // min: Pc, S9
+import { loc } from "@/i18n";
 
 // min: P9
 export const SHOP_CATEGORIES = [
@@ -132,7 +133,7 @@ export function ItemPickerModal({
                     <button
                       key={g.id}
                       type="button"
-                      title={g.ru}
+                      title={loc(g)}
                       aria-pressed={picked === g.id}
                       onClick={() => {
                         setPicked(g.id);
@@ -191,7 +192,7 @@ export function ItemPickerModal({
                   <div className="flex items-center gap-3">
                     <GameIcon kind="items" name={item.en} size={56} />
                     <div className="min-w-0">
-                      <div className="font-display text-lg font-bold leading-tight">{item.ru}</div>
+                      <div className="font-display text-lg font-bold leading-tight">{loc(item)}</div>
                       <div className="tnum text-sm text-gold">{itemPrice(item) ?? "цена —"}</div>
                     </div>
                   </div>
@@ -203,7 +204,7 @@ export function ItemPickerModal({
                             <li key={A} className="flex items-center gap-2">
                               <StatIcon stat={STAT_KEYS[A].stat} size={16} />
                               <span className="tnum text-good">{STAT_KEYS[A].fmt(g as number)}</span>
-                              <span className="text-txt-2">{STAT_META[STAT_KEYS[A].stat]?.ru ?? ""}</span>
+                              <span className="text-txt-2">{loc(STAT_META[STAT_KEYS[A].stat])}</span>
                             </li>
                           ),
                       )

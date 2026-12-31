@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { isHidden } from "@/nav/hidden";
 import { SectionHeader as PageHeader } from "@/components/SectionHeader";
 import { ChampAvatar } from "@/components/ChampAvatar";
-import { fmtDateISO } from "@/i18n";
+import { fmtDateISO, getLang, loc } from "@/i18n";
 import { useMap } from "@/live/hooks";
 import { IdIcon } from "@/live/IdIcon";
 import type { TencentMap } from "@/live/types";
@@ -187,7 +187,7 @@ const groupRows = (rows: NoteRow[]): Group[] => {
     const key = `${r.kind}|${r.id ?? r.name}`;
     let g = out.get(key);
     if (!g) {
-      g = { key, kind: r.kind, id: r.id, name: r.name, title: r.nameRu || r.name, rows: [] };
+      g = { key, kind: r.kind, id: r.id, name: r.name, title: (getLang() === "ru" && r.nameRu) || r.name, rows: [] };
       out.set(key, g);
     }
     g.rows.push(r);
@@ -310,7 +310,7 @@ function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why
   const parts = useMemo(() => {
     const m = new Map<string, NoteRow[]>();
     for (const r of g.rows) {
-      const k = r.partRu || r.part || "";
+      const k = (getLang() === "ru" ? r.partRu || r.part : r.part || r.partRu) || "";
       m.set(k, [...(m.get(k) ?? []), r]);
     }
     return [...m.entries()];
@@ -350,7 +350,7 @@ function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why
           ))}
           {reasons.map((w, i) => (
             <p key={i} className="border-l-2 border-line pl-2 text-xs italic text-txt-3">
-              {w!.ru || w!.en}
+              {loc(w)}
             </p>
           ))}
         </div>
@@ -363,8 +363,9 @@ function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why
 const subGroups = (rows: NoteRow[]): [string, NoteRow[]][] => {
   const m = new Map<string, NoteRow[]>();
   for (const r of rows) {
-    const part = r.partRu || r.part;
-    const k = `${r.nameRu || r.name}${part ? ` · ${part}` : ""}`;
+    const ru = getLang() === "ru";
+    const part = ru ? r.partRu || r.part : r.part || r.partRu;
+    const k = `${(ru && r.nameRu) || r.name}${part ? ` · ${part}` : ""}`;
     m.set(k, [...(m.get(k) ?? []), r]);
   }
   return [...m.entries()];

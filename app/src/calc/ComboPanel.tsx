@@ -8,6 +8,7 @@ import { rankAtLevel, abilityUnlocked, cdWithHaste, abilityDamage, autoAttackHit
 import { ABILITY_LABEL, DMG_TYPE_CLASS, DMG_TYPE_LABEL, fmt } from "./calcData"; // min: N9, zd, D9, re
 import { StatTile } from "./StatTile"; // min: St
 import { AbilityIcon } from "./AbilityIcon"; // min: U9
+import { loc } from "@/i18n";
 
 type Row = {
   key: string;
@@ -50,7 +51,7 @@ export function ComboPanel({
       out.push({
         key: ab.k,
         label: ABILITY_LABEL[ab.k],
-        name: ab.ru || ab.name,
+        name: loc(ab) || ab.name,
         rank: ab.k === "P" ? "" : `ранг ${rank + 1}/${ab.ranks.length}`,
         cd,
         h: locked ? null : abilityDamage(ab, rank, A, T, { crit }),

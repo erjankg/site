@@ -8,6 +8,7 @@ import { useDataDateLabel } from "@/live/tierRows";
 import { SearchField as SearchInput } from "@/components/SearchField"; // min: Jt
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { GameIcon } from "@/components/GameIcon"; // min: be
+import { loc } from "@/i18n";
 
 export type Hit = { key: string; href: string; name: string; kind: string; icon: ReactNode };
 
@@ -39,13 +40,13 @@ export function useSiteSearch() {
     if (!q) return [];
     const champs = CHAMPIONS.filter((c) => c.search.includes(q))
       .slice(0, 5)
-      .map((c) => ({ key: `c-${c.id}`, href: `champion-${c.id}`, name: c.ru, kind: "Чемпион", icon: <ChampIcon id={c.id} size={32} /> }));
+      .map((c) => ({ key: `c-${c.id}`, href: `champion-${c.id}`, name: loc(c), kind: "Чемпион", icon: <ChampIcon id={c.id} size={32} /> }));
     const items = ITEMS.filter((i) => normalizeSearch(i.ru).includes(q) || normalizeSearch(i.en).includes(q))
       .slice(0, 4)
-      .map((i) => ({ key: `i-${i.id}`, href: `item-${i.id}`, name: i.ru, kind: "Предмет", icon: <GameIcon kind="items" name={i.en} size={32} /> }));
+      .map((i) => ({ key: `i-${i.id}`, href: `item-${i.id}`, name: loc(i), kind: "Предмет", icon: <GameIcon kind="items" name={i.en} size={32} /> }));
     const runes = RUNES.filter((r) => normalizeSearch(r.ru).includes(q) || normalizeSearch(r.en).includes(q))
       .slice(0, 3)
-      .map((r) => ({ key: `r-${r.id}`, href: `rune-${r.id}`, name: r.ru, kind: "Руна", icon: <GameIcon kind="runes" name={r.en} size={32} round /> }));
+      .map((r) => ({ key: `r-${r.id}`, href: `rune-${r.id}`, name: loc(r), kind: "Руна", icon: <GameIcon kind="runes" name={r.en} size={32} round /> }));
     return [...champs, ...items, ...runes];
   }, [query]);
 
