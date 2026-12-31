@@ -2,7 +2,7 @@
 // Ищем патчи, где эта штука менялась (от новых к старым), по умолчанию открыт её последний патч изменений:
 // так каждого можно сравнить «до → после», даже если в последнем патче его не трогали.
 // Чемпион: вкладки P · Q · W · E · R и «Статы»; в каждой — описание умения и строки «было → стало» с разницей.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { dirOf } from "@/lib/patchHistory";
 import { DirIcon, type ChangeDir } from "@/components/PatchLine";
@@ -11,8 +11,7 @@ import { loadNotes, loadPatches, useLoad, type NoteRow, type PatchNoteRef } from
 import { useSpellTexts } from "./spellTexts";
 import { useLang } from "@/i18n";
 import { ABILITY_ICONS } from "@/data/abilityIcons";
-import { fmtDateISO } from "@/i18n";
-import { Chev, patchTiles, PickSheet } from "@/look/parts";
+import { PatchRow } from "@/look/parts";
 import { resolveImg } from "@/lib/resolveImg";
 
 // Иконка умения; если картинки нет (у Tencent у пары чемпионов битые ссылки) — буква P/Q/W/E/R.
@@ -131,70 +130,30 @@ function useChangeSearch(kind: ChangeKind, id: string, nameEn: string) {
 
 export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: string; nameEn: string }) {
   const lang = useLang();
-  const [all, setAll] = useState(false); // окно «Все патчи» вместо системного списка
   const ru = lang === "ru";
   const { found, busy, done, more } = useChangeSearch(kind, id, nameEn);
   const [sel, setSel] = useState<string | null>(null);
   useEffect(() => setSel(null), [kind, id]);
   const cur = found.find((f) => f.patch === sel) ?? found[0];
-  // Сколько кнопок патчей влезает — по ширине самого ряда (не экрана), остальное в «Ранее».
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [fitN, setFitN] = useState(3);
-  useLayoutEffect(() => {
-    const el = rowRef.current;
-    if (!el) return;
-    const upd = () => setFitN(Math.max(2, Math.min(8, Math.floor((el.clientWidth - 84) / 92))));
-    upd();
-    const ro = new ResizeObserver(upd);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const curIdx = cur ? found.indexOf(cur) : 0;
-  const shown = (i: number) => (curIdx < fitN ? i < fitN : i < fitN - 1 || i === curIdx);
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Патчи, где менялось: последние — кнопками (сколько влезет), остальные — в шторке «Ранее» */}
-      <div ref={rowRef} data-tray="patches" className="flex items-stretch gap-1.5">
-        {found.map((f, i) => (
-          <button
-            key={f.patch}
-            type="button"
-            onClick={() => setSel(f.patch)}
-            className={cn(
-              "press h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-1.5 leading-tight sm:max-w-[7.5rem] sm:px-3.5",
-              shown(i) ? "flex" : "hidden",
-              f === cur ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-            )}
-          >
-            <span className="text-sm font-semibold">{f.patch}</span>
-            <span className="text-xs opacity-70">{fmtDateISO(f.date)}</span>
-          </button>
-        ))}
-        {(found.length > fitN || !done) && (
-          <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
-            Ранее
-            <Chev />
-          </button>
-        )}
-        {all && (
-          <PickSheet
-            title="Когда менялось"
-            list={patchTiles(found)}
-            value={cur?.patch ?? ""}
-            onPick={setSel}
-            onClose={() => setAll(false)}
-            more={
-              done ? undefined : (
-                <button type="button" disabled={busy} onClick={more} className="press glass-ctl h-11 rounded-md text-sm font-semibold text-txt disabled:opacity-50">
-                  {busy ? "Ищу…" : "Искать в более старых патчах"}
-                </button>
-              )
-            }
-          />
-        )}
-
-      </div>
+      {/* Патчи, где менялось: последние — кнопками (сколько влезет), остальные — в окне «Когда менялось» */}
+      <PatchRow
+        list={found}
+        value={cur?.patch ?? ""}
+        onPick={setSel}
+        title="Когда менялось"
+        button="Ранее"
+        hasMore={!done}
+        more={
+          done ? undefined : (
+            <button type="button" disabled={busy} onClick={more} className="press glass-ctl h-11 rounded-md text-sm font-semibold text-txt disabled:opacity-50">
+              {busy ? "Ищу…" : "Искать в более старых патчах"}
+            </button>
+          )
+        }
+      />
 
       {!cur ? (
         <p className="glass-inset rounded-md px-3 py-3 text-sm text-txt-2">

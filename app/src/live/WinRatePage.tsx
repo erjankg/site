@@ -135,7 +135,8 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
 
   // Мобайл: имя тянется, цифры у правого края, но всё влезает (мелкий шрифт). ПК: имя фикс. 13rem,
   // цифры сразу за именем, в конце 1fr-пустышка (данные близко к чемпу, не улетают к краю).
-  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_3.6rem_3rem_3rem] sm:grid-cols-[2rem_13rem_4.6rem_4rem_4rem_1fr]";
+  // Планшет: имя тянется, как на телефоне.
+  const COLS = "grid-cols-[1.7rem_minmax(0,1fr)_3.6rem_3rem_3rem] sm:grid-cols-[2rem_minmax(0,1fr)_4.8rem_4.4rem_4.4rem] md:grid-cols-[2rem_13rem_4.6rem_4rem_4rem_1fr]";
 
   return (
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">

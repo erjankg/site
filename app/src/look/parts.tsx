@@ -1,5 +1,5 @@
 // Общие детали вида (стили — look.css): арт чемпиона в шапке, плитки с цифрами, числа с ровными знаками, окно выбора патча.
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -54,7 +54,7 @@ export function WrBar({ v }: { v: number }) {
 }
 
 /** Плитка с цифрой: WR, пик, бан, место. */
-export function Tile({ label, value, tone, sub, children }: { label: string; value: React.ReactNode; tone?: string; sub?: React.ReactNode; children?: React.ReactNode }) {
+export function Tile({ label, value, tone, sub, children }: { label: React.ReactNode; value: React.ReactNode; tone?: string; sub?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="nw-tile">
       <dt>{label}</dt>
@@ -127,3 +127,69 @@ export function PickSheet({
   );
 }
 export const patchTiles = (list: { patch: string; date?: string }[]) => list.map((p) => ({ key: p.patch, label: p.patch, sub: p.date ? fmtDateISO(p.date) : undefined }));
+
+/** Ряд патчей: сколько влезает по ширине самого ряда — кнопками, остальные — в окне. Выбранный старый патч тоже виден кнопкой. */
+export function PatchRow({
+  list,
+  value,
+  onPick,
+  current,
+  title,
+  button,
+  hasMore = false,
+  more,
+}: {
+  list: { patch: string; date?: string }[];
+  value: string;
+  onPick: (patch: string) => void;
+  current?: string; // текущий патч — зелёная точка
+  title: string; // заголовок окна
+  button: React.ReactNode; // надпись кнопки, которая его открывает
+  hasMore?: boolean; // кнопка нужна, даже если все патчи влезли
+  more?: React.ReactNode; // низ окна: «Искать в более старых»
+}) {
+  const row = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(3);
+  const [open, setOpen] = useState(false);
+  useLayoutEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const upd = () => setFit(Math.max(2, Math.min(8, Math.floor((el.clientWidth - (el.clientWidth < 420 ? 84 : 116)) / 92))));
+    upd();
+    const ro = new ResizeObserver(upd);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const at = list.findIndex((p) => p.patch === value);
+  const shown = (i: number) => (at < fit ? i < fit : i < fit - 1 || i === at);
+  if (!list.length && !hasMore) return null; // показывать нечего — без пустой полоски
+  return (
+    // обёртка меряет доступное место, сам лоток — по содержимому
+    <div ref={row} className="min-w-0">
+      <div data-tray="patches">
+        {list.filter((_, i) => shown(i)).map((p) => (
+          <button
+            key={p.patch}
+            type="button"
+            aria-pressed={p.patch === value}
+            onClick={() => onPick(p.patch)}
+            className={cn("press flex min-w-0 flex-col items-center justify-center leading-tight", p.patch === value ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
+          >
+            <span className="flex items-center gap-1 text-sm font-semibold">
+              {p.patch}
+              {p.patch === current && <span title="Текущий" className="size-1.5 rounded-full bg-good" />}
+            </span>
+            {p.date && <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>}
+          </button>
+        ))}
+        {(list.length > fit || hasMore) && (
+          <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 text-[13px] font-semibold text-txt-2">
+            {button}
+            <Chev />
+          </button>
+        )}
+      </div>
+      {open && <PickSheet title={title} list={patchTiles(list)} value={value} onPick={onPick} onClose={() => setOpen(false)} more={more} />}
+    </div>
+  );
+}

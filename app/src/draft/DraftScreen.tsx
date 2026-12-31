@@ -120,7 +120,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
         <p className="truncate text-xs text-txt-3">
-          Карта {mapNo} из {MAX_MAPS}{board ? " · фирлес" : " · фирлес · против ИИ"}
+          Карта {mapNo} из {MAX_MAPS}{board ? " · фирлес" : <span className="hidden md:inline"> · фирлес · против ИИ</span>}
           {date && !board ? <span className="hidden lg:inline"> · данные {date}</span> : ""}
         </p>
       </div>

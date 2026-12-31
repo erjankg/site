@@ -78,8 +78,17 @@ const nameOf = (x) => {
 };
 const sortUse = (a, b) => b.usedN - a.usedN || a.ru.localeCompare(b.ru, 'ru');
 
+// Вещи других режимов (Арена): у Tencent они лежат в том же списке. На сайте с 28.12.2026 из-за них было 73 лишних
+// предмета, 52 — с китайским именем. Признаки: перевода нет вовсе — или нет описания, никто не носит и не собирается ни из чего.
+const otherMode = (x) => {
+  if (/[\u4e00-\u9fff]/.test(nameOf(x).en)) return true;
+  const t = texts.items?.[x.id];
+  return x.tier !== 'basic' && !(t?.ru?.length) && !itemUse.has(x.id) && !(x.from || []).length && !(x.into || []).length;
+};
+
 const items = Object.values(itemsRaw)
   .filter((x) => x.names?.en && x.category !== 'Recommend') // Recommend — эликсиры особых режимов без названий
+  .filter((x) => !otherMode(x))
   .map((x) => {
     const used = [...(itemUse.get(x.id) || [])];
     const t = texts.items?.[x.id];

@@ -24,7 +24,8 @@ const STAT_PATTERNS_RAW: { re: RegExp; stat: string; color: string }[] = [
 const STAT_PATTERNS = STAT_PATTERNS_RAW.map((e) => ({ ...e, re: new RegExp(e.re.source.replace(/\\w/g, "[\\wа-яё]"), e.re.flags) }));
 
 // min: hx — optional leading number like "+40", "−12,5 %"
-const NUM = String.raw`[+−-]?\d+(?:[.,]\d+)?\s*%?`;
+// и промежуток «+3–5»: иначе значок вставал посреди чисел
+const NUM = String.raw`[+−-]?\d+(?:[.,]\d+)?(?:\s*[–—]\s*\d+(?:[.,]\d+)?)?\s*%?`;
 
 // min: gx
 const STAT_RE = new RegExp(`(${NUM}\\s*)?(${STAT_PATTERNS.map((e) => e.re.source).join("|")})`, "gi");
@@ -34,16 +35,25 @@ export function StatText({ text: e, className: a }: { text: string; className?: 
   let t = 0;
   for (const s of e.matchAll(STAT_RE)) {
     const o = s.index ?? 0;
-    o > t && n.push(e.slice(t, o));
+    // скобка и знак препинания держатся за слово: строка не кончается на «(» и не начинается с «)»
+    const before = e.slice(t, o);
+    const open = /[(«]$/.exec(before)?.[0] ?? "";
+    const end = o + s[0].length;
+    const close = /^[)».,;:!?]+/.exec(e.slice(end))?.[0] ?? "";
+    before.length > open.length && n.push(before.slice(0, before.length - open.length));
     const i = STAT_PATTERNS.find((l) => l.re.test(s[2]))!;
     n.push(
-      <span key={o} className={cn("inline-flex items-baseline gap-1 whitespace-nowrap font-semibold", i.color)}>
-        <StatIcon stat={i.stat} size={14} className="self-center" />
-        {s[1] ?? ""}
-        {s[2]}
+      <span key={o} className="whitespace-nowrap">
+        {open}
+        <span className={cn("inline-flex items-baseline gap-1 font-semibold", i.color)}>
+          <StatIcon stat={i.stat} size={14} className="self-center" />
+          {s[1] ?? ""}
+          {s[2]}
+        </span>
+        {close}
       </span>,
     );
-    t = o + s[0].length;
+    t = end + close.length;
   }
   t < e.length && n.push(e.slice(t));
   return (

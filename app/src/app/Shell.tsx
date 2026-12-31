@@ -102,6 +102,7 @@ export function Shell() {
 
   const stagePage = active === "map" || active === "coach";
   const narrow = useMediaQuery("(max-aspect-ratio: 3/2)"); // планшет: на «Карте» и доске меню сворачивается до иконок, место отдаём карте
+  const small = useMediaQuery("(max-width: 959px)"); // планшет: меню — узкий столбик с подписями под иконками
   const railMode = useRailMode();
   const lab = useLab();
   const topNav = lab.desktop && (lab.nav === "top" || lab.nav === "two");
@@ -184,6 +185,7 @@ export function Shell() {
                 onSelect={(r) => go(r)}
                 collapsed={lab.railOpen === "closed" || (stagePage && narrow)}
                 onToggle={() => lab.setRailOpen(lab.railOpen === "closed" ? "open" : "closed")}
+                small={small}
               />
             ) : (
               <Rail active={active} onSelect={(r) => go(r)} mode={railMode} />

@@ -58,7 +58,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
               >
                 <span className="sm:hidden">{l.short}</span>
                 <span className="hidden sm:inline">{l.label}</span>
-                {cat !== l.key && <span className="tnum hidden pl-1 text-sm opacity-60 sm:inline">{counts[l.key] ?? 0}</span>}
+                {cat !== l.key && <span className="tnum hidden pl-1 text-sm opacity-60 md:inline">{counts[l.key] ?? 0}</span>}
                 {cat === l.key && (desc ? <ArrowDown className="ml-0.5 inline size-3.5 shrink-0" /> : <ArrowUp className="ml-0.5 inline size-3.5 shrink-0" />)}
               </Chip>
             ))}

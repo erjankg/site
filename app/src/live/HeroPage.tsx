@@ -567,7 +567,7 @@ export function TabBody({
           </span>
         </button>
       ))}
-      <span className="hidden truncate text-right sm:block">{date ? `данные ${date}` : ""}</span>
+      <span className="hidden truncate text-right md:block">{date ? `данные ${date}` : ""}</span>
     </div>
   );
 

@@ -184,6 +184,9 @@
 /* патчи: версия и дата; умения: иконки */
 :root:root:root:root [data-tray=patches] { --tray-h: 54px; }
 :root:root:root:root [data-tray=patches] > button { max-width: none; }
+/* один патч — плитка своей ширины, а не белая полоса на весь ряд */
+:root:root:root:root [data-tray=patches]:has(> button:only-child) { width: max-content; }
+:root:root:root:root [data-tray=patches] > button:only-child { padding-inline: 18px; }
 :root:root:root:root [data-tray=skills] { --tray-h: 54px; }
 
 :root:root:root .glass-ctl[role=radiogroup] { padding: 3px; }
@@ -192,14 +195,20 @@
 
 @media (min-width: 600px) {
   :root:root:root :is([data-tray], .glass-ctl[role=radiogroup]) { --tray-h: 42px; }
-  /* ПК: лоток по ширине содержимого, а не на весь экран */
+  :root:root:root:root [data-tray=patches] { --tray-h: 52px; }
+  :root:root:root:root [data-tray=skills] { --tray-h: 52px; }
+}
+/* планшет: лотки на всю ширину, ячейки поровну — как на телефоне; ПК: по ширине содержимого */
+@media (min-width: 840px) {
   :root:root:root [data-tray]:not(.surface):not([data-tray=wrap]):not([role=tablist]):not(.grid-cols-6) { width: max-content; max-width: 100%; grid-auto-columns: auto; }
   :root:root:root [data-tray]:not(.surface):not([data-tray=wrap]):not([role=tablist]) > button { padding-inline: 12px; }
   :root:root:root [data-tray=wrap] { width: fit-content; max-width: 100%; }
   :root:root:root:root [data-tray=wrap] > button:is(.glass-ctl, .bg-txt) { flex: 0 0 auto; }
-  :root:root:root:root [data-tray=patches] { --tray-h: 52px; }
-  :root:root:root:root [data-tray=skills] { --tray-h: 52px; }
 }
+/* подвал — по центру: на узких страницах («Патч», «Настройки») он стоял левее самой страницы */
+@media (min-width: 840px) { html:root:root [data-page] main > footer { text-align: center; } }
+/* заголовок страницы — вровень с логотипом в меню */
+@media (min-width: 600px) { html:root:root [data-page]:not(.\!p-0) { padding-top: 16px; } }
 
 /* ════════ телефон: одна сетка для всех страниц ════════ */
 @media (max-width: 599px) {
@@ -246,6 +255,17 @@
   .nw-hero-page .nw-art { left: 9%; right: 33%; }
   .nw-hero-page .nw-art img { object-position: 50% 24%;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%, #000 62%, transparent); mask-image: linear-gradient(90deg, transparent, #000 42%, #000 62%, transparent); }
+}
+
+/* страница предмета и руны: свет от их же иконки вместо арта; статы — плитками, сколько есть */
+.nw-glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.nw-glow > * { position: absolute; right: -10px; top: 50%; translate: 0 -50%; width: 260px !important; height: 260px !important; filter: blur(34px) saturate(1.5); opacity: .5; }
+.nw-ent .nw-hero-row > :first-child { flex: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 10px 24px -10px #000; }
+.nw-tiles[data-wrap] { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.nw-tiles[data-wrap] .nw-tile { display: flex; flex-direction: column; justify-content: space-between; }
+@media (max-width: 599px) { .nw-tiles[data-wrap]:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 840px) {
+  .nw-ent .nw-tiles[data-wrap] { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(104px, max-content); }
 }
 
 /* ════════ телефон: матчапы и дуэты рядом, имя целиком ════════ */
@@ -366,7 +386,10 @@
 @media (min-width: 600px) and (max-width: 839px) {
   html:root:root [data-sh-act] { flex: 1 0 auto; max-width: 100%; justify-content: flex-start; }
   html:root:root [data-sh-act] [role=radiogroup] { flex: none; }
+  html:root:root [data-stack] > * { flex-basis: 100%; }
   :root:root:root:root [data-tray]:not([data-tray=wrap]):not([role=tablist]) > button { padding-inline: 8px; font-size: 13px; }
+  /* пять видов предметов в ряд: «Физические ↓» целиком */
+  :root:root:root:root [data-tray].grid-cols-5 > button { padding-inline: 3px; letter-spacing: -.02em; }
 }
 @media (min-width: 600px) { html:root:root [data-stat-row=""] > div:first-child span[lang] { -webkit-line-clamp: 2; line-height: 1.2; } }
 /* ключевые руны на широком экране — одним рядом, без одинокой «Страж» снизу */
