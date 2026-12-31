@@ -5,7 +5,6 @@ import { resolveImg } from "@/lib/resolveImg";
 import { cn } from "@/lib/utils";
 import { useVariants } from "./variants";
 import { BG_VIDEO } from "@/data/bgVideos";
-import { useNew } from "@/look/look";
 
 // min: CS — высота окна, которая НЕ прыгает при скрытии адресной строки на телефоне:
 // при смене ширины берём текущую высоту, иначе только растём.
@@ -48,12 +47,10 @@ export function BackgroundArt({ champ }: { champ?: string | null }) {
   const champSrc = champ && v.champArt === "on" ? SPLASH_ART[champ] : undefined;
   // Арты чемпионов ярче общего фона — притемняем их сильнее, чтобы текст и блоки читались.
   const dim = Math.min(Number(v.dim) / 100 + (champSrc ? 0.14 : 0), 0.96);
-  // Новый вид: стекло знает, насколько светлый фон за ним, — фон светлее, стекло плотнее (look.css, --g-light)
-  const nw = useNew();
   const light = v.bg === "plain" ? 0.96 : dim;
   useEffect(() => {
-    if (nw) document.documentElement.style.setProperty("--bg-dim", String(light));
-  }, [nw, light]);
+    document.documentElement.style.setProperty("--bg-dim", String(light));
+  }, [light]);
   if (v.bg === "plain") return null;
   // Под видео — его заставка (пока видео грузится или если не играет).
   const src = champSrc ?? video.poster;

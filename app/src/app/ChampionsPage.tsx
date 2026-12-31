@@ -10,7 +10,6 @@ import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min
 import { RoleFilter as RoleChips } from "@/tables/RoleFilter"; // min: Ac
 import { ChampionIcon as ChampPortrait } from "@/components/ChampionIcon"; // min: Kp
 import { FeedAd } from "./AdSlot";
-import { useNew } from "@/look/look";
 import { fix, nameFit } from "@/look/parts";
 import { byLoc, loc, useLang } from "@/i18n";
 
@@ -19,7 +18,6 @@ const ChampTile = ({ id }: { id: string }) => <ChampPortrait id={id} className="
 
 export function ChampionsPage() {
   const [role, setRole] = useState<string>("top");
-  const nw = useNew(); // «Новый вид» — только в макете
   // Список и роли — из живого index.json; ключ чемпа = nameEN (иконка и ссылка #champion-<nameEN>).
   const index = useIndex();
   const live = useLiveTierRows("diamond_plus");
@@ -91,7 +89,7 @@ export function ChampionsPage() {
                       wr[c.id] > 51 ? "text-good" : wr[c.id] < 49 ? "text-bad" : "text-gold",
                     )}
                   >
-                    {nw ? fix(wr[c.id], 1) : wr[c.id].toFixed(1)}
+                    {fix(wr[c.id], 1)}
                   </span>
                 )}
               </span>

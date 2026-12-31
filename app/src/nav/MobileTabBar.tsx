@@ -7,7 +7,6 @@ import { LayoutGrid, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FAV_DEFAULT, FAV_KEY, FAV_MAX, NAV_ALL, navItem } from "./navConfig";
 import { MoreFull } from "./MoreFull";
-import { useNew } from "@/look/look";
 
 const readFav = (): string[] => {
   try {
@@ -18,7 +17,6 @@ const readFav = (): string[] => {
 };
 export function MobileTabBar({ active, go }: { active: string; go: (r: string) => void }) {
   const [open, setOpen] = useState(false);
-  const nw = useNew(); // «Новый вид» — только в макете
   const [fav, setFav] = useState<string[]>(readFav);
   const [hidden, setHidden] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -130,8 +128,8 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
   return (
     <>
       {open && <MoreFull active={active} go={go} close={() => setOpen(false)} fav={fav} toggleFav={toggleFav} />}
-      {/* Новый вид: мягкая тень у нижнего края — строки под панелью не спорят с её подписями */}
-      {nw && <span aria-hidden="true" data-show={show} className="nw-veil sm:hidden short:hidden" />}
+      {/* Мягкая тень у нижнего края — строки под панелью не спорят с её подписями */}
+      <span aria-hidden="true" data-show={show} className="nw-veil sm:hidden short:hidden" />
       <nav
         ref={navRef}
         aria-label="Разделы"

@@ -20,7 +20,6 @@ ROOT="$(git rev-parse --show-toplevel)"
 for b in data-hero-tech data-patches; do git -C "$ROOT" archive "origin/$b" | tar -x -C "$OUT"; done
 rm -f "$OUT/README.md" "$OUT/DATA-BRIEF.md"
 cp scripts/mockup/comment-width.js "$OUT/comment-width.js"
-[ -d scripts/mockup/audit ] && cp -r scripts/mockup/audit "$OUT/audit"   # снимки «было / стало» для вкладки «Аудит» (только макет)
 python3 - "$OUT/index.html" <<'PY'
 import re, sys
 p = sys.argv[1]; s = open(p, encoding="utf-8").read()

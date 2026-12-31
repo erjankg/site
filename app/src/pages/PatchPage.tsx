@@ -29,7 +29,6 @@ import {
   type NoteTag,
   type NotesFile,
 } from "@/live/patchLive";
-import { useNew } from "@/look/look";
 import { Chev, patchTiles, PickSheet } from "@/look/parts";
 import { useMediaQuery } from "@/app/useRailMode";
 
@@ -89,7 +88,6 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
   const ref = newestFirst.find((p) => p.patch === sel);
   const notes = useLoad(sel ? `notes:${sel}` : null, () => loadNotes(sel));
   const map = useMap();
-  const nw = useNew(); // «Новый вид» — только в макете
   const [all, setAll] = useState(false); // окно «Все патчи»
 
   return (
@@ -113,37 +111,21 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
               {p.patch}
               {p.patch === current && (
                 <>
-                  {!nw && <span className="hidden rounded-sm bg-good/20 px-1 text-xs font-bold text-good sm:inline">ТЕКУЩИЙ</span>}
-                  <span title="Текущий" className={cn("size-1.5 rounded-full bg-good", !nw && "sm:hidden")} />
+
+                  <span title="Текущий" className="size-1.5 rounded-full bg-good" />
                 </>
               )}
             </span>
             <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>
           </button>
         ))}
-        {nw && (
-          <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
-            <span className="sm:hidden">Все</span>
-            <span className="hidden sm:inline">Все патчи</span>
-            <Chev />
-          </button>
-        )}
+        <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
+          <span className="sm:hidden">Все</span>
+          <span className="hidden sm:inline">Все патчи</span>
+          <Chev />
+        </button>
         {all && <PickSheet title="Все патчи" list={patchTiles(newestFirst)} value={sel} onPick={setSel} onClose={() => setAll(false)} />}
-        {!nw && <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
-          <span className="pointer-events-none">Все патчи ▾</span>
-          <select
-            aria-label="Все патчи"
-            value={sel}
-            onChange={(e) => setSel(e.target.value)}
-            className="absolute inset-0 cursor-pointer opacity-0"
-          >
-            {newestFirst.map((p) => (
-              <option key={p.patch} value={p.patch}>
-                {p.patch} · {fmtDateISO(p.date)}
-              </option>
-            ))}
-          </select>
-        </label>}
+
       </div>
 
       {ref && (
@@ -305,7 +287,6 @@ function ObjIcon({ g, map }: { g: { kind: NoteKind; id?: string; name: string };
 
 function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why"]; map: TencentMap | null; startOpen: boolean }) {
   const [open, setOpen] = useState(startOpen);
-  const nw = useNew();
   // Подразделы (умение / раздел предмета) в порядке появления.
   const parts = useMemo(() => {
     const m = new Map<string, NoteRow[]>();
@@ -322,19 +303,13 @@ function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why
 
   return (
     <div className="px-3 py-2.5">
-      <button type="button" onClick={() => setOpen((v) => !v)} className={cn("flex w-full items-center gap-2.5 text-left", nw && "-my-1 min-h-11")} aria-expanded={open}>
+      <button type="button" onClick={() => setOpen((v) => !v)} className="-my-1 flex min-h-11 w-full items-center gap-2.5 text-left" aria-expanded={open}>
         <ObjIcon g={g} map={map} />
         <span className="min-w-0 flex-1 truncate text-sm font-semibold">{g.title}</span>
-        {nw ? (
-          <span className="flex shrink-0 items-center gap-1 text-[13px] text-txt-3">
-            {g.rows.length}
-            <Chev open={open} />
-          </span>
-        ) : (
-          <span className="shrink-0 text-xs text-txt-3">
-            {g.rows.length} {open ? "▴" : "▾"}
-          </span>
-        )}
+        <span className="flex shrink-0 items-center gap-1 text-[13px] text-txt-3">
+          {g.rows.length}
+          <Chev open={open} />
+        </span>
       </button>
       {open && (
         <div className="mt-1.5 flex flex-col gap-1.5">
@@ -396,7 +371,6 @@ function HistoryTab({ current }: { current: string }) {
   // ниже — все изменения карты этого патча, по темам (Барон, драконы, лес…). Фильтр темы — по желанию.
   const [tag, setTag] = useState<NoteTag | "all">("all");
   const [sel, setSel] = useState<string | null>(null);
-  const nw = useNew();
   const [all, setAll] = useState(false); // окно «Все патчи»
   const phone = useMediaQuery("(max-width: 599px)");
   const [topics, setTopics] = useState(false); // окно «Темы»
@@ -449,7 +423,7 @@ function HistoryTab({ current }: { current: string }) {
                 {p.date && <span className="text-xs opacity-70">{fmtDateISO(p.date)}</span>}
               </button>
             ))}
-            {nw && patchesList.length > 3 && (
+            {patchesList.length > 3 && (
               <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
                 <span className="sm:hidden">Все</span>
                 <span className="hidden sm:inline">Все патчи</span>
@@ -457,22 +431,10 @@ function HistoryTab({ current }: { current: string }) {
               </button>
             )}
             {all && <PickSheet title="Все патчи" list={patchTiles(patchesList)} value={cur?.patch ?? ""} onPick={setSel} onClose={() => setAll(false)} />}
-            {!nw && patchesList.length > 3 && (
-              <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
-                <span className="pointer-events-none">Ранее ▾</span>
-                <select aria-label="Ранние патчи" value={cur?.patch ?? ""} onChange={(e) => setSel(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0">
-                  {patchesList.map((p) => (
-                    <option key={p.patch} value={p.patch}>
-                      {p.patch}
-                      {p.date ? ` · ${fmtDateISO(p.date)}` : ""} · {p.rows.length}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
+
           </div>
-          {/* Новый вид, телефон: 13 тем занимали 5 рядов — теперь один ряд: первые темы и «Темы», остальные в окне плиткой */}
-          {nw && phone && (
+          {/* Телефон: 13 тем занимали 5 рядов — теперь один ряд: первые темы и «Темы», остальные в окне плиткой */}
+          {phone && (
             <div data-tray="fit" role="group" aria-label="Тема">
               {(["all", ...TAG_ORDER.filter((t) => counts[t])] as (NoteTag | "all")[])
                 .filter((t, i) => (tag === "all" || TAG_ORDER.indexOf(tag as NoteTag) < 2 ? i < 3 : t === "all" || t === tag))
@@ -497,7 +459,7 @@ function HistoryTab({ current }: { current: string }) {
               onClose={() => setTopics(false)}
             />
           )}
-          {!(nw && phone) && <div data-tray="wrap" className="flex flex-wrap gap-1.5">
+          {!(phone) && <div data-tray="wrap" className="flex flex-wrap gap-1.5">
             <Chip on={tag === "all"} onClick={() => setTag("all")} label="Всё" n={rowsAll.length} />
             {TAG_ORDER.filter((t) => counts[t]).map((t) => (
               <Chip key={t} on={tag === t} onClick={() => setTag(t)} label={TAG_LABEL[t]} n={counts[t] ?? 0} />

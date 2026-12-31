@@ -4,11 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, Star, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FAV_MAX, NAV_DESC, NAV_GROUPS, type NavItem } from "./navConfig";
-import { useNew } from "@/look/look";
 
 export function MoreFull({ active, go, close, fav, toggleFav }: { active: string; go: (r: string) => void; close: () => void; fav: string[]; toggleFav: (r: string) => void }) {
   const [q, setQ] = useState("");
-  const nw = useNew(); // «Новый вид» — только в макете
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -51,7 +49,7 @@ export function MoreFull({ active, go, close, fav, toggleFav }: { active: string
           disabled={!starred && full}
           aria-pressed={starred}
           aria-label={starred ? `Убрать «${l}» из панели` : `Добавить «${l}» в панель`}
-          title={starred ? "Убрать из панели" : full ? (nw ? `В панели уже ${FAV_MAX} — сначала убери один` : "В панели уже 3 — сначала убери один") : "В панель снизу"}
+          title={starred ? "Убрать из панели" : full ? `В панели уже ${FAV_MAX} — сначала убери один` : "В панель снизу"}
           className={cn("press absolute right-1 top-1 grid size-8 place-items-center rounded-md disabled:opacity-25", on ? "text-txt-inv" : starred ? "text-gold" : "text-txt-3")}
         >
           <Star className="size-4" fill={starred ? "currentColor" : "none"} strokeWidth={1.75} />

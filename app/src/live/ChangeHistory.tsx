@@ -12,7 +12,6 @@ import { useSpellTexts } from "./spellTexts";
 import { useLang } from "@/i18n";
 import { ABILITY_ICONS } from "@/data/abilityIcons";
 import { fmtDateISO } from "@/i18n";
-import { useNew } from "@/look/look";
 import { Chev, patchTiles, PickSheet } from "@/look/parts";
 import { resolveImg } from "@/lib/resolveImg";
 
@@ -132,8 +131,7 @@ function useChangeSearch(kind: ChangeKind, id: string, nameEn: string) {
 
 export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: string; nameEn: string }) {
   const lang = useLang();
-  const nw = useNew();
-  const [all, setAll] = useState(false); // новый вид: окно «Все патчи» вместо системного списка
+  const [all, setAll] = useState(false); // окно «Все патчи» вместо системного списка
   const ru = lang === "ru";
   const { found, busy, done, more } = useChangeSearch(kind, id, nameEn);
   const [sel, setSel] = useState<string | null>(null);
@@ -170,10 +168,10 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
             )}
           >
             <span className="text-sm font-semibold">{f.patch}</span>
-            <span className="text-xs opacity-70">{nw ? fmtDateISO(f.date) : f.date}</span>
+            <span className="text-xs opacity-70">{fmtDateISO(f.date)}</span>
           </button>
         ))}
-        {nw && (found.length > fitN || !done) && (
+        {(found.length > fitN || !done) && (
           <button type="button" onClick={() => setAll(true)} aria-haspopup="dialog" className="press glass-ctl flex shrink-0 items-center justify-center gap-0.5 rounded-lg px-2.5 text-[13px] font-semibold text-txt-2">
             Ранее
             <Chev />
@@ -195,24 +193,7 @@ export function ChangeHistory({ kind, id, nameEn }: { kind: ChangeKind; id: stri
             }
           />
         )}
-        {!nw && (found.length > fitN || !done) && (
-          <label className="glass-ctl relative flex h-11 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold text-txt-2">
-            <span className="pointer-events-none">Ранее ▾</span>
-            <select
-              aria-label="Ранние изменения"
-              value={cur?.patch ?? ""}
-              onChange={(e) => (e.target.value === "__more" ? more() : setSel(e.target.value))}
-              className="absolute inset-0 cursor-pointer opacity-0"
-            >
-              {found.map((f) => (
-                <option key={f.patch} value={f.patch}>
-                  {f.patch} · {f.date}
-                </option>
-              ))}
-              {!done && <option value="__more">{busy ? "Ищу…" : "Искать в более старых патчах"}</option>}
-            </select>
-          </label>
-        )}
+
       </div>
 
       {!cur ? (

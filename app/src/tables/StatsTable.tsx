@@ -14,9 +14,8 @@ import { StatsRow } from "./StatsRow"; // min: gy
 import { STATS_COLUMNS, STATS_GRID, statsColsFor, statsGridStyle } from "./statsTableConfig"; // min: si, u5
 import { usePinnedRow } from "./usePinnedRow"; // min: d5
 import { byLoc } from "@/i18n";
-import { useNew } from "@/look/look";
 
-// Новый вид: короткая подпись под иконкой стата (раньше на телефоне было только название в подсказке мыши)
+// Короткая подпись под иконкой стата (раньше на телефоне было только название в подсказке мыши)
 const CAP: Partial<Record<BaseStatKey, string>> = { hp: "ОЗ", ad: "Атака", armor: "Броня", mr: "Маг.", mana: "Мана", as: "Ск. ат.", range: "Дальн.", ms: "Бег", hpregen: "Рег. ОЗ", mpregen: "Рег. ман." };
 
 type SortKey = BaseStatKey | "name";
@@ -29,7 +28,6 @@ interface StatsTableProps {
 
 // min: Ay
 export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
-  const nw = useNew(); // «Новый вид» — только в макете
   const [lvl, setLvl] = React.useState(1);
   const live = useLiveStats();
   const { champs: CHAMP_BASE_STATS, at: statAtLevel, approx } = live;
@@ -210,7 +208,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
                     >
                       <StatIcon stat={col.icon} size={16} />
                       <span className="sr-only">{col.label}</span>
-                      {nw && <span aria-hidden="true" className="nw-cap">{CAP[col.key]}</span>}
+                      <span aria-hidden="true" className="nw-cap">{CAP[col.key]}</span>
                     </SortHeaderButton>
                   </div>
                 );

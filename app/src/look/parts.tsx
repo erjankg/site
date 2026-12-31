@@ -1,4 +1,4 @@
-// Общие детали «Нового вида» (см. look.ts): арт чемпиона в шапке, плитки с цифрами, числа с ровными знаками, окно выбора патча.
+// Общие детали вида (стили — look.css): арт чемпиона в шапке, плитки с цифрами, числа с ровными знаками, окно выбора патча.
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, X } from "lucide-react";

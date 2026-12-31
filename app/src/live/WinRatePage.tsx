@@ -13,7 +13,6 @@ import { LANES, RANKS, LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang, loc } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
 import { ChampWinrates } from "./ChampWinrates";
-import { useNew } from "@/look/look";
 import { fix } from "@/look/parts";
 
 // ПК от 1200px (lg): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
@@ -42,7 +41,6 @@ const RANK_TKEY: Record<TRank, string> = {
 
 export function WinRatePage({ go }: { go: (r: string) => void }) {
   const lang = useLang();
-  const nw = useNew(); // «Новый вид» — только в макете
   const ratings = useRatings();
   const index = useIndex();
   const [lane, setLane] = useState<TRole>("Baron");
@@ -215,7 +213,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                       {/* подпись строго по центру столбца; стрелка висит слева от неё и ничего не сдвигает */}
                       <span className="relative">
                         {sort === k && (asc ? <ArrowUp className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" /> : <ArrowDown className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" />)}
-                        {nw ? <span className="normal-case">{t({ wr: "stat.wr", pr: "stat.pick", br: "stat.ban" }[k])}</span> : k}
+                        <span className="normal-case">{t({ wr: "stat.wr", pr: "stat.pick", br: "stat.ban" }[k])}</span>
                       </span>
                     </button>
                   ))}
@@ -225,7 +223,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 ) : (
                   <ol className="[&>li:last-child_[data-band]]:rounded-b-md">
                     {visible.map((x) => (
-                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} nw={nw} />
+                      <Row key={x.heroId} x={x} place={placeOf[x.heroId]} c={byId[x.heroId]} cols={COLS} showTrend={sort === "wr"} sortKey={sort} pick={pick} active={wide && selRow?.heroId === x.heroId} lang={lang} />
                     ))}
                   </ol>
                 )}
@@ -379,9 +377,9 @@ function Trend({ t }: { t: number }) {
   );
 }
 
-function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang, nw }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; sortKey: SortKey; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang; nw?: boolean }) {
-  // Новый вид: всегда два знака (7,00%, а не 7%) — цифры в столбце стоят ровно
-  const num = (n: number | null) => (nw && n != null ? fix(n, 2, lang) + "%" : pct(n, lang));
+function Row({ x, place, c, cols, showTrend, sortKey, pick, active, lang }: { x: RatingRow; place: number; c?: IndexChampion; cols: string; showTrend: boolean; sortKey: SortKey; pick: (id: string) => void; active?: boolean; lang: import("@/i18n").Lang }) {
+  // Всегда два знака (7,00%, а не 7%) — цифры в столбце стоят ровно
+  const num = (n: number | null) => (n == null ? pct(n, lang) : fix(n, 2, lang) + "%");
   const name = loc({ ru: c?.nameRU, en: c?.nameEN }, lang) || x.heroId;
   const roles = (c?.roles ?? []).map((r) => t("role." + LANE_ROLE[r], lang)).join(" · ");
   return (

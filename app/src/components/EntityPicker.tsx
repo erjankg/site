@@ -13,7 +13,6 @@ import { RUNE_TREES } from "@/data/runeTrees";
 import { useIndex } from "@/live/hooks";
 import { LANES } from "@/live/resolve";
 import { normalizeSearch } from "@/lib/normalizeSearch";
-import { useNew } from "@/look/look";
 import { nameFit } from "@/look/parts";
 import { t, loc } from "@/i18n";
 
@@ -60,7 +59,6 @@ export function EntityPicker({
 }) {
   const [open, setOpen] = useState(false);
   const { opts, filters } = useOptions(kind, ids);
-  const nw = useNew();
   const cur = opts.find((o) => o.id === value);
   return (
     <>
@@ -69,7 +67,7 @@ export function EntityPicker({
         <span className="ml-auto flex min-w-0 items-center gap-2">
           {cur && <Icon kind={kind} o={cur} size={28} />}
           <span className="min-w-0 truncate text-sm font-semibold">{cur?.name ?? "Выбрать"}</span>
-          {nw ? <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-txt-3" /> : <span className="text-xs text-txt-3">▾</span>}
+          <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-txt-3" />
         </span>
       </button>
       {open && (
@@ -124,8 +122,7 @@ function PickerSheet({
   onClear?: () => void;
 }) {
   const [f, setF] = useState<string | null>(null);
-  const nw = useNew();
-  const [q, setQ] = useState(""); // новый вид: поиск по имени (рус/англ) — раньше в этом окне его не было
+  const [q, setQ] = useState(""); // поиск по имени (рус/англ)
   const list = useMemo(() => {
     const n = normalizeSearch(q);
     return opts
@@ -153,17 +150,15 @@ function PickerSheet({
             <X className="size-4" />
           </button>
         </div>
-        {nw && (
-          <label className="glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3">
-            <Search className="size-4 shrink-0 text-txt-3" aria-hidden="true" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={kind === "champion" ? "Поиск: ари, ahri…" : "Поиск по названию…"} aria-label="Поиск" className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-txt-3" />
-            {q && (
-              <button type="button" aria-label="Стереть" onClick={() => setQ("")} className="press -mr-1.5 grid size-8 place-items-center rounded-sm text-txt-3">
-                <X className="size-4" />
-              </button>
-            )}
-          </label>
-        )}
+        <label className="glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3">
+          <Search className="size-4 shrink-0 text-txt-3" aria-hidden="true" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={kind === "champion" ? "Поиск: ари, ahri…" : "Поиск по названию…"} aria-label="Поиск" className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-txt-3" />
+          {q && (
+            <button type="button" aria-label="Стереть" onClick={() => setQ("")} className="press -mr-1.5 grid size-8 place-items-center rounded-sm text-txt-3">
+              <X className="size-4" />
+            </button>
+          )}
+        </label>
         {/* Фильтр: роли / виды предметов / ветки рун. Без прокрутки вбок — переносится */}
         <div data-tray={kind === "champion" ? "all" : "wrap"} className="flex flex-wrap gap-1.5">
           <button
@@ -188,7 +183,7 @@ function PickerSheet({
         </div>
         <div className="scroll-thin -mx-1 min-h-0 flex-1 overflow-y-auto px-1">
         <div data-champ-grid="win" className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
-          {nw && list.length === 0 && <p className="col-span-full py-10 text-center text-sm text-txt-3">Ничего не нашлось — попробуй другое слово.</p>}
+          {list.length === 0 && <p className="col-span-full py-10 text-center text-sm text-txt-3">Ничего не нашлось — попробуй другое слово.</p>}
           {list.map((o) => (
             <button
               key={o.id}

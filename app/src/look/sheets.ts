@@ -1,8 +1,7 @@
-// Окна «Нового вида» на телефоне: закрыть смахиванием вниз и кнопкой «Назад» телефона.
+// Окна на телефоне: закрыть смахиванием вниз и кнопкой «Назад» телефона.
 // Работает для любого окна сайта: подложка [data-scrim] (нажатие по ней = закрыть) → внутри [data-sheet].
 // Одна установка на документ, как press-fx: сами окна про это не знают.
 let installed = false;
-const isNew = () => document.documentElement.classList.contains("nw");
 const phone = () => window.matchMedia("(max-width: 599px)").matches;
 const top = () => {
   const all = document.querySelectorAll<HTMLElement>("[data-scrim]");
@@ -22,7 +21,7 @@ export function installSheets() {
   document.addEventListener(
     "touchstart",
     (e) => {
-      if (!isNew() || !phone() || e.touches.length !== 1) return;
+      if (!phone() || e.touches.length !== 1) return;
       const t = e.target as Element;
       sheet = t.closest<HTMLElement>("[data-sheet]");
       if (!sheet || t.closest("input,select,textarea,[role=slider]")) return void (sheet = null);
@@ -65,7 +64,7 @@ export function installSheets() {
   let depth = 0; // сколько наших записей лежит в истории
   let skip = false;
   new MutationObserver(() => {
-    if (!isNew() || !phone()) return;
+    if (!phone()) return;
     const n = document.querySelectorAll("[data-scrim]").length;
     if (n > depth) {
       depth = n;

@@ -20,7 +20,6 @@ import { useLobby, useSecondsLeft } from "./useLobby";
 import { useLobbyReview, type LobbyReview } from "./review";
 import { MoveScore, useOwnMoveMark } from "@/draft/MoveScore";
 import * as L from "./lobby";
-import { useNew } from "@/look/look";
 import { useMediaQuery } from "@/app/useRailMode";
 
 const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
@@ -68,7 +67,7 @@ function DemoLobby({ code, onExit }: { code: string | null; onExit: () => void }
 
 const useBoard = () => {
   const phone = useMediaQuery("(max-width: 599px)");
-  return useNew() && phone;
+  return phone;
 };
 
 function useModel() {
@@ -87,8 +86,6 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
   const model = useModel();
   const exit = () => (lb.phase === "room" ? lb.leave(false) : onExit());
   const err = lb.actionError ?? (lb.phase !== "error" ? lb.error : null);
-  // «Новый вид», телефон (только макет): идущий драфт — в один экран, как в драфте против ИИ
-  const nw = useNew();
   const phone = useMediaQuery("(max-width: 599px)");
   const board = useBoard() && lb.phase === "room" && !!lb.room && lb.room.status !== "waiting";
   return (
@@ -99,9 +96,9 @@ function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
         </IconBtn>
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-xl font-extrabold leading-tight"><span className="hidden sm:inline">Драфт против игрока</span><span className="sm:hidden">Против игрока</span></h1>
-          <p className="truncate text-xs text-txt-3">{nw ? <><span className="sm:hidden">{DEMO ? <span className="font-semibold text-gold">демо — без сервера</span> : "оценка ИИ в конце"}</span><span className="hidden sm:inline">лобби · второй капитан и зрители · оценка ИИ после драфта</span></> : "лобби · второй капитан и зрители · оценка ИИ после драфта"}</p>
+          <p className="truncate text-xs text-txt-3"><span className="sm:hidden">{DEMO ? <span className="font-semibold text-gold">демо — без сервера</span> : "оценка ИИ в конце"}</span><span className="hidden sm:inline">лобби · второй капитан и зрители · оценка ИИ после драфта</span></p>
         </div>
-        {DEMO && !(nw && phone) && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-xs font-bold text-gold">демо — без сервера</span>}
+        {DEMO && !phone && <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-xs font-bold text-gold">демо — без сервера</span>}
         {lb.me?.nick && <Account lb={lb} />}
       </div>
 
@@ -215,14 +212,13 @@ function Account({ lb }: { lb: Lobby }) {
 // Подтверждение: удаление навсегда. Безопасная кнопка — белая, удаление — красная.
 export function DeleteConfirm({ nick, google, onDelete, onClose }: { nick: string; google: boolean; onDelete: () => Promise<unknown>; onClose: () => void }) {
   const [busy, setBusy] = useState(false);
-  const nw = useNew();
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && !busy && onClose();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [busy, onClose]);
   // Окно стоит внутри карточки со стеклом (backdrop-filter), поэтому «на весь экран» для него — это размер карточки.
-  // Новый вид выносит его в body — встаёт поверх страницы, как остальные окна.
+  // Выносим его в body — встаёт поверх страницы, как остальные окна.
   const win = (
     <div data-scrim="" className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-3" onClick={() => !busy && onClose()} role="presentation">
       <div data-sheet="auto" role="alertdialog" aria-modal="true" aria-labelledby="del-h" onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-md flex-col gap-3 rounded-xl p-4 shadow-pop sm:p-5">
@@ -263,7 +259,7 @@ export function DeleteConfirm({ nick, google, onDelete, onClose }: { nick: strin
       </div>
     </div>
   );
-  return nw ? createPortal(win, document.body) : win;
+  return createPortal(win, document.body);
 }
 
 function GoogleButton({ lb, compact }: { lb: Lobby; compact?: boolean }) {
@@ -293,7 +289,7 @@ function GoogleButton({ lb, compact }: { lb: Lobby; compact?: boolean }) {
 }
 
 function Center({ children }: { children: React.ReactNode }) {
-  return <div className="surface grid min-h-[40vh] flex-1 place-items-center rounded-xl p-6 text-center text-sm text-txt-2">{<div>{children}</div>}</div>;
+  return <div className="surface grid min-h-[40vh] flex-1 place-items-center rounded-xl p-6 text-center text-sm text-txt-2"><div>{children}</div></div>;
 }
 
 // ── Ник гостя (2–24 символа) ──
