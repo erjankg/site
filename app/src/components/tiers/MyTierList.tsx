@@ -11,7 +11,8 @@ import { CHAMPIONS as champions } from "@/data/champions"; // min: ma
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { TIERS } from "@/data/tiers"; // min: Ht
 import { useTierSync } from "@/lobby/profile";
-import { loadMyTiers, MY_TIER_KEY, type MyTierBoard, type MyTierBoards } from "@/lib/myTierStorage"; // min: px, A5
+import { loadMyTiers, MY_TIER_KEY, sharedTier, tierKind, type MyTierBoard, type MyTierBoards } from "@/lib/myTierStorage"; // min: px, A5
+import { ConfirmSheet } from "@/look/parts";
 import { useDragToTier } from "@/hooks/useDragToTier"; // min: cx
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { DraggableChamp } from "./DraggableChamp"; // min: Sm
@@ -28,21 +29,33 @@ import { LANE_ROLE, LANES } from "@/live/resolve";
 // Ключ доски: роль для чемпов ("top"), "items:AD", "runes:main" и т.п. для остальных.
 export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "runes" }) {
   const [boards, setBoards] = useState<MyTierBoards>(loadMyTiers);
-  const [role, setRole] = useState<string>(() => {
-    try {
-      const g = new URLSearchParams(location.hash.split("?")[1] ?? "").get("t");
-      if (g) {
-        const r: string = JSON.parse(decodeURIComponent(atob(g))).r ?? "";
-        const pre = kind === "champs" ? "" : kind + ":";
-        if (kind === "champs" ? !r.includes(":") : r.startsWith(pre)) return r;
-      }
-    } catch {}
+  // Открыли чужую ссылку — показываем тот список, а свои лежат нетронутыми, пока человек сам не нажмёт «Забрать себе»
+  const [guest, setGuest] = useState<MyTierBoard | null>(() => {
+    const s = sharedTier();
+    return s && tierKind(s.role) === kind ? s.board : null;
+  });
+  const [role, setRoleRaw] = useState<string>(() => {
+    const s = sharedTier();
+    if (s && tierKind(s.role) === kind) return s.role;
     return kind === "champs" ? LANE_ROLE[savedLane() ?? "Baron"] : kind + ":all";
   });
+  const toMine = () => {
+    setGuest(null);
+    history.replaceState(history.state, "", "#tiers?mine=1"); // обновит страницу — останется на своём
+  };
+  const setRole = (r: string) => {
+    if (guest) toMine(); // по ссылке пришёл один список; другая линия — уже свои
+    setRoleRaw(r);
+  };
+  const [ask, setAsk] = useState<"clear" | "take" | null>(null);
   const filter = kind === "champs" ? "" : role.slice(kind.length + 1);
-  const board: MyTierBoard = boards[role] ?? {};
-  const setBoard = (g: MyTierBoard | ((b: MyTierBoard) => MyTierBoard)) =>
-    setBoards((k) => ({ ...k, [role]: typeof g == "function" ? g(k[role] ?? {}) : g }));
+  const own: MyTierBoard = boards[role] ?? {};
+  const board: MyTierBoard = guest ?? own;
+  const take = () => {
+    setBoards((k) => ({ ...k, [role]: board }));
+    toMine();
+    toast.success("Теперь это твой список");
+  };
   // Тир-листы в аккаунте (только у вошедших через Google): после входа — слитые списки, дальше каждое изменение уходит в аккаунт
   const boardsRef = useRef(boards);
   boardsRef.current = boards;
@@ -56,16 +69,21 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
 
   const roleRef = useRef(role);
   roleRef.current = role;
+  const guestRef = useRef(guest);
+  guestRef.current = guest;
 
   // stable callbacks for the drag hook
   const place = useMemo(
-    () => (g: string, k: string) =>
-      setBoards((y) => {
-        const S = roleRef.current,
-          x = { ...(y[S] ?? {}) };
+    () => (g: string, k: string) => {
+      const put = (b: MyTierBoard) => {
+        const x = { ...b };
         k === "pool" ? delete x[g] : (x[g] = k);
-        return { ...y, [S]: x };
-      }),
+        return x;
+      };
+      if (guestRef.current) return setGuest((b) => b && put(b));
+      const S = roleRef.current;
+      setBoards((y) => ({ ...y, [S]: put(y[S] ?? {}) }));
+    },
     [],
   );
   // Тап ничего не открывает — работаем только перетаскиванием (так проще).
@@ -94,8 +112,24 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
     } catch {}
   };
 
+  const placed = Object.keys(board).length;
   return (
     <>
+      {guest && (
+        <div className="surface flex flex-wrap items-center gap-2 rounded-xl px-3.5 py-3">
+          <p className="min-w-[180px] flex-1 text-sm text-txt-2">
+            <b className="text-txt">Тир-лист по ссылке.</b> Твой список не тронут.
+          </p>
+          <span className="flex flex-1 gap-2 sm:flex-none">
+            <button type="button" onClick={() => (Object.keys(own).length ? setAsk("take") : take())} className="press h-11 flex-1 whitespace-nowrap rounded-md bg-txt px-4 text-sm font-bold text-txt-inv">
+              Забрать себе
+            </button>
+            <button type="button" onClick={toMine} className="press glass-ctl h-11 flex-1 whitespace-nowrap rounded-md px-4 text-sm font-semibold text-txt-2">
+              Мой список
+            </button>
+          </span>
+        </div>
+      )}
       <div>
       <ListTop>
         {kind === "champs" ? (
@@ -136,12 +170,12 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
         <p className="nw-hint min-w-0 flex-1">
           <span className="sm:hidden">Зажми иконку пальцем и потяни на букву тира.</span>
           <span className="hidden sm:inline">Перетащи иконку в ряд или зажми её и потяни на букву тира.</span>{" "}
-          <span className="whitespace-nowrap">Расставлено {Object.keys(board).length} из {all.length}.</span>
+          <span className="whitespace-nowrap">Расставлено {placed} из {all.length}.</span>
         </p>
-        <button type="button" aria-label="Поделиться" title="Поделиться" onClick={share} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md text-txt-2">
+        <button type="button" aria-label="Поделиться" title="Поделиться" disabled={!placed} onClick={share} className="press glass-ctl grid size-11 shrink-0 place-items-center rounded-md text-txt-2 disabled:opacity-40 sm:size-10">
           <Share2 className="size-[17px]" />
         </button>
-        <button type="button" aria-label="Очистить" title="Очистить" onClick={() => setBoard({})} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md text-txt-2">
+        <button type="button" aria-label="Очистить" title="Очистить" disabled={!placed} onClick={() => setAsk("clear")} className="press glass-ctl grid size-11 shrink-0 place-items-center rounded-md text-txt-2 disabled:opacity-40 sm:size-10">
           <Trash2 className="size-[17px]" />
         </button>
       </div>
@@ -159,6 +193,26 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
           ))}
         </div>
       </Card>
+      {ask === "clear" && (
+        <ConfirmSheet
+          title="Очистить тир-лист?"
+          text={`Всё расставленное (${placed}) вернётся вниз. Отменить будет нельзя.`}
+          yes="Очистить"
+          no="Оставить"
+          onYes={() => (guest ? setGuest({}) : setBoards((k) => ({ ...k, [role]: {} })))}
+          onClose={() => setAsk(null)}
+        />
+      )}
+      {ask === "take" && (
+        <ConfirmSheet
+          title="Заменить свой список?"
+          text={`Здесь у тебя уже расставлено ${Object.keys(own).length}. Вместо этого встанет список по ссылке, вернуть старый будет нельзя.`}
+          yes="Заменить"
+          no="Оставить свой"
+          onYes={take}
+          onClose={() => setAsk(null)}
+        />
+      )}
       {drag &&
         createPortal(<RadialTiers cx={drag.ox} cy={drag.oy} over={over} board={board} placed={board[drag.id] != null} />, document.body)}
       {drag &&
@@ -199,7 +253,7 @@ function RadialTiers({ cx, cy, over, board, placed }: { cx: number; cy: number; 
     <div className="pointer-events-none fixed inset-0 z-[85]" aria-label="Тиры: отпусти на нужном">
       <span
         aria-hidden="true"
-        className="absolute rounded-full border border-line-strong bg-[rgb(10_12_16/0.82)]"
+        className="nw-wheel absolute rounded-full"
         style={{ left: x - R - 6, top: y - R - 6, width: (R + 6) * 2, height: (R + 6) * 2 }}
       />
       {items.map((g, i) => {
@@ -212,16 +266,9 @@ function RadialTiers({ cx, cy, over, board, placed }: { cx: number; cy: number; 
           <div
             key={g}
             data-drop={g}
-            className={cn(
-              "pointer-events-auto absolute grid size-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 shadow-pop transition-transform duration-100",
-              trash
-                ? over === g
-                  ? "scale-125 border-bad bg-[rgb(70_20_20/0.97)]"
-                  : "border-bad/70 bg-[rgb(40_16_16/0.94)]"
-                : over === g
-                  ? "scale-125 border-txt bg-[rgb(40_44_52/0.97)]"
-                  : "border-line-strong bg-[rgb(18_20_24/0.94)]",
-            )}
+            data-on={over === g ? "" : undefined}
+            data-trash={trash ? "" : undefined}
+            className={cn("nw-wheel-item pointer-events-auto absolute grid size-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-transform duration-100", over === g && "scale-125")}
             style={{ left: px, top: py }}
           >
             {trash ? (
@@ -229,7 +276,7 @@ function RadialTiers({ cx, cy, over, board, placed }: { cx: number; cy: number; 
             ) : (
               <span className="flex flex-col items-center gap-0.5">
                 <TierBadge tier={g} size="sm" />
-                <span className="tnum text-xs text-txt-3">{n}</span>
+                <span className="tnum text-xs text-txt-2">{n}</span>
               </span>
             )}
           </div>

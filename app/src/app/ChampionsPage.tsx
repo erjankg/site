@@ -1,5 +1,6 @@
 // min: US — список чемпионов (#champions) с RoleChips и винрейтом Алмаз+ в иконке.
 // min: NS — плитка-портрет чемпа.
+import { LoadFail } from "@/components/LoadFail";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { useIndex } from "@/live/hooks";
@@ -75,11 +76,7 @@ export function ChampionsPage() {
         />
       </ListTop>
       <Card className="nw-body">
-        {(index.loading || index.error) && (
-          <p className={cn("mb-2 text-sm", index.error ? "text-bad" : "text-txt-3")}>
-            {index.error ? "Не удалось загрузить список чемпионов. Обнови страницу чуть позже." : "Загружаю чемпионов…"}
-          </p>
-        )}
+        {index.error ? <LoadFail inline /> : index.loading && <p className="mb-2 text-sm text-txt-3">Загружаю чемпионов…</p>}
         {/* Сетка сама подстраивается под ширину: чем шире экран, тем больше чемпов в строке. */}
         <div data-champ-grid="" className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(72px,1fr))] sm:gap-2 lg:grid-cols-[repeat(auto-fill,minmax(84px,1fr))]">
           {list.map((c) => (

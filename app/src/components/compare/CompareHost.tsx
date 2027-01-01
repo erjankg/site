@@ -1,9 +1,11 @@
 // Два общих окна в стекле: «что изменилось» (по клику на значок патча) и «Сравнить» (бок о бок / до и после).
 // Открываются событиями из src/lib/compareBus.ts, живут один раз в Shell.
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getPatchChange } from "@/lib/patchLookup";
+import { freshPatchChange } from "@/lib/patchFresh";
+import { isHidden } from "@/nav/hidden";
 import { CHANGE_TYPE_LABEL } from "@/lib/patchLookup";
 import { historyOf } from "@/lib/patchHistory";
 import { openCompare, type CompareMode, type EntRef, type QuickRef } from "@/lib/compareBus";
@@ -21,17 +23,9 @@ import { DescText } from "@/components/DescText";
 import { ChangeHistory } from "@/live/ChangeHistory";
 import { loc } from "@/i18n";
 
-function useEsc(on: boolean, close: () => void) {
-  useEffect(() => {
-    if (!on) return;
-    const h = (e: KeyboardEvent) => e.key === "Escape" && close();
-    document.addEventListener("keydown", h);
-    return () => document.removeEventListener("keydown", h);
-  }, [on, close]);
-}
-
 function Shell({ title, onClose, children, wide }: { title: React.ReactNode; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
-  return (
+  // В body, а не внутри страницы: предмет открывают и из других окон («Все руны», поиск) — он должен встать поверх них
+  return createPortal(
     <div data-scrim="" className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" onClick={onClose}>
       <div
         role="dialog"
@@ -45,13 +39,14 @@ function Shell({ title, onClose, children, wide }: { title: React.ReactNode; onC
       >
         <div className="flex items-center gap-2">
           <h2 className="min-w-0 flex-1 font-display text-lg font-bold">{title}</h2>
-          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-9 place-items-center rounded-md">
-            <X className="size-4" />
+          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-11 shrink-0 place-items-center rounded-md sm:size-9">
+            <X className="size-5 sm:size-4" />
           </button>
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -95,11 +90,6 @@ export function CompareHost() {
     window.addEventListener("hashchange", h);
     return () => window.removeEventListener("hashchange", h);
   }, []);
-  useEsc(!!info || !!cmp || !!quick, () => {
-    setInfo(null);
-    setCmp(null);
-    setQuick(null);
-  });
 
   if (quick) {
     if (quick.kind === "items") {
@@ -185,7 +175,7 @@ export function CompareHost() {
 
   if (info) {
     const ent = findEnt(info.kind, info.key);
-    const ch = info.kind === "system" ? null : getPatchChange(info.kind, info.key);
+    const ch = info.kind === "system" ? null : freshPatchChange(info.kind, info.key);
     const hist = historyOf(info.kind, info.key);
     if (ent && ch)
       return (
@@ -209,6 +199,8 @@ export function CompareHost() {
               </li>
             ))}
           </ul>
+          {/* «Сравнение» скрыто от посетителей (nav/hidden.ts) — и отсюда в него не зовём; владелец видит с ?edit=1 */}
+          {!isHidden("diff") && (
           <div className="flex flex-wrap gap-2">
             {hist.rows.length > 0 && (
               <button
@@ -227,6 +219,7 @@ export function CompareHost() {
               Сравнить с другим
             </button>
           </div>
+          )}
         </Shell>
       );
   }

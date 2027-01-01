@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { BaseStatKey, ChampBaseStats } from "@/data/champBaseStats";
 import type { Role } from "@/data/roles";
-import { PATCH_BASE, loadPatchFile } from "./store";
+import { PATCH_BASE, loadPatchFile, once, ready } from "./store";
 import { useIndex } from "./hooks";
 import { LANE_ROLE } from "./resolve";
 
@@ -25,14 +25,16 @@ interface Calc {
 
 // Абсолютный адрес счётчика: на боевом PATCH_BASE = "/data/" (относительный), в превью — CDN.
 const calcUrl = () => new URL(`${PATCH_BASE}wr-calc.mjs`, location.href).href;
-let calcP: Promise<Calc> | null = null;
-export const loadCalc = () => (calcP ??= import(/* @vite-ignore */ calcUrl()) as Promise<Calc>);
+// Счётчик не загрузился — браузер помнит неудачу по адресу, поэтому вторая попытка идёт с меткой
+let tries = 0;
+export const loadCalc = () => once("calc", () => import(/* @vite-ignore */ calcUrl() + (tries++ ? `?${tries}` : "")) as Promise<Calc>);
 
-let statsP: Promise<StatsFile> | null = null;
-const loadStats = () =>
-  (statsP ??= loadPatchFile<PatchesFile>("patches.json").then((p) =>
-    loadPatchFile<StatsFile>(`patches/${p.current}/stats.json`),
-  ));
+const loadStats = () => once("stats", () => loadPatchFile<PatchesFile>("patches.json").then((p) => loadPatchFile<StatsFile>(`patches/${p.current}/stats.json`)));
+const both = (): { file: StatsFile; calc: Calc } | null => {
+  const file = ready<StatsFile>("stats");
+  const calc = ready<Calc>("calc");
+  return file && calc ? { file, calc } : null;
+};
 
 // Скорость атаки — официальная таблица Riot (7.3), дальность — Wild Rift. Чего нет для чемпиона — из ПК-версии, с пометкой «≈».
 
@@ -50,18 +52,28 @@ export interface LiveStats {
 
 export function useLiveStats(): LiveStats {
   const index = useIndex();
-  const [st, setSt] = useState<{ file: StatsFile; calc: Calc } | null>(null);
+  const [st, setSt] = useState(both);
   const [error, setError] = useState<string | null>(null);
+  const [again, setAgain] = useState(0);
   useEffect(() => {
+    if (st) return;
     let alive = true;
+    const online = () => setAgain((n) => n + 1); // связь вернулась — пробуем ещё раз
+    setError(null);
     Promise.all([loadStats(), loadCalc()]).then(
       ([file, calc]) => alive && setSt({ file, calc }),
-      (e) => alive && setError(String(e?.message ?? e)),
+      (e) => {
+        if (!alive) return;
+        setError(String(e?.message ?? e));
+        window.addEventListener("online", online, { once: true });
+      },
     );
     return () => {
       alive = false;
+      window.removeEventListener("online", online);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [again]);
 
   return useMemo<LiveStats>(() => {
     const empty = { crit: () => ({ dmg: 200, mult: 100 }), champs: [], byId: {}, approx: () => false, patch: "" };

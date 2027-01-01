@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils"; // min: E
 import { ChampionIcon } from "./ChampionIcon"; // min: Kp
 // EXTERNAL (defined outside this span):
-import { getPatchChange } from "@/lib/patchLookup"; // min: zp
+import { usePatchChange } from "@/lib/patchFresh";
 import { PatchBadge } from "@/components/PatchBadge"; // min: Ir
 
 interface ChampAvatarProps {
@@ -13,13 +13,17 @@ interface ChampAvatarProps {
 }
 
 // min: Ie
-export function ChampAvatar({ id, size = 32, className, patch }: ChampAvatarProps) {
-  const icon = (
-    <ChampionIcon id={id} size={size} rounded="xl" className={cn("rounded-sm", size >= 48 && "rounded-md", className)} />
-  );
-  const change = patch ? getPatchChange("champions", id) : null;
+export function ChampAvatar({ patch, ...p }: ChampAvatarProps) {
+  return patch ? <Marked {...p} /> : <Plain {...p} />;
+}
+const Plain = ({ id, size = 32, className }: Omit<ChampAvatarProps, "patch">) => (
+  <ChampionIcon id={id} size={size} rounded="xl" className={cn("rounded-sm", size >= 48 && "rounded-md", className)} />
+);
+function Marked({ id, size = 32, className }: Omit<ChampAvatarProps, "patch">) {
+  const icon = <Plain id={id} size={size} className={className} />;
+  const change = usePatchChange("champions", id);
   return change ? (
-    <span className="relative inline-block shrink-0">
+    <span className="relative block shrink-0" style={{ width: size, height: size }}>
       {icon}
       <PatchBadge
         type={change.type}

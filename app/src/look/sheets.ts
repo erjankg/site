@@ -1,13 +1,21 @@
-// Окна на телефоне: закрыть смахиванием вниз и кнопкой «Назад» телефона.
+// Окна: закрыть смахиванием вниз (телефон), кнопкой «Назад» (телефон и ПК) и клавишей Esc.
 // Работает для любого окна сайта: подложка [data-scrim] (нажатие по ней = закрыть) → внутри [data-sheet].
+// Слой без подложки («Всё», поиск, «Подготовка» в драфте) ставит внутрь <BackStep onBack={…} /> — «Назад» нажмёт его.
 // Одна установка на документ, как press-fx: сами окна про это не знают.
 let installed = false;
+const LAYERS = "[data-scrim], [data-back]";
 const phone = () => window.matchMedia("(max-width: 599px)").matches;
+let order: HTMLElement[] = []; // открытые окна в том порядке, в каком их открывали
+const layers = () => {
+  const now = Array.from(document.querySelectorAll<HTMLElement>(LAYERS));
+  order = order.filter((x) => now.includes(x));
+  for (const x of now) if (!order.includes(x)) order.push(x);
+  return order;
+};
 const top = () => {
-  const all = document.querySelectorAll<HTMLElement>("[data-scrim]");
+  const all = layers();
   return all.length ? all[all.length - 1] : null;
 };
-const close = (scrim: HTMLElement | null) => scrim?.click();
 
 export function installSheets() {
   if (installed || typeof document === "undefined") return;
@@ -24,7 +32,7 @@ export function installSheets() {
       if (!phone() || e.touches.length !== 1) return;
       const t = e.target as Element;
       sheet = t.closest<HTMLElement>("[data-sheet]");
-      if (!sheet || t.closest("input,select,textarea,[role=slider]")) return void (sheet = null);
+      if (!sheet || t.closest("input,select,textarea,[role=slider],.touch-none")) return void (sheet = null); // ползунок или то, что тянут пальцем
       // список внутри окна прокручен — палец листает его, а не закрывает окно
       for (let n: Element | null = t; n && n !== sheet.parentElement; n = n.parentElement) if (n.scrollTop > 0) return void (sheet = null);
       y0 = e.touches[0].clientY;
@@ -54,36 +62,52 @@ export function installSheets() {
     if (dy > 110) {
       s.style.transform = "translateY(100%)";
       const scrim = s.closest<HTMLElement>("[data-scrim]");
-      setTimeout(() => close(scrim), 110);
+      setTimeout(() => {
+        scrim?.click();
+        // окно не закрылось (занято) — вернуть на место
+        setTimeout(() => s.isConnected && (s.style.transform = ""), 60);
+      }, 110);
     } else s.style.transform = "";
   };
   document.addEventListener("touchend", end, { passive: true });
   document.addEventListener("touchcancel", end, { passive: true });
 
-  // ── кнопка «Назад» телефона закрывает окно, а не уводит со страницы ──
-  let depth = 0; // сколько наших записей лежит в истории
-  let skip = false;
-  new MutationObserver(() => {
-    if (!phone()) return;
-    const n = document.querySelectorAll("[data-scrim]").length;
-    if (n > depth) {
-      depth = n;
-      history.pushState({ ...(history.state ?? {}), nwSheet: n }, "");
-    } else if (n < depth) {
-      const back = depth - n;
-      depth = n;
-      // окно закрыли крестиком — убираем свою запись (если страница не сменилась)
-      if (history.state?.nwSheet) {
-        skip = true;
-        history.go(-back);
-      }
-    }
-  }).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("popstate", () => {
-    if (skip) return void (skip = false);
-    if (depth > 0) {
-      depth -= 1;
-      close(top());
-    }
+  // ── Esc закрывает верхнее окно, одно за раз. Поле, где Esc стирает набранное, останавливает событие само (stopPropagation) ──
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    const t = top();
+    if (!t) return;
+    e.preventDefault();
+    t.click();
   });
+
+  // ── «Назад» закрывает верхнее окно, а не уводит со страницы ──
+  // На каждое открытое окно в истории лежит запись { nwSheet: номер }. Окон и записей всегда поровну.
+  const level = () => (history.state?.nwSheet as number | undefined) ?? 0;
+  let going = 0; // ждём, пока браузер вернётся на столько записей
+  const back = (n: number) => {
+    going = n;
+    history.go(-n);
+    setTimeout(() => (going = 0), 500); // внутри чужой страницы переход может не случиться
+  };
+  const sync = () => {
+    if (going) return;
+    const n = layers().length;
+    let at = level();
+    while (at < n) history.pushState({ ...(history.state ?? {}), nwSheet: ++at }, "");
+    if (at > n) back(at - n); // окно закрыли крестиком — убираем его запись
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("popstate", () => {
+    if (going) {
+      going = 0;
+      return sync();
+    }
+    const want = level();
+    let n = layers().length;
+    if (n < want) return back(want - n); // запись закрытого окна: перешли из него на другую страницу — пропускаем
+    for (; n > want; n--) top()?.click();
+    requestAnimationFrame(sync); // окно осталось (занято) — вернуть его запись
+  });
+  sync();
 }

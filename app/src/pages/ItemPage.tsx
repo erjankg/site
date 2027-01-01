@@ -1,5 +1,6 @@
 // min: kx — страница предмета (hash #item-<id>). Внутри сайта предмет открывается окном (CompareHost),
 // сюда приходят из поиска Google — поэтому здесь то же самое: статы, описание, сборка, когда менялся.
+import { soft } from "@/lib/soft";
 import { Button } from "@/components/ui/button"; // min: Z
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { EmptyState } from "@/components/EmptyState"; // min: bl
@@ -99,8 +100,8 @@ function ItemRow({ label, ids, go, className }: { label: string; ids: string[]; 
             <span className="block overflow-hidden rounded-md" data-zoom="">
               <GameIcon kind="items" name={s.en} size={52} />
             </span>
-            <span lang="ru" data-long={loc(s).split(/[\s-]+/).some((w) => w.length > 10) ? "" : undefined} className="line-clamp-3 w-full break-words text-xs leading-4 text-txt-2 [hyphens:auto]">
-              {loc(s)}
+            <span lang="ru" data-long={loc(s).split(/[\s-]+/).some((w) => w.length > 10) ? "" : undefined} className="line-clamp-3 w-full break-words text-xs leading-4 text-txt-2">
+              {soft(loc(s))}
             </span>
             {s.price ? (
               <span data-price="" className="tnum text-xs text-gold">

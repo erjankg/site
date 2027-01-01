@@ -3,6 +3,7 @@
 // В сборке-артефакте (VITE_LOCAL_IMG=1) сперва смотрит в пачку картинок из манифеста
 // (public-img/manifest.json, см. scripts/fetch-images.mjs); в обычной сборке манифест в бандл не попадает
 // (виртуальный модуль в vite.config.ts пустой).
+import { useSyncExternalStore } from "react";
 import manifest from "virtual:img-manifest";
 import localIcons from "@/data/generated/local-icons.json";
 
@@ -22,15 +23,27 @@ function ownIcon(url: string): string | null {
 
 // Пачка картинок (img-pack.json: {"img/x.webp": "data:..."}) — грузится один раз до старта приложения (main.tsx).
 let pack: Record<string, string> = {};
+let ver = 0;
+const subs = new Set<() => void>();
 export async function loadImgPack(): Promise<void> {
   if (!LOCAL) return;
   try {
     const r = await fetch("./img-pack.json");
-    if (r.ok) pack = await r.json();
+    if (!r.ok) return;
+    pack = await r.json();
+    ver++;
+    subs.forEach((f) => f());
   } catch {
     /* без пачки — инициалы */
   }
 }
+const watch = (f: () => void) => {
+  subs.add(f);
+  return () => void subs.delete(f);
+};
+/** Макет: пачка картинок приходит уже после первого кадра. Картинки перерисовываются сами, остальное на экране не сбрасывается.
+ *  На сайте пачки нет — число всегда 0. */
+export const useImgPack = (): number => useSyncExternalStore(watch, () => ver);
 
 export function resolveImg<T extends string | undefined | null>(url: T): T | string {
   if (!url) return url;

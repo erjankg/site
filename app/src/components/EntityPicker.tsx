@@ -1,5 +1,6 @@
 // Выбор чемпиона / предмета / руны. Правило сайта: НИКОГДА не выпадающий текстовый список.
 // Нажал на поле → открывается окно (на телефоне — на весь экран) с иконками и фильтром → выбрал → окно закрылось.
+import { soft } from "@/lib/soft";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Search, X } from "lucide-react";
@@ -70,21 +71,24 @@ export function EntityPicker({
           <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-txt-3" />
         </span>
       </button>
-      {open && (
-        <PickerSheet
-          kind={kind}
-          title={label}
-          opts={opts}
-          filters={filters}
-          value={value}
-          mark={mark}
-          onClose={() => setOpen(false)}
-          onPick={(id) => {
-            onChange(id);
-            setOpen(false);
-          }}
-        />
-      )}
+      {/* в body: поле бывает внутри стеклянного окна, а там «на весь экран» — это размер самого окна */}
+      {open &&
+        createPortal(
+          <PickerSheet
+            kind={kind}
+            title={label}
+            opts={opts}
+            filters={filters}
+            value={value}
+            mark={mark}
+            onClose={() => setOpen(false)}
+            onPick={(id) => {
+              onChange(id);
+              setOpen(false);
+            }}
+          />,
+          document.body,
+        )}
     </>
   );
 }
@@ -142,12 +146,12 @@ function PickerSheet({
         <div className="flex items-center gap-2">
           <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
           {onClear && (
-            <button type="button" onClick={onClear} className="press glass-ctl h-9 rounded-md px-3 text-sm font-semibold text-txt-2">
+            <button type="button" onClick={onClear} className="press glass-ctl h-11 rounded-md px-3 text-sm font-semibold text-txt-2 sm:h-9">
               Убрать
             </button>
           )}
-          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-9 place-items-center rounded-md">
-            <X className="size-4" />
+          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-11 shrink-0 place-items-center rounded-md sm:size-9">
+            <X className="size-5 sm:size-4" />
           </button>
         </div>
         <label className="glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3">
@@ -195,7 +199,7 @@ function PickerSheet({
               <span data-zoom="" className="block overflow-hidden rounded-md">
                 <Icon kind={kind} o={o} size={48} />
               </span>
-              <span data-name={nameFit(o.name)} className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-2">{o.name}</span>
+              <span data-name={nameFit(o.name)} className="line-clamp-2 h-7 w-full text-center text-xs leading-[14px] text-txt-2">{soft(o.name)}</span>
               {mark?.(o.id) && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-gold" aria-label="менялся в последнем патче" />}
             </button>
           ))}

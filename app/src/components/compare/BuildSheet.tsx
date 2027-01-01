@@ -103,8 +103,8 @@ export function BuildSheet({
   const list = POOL.filter((g: any) => g.cat === cat);
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()} className="surface mx-auto flex h-full w-full max-w-xl flex-col overflow-hidden border-line-strong sm:my-4 sm:h-[calc(100%-2rem)] sm:rounded-xl sm:border">
+    <div data-scrim="" className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 sm:p-4" onClick={onClose} role="presentation">
+      <div role="dialog" aria-label={title} data-sheet="tall" onClick={(e) => e.stopPropagation()} className="surface flex h-full w-full max-w-xl flex-col overflow-hidden sm:h-[calc(100%-2rem)] sm:rounded-xl">
         <header className="flex items-center gap-2 border-b border-line px-3 py-2">
           <b className="font-display text-lg">{title}</b>
           <span className="ml-auto flex gap-1">

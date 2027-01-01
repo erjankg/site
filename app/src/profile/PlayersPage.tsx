@@ -1,6 +1,6 @@
 // Вкладка «Пользователи» (#users): ники игроков сайта, поиск, кто сейчас на сайте. Нажал ник — карточка
 // (роль, ранг, соцсети) и «Пригласить на драфт». Работает без входа. Логика — usePlayers() (lobby/profile.ts).
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { EyeOff, Swords, UserRound, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ListTop, SearchRow } from "@/look/list";
@@ -96,11 +96,6 @@ export function PlayersPage({ go }: { go: (route: string) => void }) {
 }
 
 function PlayerCard({ p, online, busy, needNick, onInvite, onClose, go }: { p: Profile; online: boolean; busy: boolean; needNick: boolean; onInvite: () => void; onClose: () => void; go: (r: string) => void }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
   const nets = NET_LIST.filter((n) => p.socials[n]);
   return (
     <div data-scrim="" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onClick={onClose} role="presentation">

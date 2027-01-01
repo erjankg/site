@@ -2,7 +2,7 @@
 // min: Kp (component), mw (fallbackIconUrl), hw (initials)
 import { memo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 import { CHAMPION_BY_ID, CHAMPIONS } from "@/data/champions"; // min: Se
 // EXTERNAL: Rg — map champId -> local/embedded icon override (defined outside this span)
 import { CHAMPION_ICON_OVERRIDES } from "@/data/championIconOverrides"; // min: Rg
@@ -35,7 +35,10 @@ interface ChampionIconProps {
 }
 
 // min: Kp
-export const ChampionIcon = memo(function ChampionIcon({ id, size, className, rounded = "xl" }: ChampionIconProps) {
+export const ChampionIcon = memo(function ChampionIcon(p: ChampionIconProps) {
+  return <Icon key={useImgPack()} {...p} />;
+});
+function Icon({ id, size, className, rounded = "xl" }: ChampionIconProps) {
   const champ = CHAMPION_BY_ID[id] ?? BY_LOOSE[loose(id)];
   const sources = [CHAMPION_ICON_OVERRIDES[id], champ?.icon, fallbackIconUrl(id)].filter(Boolean) as string[];
   const [srcIndex, setSrcIndex] = useState(0);
@@ -78,4 +81,4 @@ export const ChampionIcon = memo(function ChampionIcon({ id, size, className, ro
       className={cn("block shrink-0 bg-secondary object-cover", fluid, radius, className)}
     />
   );
-});
+}

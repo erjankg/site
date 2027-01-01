@@ -2,9 +2,9 @@
 // Source: index.html line ~952 (be).
 import { memo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 import { resolveIcon, type IconKind } from "@/lib/icons";
-import { getPatchChange } from "@/lib/patchLookup";
+import { usePatchChange } from "@/lib/patchFresh";
 import { PatchBadge } from "@/components/PatchBadge";
 
 interface GameIconProps {
@@ -18,23 +18,26 @@ interface GameIconProps {
 }
 
 // min: be
-export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, className, patch, fallbackSrc }: GameIconProps) {
-  const change = patch && (kind === "items" || kind === "runes") ? getPatchChange(kind, name) : null;
-  if (change)
-    return (
-      <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>
-        <GameIcon kind={kind} name={name} size={size} round={round} className={className} />
-        <PatchBadge
-          type={change.type}
-          patch={change.patch}
-          size={Math.max(10, Math.round(size * 0.24))}
-          entity={{ kind: kind as "items" | "runes", key: name }}
-          className="absolute right-0.5 top-0.5"
-        />
-      </span>
-    );
+export const GameIcon = memo(function GameIcon({ patch, ...p }: GameIconProps) {
+  return patch && (p.kind === "items" || p.kind === "runes") ? <Marked {...p} kind={p.kind} /> : <Plain {...p} />;
+});
 
-  // NOTE: hooks are called after an early return in the original build (kept as-is).
+/** Иконка со значком «усилено / ослаблено в таком-то патче». */
+function Marked({ kind, ...p }: Omit<GameIconProps, "patch" | "kind"> & { kind: "items" | "runes" }) {
+  const change = usePatchChange(kind, p.name);
+  const size = p.size ?? 48;
+  if (!change) return <Plain kind={kind} {...p} />;
+  return (
+    // block, как и сама картинка: строчный элемент добавлял снизу 6 px — названия у предметов со значком стояли ниже соседних
+    <span className="relative block shrink-0" style={{ width: size, height: size }}>
+      <Plain kind={kind} {...p} />
+      <PatchBadge type={change.type} patch={change.patch} size={Math.max(10, Math.round(size * 0.24))} entity={{ kind, key: p.name }} className="absolute right-0.5 top-0.5" />
+    </span>
+  );
+}
+
+const Plain = (p: Omit<GameIconProps, "patch">) => <Img key={useImgPack()} {...p} />;
+function Img({ kind, name, size = 48, round, className, fallbackSrc }: Omit<GameIconProps, "patch">) {
   const EMPTY = "data:,";
   const byName = resolveImg(resolveIcon(kind, name));
   const fb = fallbackSrc ? resolveImg(fallbackSrc) : "";
@@ -79,4 +82,4 @@ export const GameIcon = memo(function GameIcon({ kind, name, size = 48, round, c
       style={{ width: size, height: size }}
     />
   );
-});
+}

@@ -152,6 +152,9 @@ export const loadDraftKb = () =>
     for (const k of POINT_ENGAGE) if (champs[k]) champs[k] = { ...champs[k], pointEngage: 1 };
     if (cur) for (const [k, cc] of Object.entries(cur.latest)) if (champs[k]) champs[k] = cur.c.applyCurves(champs[k], cc);
     return { ...kb, champs };
+  }).catch((e) => {
+    kbLoad = null; // не пришло — в следующий раз пробуем снова
+    throw e;
   }));
 /** Вход в бой прицельным умением в одну цель. Черновик Claude по механикам — ждёт проверки Эржана (2026-12-23). */
 const POINT_ENGAGE = ["Camille", "Vi", "Jax", "Irelia", "XinZhao", "Nocturne", "Pantheon", "LeeSin", "Akali", "Zed", "MonkeyKing", "Nautilus", "Mordekaiser", "Rengar"];

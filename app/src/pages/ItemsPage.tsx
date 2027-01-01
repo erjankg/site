@@ -1,5 +1,5 @@
 // min: fx — Items catalog page (hash route #items)
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { ArrowDown, ArrowUp, Info } from "lucide-react"; // min: Vp
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { Panel as Card } from "@/components/Panel"; // min: q
@@ -10,11 +10,12 @@ import { ITEM_CATEGORY_TABS } from "@/data/itemCategories"; // min: rx
 import { ItemCell } from "@/components/items/ItemCell"; // min: bx
 import { ItemTooltip, type ItemTooltipHandle } from "@/components/items/ItemTooltip"; // min: wx
 import { Cells, ListTop, SearchRow } from "@/look/list";
+import { useKept } from "@/lib/navMemory";
 
 export function ItemsPage({ go: e }: { go: (route: string) => void }) {
-  const [cat, setCat] = useState<ItemCategory>("AD");
-  const [query, setQuery] = useState("");
-  const [desc, setDesc] = useState(true); // дорогие сверху; повторный тап по активной категории разворачивает
+  const [cat, setCat] = useKept<ItemCategory>("cat", "AD");
+  const [query, setQuery] = useKept("q", "");
+  const [desc, setDesc] = useKept("desc", true); // дорогие сверху; повторный тап по активной категории разворачивает
   const counts = useMemo(() => {
     const l: Record<string, number> = { all: items.length };
     for (const d of items) l[d.cat === "Чары" ? "AP" : d.cat] = (l[d.cat === "Чары" ? "AP" : d.cat] ?? 0) + 1;

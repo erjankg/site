@@ -5,6 +5,7 @@
 //  • фирлес-серия до 7 карт: сыгранные чемпионы полоской сверху, после драфта — «Карта N →»;
 //  • «Подготовка капитана» (кнопка с людьми): пулы своих игроков и соперника, свой тир-лист компета.
 //  • планшет/телефон: команды строками сверху, сетка, кнопка «Взять/Забанить» прилипает к низу.
+import { LoadFail } from "@/components/LoadFail";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Undo2, Search, X, ExternalLink, Users, Plus, Star, Trash2, Check, Sparkles, ChevronDown } from "lucide-react";
@@ -18,7 +19,8 @@ import { useDraft, MAX_MAPS, type PlayedMap, type CaptainSetup } from "./useDraf
 import type { DraftModel } from "./model";
 import { LANES, type Lane, type Side, bansOf, currentStep, picksOf, unavailable, type DraftState } from "./rules";
 import { forecast, setNameFn, type CaptainTiers, type Comment, type Grade, type Option, type Player } from "./brain";
-import { nameFit, shortName } from "@/look/parts";
+import { ConfirmSheet, nameFit, shortName } from "@/look/parts";
+import { BackStep } from "@/look/BackStep";
 import { useMediaQuery } from "@/app/useRailMode";
 import { MoveScore, useFreshMark } from "./MoveScore";
 import { accuracy, tierText } from "./tier";
@@ -84,7 +86,7 @@ function Seg<T extends string | number>({ value, options, onChange, label }: { v
   );
 }
 const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; label: string; children: React.ReactNode; disabled?: boolean }) => (
-  <button type="button" aria-label={label} title={label} onClick={onClick} disabled={disabled} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md text-txt disabled:opacity-40">
+  <button type="button" aria-label={label} title={label} onClick={onClick} disabled={disabled} className="press glass-ctl grid size-11 shrink-0 place-items-center rounded-md text-txt disabled:opacity-40 sm:size-10">
     {children}
   </button>
 );
@@ -92,7 +94,7 @@ const IconBtn = ({ onClick, label, children, disabled }: { onClick: () => void; 
 // mode: "cap" — драфт кэп (ИИ-помощник: советы, баны, разбор; подготовка — пулы и тир-листы);
 //       "ai"  — против ИИ без помощника, в конце только оценка ИИ («Итог»).
 export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mode?: "ai" | "cap" }) {
-  const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane } = useDraft();
+  const { rank, setRank, mySide, level, setLevel, model, err, st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc, series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane, started } = useDraft(mode);
   const mark = useFreshMark(comments, mySide);
   // Всегда максимум: данные «Челленджер», ИИ «Сильный кэп» (выбора на экране нет).
   // Claude Code: можно сделать это значениями по умолчанию в useDraft и убрать эффект.
@@ -104,6 +106,18 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
   const board = useMediaQuery("(max-width: 599px)");
   const [pane, setPane] = useState<"pick" | "tips" | "log">("pick");
   const [prep, setPrep] = useState(false); // экран «Подготовка капитана» вместо доски
+  // Стереть ходы — только после «точно?»: «Заново» стоит рядом с «Отменить ход», промахнуться легко
+  const [ask, setAsk] = useState<{ title: string; text: string; yes: string; no: string; run: () => void } | null>(null);
+  const redo = (side?: Side) =>
+    started
+      ? setAsk({
+          title: side ? "Сменить сторону?" : "Начать карту заново?",
+          text: `Ходы этой карты сотрутся, драфт начнётся с первого бана.${series.length ? " Сыгранные карты серии останутся." : ""}`,
+          yes: side ? "Сменить" : "Стереть",
+          no: "Оставить",
+          run: () => restart(side),
+        })
+      : restart(side);
   const cap = mode === "cap";
   const [aiOnPref, setAiOn] = useAiHelper();
   const aiOn = cap && aiOnPref; // ИИ-помощник — только у кэпа
@@ -114,11 +128,11 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
   // ── верхняя полоса: назад · название · ход · кнопки ──
   const top = (
     <header className="flex items-center gap-2">
-      <IconBtn onClick={() => (onExit ? onExit() : history.back())} label="Назад — выйти из драфта">
+      <IconBtn onClick={() => (prep ? setPrep(false) : onExit ? onExit() : history.back())} label={prep ? "Назад — к драфту" : "Назад — выйти из драфта"}>
         <ArrowLeft className="size-5" />
       </IconBtn>
       <div className="min-w-0 flex-1">
-        <h1 className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
+        <h1 data-dr-title="" className="truncate font-display text-lg font-extrabold leading-tight sm:text-xl">{cap ? "Драфт кэп" : "Драфт против ИИ"}</h1>
         <p className="truncate text-xs text-txt-3">
           Карта {mapNo} из {MAX_MAPS}{board ? " · фирлес" : <span className="hidden md:inline"> · фирлес · против ИИ</span>}
           {date && !board ? <span className="hidden lg:inline"> · данные {date}</span> : ""}
@@ -156,7 +170,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
       <IconBtn onClick={undo} label="Отменить ход" disabled={!canUndo}>
         <Undo2 className="size-5" />
       </IconBtn>
-      <IconBtn onClick={() => restart()} label="Заново">
+      <IconBtn onClick={() => redo()} label="Заново" disabled={!started}>
         <RotateCcw className="size-5" />
       </IconBtn>
       <IconBtn onClick={() => setShowSettings((v) => !v)} label="Настройки драфта">
@@ -192,15 +206,26 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     </div>
   );
 
+  const confirm = ask && <ConfirmSheet {...ask} onYes={ask.run} onClose={() => setAsk(null)} />;
   const settings = showSettings && (
     // Эржан: выбора ранга и силы ИИ нет — всегда максимум (данные «Челленджер», ИИ «Сильный кэп»)
     <div className="surface grid shrink-0 gap-2 rounded-xl p-3 sm:grid-cols-[1fr_auto] sm:items-end">
-      <Seg label="Моя сторона" value={mySide} onChange={(v) => restart(v)} options={[{ v: "blue", l: "Я за синих", cls: "text-blue" }, { v: "red", l: "Я за красных", cls: "text-red" }]} />
+      <Seg label="Моя сторона" value={mySide} onChange={(v) => v !== mySide && redo(v)} options={[{ v: "blue", l: "Я за синих", cls: "text-blue" }, { v: "red", l: "Я за красных", cls: "text-red" }]} />
       <button
         type="button"
         onClick={() => {
-          newSeries();
-          setShowSettings(false);
+          const run = () => {
+            newSeries();
+            setShowSettings(false);
+          };
+          if (!started && !series.length) return run();
+          setAsk({
+            title: "Начать новую серию?",
+            text: series.length ? `Сотрутся сыгранные карты (${series.length}) и ходы этой.` : "Ходы этой карты сотрутся.",
+            yes: "Стереть",
+            no: "Оставить",
+            run,
+          });
         }}
         className="press glass-ctl h-10 rounded-md px-3 text-sm font-semibold text-txt-2"
       >
@@ -213,7 +238,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     return (
       <Frame>
         {top}
-        <p className="surface rounded-xl p-4 text-sm text-txt-2">Не удалось загрузить данные для драфта ({err}). Обнови страницу.</p>
+        <LoadFail className="my-auto" />
       </Frame>
     );
   if (!model || !ctx)
@@ -271,8 +296,10 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
   if (prep)
     return (
       <Frame>
+        <BackStep onBack={() => setPrep(false)} />
         {top}
         {capRow}
+        {confirm}
         <CaptainPrep setup={setup} setSetup={setSetup} model={model} onDone={() => setPrep(false)} />
       </Frame>
     );
@@ -286,6 +313,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
     const cur = done && pane === "pick" ? "tips" : pane;
     return (
       <Frame className="nw-frame">
+        {confirm}
         {top}
         {capRow}
         {settings}
@@ -316,6 +344,7 @@ export function DraftScreen({ onExit, mode = "cap" }: { onExit?: () => void; mod
 
   return (
     <Frame>
+      {confirm}
       {top}
       {settings}
       <MoveScore mark={mark} />
@@ -470,15 +499,12 @@ function LaneSlot({ hero, lanes, onLane, model, mirror, wrap, className, childre
   useEffect(() => {
     if (!open) return;
     const off = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && !pop.current?.contains(e.target as Node) && setOpen(false);
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const close = () => setOpen(false);
     document.addEventListener("pointerdown", off);
-    document.addEventListener("keydown", esc);
     window.addEventListener("resize", close);
     window.addEventListener("scroll", close, true);
     return () => {
       document.removeEventListener("pointerdown", off);
-      document.removeEventListener("keydown", esc);
       window.removeEventListener("resize", close);
       window.removeEventListener("scroll", close, true);
     };
@@ -511,6 +537,7 @@ function LaneSlot({ hero, lanes, onLane, model, mirror, wrap, className, childre
             pos.up && "-translate-y-full",
           )}
         >
+          <BackStep onBack={() => setOpen(false)} />
           <p className="px-1.5 pb-1 text-xs text-txt-3">
             Линия: <b className="text-txt">{ruName(model.keyOf[hero])}</b>
           </p>

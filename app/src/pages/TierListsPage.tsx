@@ -1,11 +1,12 @@
 // min: sx — "Тир-листы" (hash route #tiers). Два ВИДА: Мета (готовое, ИИ+модеры) и Свой (пусто, строишь сам).
 // Внутри каждого — Чемпы / Предметы / Руны. Чемпы разбиты по ролям, предметы — фильтр роли, руны — мейн+доп.
-import { useState } from "react";
+import { useKept } from "@/lib/navMemory";
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
 import { BUILDS_TOTAL } from "@/data/catalog"; // min: vm
 import { MetaTierList } from "@/components/tiers/MetaTierList"; // min: ix
 import { MyTierList } from "@/components/tiers/MyTierList"; // min: ux
+import { sharedTier, tierKind } from "@/lib/myTierStorage";
 import { CatalogTierList } from "@/components/tiers/CatalogTierList"; // min: Pm
 
 type View = "meta" | "mine";
@@ -13,20 +14,12 @@ type Sub = "champs" | "items" | "runes";
 
 export function TierListsPage({ go }: { go: (route: string) => void }) {
   // Ссылка «поделиться» (#tiers?t=…) открывает «Свой» на нужном разделе.
-  const shared = (() => {
-    try {
-      const g = new URLSearchParams(location.hash.split("?")[1] ?? "").get("t");
-      if (!g) return null;
-      const r: string = JSON.parse(decodeURIComponent(atob(g))).r ?? "";
-      return (r.startsWith("items:") ? "items" : r.startsWith("runes:") ? "runes" : "champs") as Sub;
-    } catch {
-      return null;
-    }
-  })();
+  const link = sharedTier();
+  const shared: Sub | null = link && tierKind(link.role);
   // #tiers?mine=1 — сразу «Свой» (кнопка «Открыть» в «Профиле → Мои тир-листы»)
   const mine = new URLSearchParams(location.hash.split("?")[1] ?? "").get("mine") === "1";
-  const [view, setView] = useState<View>(shared || mine ? "mine" : "meta");
-  const [sub, setSub] = useState<Sub>(shared ?? "champs");
+  const [view, setView] = useKept<View>("view", shared || mine ? "mine" : "meta");
+  const [sub, setSub] = useKept<Sub>("sub", shared ?? "champs");
 
   const subtitle =
     view === "meta"
@@ -74,9 +67,9 @@ export function TierListsPage({ go }: { go: (route: string) => void }) {
         }
       />
 
-      {view === "meta" && sub === "champs" && <MetaTierList view="grid" />}
-      {view === "meta" && sub === "items" && <CatalogTierList kind="items" go={go} />}
-      {view === "meta" && sub === "runes" && <CatalogTierList kind="runes" go={go} />}
+      {view === "meta" && sub === "champs" && <MetaTierList go={go} />}
+      {view === "meta" && sub === "items" && <CatalogTierList kind="items" />}
+      {view === "meta" && sub === "runes" && <CatalogTierList kind="runes" />}
 
       {view === "mine" && <MyTierList key={sub} kind={sub} />}
     </>

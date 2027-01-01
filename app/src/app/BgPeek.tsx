@@ -3,21 +3,18 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { setVariant, useVariants } from "./variants";
+import { BackStep } from "@/look/BackStep";
 
 export function BgPeek({ close }: { close: () => void }) {
   const v = useVariants();
   useEffect(() => {
     const html = document.documentElement;
     html.setAttribute("data-bg-peek", "");
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    window.addEventListener("keydown", onKey);
-    return () => {
-      html.removeAttribute("data-bg-peek");
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [close]);
+    return () => html.removeAttribute("data-bg-peek");
+  }, []);
   return createPortal(
     <div role="dialog" aria-label="Просмотр фона" className="fixed inset-0 z-[200] cursor-pointer select-none" onClick={close}>
+      <BackStep onBack={close} />
       <style>{`html[data-bg-peek]{scrollbar-width:none}html[data-bg-peek]::-webkit-scrollbar{display:none}html[data-bg-peek] [data-bg-art]{width:100vw}html[data-bg-peek] #root *{visibility:hidden}html[data-bg-peek] #root [data-bg-art],html[data-bg-peek] #root [data-bg-art] *{visibility:visible}`}</style>
       <label
         onClick={(e) => e.stopPropagation()}

@@ -1,5 +1,6 @@
 // Страница чемпиона → «Статы»: те же живые цифры, что на странице «Статы» (useLiveStats),
 // на выбранном уровне + сравнение со средним по роли. Старый champion/StatsTab — вшитая таблица с линейным ростом.
+import { LoadFail } from "@/components/LoadFail";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { BaseStatKey } from "@/data/champBaseStats";
@@ -50,11 +51,12 @@ export function HeroStatsTab({ id, role }: { id: string; role?: Role }) {
   const [level, setLevel] = useState(1);
   const live = useLiveStats();
   const champ = live.byId[id];
+  if (!champ && live.error) return <LoadFail />;
   if (!champ)
     return (
       <Card title="Статы">
         <p className="text-sm text-txt-3">
-          {live.loading ? "Загружаю статы…" : live.error ? "Не удалось загрузить статы. Обнови страницу чуть позже." : "Нет данных."}
+          {live.loading ? "Загружаю статы…" : "Нет данных."}
         </p>
       </Card>
     );

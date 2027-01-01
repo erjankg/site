@@ -3,6 +3,7 @@
 import { ChangeHistory } from "./ChangeHistory";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { LoadFail, NoChamp } from "@/components/LoadFail";
 import { BackLink } from "@/components/BackLink";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
@@ -14,17 +15,21 @@ import { t, pct as fmtPct, fmtDateISO, useLang, getLang, loc } from "@/i18n";
 
 const dataDate = (iso: string | undefined) => fmtDateISO(iso, getLang());
 import { HeroStatsTab } from "./HeroStatsTab";
-import { useSpellTexts } from "./spellTexts";
+import { useSpells } from "./spellTexts";
 import { championDetails } from "@/data/championDetails";
 import { ABILITY_ICONS } from "@/data/abilityIcons";
 import { itemsById, runesById } from "@/data/catalog";
 import { openQuick } from "@/lib/compareBus";
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 import { ChampArt, fix, Tile, WrBar, wrTone } from "@/look/parts";
 import { remember, savedLane, savedRank } from "@/look/filters";
 import { Cells, LaneRankRow, ListTop } from "@/look/list";
 import { useMediaQuery } from "@/app/useRailMode";
+import { useKept, useSticky } from "@/lib/navMemory";
+import { useHeroTab } from "./heroTab";
+import { HeroNew } from "@/trial/HeroNew";
+import { useTrial } from "@/trial/trial";
 
 const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
 // короткая шапка таблицы: по-русски своими словами, на других языках — начало готового перевода («Matchups · WR vs…» → «Matchups»)
@@ -42,15 +47,20 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "boots", label: "Ботинки" }, // ботинки — всегда последними
 ];
 
-export function HeroPage({
-  id,
-  go,
-  back = { label: "Винрейт", route: "winrate" },
-}: {
+interface HeroProps {
   id: string;
   go: (r: string) => void;
+  /** вкладка из адреса */
+  tab?: string;
   back?: { label: string; route: string };
-}) {
+}
+const BACK = { label: "Чемпионы", route: "champions" };
+/** Вид страницы: в макете выбирает Эржан (src/trial), на сайте — HeroNow. */
+export function HeroPage(p: HeroProps) {
+  const { hero } = useTrial();
+  return hero === "new" ? <HeroNew {...p} back={p.back ?? BACK} /> : <HeroNow {...p} />;
+}
+function HeroNow({ id, go, tab: given, back = BACK }: HeroProps) {
   useLang(); // перерисовка при смене языка
   const hero = useHero(id);
   const map = useMap();
@@ -62,11 +72,11 @@ export function HeroPage({
     if (!roles.length) return null;
     return [...roles].sort((a, b) => (b.ranks.diamond_plus?.pr ?? 0) - (a.ranks.diamond_plus?.pr ?? 0))[0].role;
   }, [roles]);
-  const [laneSel, setLaneSel] = useState<TRole | null>(null);
+  const [laneSel, setLaneSel] = useKept<TRole | null>("lane", null);
   const [rankSel, setRankSel] = useState<TRank>(() => savedRank() ?? "diamond_plus");
-  const [tab, setTab] = useState<Tab>("core");
-  // Три главные вкладки страницы чемпиона: Обзор (умения + популярная сборка) · Винрейты · Статы.
-  const [main, setMain] = useState<"overview" | "wr" | "stats" | "patch">("overview");
+  const [tab, setTab] = useSticky<Tab>("heroItems", "core");
+  // Главные вкладки: Обзор (умения) · Винрейты · Статы · Патч
+  const [main, setMain] = useHeroTab(given, "skills");
   // Линия и ранг — те, что выбраны на «Винрейте»; чемп на этой линии не играет — его основная
   const kept = savedLane();
   const lane = laneSel ?? (kept && roles.some((r) => r.role === kept) ? kept : defLane);
@@ -81,7 +91,7 @@ export function HeroPage({
     return (
       <>
         <BackLink fallback={back.label} onFallback={() => go(back.route)} />
-        <p className="py-16 text-center text-sm text-bad">{t("hero.loadErr")}</p>
+        {index.data && !index.data.champions.some((c) => c.heroId === id) ? <NoChamp go={go} /> : <LoadFail />}
       </>
     );
 
@@ -146,7 +156,7 @@ export function HeroPage({
         <div role="tablist" aria-label="Разделы чемпиона" data-tray="" className="grid grid-cols-4 gap-1">
           {(
             [
-              ["overview", "Обзор"],
+              ["skills", "Обзор"],
               ["wr", "Винрейты"],
               ["stats", "Статы"],
               ["patch", t("nav.patch")],
@@ -186,7 +196,7 @@ export function HeroPage({
         )}
       </div>
 
-      {main === "overview" && <Overview heroId={id} champKey={d.nameEN} />}
+      {main === "skills" && <Overview heroId={id} champKey={d.nameEN} />}
       {main === "patch" && (
         <div className="surface rounded-lg p-3 shadow-raised sm:p-4">
           <ChangeHistory kind="champion" id={id} nameEn={d.nameEN} />
@@ -244,7 +254,7 @@ export function HeroPage({
 function AdaptiveTables({ blocks }: { blocks: { id: string; title: string; node: React.ReactNode }[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(false);
-  const [cur, setCur] = useState(blocks[0]?.id);
+  const [cur, setCur] = useSticky("heroBlock", blocks[0]?.id);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -316,16 +326,14 @@ const SLOTS = ["passive", "q", "w", "e", "r"] as const;
 const SLOT_KEY: Record<string, string> = { passive: "P", q: "Q", w: "W", e: "E", r: "R" };
 const normKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const detailsByNorm = new Map(Object.entries(championDetails).map(([k, v]) => [normKey(k), { key: k, v }]));
-function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
-  const texts = useSpellTexts(heroId);
+export function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
+  const { texts, failed } = useSpells(heroId);
   const lang = useLang();
   const [slot, setSlot] = useState<string>("q");
   const det = detailsByNorm.get(normKey(champKey));
   const named = new Map<string, { nameRu?: string; nameEn?: string }>((det?.v.abilities ?? []).map((a: any) => [a.slot, a]));
   if (!texts)
-    return (
-      <p className="rounded-lg border border-dashed border-line-strong px-3 py-6 text-center text-sm text-txt-3">Загружаю описания…</p>
-    );
+    return failed ? <LoadFail /> : <p className="rounded-lg border border-dashed border-line-strong px-3 py-6 text-center text-sm text-txt-3">Загружаю описания…</p>;
   const avail = SLOTS.filter((sl) => texts[sl]?.ru || texts[sl]?.en);
   const cur = avail.includes(slot as (typeof SLOTS)[number]) ? (slot as (typeof SLOTS)[number]) : avail[0];
   const nameOf = (sl: string) => {
@@ -369,7 +377,8 @@ function Abilities({ heroId, champKey }: { heroId: string; champKey: string }) {
 }
 
 // Иконка умения; если картинка не открылась (у Tencent часть ссылок битая) — буква P/Q/W/E/R.
-function SkillIcon({ src, letter }: { src?: string; letter: string }) {
+const SkillIcon = (p: { src?: string; letter: string }) => <SkillPic key={useImgPack()} {...p} />;
+function SkillPic({ src, letter }: { src?: string; letter: string }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
   useEffect(() => {
@@ -398,7 +407,8 @@ export function IdIcon({ kind, id, map, size = 32, go }: { kind: "items" | "rune
   const el = <GameIcon kind={kind} name={en} size={size} round={kind !== "items"} fallbackSrc={iconOf(e)} />;
   if (clickable)
     return (
-      <button type="button" title={nameOf(e)} onClick={() => openQuick({ kind: kind as "items" | "runes", id })} className="press shrink-0">
+      // область нажатия — во всю высоту строки: сама иконка мельче пальца
+      <button type="button" title={nameOf(e)} onClick={() => openQuick({ kind: kind as "items" | "runes", id })} className="press relative shrink-0 before:absolute before:-inset-x-[3px] before:-inset-y-2 before:content-['']">
         {el}
       </button>
     );

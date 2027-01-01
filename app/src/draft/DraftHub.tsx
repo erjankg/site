@@ -5,9 +5,13 @@
 import { ArrowLeft, ArrowRight, Bot, Crown, UsersRound } from "lucide-react";
 import { Frame, IconBtn } from "./DraftScreen";
 import { ChampArt } from "@/look/parts";
+import { draftProgress } from "./useDraft";
 
 export function DraftHub({ go, onExit }: { go: (r: string) => void; onExit: () => void }) {
-  // Карточка — одна большая кнопка с артом; на телефоне три режима видно сразу, без прокрутки
+  // Карточка — одна большая кнопка с артом; на телефоне три режима видно сразу, без прокрутки.
+  // Начатая серия помнится — кнопка «Продолжить» и где остановились
+  const [ai, cap] = [draftProgress("ai"), draftProgress("cap")];
+  const where = (p: typeof ai) => p && (p.step >= p.total ? `Карта ${p.map}: драфт готов` : `Карта ${p.map}, ход ${p.step + 1} из ${p.total}`);
   return (
     <Frame>
       <header className="flex shrink-0 items-center gap-2.5">
@@ -20,7 +24,7 @@ export function DraftHub({ go, onExit }: { go: (r: string) => void; onExit: () =
         </div>
       </header>
       <div className="grid min-h-0 content-start gap-2.5 md:grid-cols-3 md:gap-3">
-        <Mode art="Orianna" icon={<Bot />} title="Против ИИ" text="ИИ играет за соперника. В конце — оценка драфта обеих команд." onClick={() => go("draft-ai")} />
+        <Mode art="Orianna" icon={<Bot />} title="Против ИИ" text="ИИ играет за соперника. В конце — оценка драфта обеих команд." onClick={() => go("draft-ai")} on={where(ai)} />
         <Mode art="Yasuo" icon={<UsersRound />} title="Против игрока" text="Лобби: зови второго капитана и зрителей. Таймер и глобал-баны — твои." onClick={() => go("lobby")} />
         <Mode
           art="JarvanIV"
@@ -29,13 +33,14 @@ export function DraftHub({ go, onExit }: { go: (r: string) => void; onExit: () =
           text="ИИ советует пики и баны и разбирает каждый ход. Пулы игроков, тир-листы, серия фирлес."
           note="Пока против ИИ, против игрока — скоро"
           onClick={() => go("draft-cap")}
+          on={where(cap)}
         />
       </div>
     </Frame>
   );
 }
 
-function Mode({ art, icon, title, text, note, onClick }: { art: string; icon: React.ReactNode; title: string; text: string; note?: string; onClick: () => void }) {
+function Mode({ art, icon, title, text, note, on, onClick }: { art: string; icon: React.ReactNode; title: string; text: string; note?: string; on?: string | null; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="press surface nw-mode">
       <ChampArt id={art} />
@@ -45,9 +50,9 @@ function Mode({ art, icon, title, text, note, onClick }: { art: string; icon: Re
       </span>
       <span className="nw-mode-txt">{text}</span>
       <span className="nw-mode-end">
-        {note ? <small>{note}</small> : <span />}
+        {on ? <small className="text-txt">{on}</small> : note ? <small>{note}</small> : <span />}
         <span className="nw-mode-go">
-          Начать <ArrowRight className="size-4" />
+          {on ? "Продолжить" : "Начать"} <ArrowRight className="size-4" />
         </span>
       </span>
     </button>

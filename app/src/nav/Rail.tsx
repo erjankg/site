@@ -1,7 +1,7 @@
 // Left navigation rail: expanded (labels) / compact (icon + caption, 92px) / mini (2-col icon grid, 100px).
 // min: $6. Bundle line 1449.
 import { type LucideIcon } from "lucide-react";
-import { CircleUser, Settings } from "lucide-react"; // min: Ou
+import { CircleUser, Search, Settings } from "lucide-react"; // min: Ou
 import { cn } from "@/lib/utils"; // min: E
 import { SECTIONS } from "./sections"; // min: Sd
 import { t, useLang } from "@/i18n";
@@ -13,10 +13,13 @@ interface RailProps {
   onSelect?: (key: string) => void;
   mode: RailMode;
   className?: string;
+  /** порядок разделов и лупа рядом с логотипом — для нового меню (телефон боком) */
+  order?: string[];
+  onFind?: () => void;
 }
 
 // min: $6
-export function Rail({ active, onSelect, mode, className }: RailProps) {
+export function Rail({ active, onSelect, mode, className, order, onFind }: RailProps) {
   useLang(); // перерисовать при смене языка
   const groups = ["main", "tools", "social"] as const;
   const expanded = mode === "expanded";
@@ -77,7 +80,7 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
       <div
         className={cn(
           "flex shrink-0 items-center gap-3",
-          mode === "mini" ? "mb-1 h-9 justify-center" : "mb-2 h-11",
+          mode === "mini" ? cn("mb-1 h-9", onFind ? "justify-between pl-1.5" : "justify-center") : "mb-2 h-11",
           expanded ? "px-2.5" : "justify-center",
         )}
       >
@@ -88,6 +91,11 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
           P
         </span>
         {expanded && <span className="whitespace-nowrap font-display font-extrabold tracking-tight">PRO-WILDRIFT</span>}
+        {mode === "mini" && onFind && (
+          <button type="button" aria-label="Поиск по сайту" title="Поиск по сайту" onClick={onFind} className="press glass-ctl grid size-10 place-items-center rounded-md">
+            <Search className="size-5" strokeWidth={2} />
+          </button>
+        )}
       </div>
 
       {mode === "mini" ? (
@@ -96,7 +104,9 @@ export function Rail({ active, onSelect, mode, className }: RailProps) {
             ...SECTIONS,
             { key: "profile", icon: CircleUser },
             { key: "settings", icon: Settings },
-          ].map((s) =>
+          ]
+            .sort((a, b) => (order ? order.indexOf(a.key) - order.indexOf(b.key) : 0))
+            .map((s) =>
             item({ k: s.key, label: t("nav." + s.key), Icon: s.icon, on: s.key === active, onClick: () => onSelect?.(s.key) }),
           )}
         </div>

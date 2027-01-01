@@ -1,4 +1,5 @@
 // min: Sm
+import { soft } from "@/lib/soft";
 import { memo } from "react";
 import type { PointerEvent } from "react";
 import { cn } from "@/lib/utils"; // min: E
@@ -39,7 +40,7 @@ export const DraggableChamp = memo(function DraggableChamp({
         {ent ? <GameIcon kind={kind as "items" | "runes"} name={ent.en} size={40} round={kind === "runes"} /> : <ChampIcon id={a} size={40} />}
       </span>
       <span lang="ru" data-name={ent ? undefined : nameFit(label ?? "")} className="pointer-events-none w-full truncate text-center text-xs text-txt-3">
-        {label}
+        {ent ? soft(label ?? "") : label}
       </span>
     </button>
   );

@@ -1,9 +1,9 @@
 // Логика экрана драфта: партия, ход ИИ, подсказки, итог. Вид — в DraftScreen.tsx (Claude Design).
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TRank } from "@/live/types";
 import type { DraftKb } from "./kb";
 import { loadDraftKb, loadDraftModel, type DraftModel } from "./model";
-import { type DraftState, type Lane, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
+import { TOURNAMENT, type DraftState, type Lane, type Side, currentStep, isDone, newDraft, picksOf } from "./rules";
 import { type BrainCtx, type CaptainTiers, type Comment, type Player, aiMove, commentMove, forecast, likelyLanes, rankMoves } from "./brain";
 
 export type Level = 1 | 2 | 3;
@@ -32,17 +32,48 @@ function loadSetup(): CaptainSetup {
   }
 }
 
-export function useDraft() {
+// Начатая серия хранится в браузере: вышел из драфта, закрыл или обновил страницу — всё на месте (п. 8 аудита, Эржан 01.01.2027).
+export type DraftMode = "ai" | "cap";
+interface Saved {
+  at: number;
+  mySide: Side;
+  st: Omit<DraftState, "steps">;
+  comments: Comment[];
+  series: PlayedMap[];
+  pins: Record<string, Lane>;
+}
+const saveKey = (m: DraftMode) => `wr-draft-${m}-v1`;
+const KEEP_MS = 3 * 24 * 3600 * 1000; // старее трёх дней — данные уже другие, начинаем с чистого
+function loadSaved(m: DraftMode): Saved | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(saveKey(m)) ?? "null") as Saved | null;
+    const ok = v && Date.now() - v.at < KEEP_MS && Array.isArray(v.st?.actions) && v.st.actions.length <= TOURNAMENT.length && Array.isArray(v.st.locked) && Array.isArray(v.comments) && Array.isArray(v.series) && (v.mySide === "blue" || v.mySide === "red");
+    return ok ? v : null;
+  } catch {
+    return null;
+  }
+}
+const mine = (actions: (string | null)[], side: Side) => actions.some((_, i) => TOURNAMENT[i]?.side === side);
+/** Есть ли начатая серия и где она остановилась — для экрана выбора режима. */
+export function draftProgress(m: DraftMode): { map: number; step: number; total: number } | null {
+  const s = loadSaved(m);
+  if (!s || (!s.series.length && !mine(s.st.actions, s.mySide))) return null;
+  return { map: s.series.length + 1, step: s.st.actions.length, total: TOURNAMENT.length };
+}
+
+export function useDraft(mode: DraftMode = "cap") {
+  const [was] = useState(() => loadSaved(mode));
   const [rank, setRank] = useState<TRank>("challenger");
-  const [mySide, setMySide] = useState<Side>("blue");
+  const [mySide, setMySide] = useState<Side>(was?.mySide ?? "blue");
   const [level, setLevel] = useState<Level>(2);
   const [data, setData] = useState<{ model: DraftModel; kb: DraftKb } | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [again, setAgain] = useState(0);
   // Ход и его разбор — одно состояние: обновляются вместе одним чистым шагом
-  const [game, setGame] = useState<{ st: DraftState; comments: Comment[] }>(() => ({ st: newDraft(), comments: [] }));
+  const [game, setGame] = useState<{ st: DraftState; comments: Comment[] }>(() => (was ? { st: { ...was.st, steps: TOURNAMENT }, comments: was.comments } : { st: newDraft(), comments: [] }));
   const { st, comments } = game;
   const [sel, setSel] = useState<string | null>(null);
-  const [series, setSeries] = useState<PlayedMap[]>([]);
+  const [series, setSeries] = useState<PlayedMap[]>(was?.series ?? []);
   // Подготовка капитана: null у пулов — не заданы (ИИ советует любого чемпиона на любую линию)
   const [setup, setSetupRaw] = useState<CaptainSetup>(loadSetup);
   const setSetup = useCallback((next: CaptainSetup | ((s: CaptainSetup) => CaptainSetup)) => {
@@ -57,7 +88,7 @@ export function useDraft() {
     });
   }, []);
   // Эржан: «если у меня флекс — надо выбрать, кто куда идёт, чтобы ИИ оценил». Линии своих пиков; соперник их не видит
-  const [pins, setPins] = useState<Record<string, Lane>>({});
+  const [pins, setPins] = useState<Record<string, Lane>>(was?.pins ?? {});
   /** Назначить своему пику линию (null — снять: ИИ снова угадывает по данным). Если линия занята — тот пик меняется местами. */
   const setLane = useCallback((hero: string, lane: Lane | null) => {
     setPins((p) => {
@@ -73,20 +104,38 @@ export function useDraft() {
       return next;
     });
   }, []);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) return void (first.current = false); // только открыли — писать нечего
+    const { steps: _, ...rest } = st;
+    try {
+      localStorage.setItem(saveKey(mode), JSON.stringify({ at: Date.now(), mySide, st: rest, comments, series, pins } satisfies Saved));
+    } catch {
+      /* память закрыта — серия живёт до закрытия страницы */
+    }
+  }, [mode, st, comments, mySide, series, pins]);
+  /** Есть что терять на этой карте: я уже сделал хотя бы один ход. */
+  const started = mine(st.actions, mySide);
   const lockedAll = useMemo(() => series.flatMap((m) => [...m.blue, ...m.red]), [series]);
   const mapNo = series.length + 1;
 
   useEffect(() => {
     let live = true;
     setErr(null);
+    const online = () => setAgain((n) => n + 1); // связь вернулась — пробуем ещё раз
     Promise.all([loadDraftModel(rank), loadDraftKb()]).then(
       ([model, kb]) => live && setData({ model, kb }),
-      (e: Error) => live && setErr(e.message),
+      (e: Error) => {
+        if (!live) return;
+        setErr(e.message);
+        window.addEventListener("online", online, { once: true });
+      },
     );
     return () => {
       live = false;
+      window.removeEventListener("online", online);
     };
-  }, [rank]);
+  }, [rank, again]);
 
   const ctx = useMemo<BrainCtx | null>(
     () =>
@@ -177,6 +226,6 @@ export function useDraft() {
   return {
     rank, setRank, mySide, level, setLevel, model: data?.model ?? null, kb: data?.kb ?? null, err,
     st, comments, sel, setSel, ctx, step, done, aiTurn, apply, restart, canUndo, undo, options, fc,
-    series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane,
+    series, mapNo, nextMap, newSeries, setup, setSetup, myLanes, setLane, started,
   };
 }

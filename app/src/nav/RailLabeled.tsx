@@ -19,12 +19,19 @@ export function RailLabeled({
   onSelect,
   collapsed: closed,
   small = false,
+  groups,
+  search,
+  onLogo,
 }: {
   active?: string;
   onSelect: (k: string) => void;
   collapsed: boolean;
   small?: boolean;
   onToggle?: () => void;
+  /** вариант «новое меню» (src/trial): свои группы без заголовков, поле поиска сверху, логотип ведёт на главную */
+  groups?: { key: string; items: { key: string; label: string; icon: typeof Settings }[] }[];
+  search?: React.ReactNode;
+  onLogo?: () => void;
 }) {
   useLang(); // перерисовать при смене языка
   const collapsed = closed && !small;
@@ -69,7 +76,9 @@ export function RailLabeled({
         className={cn(
           "mb-1 flex h-11 shrink-0 items-center gap-3 px-1.5",
           small && "justify-center",
+          onLogo && "cursor-pointer",
         )}
+        {...(onLogo ? { role: "button", tabIndex: 0, title: "На главную", onClick: onLogo, onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && onLogo() } : {})}
       >
         <span
           aria-hidden="true"
@@ -87,7 +96,13 @@ export function RailLabeled({
         )}
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none]">
-        {GROUPS.map((g, gi) => (
+        {search}
+        {groups?.map((g, gi) => (
+          <div key={g.key} className={cn("flex flex-col gap-0.5", gi > 0 && "mt-1 border-t border-line pt-2")}>
+            {g.items.map((s) => item(s.key, s.label, s.icon))}
+          </div>
+        ))}
+        {!groups && GROUPS.map((g, gi) => (
           <div
             key={g.key}
             className={cn(

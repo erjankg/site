@@ -1,5 +1,6 @@
 // Base-stats table: role filter + level slider, sortable stat columns, hover/tap growth tip.
 // min: Ay. Bundle line 1451.
+import { LoadFail } from "@/components/LoadFail";
 import * as React from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { formatStat, type BaseStatKey } from "@/data/champBaseStats";
@@ -13,6 +14,7 @@ import { SortHeaderButton } from "./SortHeaderButton"; // min: ym
 import { StatsRow } from "./StatsRow"; // min: gy
 import { STATS_COLUMNS, STATS_GRID, statsColsFor, statsGridStyle } from "./statsTableConfig"; // min: si, u5
 import { usePinnedRow } from "./usePinnedRow"; // min: d5
+import { useKept } from "@/lib/navMemory";
 import { byLoc } from "@/i18n";
 
 // Короткая подпись под иконкой стата (раньше на телефоне было только название в подсказке мыши)
@@ -26,13 +28,13 @@ interface StatsTableProps {
 
 // min: Ay
 export function StatsTable({ only }: StatsTableProps) {
-  const [lvl, setLvl] = React.useState(1);
+  const [lvl, setLvl] = useKept("lvl", 1);
   const live = useLiveStats();
   const { champs: CHAMP_BASE_STATS, at: statAtLevel, approx } = live;
   const liveRef = React.useRef(live);
   liveRef.current = live;
-  const [role, setRole] = React.useState<RoleFilterValue>("all");
-  const [sort, setSort] = React.useState<{ key: SortKey; dir: number }>({ key: "hp", dir: -1 });
+  const [role, setRole] = useKept<RoleFilterValue>("role", "all");
+  const [sort, setSort] = useKept<{ key: SortKey; dir: number }>("sort", { key: "hp", dir: -1 });
   const [pinned, onRowsClick] = usePinnedRow();
   const tableRef = React.useRef<HTMLDivElement>(null);
   const tipRef = React.useRef<HTMLDivElement>(null);
@@ -219,11 +221,7 @@ export function StatsTable({ only }: StatsTableProps) {
             </div>
           </ListTop>
           <div className="surface nw-body nw-stat-body">
-          {(live.loading || live.error) && (
-            <p className={cn("px-3 py-6 text-center text-sm", live.error ? "text-bad" : "text-txt-3")}>
-              {live.error ? "Не удалось загрузить статы. Обнови страницу чуть позже." : "Загружаю статы…"}
-            </p>
-          )}
+          {live.error ? <LoadFail inline /> : live.loading && <p className="px-3 py-6 text-center text-sm text-txt-3">Загружаю статы…</p>}
           <div role="rowgroup" onClick={onRowsClick}>
             {rows.map((c) => (
               <StatsRow key={c.id} r={c} lvl={lvl} best={best} pin={pinned === c.id} at={statAtLevel} approx={approx} n={fit.n} wide={fit.wide} />

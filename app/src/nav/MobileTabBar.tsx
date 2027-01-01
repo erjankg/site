@@ -7,6 +7,7 @@ import { LayoutGrid, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FAV_DEFAULT, FAV_KEY, FAV_MAX, NAV_ALL, navItem } from "./navConfig";
 import { MoreFull } from "./MoreFull";
+import { useScrollHide } from "./useScrollHide";
 
 const readFav = (): string[] => {
   try {
@@ -15,10 +16,10 @@ const readFav = (): string[] => {
   } catch {}
   return FAV_DEFAULT.filter((r) => NAV_ALL.some((i) => i[0] === r));
 };
-export function MobileTabBar({ active, go }: { active: string; go: (r: string) => void }) {
+export function MobileTabBar({ active, go, at }: { active: string; go: (r: string) => void; at: number }) {
   const [open, setOpen] = useState(false);
   const [fav, setFav] = useState<string[]>(readFav);
-  const [hidden, setHidden] = useState(false);
+  const hidden = useScrollHide(at);
   const navRef = useRef<HTMLElement>(null);
   const btns = useRef<Record<string, HTMLButtonElement | null>>({});
   const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
@@ -60,72 +61,12 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
     return () => ro.disconnect();
   }, []);
 
-  // Прячем при прокрутке вниз, показываем при прокрутке вверх и у самого верха.
-  // Слушаем всё сразу: прокрутку окна и любых больших прокручиваемых блоков, а ещё движение пальца и колёсико —
-  // так панель реагирует, даже если страницу крутит не окно (например, сайт открыт внутри другой страницы/превью).
-  useEffect(() => {
-    const pos = new WeakMap<EventTarget, number>();
-    let raf = 0;
-    const dir = (d: number, y: number) => {
-      if (y < 60 && y >= 0) return setHidden(false);
-      if (d > 0) setHidden(true);
-      else if (d < 0) setHidden(false);
-    };
-    const onScroll = (e: Event) => {
-      const t = e.target;
-      const el = t === document || t === window ? document.scrollingElement || document.documentElement : (t as HTMLElement);
-      if (!(el instanceof HTMLElement) || el.clientHeight < window.innerHeight * 0.5) return; // мелкие списки внутри страницы не считаем
-      const y = el.scrollTop;
-      const last = pos.get(el) ?? y;
-      const d = y - last;
-      if (Math.abs(d) < 8 && y >= 60) return;
-      pos.set(el, y);
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => dir(d, y));
-    };
-    let ty: number | null = null;
-    // screenY, а не clientY: если страницу крутит внешняя рамка, clientY стоит на месте, а screenY — нет
-    const ts = (e: TouchEvent) => (ty = e.touches[0]?.screenY ?? null);
-    const tm = (e: TouchEvent) => {
-      const y = e.touches[0]?.screenY;
-      if (ty == null || y == null) return;
-      const d = ty - y; // палец вверх = листаем вниз
-      if (Math.abs(d) < 14) return;
-      ty = y;
-      dir(d, -1);
-    };
-    const wh = (e: WheelEvent) => Math.abs(e.deltaY) > 4 && dir(e.deltaY, -1);
-    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    window.addEventListener("touchstart", ts, { passive: true });
-    window.addEventListener("touchmove", tm, { passive: true });
-    window.addEventListener("wheel", wh, { passive: true });
-    return () => {
-      document.removeEventListener("scroll", onScroll, { capture: true });
-      window.removeEventListener("touchstart", ts);
-      window.removeEventListener("touchmove", tm);
-      window.removeEventListener("wheel", wh);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  useEffect(() => setHidden(false), [active]);
-  // Фильтры над списками уезжают и возвращаются вместе с панелью (look.css, .nw-top)
-  useEffect(() => {
-    document.documentElement.toggleAttribute("data-down", hidden);
-    return () => document.documentElement.removeAttribute("data-down");
-  }, [hidden]);
-
   // Внешнее открытие окна: window.dispatchEvent(new Event("wr-more-open"))
   useEffect(() => {
     const p = () => setOpen(true);
     window.addEventListener("wr-more-open", p);
     return () => window.removeEventListener("wr-more-open", p);
   }, []);
-  useEffect(() => {
-    if (!open) return;
-    const p = (c: KeyboardEvent) => c.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", p);
-    return () => document.removeEventListener("keydown", p);
-  }, [open]);
 
   const show = open || !hidden;
   const btnBase = "press relative z-[1] flex h-12 items-center justify-center rounded-full font-medium outline-none focus-visible:ring-2 focus-visible:ring-txt/40";

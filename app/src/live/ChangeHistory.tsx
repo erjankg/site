@@ -12,10 +12,11 @@ import { useSpellTexts } from "./spellTexts";
 import { useLang } from "@/i18n";
 import { ABILITY_ICONS } from "@/data/abilityIcons";
 import { PatchRow } from "@/look/parts";
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 
 // Иконка умения; если картинки нет (у Tencent у пары чемпионов битые ссылки) — буква P/Q/W/E/R.
-function SkillImg({ src, letter }: { src?: string; letter: string }) {
+const SkillImg = (p: { src?: string; letter: string }) => <SkillPic key={useImgPack()} {...p} />;
+function SkillPic({ src, letter }: { src?: string; letter: string }) {
   const [bad, setBad] = useState(false);
   const url = src ? resolveImg(src) : "";
   if (!url || url === "data:," || bad) return <span className="truncate">{letter}</span>;
@@ -226,7 +227,8 @@ function ChampionChanges({ heroId, nameEn, rows, ru }: { heroId: string; nameEn:
             )}
           >
             {t === "stats" || t === "other" ? (
-              <span className="truncate">{t === "stats" ? (ru ? "Статы" : "Stats") : SLOT_KEY[t]}</span>
+              // телефон: «Прочее» в узкую кнопку не входит целиком
+              <span className="truncate">{t === "stats" ? (ru ? "Статы" : "Stats") : <><span className="sm:hidden">{ru ? "Ещё" : "More"}</span><span className="hidden sm:inline">{ru ? SLOT_KEY[t] : "Other"}</span></>}</span>
             ) : (
               <SkillImg src={det ? ABILITY_ICONS[`${det.key}_${t}`] : undefined} letter={SLOT_KEY[t]} />
             )}

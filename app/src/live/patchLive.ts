@@ -149,24 +149,38 @@ export interface Loaded<T> {
   loading: boolean;
   error: string | null;
 }
+const seen = new Map<string, unknown>(); // уже показанное: вернулся «Назад» — без «Загружаю…»
 export function useLoad<T>(key: string | null, load: () => Promise<T>): Loaded<T> {
-  const [st, setSt] = useState<Loaded<T>>({ data: null, loading: !!key, error: null });
+  const have = key ? (seen.get(key) as T | undefined) : undefined;
+  const [st, setSt] = useState<Loaded<T>>({ data: have ?? null, loading: !!key && !have, error: null });
+  const [again, setAgain] = useState(0);
   useEffect(() => {
     if (!key) {
       setSt({ data: null, loading: false, error: null });
       return;
     }
+    const v = seen.get(key) as T | undefined;
+    if (v) return setSt((s) => (s.data === v && !s.loading ? s : { data: v, loading: false, error: null }));
     let alive = true;
+    const online = () => setAgain((n) => n + 1); // связь вернулась — пробуем ещё раз
     setSt((s) => ({ data: s.data, loading: true, error: null }));
     load().then(
-      (data) => alive && setSt({ data, loading: false, error: null }),
-      (e) => alive && setSt({ data: null, loading: false, error: String(e?.message ?? e) }),
+      (data) => {
+        seen.set(key, data);
+        if (alive) setSt({ data, loading: false, error: null });
+      },
+      (e) => {
+        if (!alive) return;
+        setSt({ data: null, loading: false, error: String(e?.message ?? e) });
+        window.addEventListener("online", online, { once: true });
+      },
     );
     return () => {
       alive = false;
+      window.removeEventListener("online", online);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, again]);
   return st;
 }
 

@@ -21,6 +21,8 @@ import { useLobbyReview, type LobbyReview } from "./review";
 import { MoveScore, useOwnMoveMark } from "@/draft/MoveScore";
 import * as L from "./lobby";
 import { useMediaQuery } from "@/app/useRailMode";
+import { BackStep } from "@/look/BackStep";
+import { ConfirmSheet } from "@/look/parts";
 
 const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
 const RANK: TRank = "challenger";
@@ -84,12 +86,28 @@ function useModel() {
 
 function LobbyBody({ lb, onExit }: { lb: Lobby; onExit: () => void }) {
   const model = useModel();
-  const exit = () => (lb.phase === "room" ? lb.leave(false) : onExit());
+  const inRoom = lb.phase === "room";
+  const live = inRoom && lb.room?.status === "drafting" && !!lb.mySide; // драфт идёт, я играю
+  const [ask, setAsk] = useState(false);
+  const leave = () => (inRoom ? lb.leave(false) : onExit());
+  const exit = () => (live ? setAsk(true) : leave());
   const err = lb.actionError ?? (lb.phase !== "error" ? lb.error : null);
   const phone = useMediaQuery("(max-width: 599px)");
   const board = useBoard() && lb.phase === "room" && !!lb.room && lb.room.status !== "waiting";
   return (
     <Frame className={board ? "nw-frame" : undefined}>
+      {/* «Назад» телефона из комнаты — в лобби, а посреди драфта сначала спрашивает */}
+      {inRoom && <BackStep onBack={exit} />}
+      {ask && live && (
+        <ConfirmSheet
+          title="Выйти из драфта?"
+          text={`${lb.room?.move_seconds === null ? "Соперник останется ждать твоего хода." : "Таймер хода без тебя не остановится."} Вернуться можно в «Мои драфты» или по ссылке комнаты.`}
+          yes="Выйти"
+          no="Остаться"
+          onYes={leave}
+          onClose={() => setAsk(false)}
+        />
+      )}
       <div className="flex shrink-0 items-center gap-2">
         <IconBtn onClick={exit} label={lb.phase === "room" ? "Выйти в лобби" : "Назад — к выбору драфта"}>
           <ArrowLeft className="size-5" />
@@ -177,6 +195,7 @@ function Account({ lb }: { lb: Lobby }) {
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} role="presentation" />
+          <BackStep onBack={() => setOpen(false)} />
           <div data-pop="" role="dialog" aria-label="Аккаунт" className="surface absolute right-0 top-12 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-2 rounded-xl p-3 shadow-pop">
             <div className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate font-semibold">{me.nick}</span>
@@ -212,11 +231,6 @@ function Account({ lb }: { lb: Lobby }) {
 // Подтверждение: удаление навсегда. Безопасная кнопка — белая, удаление — красная.
 export function DeleteConfirm({ nick, google, onDelete, onClose }: { nick: string; google: boolean; onDelete: () => Promise<unknown>; onClose: () => void }) {
   const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && !busy && onClose();
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [busy, onClose]);
   // Окно стоит внутри карточки со стеклом (backdrop-filter), поэтому «на весь экран» для него — это размер карточки.
   // Выносим его в body — встаёт поверх страницы, как остальные окна.
   const win = (

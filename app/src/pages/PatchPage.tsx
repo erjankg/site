@@ -3,6 +3,7 @@
 //    обычная игра по разделам, другие режимы отдельно, причина от Riot под объектом.
 //  «История карты» — по патчам: кнопки патчей + «Ранее», внутри — изменения карты этого патча по темам (mechanics.json).
 // Направление (баф/нерф) в патчноутах не размечено — показываем нейтрально «было → стало», без выдуманных цветов.
+import { LoadFail } from "@/components/LoadFail";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { isHidden } from "@/nav/hidden";
@@ -33,6 +34,9 @@ import { Chev, PatchRow, PickSheet } from "@/look/parts";
 import { ListTop, SearchRow } from "@/look/list";
 import { FilterPills } from "@/components/tiers/FilterPills";
 import { useMediaQuery } from "@/app/useRailMode";
+import { useKept } from "@/lib/navMemory";
+import { openQuick } from "@/lib/compareBus";
+import { itemsById, runesById } from "@/data/catalog";
 
 // Патчи, для которых есть сравнение в цифрах (слепки 7.3 и 7.3h).
 const COMPARABLE = new Set(["7.3h"]);
@@ -42,7 +46,7 @@ const COLLAPSE_OVER = 150;
 type Tab = "notes" | "history";
 
 export function PatchPage({ go }: { go?: (r: string) => void }) {
-  const [tab, setTab] = useState<Tab>("notes");
+  const [tab, setTab] = useKept<Tab>("tab", "notes");
   const patches = useLoad("patches", loadPatches);
   const current = patches.data?.current ?? "";
   // Старая копия patches.json из кэша может прийти без notes — не падаем.
@@ -68,7 +72,7 @@ export function PatchPage({ go }: { go?: (r: string) => void }) {
           </button>
         ))}
       </div>
-      {patches.error && <p className="text-sm text-bad">Не удалось загрузить список патчей. Обнови страницу чуть позже.</p>}
+      {patches.error && <LoadFail />}
       {patches.loading && !patches.data && <p className="text-sm text-txt-3">Загружаю патчи…</p>}
       {patches.data &&
         (tab === "history" ? (
@@ -86,7 +90,7 @@ export function PatchPage({ go }: { go?: (r: string) => void }) {
 
 function NotesTab({ list, current, go }: { list: { patch: string; date: string; url?: string; count?: number }[]; current: string; go?: (r: string) => void }) {
   const newestFirst = useMemo(() => [...list].reverse(), [list]);
-  const [sel, setSel] = useState(current || newestFirst[0]?.patch || "");
+  const [sel, setSel] = useKept("patch", current || newestFirst[0]?.patch || "");
   const ref = newestFirst.find((p) => p.patch === sel);
   const notes = useLoad(sel ? `notes:${sel}` : null, () => loadNotes(sel));
   const map = useMap();
@@ -115,9 +119,9 @@ function NotesTab({ list, current, go }: { list: { patch: string; date: string; 
         </div>
       )}
 
-      {notes.error && <p className="text-sm text-bad">Не удалось загрузить изменения патча {sel}.</p>}
+      {notes.error && <LoadFail />}
       {notes.loading && !notes.data && <p className="py-6 text-center text-sm text-txt-3">Загружаю изменения…</p>}
-      {notes.data && notes.data.patch === sel && <NotesList file={notes.data} map={map.data} />}
+      {notes.data && notes.data.patch === sel && <NotesList key={sel} file={notes.data} map={map.data} go={go} />}
     </>
   );
 }
@@ -145,9 +149,9 @@ const groupRows = (rows: NoteRow[]): Group[] => {
   return [...out.values()];
 };
 
-function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
-  const [kind, setKind] = useState<NoteKind | "all">("all");
-  const [q, setQ] = useState("");
+function NotesList({ file, map, go }: { file: NotesFile; map: TencentMap | null; go?: (r: string) => void }) {
+  const [kind, setKind] = useKept<NoteKind | "all">("kind", "all");
+  const [q, setQ] = useKept("q", "");
   const all = useMemo(() => (Array.isArray(file.rows) ? file.rows : []), [file]);
   const main = useMemo(() => all.filter((r) => !r.mode), [all]);
   const modes = useMemo(() => all.filter((r) => r.mode), [all]);
@@ -194,11 +198,11 @@ function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
 
       {sections.map(({ k, groups }) =>
         groups.length ? (
-          <Section key={k} title={KIND_LABEL[k]} groups={groups} why={file.why} map={map} collapsed={big} />
+          <Section key={k} title={KIND_LABEL[k]} groups={groups} why={file.why} map={map} collapsed={big} go={go} />
         ) : null,
       )}
       {modeSections.map(({ m, groups }) => (
-        <Section key={m} title={`Режим: ${MODE_LABEL[m]}`} hint="не влияет на обычную игру" groups={groups} why={file.why} map={map} collapsed={big} />
+        <Section key={m} title={`Режим: ${MODE_LABEL[m]}`} hint="не влияет на обычную игру" groups={groups} why={file.why} map={map} collapsed={big} go={go} />
       ))}
       {query && sections.every((s) => !s.groups.length) && !modeSections.length && (
         <p className="py-6 text-center text-sm text-txt-3">Ничего не нашлось.</p>
@@ -214,6 +218,7 @@ function Section({
   why,
   map,
   collapsed,
+  go,
 }: {
   title: string;
   hint?: string;
@@ -221,6 +226,7 @@ function Section({
   why?: NotesFile["why"];
   map: TencentMap | null;
   collapsed: boolean;
+  go?: (r: string) => void;
 }) {
   return (
     <div className="flex flex-col gap-1.5">
@@ -230,7 +236,7 @@ function Section({
       </h2>
       <div className="surface flex flex-col divide-y divide-line/60 rounded-xl">
         {groups.map((g) => (
-          <GroupBlock key={g.key} g={g} why={why} map={map} startOpen={!collapsed} />
+          <GroupBlock key={g.key} g={g} why={why} map={map} startOpen={!collapsed} go={go} />
         ))}
       </div>
     </div>
@@ -244,9 +250,17 @@ function ObjIcon({ g, map }: { g: { kind: NoteKind; id?: string; name: string };
   if (g.kind === "rune" && map.runes[g.id]) return <IdIcon kind="runes" id={g.id} map={map} size={32} />;
   return null;
 }
+/** Что открывает нажатие на иконку и имя: чемпион — его страница (вкладка «Патч»), предмет и руна — окно. */
+function opener(g: Group, go?: (r: string) => void) {
+  const id = g.id;
+  if (g.kind === "champion" && id && go) return () => go(`hero-${id}:patch`);
+  if (g.kind === "item" && id && itemsById[id]) return () => openQuick({ kind: "items", id });
+  if (g.kind === "rune" && id && runesById[id]) return () => openQuick({ kind: "runes", id });
+}
 
-function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why"]; map: TencentMap | null; startOpen: boolean }) {
-  const [open, setOpen] = useState(startOpen);
+function GroupBlock({ g, why, map, startOpen, go }: { g: Group; why?: NotesFile["why"]; map: TencentMap | null; startOpen: boolean; go?: (r: string) => void }) {
+  const [open, setOpen] = useKept(`open:${g.key}`, startOpen);
+  const view = opener(g, go);
   // Подразделы (умение / раздел предмета) в порядке появления.
   const parts = useMemo(() => {
     const m = new Map<string, NoteRow[]>();
@@ -263,14 +277,27 @@ function GroupBlock({ g, why, map, startOpen }: { g: Group; why?: NotesFile["why
 
   return (
     <div className="px-3 py-2.5">
-      <button type="button" onClick={() => setOpen((v) => !v)} className="-my-1 flex min-h-11 w-full items-center gap-2.5 text-left" aria-expanded={open}>
-        <ObjIcon g={g} map={map} />
-        <span className="min-w-0 flex-1 truncate text-sm font-semibold">{g.title}</span>
-        <span className="flex shrink-0 items-center gap-1 text-[13px] text-txt-3">
-          {g.rows.length}
-          <Chev open={open} />
-        </span>
-      </button>
+      {/* Иконка и имя открывают чемпиона или предмет; всё, что правее, — сворачивает и разворачивает */}
+      <div className="-my-1 flex min-h-11 items-stretch">
+        {view && (
+          <button type="button" onClick={view} className="press -ml-1.5 flex min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left">
+            <ObjIcon g={g} map={map} />
+            <span className="min-w-0 truncate text-sm font-semibold">{g.title}</span>
+          </button>
+        )}
+        <button type="button" onClick={() => setOpen((v) => !v)} className="flex min-w-16 flex-1 items-center gap-2.5 text-left" aria-expanded={open} aria-label={`${g.title}: ${open ? "свернуть" : "показать изменения"}`}>
+          {!view && (
+            <>
+              <ObjIcon g={g} map={map} />
+              <span className="min-w-0 truncate text-sm font-semibold">{g.title}</span>
+            </>
+          )}
+          <span className="ml-auto flex shrink-0 items-center gap-1 text-[13px] text-txt-3">
+            {g.rows.length}
+            <Chev open={open} />
+          </span>
+        </button>
+      </div>
       {open && (
         <div className="mt-1.5 flex flex-col gap-1.5">
           {parts.map(([part, rows]) => (
@@ -329,8 +356,8 @@ function Line({ r }: { r: NoteRow }) {
 function HistoryTab({ current }: { current: string }) {
   // По патчам: сверху кнопки патчей, где карту меняли (последние — кнопками, старые — в «Ранее»),
   // ниже — все изменения карты этого патча, по темам (Барон, драконы, лес…). Фильтр темы — по желанию.
-  const [tag, setTag] = useState<NoteTag | "all">("all");
-  const [sel, setSel] = useState<string | null>(null);
+  const [tag, setTag] = useKept<NoteTag | "all">("tag", "all");
+  const [sel, setSel] = useKept<string | null>("mapPatch", null);
   const phone = useMediaQuery("(max-width: 599px)");
   const [topics, setTopics] = useState(false); // окно «Темы»
   const mech = useLoad(current ? `mech:${current}` : null, () => loadMechanics(current));
@@ -362,7 +389,7 @@ function HistoryTab({ current }: { current: string }) {
 
   return (
     <>
-      {mech.error && <p className="text-sm text-bad">Не удалось загрузить историю карты.</p>}
+      {mech.error && <LoadFail />}
       {mech.loading && !mech.data && <p className="py-6 text-center text-sm text-txt-3">Загружаю историю…</p>}
       {mech.data && (
         <>

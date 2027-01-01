@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 import { useHero, useMap } from "@/live/hooks";
 import { iconOf, nameOf } from "@/live/resolve";
 import type { HeroRankData, TRank, TRole } from "@/live/types";
@@ -31,6 +31,7 @@ export function BuildPick({ heroId, role, rank, picks, onPick }: { heroId: strin
   const hero = useHero(heroId);
   const map = useMap();
   const [open, setOpen] = useState<Kind | null>(null);
+  useImgPack();
   const r = hero.data?.roles.find((x) => x.role === role) ?? hero.data?.roles[0];
   const key = `${heroId}|${r?.role}`;
   const pick = picks?.[key] ?? {};

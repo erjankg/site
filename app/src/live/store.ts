@@ -22,33 +22,29 @@ const json = async <T,>(path: string, base: string = DATA_BASE): Promise<T> => {
   return (await res.json()) as T;
 };
 
-// Общие файлы грузятся один раз (кэш промисов).
-let ratingsP: Promise<RatingsFile> | null = null;
-let indexP: Promise<IndexFile> | null = null;
-let mapP: Promise<TencentMap> | null = null;
-const heroP = new Map<string, Promise<HeroFile>>();
-
-export const loadRatings = () => (ratingsP ??= json<RatingsFile>("ratings.json"));
-export const loadIndex = () => (indexP ??= json<IndexFile>("index.json"));
-let buildsP: Promise<BuildsFile> | null = null;
-export const loadBuilds = () => (buildsP ??= json<BuildsFile>("builds.json"));
-export const loadMap = () => (mapP ??= json<TencentMap>("tencent-map.json"));
-export const loadHero = (heroId: string) => {
-  let p = heroP.get(heroId);
-  if (!p) {
-    p = json<HeroFile>(`hero-tech/hero_${heroId}_stats.json`);
-    heroP.set(heroId, p);
+// Каждый файл грузится один раз. Готовое отдаём сразу (вернулся «Назад» — без «Загружаю…»),
+// а неудачу не запоминаем: пропала связь — следующий заход попробует снова.
+const box = new Map<string, { p: Promise<unknown>; v?: unknown }>();
+export function once<T>(key: string, load: () => Promise<T>): Promise<T> {
+  let b = box.get(key);
+  if (!b) {
+    const e: { p: Promise<unknown>; v?: unknown } = (b = { p: load() });
+    box.set(key, e);
+    e.p.then(
+      (v) => (e.v = v),
+      () => box.delete(key),
+    );
   }
-  return p;
-};
+  return b.p as Promise<T>;
+}
+/** Уже загруженное (или undefined). */
+export const ready = <T,>(key: string) => box.get(key)?.v as T | undefined;
 
-// Патчи: общий список и файлы версии (по одному разу).
-const patchP = new Map<string, Promise<unknown>>();
-export const loadPatchFile = <T,>(path: string): Promise<T> => {
-  let p = patchP.get(path);
-  if (!p) {
-    p = json<T>(path, PATCH_BASE);
-    patchP.set(path, p);
-  }
-  return p as Promise<T>;
-};
+export const loadRatings = () => once("ratings", () => json<RatingsFile>("ratings.json"));
+export const loadIndex = () => once("index", () => json<IndexFile>("index.json"));
+export const loadBuilds = () => once("builds", () => json<BuildsFile>("builds.json"));
+export const loadMap = () => once("map", () => json<TencentMap>("tencent-map.json"));
+export const loadHero = (heroId: string) => once(`hero:${heroId}`, () => json<HeroFile>(`hero-tech/hero_${heroId}_stats.json`));
+
+// Патчи: общий список и файлы версии.
+export const loadPatchFile = <T,>(path: string): Promise<T> => once(`patch:${path}`, () => json<T>(path, PATCH_BASE));

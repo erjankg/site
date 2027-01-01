@@ -1,7 +1,7 @@
 // Сплэш-арт за всем сайтом (фон под стеклом) + стабильная высота вьюпорта.
 import { useEffect, useState } from "react";
 import { SPLASH_ART, SPLASH_FALLBACK } from "@/data/splashArt"; // min: Zl
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 import { cn } from "@/lib/utils";
 import { useVariants } from "./variants";
 import { BG_VIDEO } from "@/data/bgVideos";
@@ -39,6 +39,7 @@ function useScreenForm() {
 }
 
 export function BackgroundArt({ champ }: { champ?: string | null }) {
+  useImgPack();
   const v = useVariants();
   const form = useScreenForm();
   const height = useStableViewportHeight();

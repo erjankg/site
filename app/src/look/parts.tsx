@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { ChevronDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SPLASH_ART } from "@/data/splashArt";
-import { resolveImg } from "@/lib/resolveImg";
+import { resolveImg, useImgPack } from "@/lib/resolveImg";
 import { getLang, localeOf, fmtDateISO, type Lang } from "@/i18n";
 
 const loose = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -12,6 +12,7 @@ const ART = Object.fromEntries(Object.entries(SPLASH_ART).map(([k, v]) => [loose
 
 /** Арт чемпиона внутри шапки: справа, растворяется к тексту. Нет арта — просто стекло. */
 export function ChampArt({ id, className }: { id: string; className?: string }) {
+  useImgPack();
   const src = resolveImg(ART[loose(id)]);
   const [bad, setBad] = useState(false);
   useEffect(() => setBad(false), [src]);
@@ -90,17 +91,12 @@ export function PickSheet({
   more?: React.ReactNode;
   cols?: string;
 }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", k);
-    return () => document.removeEventListener("keydown", k);
-  }, [onClose]);
   return createPortal(
     <div data-scrim="" className="fixed inset-0 z-[80] flex items-center justify-center p-4" onClick={onClose}>
       <div role="dialog" aria-label={title} data-sheet="auto" onClick={(e) => e.stopPropagation()} className="surface scroll-thin flex max-h-[86dvh] w-full max-w-lg flex-col gap-3 overflow-y-auto rounded-xl p-4">
         <div className="flex items-center gap-2">
           <h2 className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</h2>
-          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md">
+          <button type="button" aria-label="Закрыть" onClick={onClose} className="press glass-ctl grid size-11 shrink-0 place-items-center rounded-md sm:size-10">
             <X className="size-5" />
           </button>
         </div>
@@ -132,6 +128,36 @@ export function PickSheet({
     document.body,
   );
 }
+/** «Точно?» перед тем, что нельзя вернуть. Белая кнопка — оставить как есть, стереть — стеклянная красная. */
+export function ConfirmSheet({ title, text, yes, no, onYes, onClose }: { title: string; text: string; yes: string; no: string; onYes: () => void; onClose: () => void }) {
+  return createPortal(
+    <div data-scrim="" className="fixed inset-0 z-[80] flex items-center justify-center p-4" onClick={onClose} role="presentation">
+      <div role="alertdialog" aria-modal="true" aria-label={title} data-sheet="auto" onClick={(e) => e.stopPropagation()} className="surface flex w-full max-w-md flex-col gap-4 rounded-xl p-5">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="font-display text-xl font-extrabold leading-tight">{title}</h2>
+          <p className="text-sm text-txt-2">{text}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              onYes();
+              onClose();
+            }}
+            className="press glass-ctl h-12 rounded-md px-3 text-sm font-bold text-bad"
+          >
+            {yes}
+          </button>
+          <button type="button" autoFocus onClick={onClose} className="press h-12 rounded-md bg-txt px-3 text-sm font-bold text-txt-inv">
+            {no}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 export const patchTiles = (list: { patch: string; date?: string }[]) => list.map((p) => ({ key: p.patch, label: p.patch, sub: p.date ? fmtDateISO(p.date) : undefined }));
 
 /** Ширина блока меньше px? Меряем сам блок, а не экран: на ноутбуке карточка чемпа бывает теснее, чем на планшете. */

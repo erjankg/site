@@ -2,6 +2,7 @@
 // по патч-нотам Riot (history.json, data-pipeline/build-history.mjs), считает wr-calc.mjs.
 //  Предмет / руна / чемпион против себя: слева патч A, справа патч B; сборка одинаковая и по желанию.
 // better зелёный, worse красный. Что в цифры не вошло — показываем строками Riot.
+import { LoadFail } from "@/components/LoadFail";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { SectionHeader as PageHeader } from "@/components/SectionHeader";
@@ -189,7 +190,7 @@ export function ComparePage() {
         ))}
       </div>
 
-      {error && <p className="text-sm text-bad">Не удалось загрузить данные для сравнения. Обнови страницу чуть позже.</p>}
+      {error && <LoadFail />}
 
       {h && (
         <div className="grid grid-cols-2 gap-2">

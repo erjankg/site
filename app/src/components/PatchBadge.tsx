@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
-import { getPatchChange } from "@/lib/patchLookup";
+import { freshPatchChange } from "@/lib/patchFresh";
 import { CHANGE_TYPE_LABEL } from "@/lib/patchLookup";
 import { type ChangeType } from "@/data/patch73";
 import { openPatchInfo, type EntRef } from "@/lib/compareBus";
@@ -28,7 +28,7 @@ interface PatchBadgeProps {
 // min: Ir
 export function PatchBadge({ type, patch, size = 16, className, entity }: PatchBadgeProps) {
   const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
-  const details = entity && entity.kind !== "system" ? getPatchChange(entity.kind, entity.key)?.details ?? [] : [];
+  const details = entity && entity.kind !== "system" ? freshPatchChange(entity.kind, entity.key)?.details ?? [] : [];
   const label = `${CHANGE_TYPE_LABEL[type]}${patch ? ` в ${patch}` : ""}`;
   return (
     <span
@@ -64,7 +64,8 @@ export function PatchBadge({ type, patch, size = 16, className, entity }: PatchB
       {tip &&
         createPortal(
           <div
-            className="glass-inset pointer-events-none fixed z-[95] w-64 -translate-x-1/2 -translate-y-full rounded-lg border border-line-strong bg-[rgb(14_16_20/0.94)] p-2.5 text-left text-xs font-normal leading-snug text-txt shadow-pop backdrop-blur"
+            data-pop=""
+            className="glass-inset pointer-events-none fixed z-[95] w-64 -translate-x-1/2 -translate-y-full rounded-lg p-2.5 text-left text-xs font-normal leading-snug text-txt shadow-pop"
             style={{ left: Math.min(Math.max(tip.x, 140), window.innerWidth - 140), top: tip.y - 8 }}
           >
             <b className="mb-1 block text-xs text-txt-3">{label}</b>

@@ -105,13 +105,27 @@ export async function syncTiers(local: MyTierBoards): Promise<MyTierBoards> {
   const r = await c.from("user_tiers").select("boards").maybeSingle();
   if (r.error) L.fail(r.error);
   const server = (r.data?.boards ?? {}) as MyTierBoards;
-  const merged: MyTierBoards = { ...local, ...server };
+  // обычно главнее аккаунт; но если последнее изменение с этого устройства туда не дошло (закрыл вкладку, пропала связь) — главнее оно
+  const merged: MyTierBoards = unsent() ? { ...server, ...local } : { ...local, ...server };
   if (JSON.stringify(merged) !== JSON.stringify(server)) await saveTiers(merged);
+  else unsent(false);
   return merged;
 }
 export async function saveTiers(boards: MyTierBoards): Promise<void> {
   const r = await (await L.sb()).rpc("save_tiers", { p_boards: boards });
   if (r.error) L.fail(r.error);
+  unsent(false);
+}
+/** Есть ли изменения, которые ещё не ушли в аккаунт; с аргументом — записать. */
+function unsent(v?: boolean): boolean {
+  const KEY = "wr-my-tier-unsent";
+  try {
+    if (v === true) localStorage.setItem(KEY, "1");
+    else if (v === false) localStorage.removeItem(KEY);
+    return localStorage.getItem(KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 /** Тир-листы ↔ аккаунт для экрана тир-листов. Не вошёл через Google — ничего не делает (и гостя не создаёт).
@@ -119,6 +133,7 @@ export async function saveTiers(boards: MyTierBoards): Promise<void> {
 export function useTierSync(local: () => MyTierBoards, ready: (merged: MyTierBoards) => void) {
   const on = useRef(false);
   const t = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wait = useRef<MyTierBoards | null>(null); // изменение, которое ждёт отправки
   const rd = useRef(ready);
   rd.current = ready;
   const lc = useRef(local);
@@ -128,8 +143,11 @@ export function useTierSync(local: () => MyTierBoards, ready: (merged: MyTierBoa
     L.peekMe()
       .then(async (me) => {
         if (dead || !me || me.guest) return;
-        const merged = await syncTiers(lc.current());
+        const start = lc.current();
+        const merged = await syncTiers(start);
         if (dead) return;
+        const now = lc.current();
+        for (const k of Object.keys(now)) if (now[k] !== start[k]) merged[k] = now[k]; // передвинул, пока грузилось, — оставляем
         on.current = true;
         rd.current(merged);
       })
@@ -137,12 +155,18 @@ export function useTierSync(local: () => MyTierBoards, ready: (merged: MyTierBoa
     return () => {
       dead = true;
       if (t.current) clearTimeout(t.current);
+      if (wait.current) void saveTiers(wait.current).catch(() => {}); // ушёл со страницы раньше, чем отправилось
     };
   }, []);
   return useCallback((boards: MyTierBoards) => {
     if (!on.current) return;
     if (t.current) clearTimeout(t.current);
-    t.current = setTimeout(() => void saveTiers(boards).catch(() => {}), 1500);
+    unsent(true);
+    wait.current = boards;
+    t.current = setTimeout(() => {
+      wait.current = null;
+      void saveTiers(boards).catch(() => {});
+    }, 1500);
   }, []);
 }
 

@@ -1,20 +1,22 @@
 // Экран рейтинга на реальных данных Tencent (ratings.json). Мобайл-фёрст, десктоп адаптируется.
 // См. DATA-BRIEF.md раздел 8.
+import { LoadFail } from "@/components/LoadFail";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { useRatings, useIndex } from "./hooks";
-import { RANKS, LANE_ROLE } from "./resolve";
+import { LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang, loc } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
 import { ChampWinrates } from "./ChampWinrates";
 import { fix } from "@/look/parts";
 import { remember, savedLane, savedRank } from "@/look/filters";
+import { useKept } from "@/lib/navMemory";
 import { LaneRankRow, ListTop } from "@/look/list";
 
-// ПК от 1200px (lg): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
-// Уже 1200 — тумблер «Общий винрейт / Винрейт чемпа»; клик по строке открывает винрейт этого чемпа.
+// ПК (от 1100px): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
+// Уже — нажатие открывает страницу чемпиона, как и во всех остальных списках (Эржан 01.01.2027, п. 5 аудита).
 function useWide() {
   const q = "(min-width: 1100px)"; // планшет боком (iPad 1180) — уже с карточкой чемпа справа
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
@@ -36,16 +38,10 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   const [lane, setLane] = useState<TRole>(() => savedLane() ?? "Baron");
   const [rank, setRank] = useState<TRank>(() => savedRank() ?? "diamond_plus");
   const q = ""; // поиск на этой странице убран по просьбе владельца
-  const [sort, setSort] = useState<SortKey>("wr");
-  const [asc, setAsc] = useState(false);
+  const [sort, setSort] = useKept<SortKey>("sort", "wr");
+  const [asc, setAsc] = useKept("asc", false);
   const wide = useWide();
-  const [sel, setSel] = useState<string | null>(null);
-  const [mode, setMode] = useState<"table" | "champ">("table"); // телефон/планшет: таблица или винрейт чемпа
-  const champMode = !wide && mode === "champ";
-  // В винрейте чемпа «Все ранги» нет — если был выбран, переключаем на Алмаз+
-  useEffect(() => {
-    if (champMode && rank === "all") setRank("diamond_plus");
-  }, [champMode, rank]);
+  const [sel, setSel] = useKept<string | null>("sel", null);
 
   const byId = useMemo(() => {
     const m: Record<string, IndexChampion> = {};
@@ -102,18 +98,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
   }, [sel, visible]);
   const selId = sel ?? visible[0]?.heroId ?? null;
   const selRow = selId ? { heroId: selId } : undefined;
-  // Линии выбранного чемпа — только в режиме «Винрейт чемпа» (телефон/планшет); в таблице доступны все линии
-  const champRoles = champMode && selId ? byId[selId]?.roles ?? null : null;
-  useEffect(() => {
-    if (champRoles?.length && !champRoles.includes(lane)) setLane(champRoles[0]);
-  }, [champRoles, lane]);
-  const pick = (id: string) => {
-    setSel(id);
-    if (!wide) {
-      setMode("champ");
-      window.scrollTo({ top: 0 });
-    }
-  };
+  const pick = (id: string) => (wide ? setSel(id) : go(`hero-${id}:wr`));
 
   const onSort = (k: SortKey) => {
     if (k === sort) setAsc((v) => !v);
@@ -132,8 +117,6 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
 
       {(() => {
-        // Один ряд на оба вида и на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают.
-        // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются; ранга «Все ранги» нет — по чемпу данные только по рангам.
         const filters = (
           <LaneRankRow
             lane={lane}
@@ -142,13 +125,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
               remember({ lane: l });
             }}
             count={laneCount}
-            off={(l) => !!champRoles && !champRoles.includes(l)}
             rank={rank}
             onRank={(r) => {
               setRank(r);
               remember({ rank: r });
             }}
-            ranks={champMode ? RANKS.map((r) => r.key).filter((k) => k !== "all") : undefined}
           />
         );
         // Названия столбцов: нажал — сортировка. Стоят на том же стекле, что и фильтр, и липнут вместе с ним.
@@ -173,9 +154,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {ratings.loading || index.loading ? (
               <p className="py-10 text-center text-sm text-txt-3">{t("common.loading")}</p>
             ) : ratings.error ? (
-              <p className="py-10 text-center text-sm text-bad">
-                {t("common.loadErr")}: {ratings.error}
-              </p>
+              <LoadFail />
             ) : (
               <div className="surface nw-body overflow-clip">
                 {visible.length === 0 ? (
@@ -196,9 +175,9 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             )}
           </div>
         );
-        const moversNode = <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />;
+        const moversNode = ratings.error ? null : <MoversPanel movers={movers} byId={byId} go={go} lang={lang} />; // данных нет — и про движения молчим
         // Телефон: заголовок «Win rate» скрыт (и так понятно по нижнему меню); с 600 px — виден
-        const title = <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>;
+        const title = <h1 data-sh-text="" className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
           <div className="relative flex w-full flex-col gap-3">
             <div className="min-w-0">
@@ -206,29 +185,6 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
               {listNode}
             </div>
             <div className="min-w-0">{moversNode}</div>
-          </div>
-        );
-        const selName = selRow ? loc({ ru: byId[selRow.heroId]?.nameRU, en: byId[selRow.heroId]?.nameEN }, lang) || null : null;
-        const modeNode = (
-          <div role="radiogroup" aria-label="Что показать" className="glass-ctl grid grid-cols-2 gap-1 rounded-md p-1">
-            {(
-              [
-                ["table", "Общий винрейт"],
-                ["champ", selName ? `Винрейт: ${selName}` : "Винрейт чемпа"],
-              ] as const
-            ).map(([k, l]) => (
-              <button
-                key={k}
-                type="button"
-                role="radio"
-                aria-checked={mode === k}
-                disabled={k === "champ" && !selRow}
-                onClick={() => setMode(k)}
-                className={cn("press h-9 min-w-0 truncate rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold", mode === k ? "bg-txt text-txt-inv" : "text-txt-2")}
-              >
-                {l}
-              </button>
-            ))}
           </div>
         );
         // ПК (lg+): всё слева, карточка выбранного чемпиона справа — с самого верха страницы.
@@ -250,22 +206,11 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         ) : (
           <div data-stack="" className="flex w-full flex-col gap-3">
             {title}
-            {/* Фильтры одни на оба вида и стоят на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают */}
-            {modeNode}
-            {mode === "champ" && selRow ? (
-              <div className="min-w-0 [&>section]:mt-3">
-                <ListTop solo>{filters}</ListTop>
-                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} onChangeChamp={setSel} />
-              </div>
-            ) : (
-              <>
-                <div className="min-w-0">
-                  <ListTop head={ready && head} solo={!ready}>{filters}</ListTop>
-                  {listNode}
-                </div>
-                <div className="min-w-0">{moversNode}</div>
-              </>
-            )}
+            <div className="min-w-0">
+              <ListTop head={ready && head} solo={!ready}>{filters}</ListTop>
+              {listNode}
+            </div>
+            <div className="min-w-0">{moversNode}</div>
           </div>
         );
       })()}

@@ -1,5 +1,6 @@
 // min: vx — страница руны (hash #rune-<id>). Внутри сайта руна открывается окном (CompareHost),
 // сюда приходят из поиска Google — поэтому здесь то же самое: описание, когда менялась, соседи по ветке.
+import { soft } from "@/lib/soft";
 import { cn } from "@/lib/utils"; // min: E
 import { useLang, loc } from "@/i18n";
 import { pickDesc, pickShort, DescText } from "@/components/DescText";
@@ -58,8 +59,8 @@ export function RunePage({ id: e, go: a }: { id: string; go: (route: string) => 
               {same.map((o) => (
                 <button key={o.id} type="button" title={loc(o)} onClick={() => a(`rune-${o.id}`)} className="press flex w-full flex-col items-center gap-1 rounded-md p-0.5">
                   <GameIcon kind="runes" name={o.en} size={42} round patch />
-                  <span lang="ru" data-rune-name="" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2 [hyphens:auto]">
-                    {loc(o)}
+                  <span lang="ru" data-rune-name="" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2">
+                    {soft(loc(o))}
                   </span>
                 </button>
               ))}

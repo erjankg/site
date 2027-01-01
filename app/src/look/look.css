@@ -143,7 +143,7 @@
 
 /* ════════ лоток: все фильтры и вкладки сайта выглядят одинаково ════════ */
 :root:root:root :is([data-tray], .glass-ctl[role=radiogroup]) {
-  --tray-h: 44px;
+  --tray-h: 48px;
   background: var(--g-lite), rgb(var(--g-tint) / var(--g-a));
   -webkit-backdrop-filter: var(--g-blur);
   backdrop-filter: var(--g-blur);
@@ -287,7 +287,7 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
 .nw-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .nw-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); flex: 1 1 auto; gap: 2px; min-width: 0; }
 .nw-cells > button, .nw-rank {
-  display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-width: 0; padding: 0 6px; border-radius: 13px; --press-r: 13px;
+  display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 0; padding: 0 6px; border-radius: 13px; --press-r: 13px;
   font-size: 14px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
 }
 .nw-cells > button:not(.bg-txt), .nw-pills > button:not(.bg-txt) { color: rgb(var(--txt-g)); }
@@ -308,19 +308,17 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
 .nw-cells-all { grid-template-columns: minmax(max-content, 1.45fr); }
 .nw-cells-all > button:first-child { padding-inline: 9px; }
 /* кнопка-иконка в ряду: лупа, поделиться, очистить */
-.nw-icon { display: grid; flex: none; place-items: center; width: 42px; height: 40px; border-radius: 13px; --press-r: 13px; color: rgb(var(--txt-2)); }
+.nw-icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 13px; --press-r: 13px; color: rgb(var(--txt-2)); }
 @media (hover: hover) and (pointer: fine) { .nw-icon:hover, .nw-pills > button:not(.bg-txt):hover { background: rgb(255 255 255 / .11); color: rgb(var(--txt)); } }
 /* поиск: прямо на стекле шапки, без своей коробки */
-.nw-search { display: flex; flex: 1 1 0; align-items: center; gap: 10px; min-width: 0; height: 40px; padding: 0 4px 0 12px; border-radius: 13px; color: rgb(var(--txt-2)); cursor: text; }
+.nw-search { display: flex; flex: 1 1 0; align-items: center; gap: 10px; min-width: 0; height: 44px; padding: 0 4px 0 12px; border-radius: 13px; color: rgb(var(--txt-2)); cursor: text; }
 .nw-search:focus-within { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
 .nw-search > input { flex: 1 1 0; min-width: 0; height: 100%; font-size: 15px; color: rgb(var(--txt)); background: none; outline: none; }
 .nw-search > input::placeholder { color: rgb(var(--txt-3)); }
-.nw-search > button { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 11px; }
+.nw-search > button { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 11px; }
 /* виды: переносятся, ряды ровные по краям */
 .nw-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 2px; }
-.nw-pills > button { height: 38px; min-width: 0; padding: 0 4px; border-radius: 13px; --press-r: 13px; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
-/* выбранный чемп тир-листа — строкой под фильтром */
-.nw-top-pick { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px 10px; border-top: 1px solid var(--c-line); }
+.nw-pills > button { height: 42px; min-width: 0; padding: 0 4px; border-radius: 13px; --press-r: 13px; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
 /* «Статы»: линия и уровень */
 .nw-stat-filters { display: flex; flex-direction: column; gap: 0; }
 .nw-stat-filters > :last-child { padding: 0 11px; }
@@ -337,21 +335,30 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
 /* фильтр рядом с разделами — той же высоты и скругления */
 .nw-bar .nw-top { --r: 14px; }
 .nw-bar .nw-top-f { padding: 3px; }
-.nw-bar .nw-top-f :is(.nw-cells > button, .nw-rank) { height: 38px; border-radius: 11px; --press-r: 11px; }
+.nw-bar .nw-top-f :is(.nw-cells > button, .nw-rank) { height: 42px; border-radius: 11px; --press-r: 11px; }
 @media (min-width: 600px) { .nw-bar .nw-top-f :is(.nw-cells > button, .nw-rank) { height: 36px; } }
 @media (min-width: 840px) { .nw-bar > [role=tablist] > button { padding-inline: 20px !important; } }
 
 @media (min-width: 600px) {
   .nw-pills { display: flex; flex-wrap: wrap; }
-  .nw-pills > button { padding: 0 13px; }
+  .nw-pills > button { height: 38px; padding: 0 13px; }
   .nw-cells-all { grid-template-columns: none; }
   .nw-cells > button, .nw-rank { height: 38px; }
+  .nw-icon, .nw-search { height: 40px; }
+  .nw-search > button { width: 36px; height: 36px; }
   .nw-row .nw-cells { grid-auto-columns: auto; flex: 0 1 auto; }
   .nw-row .nw-cells > button { min-width: 40px; padding: 0 9px; }
   .nw-n { font-size: 14px; }
   .nw-row[data-mid] .nw-cells > button { min-width: 36px; padding: 0 7px; }
   .nw-row[data-tight] .nw-cells { grid-auto-columns: minmax(0, 1fr); flex: 1 1 auto; }
   .nw-row[data-tight] .nw-cells > button { min-width: 0; padding: 0 3px; }
+}
+
+/* планшет под палец: кнопки той же высоты, что на телефоне */
+@media (min-width: 600px) and (pointer: coarse) {
+  .nw-cells > button, .nw-rank, .nw-pills > button, .nw-icon, .nw-search { height: 44px; }
+  .nw-bar .nw-top-f :is(.nw-cells > button, .nw-rank) { height: 42px; }
+  :root:root:root :is([data-tray], .glass-ctl[role=radiogroup]) { --tray-h: 48px; }
 }
 
 /* ════════ шапка страницы чемпа и карточки «Винрейт: чемп» — витрина ════════ */
@@ -420,6 +427,14 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
 .nw-duo-num > span { font-size: 12px; color: rgb(var(--txt-3)); }
 .nw-duo[data-col] { grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 9px 2px; }
 
+/* ════════ касания ════════ */
+/* iPhone увеличивает всю страницу, если в поле буквы мельче 16 px, и обратно не возвращает */
+@media (max-width: 599px) { html:root:root :is(input:not([type=range], [type=checkbox], [type=radio]), textarea, select) { font-size: 16px; } }
+/* быстрые нажатия подряд не увеличивают страницу; долгое нажатие на кнопку не выделяет текст и не предлагает «сохранить картинку» */
+:where(button, a, label, summary, [role=button], [role=tab], input) { touch-action: manipulation; }
+:where(button, [role=button], [role=tab]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:is(button, a) img { -webkit-user-drag: none; }
+
 /* ════════ телефон: сетки иконок ════════ */
 @media (max-width: 599px) {
   html:root:root [data-champ-grid] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 6px; }
@@ -464,10 +479,10 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
 @media (max-width: 599px) {
   /* статы: столбцы уже, иконка меньше — имя помещается («Мордекайзер», а не «Морде-») */
   html:root:root [data-stat-row] { grid-template-columns: minmax(0, 1fr) repeat(5, 38px) !important; column-gap: 2px; padding-inline: 4px; }
-  html:root:root [data-stat-row=""] > div:first-child > span { gap: 8px; }
-  html:root:root [data-stat-row=""] > div:first-child > span > :is(img, span[style]):first-child { width: 34px !important; height: 34px !important; }
+  html:root:root [data-stat-row=""] > div:first-child > a { gap: 8px; }
+  html:root:root [data-stat-row=""] > div:first-child > a > :is(img, span[style]):first-child { width: 34px !important; height: 34px !important; }
   html:root:root [data-stat-row=""] > div:first-child span[lang] { letter-spacing: -.015em; hyphenate-limit-chars: 12 5 4; }
-  html:root:root [data-tb-head] > button { min-height: 38px; }
+  html:root:root [data-tb-head] > button { min-height: 44px; }
   /* «15,87%» шире своего места на 3 точки и вылезало вправо */
   html:root:root [data-wr-row] { grid-template-columns: 1.5rem minmax(0, 1fr) 3.4rem 2.95rem 2.95rem; column-gap: 3px; padding-inline: 8px; }
   html:root:root [data-wr-row=""] > [data-band]:nth-child(n+4) > span { width: 2.65rem; }
@@ -491,8 +506,8 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
   html:root:root [data-invite] { gap: 6px; padding-inline: 8px; }
   html:root:root [data-invite] > button { padding-inline: 7px; }
   html:root:root [data-stat-row] { grid-template-columns: minmax(0, 1fr) repeat(5, 35px) !important; }
-  html:root:root [data-stat-row=""] > div:first-child > span { gap: 5px; }
-  html:root:root [data-stat-row=""] > div:first-child > span > :is(img, span[style]):first-child { width: 28px !important; height: 28px !important; }
+  html:root:root [data-stat-row=""] > div:first-child > a { gap: 5px; }
+  html:root:root [data-stat-row=""] > div:first-child > a > :is(img, span[style]):first-child { width: 28px !important; height: 28px !important; }
   html:root:root [data-stat-row=""] > div:first-child span[lang] { font-size: 12.5px; letter-spacing: -.03em; }
   /* винрейт: столбцы цифр плотнее, имя и линии — целиком */
   html:root:root [data-wr-row] { grid-template-columns: 1.4rem minmax(0, 1fr) 3.2rem 2.95rem 2.95rem; column-gap: 2px; padding-inline: 4px 5px; }
@@ -542,12 +557,13 @@ html:root:root:root:root .nw-joined > div > .surface { border-radius: 0 0 20px 2
 :root:root:root fieldset { min-width: 0; }
 /* имена целиком на любой ширине: предметы, руны, «Свой» тир-лист, ботинки */
 html:root:root[data-density] [data-item-grid] span[lang] { -webkit-line-clamp: 4; }
-html:root:root :is([data-item-grid] span[lang], [data-rune-name]) { hyphenate-limit-chars: 12 5 4; }
-html:root:root [data-rune-name] { -webkit-line-clamp: 3; }
+/* переносы в длинных словах ставим сами (src/lib/soft.ts) — по слогам на любом телефоне */
+html:root:root :is([data-item-grid] span[lang], [data-rune-name]) { -webkit-hyphens: manual; hyphens: manual; }
+html:root:root [data-rune-name] { -webkit-line-clamp: 3; letter-spacing: -.03em; }
 html:root:root [data-drag=champs] > span:last-child { overflow: visible; text-overflow: clip; white-space: normal; line-height: 14px; letter-spacing: -.03em; }
 html:root:root [data-drag=champs] > span[data-name$=long] { width: calc(100% + 14px); margin-inline: -7px; letter-spacing: -.055em; }
 html:root:root [data-drag=champs] > span[data-name=xlong] { letter-spacing: -.075em; }
-html:root:root :is([data-drag=items], [data-drag=runes]) > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; white-space: normal; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 11 5 4; line-height: 14px; letter-spacing: -.02em; }
+html:root:root :is([data-drag=items], [data-drag=runes]) > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; white-space: normal; overflow-wrap: break-word; -webkit-hyphens: manual; hyphens: manual; line-height: 14px; letter-spacing: -.02em; }
 /* длинное имя выходит за край кнопки, а кнопка прячет всё лишнее (из-за волны нажатия) — здесь волну убираем */
 html:root:root :is([data-champ-grid], [data-strip]) .press:has([data-name$=long]) { overflow: visible; }
 html:root:root :is([data-champ-grid], [data-strip]) .press:has([data-name$=long]) > .press-ripple { display: none; }
@@ -596,6 +612,14 @@ html:root:root [data-col] > button > [data-arrow=on] { opacity: 1; }
 :root:root:root .wr-pill-ind { background: var(--g-white); box-shadow: var(--g-white-edge); }
 :root:root:root .wr-pill button { font-size: 11px; letter-spacing: -.01em; }
 :root:root:root .wr-pill > span.w-px { background: rgb(255 255 255 / .12); }
+/* узкий телефон: название драфта целиком рядом с тремя кнопками */
+@media (max-width: 379px) { html:root:root [data-dr-title] { font-size: 15px; letter-spacing: -.04em; } }
+/* «Свой» тир-лист: колесо тиров вокруг зажатой иконки — то же стекло */
+.nw-wheel { background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .05)), rgb(var(--g-tint) / .5); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px -24px #000; }
+.nw-wheel-item { background: linear-gradient(180deg, rgb(255 255 255 / .24), rgb(255 255 255 / .1)), rgb(var(--g-tint) / .42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .42), inset 0 0 0 1px rgb(255 255 255 / .14), 0 10px 20px -12px #000; }
+.nw-wheel-item[data-trash] { background: linear-gradient(180deg, rgb(var(--bad) / .42), rgb(var(--bad) / .22)), rgb(var(--g-tint) / .42); }
+.nw-wheel-item[data-on] { z-index: 1; background: linear-gradient(180deg, rgb(255 255 255 / .46), rgb(255 255 255 / .26)), rgb(var(--g-tint) / .42); box-shadow: inset 0 0 0 2px #fff, 0 14px 26px -12px #000; }
+.nw-wheel-item[data-on][data-trash] { background: linear-gradient(180deg, rgb(var(--bad) / .8), rgb(var(--bad) / .55)), rgb(var(--g-tint) / .42); }
 .nw-veil { position: fixed; inset: auto 0 0; z-index: 29; height: calc(104px + env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(180deg, transparent, rgb(5 9 12 / .55) 60%, rgb(5 9 12 / .78)); transition: opacity .14s ease-out; }
 .nw-veil[data-show=false] { opacity: 0; }
 

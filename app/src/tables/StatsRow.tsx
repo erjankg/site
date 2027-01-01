@@ -36,7 +36,8 @@ export const StatsRow = memo(function StatsRow({
       className={cn(STATS_GRID, "h-14 cursor-pointer border-t border-line px-2 transition-colors duration-fast sm:px-3")}
     >
       <div role="cell" className="relative min-w-0">
-        <ChampLink id={r.id} name={loc(r)} />
+        {/* имя и иконка — на страницу чемпиона, сразу на «Статы»; числа — подсказка про рост */}
+        <ChampLink id={r.id} name={loc(r)} href={`#champion-${r.id}:stats`} />
       </div>
       {STATS_COLUMNS.map((col, i) => {
         const v = at(r, col.key, lvl);

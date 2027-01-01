@@ -18,6 +18,9 @@ const PRIVACY: Record<string, string> = {
   pt: "Política de Privacidade",
 };
 
+// Строка мелкая, а попасть пальцем должно быть легко: область нажатия шире самих букв
+const LINK = "relative underline decoration-dotted underline-offset-2 before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:text-txt-2";
+
 /** newTab — для пульта: у его окна нет кнопки «Назад» */
 export function RiotNotice({ className, newTab }: { className?: string; newTab?: boolean }) {
   const lang = useLang();
@@ -28,17 +31,17 @@ export function RiotNotice({ className, newTab }: { className?: string; newTab?:
     <footer className={cn("text-xs leading-relaxed text-txt-3", className)}>
       <p>
         {RIOT_NOTICE}{" "}
-        <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+        <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer" className={LINK}>
           riotgames.com/en/legal
         </a>
         {" · "}
-        <a href={`/privacy/#${lang}`} target={newTab ? "_blank" : undefined} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+        <a href={`/privacy/#${lang}`} target={newTab ? "_blank" : undefined} className={LINK}>
           {PRIVACY[lang] ?? PRIVACY.en}
         </a>
         {lang === "ru" && (
           <>
             {" · "}
-            <button type="button" onClick={() => setRu((v) => !v)} aria-expanded={ru} className="underline decoration-dotted underline-offset-2 hover:text-txt-2">
+            <button type="button" onClick={() => setRu((v) => !v)} aria-expanded={ru} className={LINK}>
               {ru ? "Скрыть перевод" : "Перевод"}
             </button>
           </>

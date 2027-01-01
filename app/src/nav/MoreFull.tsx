@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, Star, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BackStep } from "@/look/BackStep";
 import { FAV_MAX, NAV_DESC, NAV_GROUPS, type NavItem } from "./navConfig";
 
 export function MoreFull({ active, go, close, fav, toggleFav }: { active: string; go: (r: string) => void; close: () => void; fav: string[]; toggleFav: (r: string) => void }) {
@@ -60,6 +61,7 @@ export function MoreFull({ active, go, close, fav, toggleFav }: { active: string
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Все разделы" className="wr-more-full fixed inset-x-0 top-0 z-[28] flex flex-col sm:hidden" style={{ bottom: 0 }}>
+      <BackStep onBack={close} />
       <div className="flex items-center gap-2 px-3 pb-2 pt-[max(12px,env(safe-area-inset-top))]">
         <label className="glass-ctl flex h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-3">
           <Search className="size-4 shrink-0 text-txt-3" aria-hidden="true" />

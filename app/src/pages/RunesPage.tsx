@@ -1,5 +1,6 @@
 // min: yx — runes catalog page (hash route #runes). Keystones on top, then minor runes per tree.
 // Нажатие на руну открывает окно с описанием и изменениями (и на ПК, и на телефоне).
+import { soft } from "@/lib/soft";
 import { cn } from "@/lib/utils"; // min: E
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { Panel as Card } from "@/components/Panel"; // min: q
@@ -28,8 +29,8 @@ export function RunesPage(_props: { go?: (route: string) => void }) {
       className="press flex w-full flex-col items-center gap-1 rounded-md p-0.5"
     >
       <GameIcon kind="runes" name={p.en} size={c} round patch />
-      <span lang="ru" data-rune-name="" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2 [hyphens:auto]">
-        {loc(p)}
+      <span lang="ru" data-rune-name="" className="line-clamp-2 w-full break-words text-center text-xs leading-4 text-txt-2">
+        {soft(loc(p))}
       </span>
     </button>
   );
