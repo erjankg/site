@@ -178,7 +178,7 @@ export function CurvesPage() {
           ))}
         </div>
       ) : (
-        <p className="surface rounded-xl py-16 text-center text-sm text-txt-3">Выбери чемпиона — появятся два поля: «Сила» и «Вейв-клир».</p>
+        <p className="surface rounded-xl px-6 py-14 text-center text-sm text-txt-2">Выбери чемпиона — появятся два поля: «Сила» и «Вейв-клир».</p>
       )}
       <p className="text-xs text-txt-3">{STORAGE_NOTE}</p>
 

@@ -6,7 +6,7 @@ import { formatStat, type BaseStatKey } from "@/data/champBaseStats";
 import { useLiveStats } from "@/live/baseStatsLive";
 import { LevelSlider } from "@/components/LevelSlider"; // min: eo
 import { StatIcon } from "@/components/StatIcon"; // min: cn
-import { FilterBar } from "./FilterBar"; // min: p5
+import { ListTop } from "@/look/list";
 import { GrowthTip } from "./GrowthTip"; // min: fy
 import { RoleFilter, type RoleFilterValue } from "./RoleFilter"; // min: Ac
 import { SortHeaderButton } from "./SortHeaderButton"; // min: ym
@@ -21,13 +21,11 @@ const CAP: Partial<Record<BaseStatKey, string>> = { hp: "ОЗ", ad: "Атака"
 type SortKey = BaseStatKey | "name";
 
 interface StatsTableProps {
-  stickyTop?: number | string;
-  headExtra?: React.ReactNode;
   only?: string[] | null;
 }
 
 // min: Ay
-export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
+export function StatsTable({ only }: StatsTableProps) {
   const [lvl, setLvl] = React.useState(1);
   const live = useLiveStats();
   const { champs: CHAMP_BASE_STATS, at: statAtLevel, approx } = live;
@@ -149,11 +147,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
   const rows = sorted;
 
   return (
-    <div className="flex flex-col gap-4">
-      <FilterBar
-        roles={<RoleFilter withAll role={role} setRole={setRole} counts={counts} />}
-        control={<LevelSlider value={lvl} onChange={setLvl} className="w-full" />}
-      />
+    <div className="flex flex-col gap-3">
       <div>
         <div
           ref={tableRef}
@@ -167,8 +161,10 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
           onPointerDown={showTip}
           aria-label={`Статы чемпионов на ${lvl} уровне`}
         >
-          <div role="rowgroup" className="sticky-head sticky z-[5] rounded-md shadow-raised" style={{ top: stickyTop }}>
-            {headExtra && <div className="px-2 pt-2 sm:px-3">{headExtra}</div>}
+          {/* Линия, уровень и названия столбцов — одна стеклянная шапка; строки уходят под неё */}
+          <ListTop
+            head={
+              <div role="rowgroup" className="nw-stat-head">
             <div
               role="row"
               data-stat-row="head"
@@ -214,7 +210,15 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
                 );
               })}
             </div>
-          </div>
+              </div>
+            }
+          >
+            <div className="nw-stat-filters">
+              <RoleFilter withAll role={role} setRole={setRole} counts={counts} />
+              <LevelSlider value={lvl} onChange={setLvl} className="w-full" />
+            </div>
+          </ListTop>
+          <div className="surface nw-body nw-stat-body">
           {(live.loading || live.error) && (
             <p className={cn("px-3 py-6 text-center text-sm", live.error ? "text-bad" : "text-txt-3")}>
               {live.error ? "Не удалось загрузить статы. Обнови страницу чуть позже." : "Загружаю статы…"}
@@ -224,6 +228,7 @@ export function StatsTable({ stickyTop, headExtra, only }: StatsTableProps) {
             {rows.map((c) => (
               <StatsRow key={c.id} r={c} lvl={lvl} best={best} pin={pinned === c.id} at={statAtLevel} approx={approx} n={fit.n} wide={fit.wide} />
             ))}
+          </div>
           </div>
         </div>
       </div>

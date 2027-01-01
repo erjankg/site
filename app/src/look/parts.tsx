@@ -82,7 +82,8 @@ export function PickSheet({
   cols = "grid-cols-3 sm:grid-cols-4",
 }: {
   title: string;
-  list: { key: string; label: string; sub?: string }[];
+  /** face — иконка слева: тогда это строки во всю ширину, а не плитки */
+  list: { key: string; label: string; sub?: string; face?: React.ReactNode; cls?: string }[];
   value: string;
   onPick: (k: string) => void;
   onClose: () => void;
@@ -113,9 +114,14 @@ export function PickSheet({
                 onPick(p.key);
                 onClose();
               }}
-              className={cn("press flex h-12 min-w-0 flex-col items-center justify-center rounded-md px-1 leading-tight", p.key === value ? "bg-txt text-txt-inv" : "glass-ctl text-txt")}
+              className={cn(
+                "press flex min-w-0 rounded-md leading-tight",
+                cols === "grid-cols-1" ? "h-[52px] items-center gap-3 px-3.5" : "h-12 flex-col items-center justify-center px-1",
+                p.key === value ? "bg-txt text-txt-inv" : "glass-ctl text-txt",
+              )}
             >
-              <span className="text-sm font-semibold">{p.label}</span>
+              {cols === "grid-cols-1" && <span aria-hidden="true" className="grid w-7 shrink-0 place-items-center">{p.face}</span>}
+              <span className={cn("font-semibold", cols === "grid-cols-1" ? "text-base" : "text-sm", p.cls)}>{p.label}</span>
               {p.sub && <span className="text-xs opacity-60">{p.sub}</span>}
             </button>
           ))}

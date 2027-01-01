@@ -1,8 +1,7 @@
-// Role chip group (5 roles, optional "Все"), container-query responsive. min: Ac. Bundle line 1451.
-import { cn } from "@/lib/utils"; // min: E
+// Линии для списка чемпионов («Статы», «Чемпионы»): иконка и сколько чемпов; «Все» — по желанию.
 import { ROLES, type Role } from "@/data/roles"; // min: dt
 import { RoleIcon } from "@/components/RoleIcon"; // min: qa
-import { FilterChip } from "@/components/FilterChip"; // min: Ad
+import { Cells } from "@/look/list";
 
 export type RoleFilterValue = Role | "all";
 
@@ -15,38 +14,19 @@ interface RoleFilterProps {
 
 // min: Ac
 export function RoleFilter({ role, setRole, counts, withAll }: RoleFilterProps) {
+  const n = (k: RoleFilterValue) => counts[k] !== undefined && <span className="nw-n">{counts[k]}</span>;
   return (
-    <div className="@container min-w-0">
-      <div
-        role="group"
-        aria-label="Роль"
-        data-tray={withAll ? "all" : ""}
-        className={cn(
-          "grid gap-1 @[36rem]:flex @[36rem]:flex-wrap @[36rem]:gap-1.5",
-          withAll ? "grid-cols-[auto_repeat(5,minmax(0,1fr))]" : "grid-cols-5",
-        )}
-      >
-        {withAll && (
-          <FilterChip active={role === "all"} onClick={() => setRole("all")}>
-            Все
-            <span className="tnum pl-1 text-sm opacity-60">{counts.all}</span>
-          </FilterChip>
-        )}
-        {ROLES.map((r) => (
-          <FilterChip
-            key={r.key}
-            className="!w-full @[36rem]:!w-auto"
-            iconOnly
-            active={role === r.key}
-            onClick={() => setRole(r.key)}
-            icon={<RoleIcon role={r.key} />}
-            count={counts[r.key] ?? 0}
-            title={r.label}
-          >
-            {r.label}
-          </FilterChip>
-        ))}
-      </div>
+    <div className="nw-row">
+      <Cells<RoleFilterValue>
+        label="Роль"
+        className={withAll ? "nw-cells-all" : undefined}
+        value={role}
+        onPick={setRole}
+        list={[
+          ...(withAll ? [{ key: "all" as const, title: "Все линии", node: <><span>Все</span>{n("all")}</> }] : []),
+          ...ROLES.map((r) => ({ key: r.key, title: r.label, node: <><RoleIcon role={r.key} className="size-4 shrink-0" />{n(r.key)}</> })),
+        ]}
+      />
     </div>
   );
 }

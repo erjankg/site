@@ -108,6 +108,11 @@ export function MobileTabBar({ active, go }: { active: string; go: (r: string) =
     };
   }, []);
   useEffect(() => setHidden(false), [active]);
+  // Фильтры над списками уезжают и возвращаются вместе с панелью (look.css, .nw-top)
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-down", hidden);
+    return () => document.documentElement.removeAttribute("data-down");
+  }, [hidden]);
 
   // Внешнее открытие окна: window.dispatchEvent(new Event("wr-more-open"))
   useEffect(() => {

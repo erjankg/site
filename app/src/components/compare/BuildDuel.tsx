@@ -202,7 +202,7 @@ export function BuildDuel({ champId, preset = "builds", fixedPatches }: { champI
       </div>
       <div className="flex items-center gap-3">
         <span className="caps w-16 shrink-0 text-txt-3">Ур. {lvl}</span>
-        <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Уровень" />
+        <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} style={{ "--v": `${((lvl - 1) / 14) * 100}%` } as React.CSSProperties} className="min-w-0 flex-1" aria-label="Уровень" />
         {!lock && n < 3 && (
           <button type="button" onClick={addCol} className="press glass-ctl flex h-9 shrink-0 items-center gap-1 rounded-md px-2 text-sm text-txt-2">
             <Plus className="size-4" /> колонка

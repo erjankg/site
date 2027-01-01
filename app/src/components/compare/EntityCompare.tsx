@@ -137,7 +137,7 @@ export function PairCompare({ kind, a, b }: { kind: DiffKind; a: Ent; b: Ent }) 
       {kind === "champions" && (
         <label className="flex items-center gap-3 text-sm">
           <span className="caps w-24 shrink-0 text-txt-3">Уровень {lvl}</span>
-          <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Уровень" />
+          <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} style={{ "--v": `${((lvl - 1) / 14) * 100}%` } as React.CSSProperties} className="min-w-0 flex-1" aria-label="Уровень" />
         </label>
       )}
 
@@ -265,7 +265,7 @@ export function ItemOnChampion({ itemKey, from, to }: { itemKey: string; from: n
         </label>
         <label className="flex min-w-0 flex-1 basis-44 items-center gap-3 text-sm">
           <span className="caps shrink-0 text-txt-3">Ур. {lvl}</span>
-          <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Уровень" />
+          <input type="range" min={1} max={15} value={lvl} onChange={(e) => setLvl(Number(e.target.value))} style={{ "--v": `${((lvl - 1) / 14) * 100}%` } as React.CSSProperties} className="min-w-0 flex-1" aria-label="Уровень" />
         </label>
       </div>
       <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-x-3 gap-y-2 text-sm">

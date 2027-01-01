@@ -34,7 +34,8 @@ export function BgPeek({ close }: { close: () => void }) {
           step={5}
           value={Number(v.dim)}
           onChange={(e) => setVariant("dim", e.target.value)}
-          className="w-full accent-[rgb(var(--txt))]"
+          style={{ "--v": `${(Number(v.dim) / 95) * 100}%` } as React.CSSProperties}
+          className="w-full"
         />
         <span className="text-center text-xs text-txt-3">Нажми на экран, чтобы выйти</span>
       </label>

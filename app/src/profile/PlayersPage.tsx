@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { EyeOff, Swords, UserRound, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SearchField } from "@/components/SearchField";
+import { ListTop, SearchRow } from "@/look/list";
 import { IconBtn } from "@/draft/DraftScreen";
 import { usePlayers, socialUrl, type Profile } from "@/lobby/profile";
 import { ERR_RU } from "@/lobby/LobbyScreen";
@@ -37,8 +37,11 @@ export function PlayersPage({ go }: { go: (route: string) => void }) {
         </p>
       )}
 
-      <div className="surface flex flex-col gap-3 rounded-xl p-3 sm:p-4">
-        <SearchField label="Ник игрока" placeholder="Найти по нику…" value={pl.query} onValueChange={pl.search} />
+      <div>
+      <ListTop>
+        <SearchRow label="Ник игрока" placeholder="Найти по нику…" q={pl.query} onQ={pl.search} />
+      </ListTop>
+      <div className="surface nw-body flex flex-col gap-3 p-3 sm:p-4">
         <div className="flex items-center gap-2 px-1 text-xs text-txt-3">
           <span className="size-2 rounded-full bg-good" aria-hidden="true" />
           сейчас на сайте: {rows.filter((r) => pl.online.has(r.id)).length}
@@ -74,6 +77,7 @@ export function PlayersPage({ go }: { go: (route: string) => void }) {
             {pl.busy ? "Загружаем…" : "Показать ещё"}
           </button>
         )}
+      </div>
       </div>
 
       {pl.open && (

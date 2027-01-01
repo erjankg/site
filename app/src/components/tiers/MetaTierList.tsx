@@ -2,34 +2,33 @@
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { Panel as Card } from "@/components/Panel"; // min: q
-import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
-import { RoleIcon } from "@/components/RoleIcon"; // min: qa
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
 import { WinRateValue as WinRate } from "@/components/WinRateValue"; // min: Lt
-import { ROLES } from "@/data/roles"; // min: dt
-import { RANKS } from "@/live/resolve";
+import { LANE_ROLE } from "@/live/resolve";
 import { useLiveTierRows, LOW_SAMPLE_PR as LOW_PICK_RATE, type LiveTierRow } from "@/live/tierRows";
 import { useBuilds, useMap } from "@/live/hooks";
-import type { TRank } from "@/live/types";
-import { rankOption } from "@/components/rankOption"; // min: Cr, gc, po, _s, yr
+import type { TRank, TRole } from "@/live/types";
 import { TIERS } from "@/data/tiers"; // min: Ht, h5
 import { TierDeltaBadge } from "./TierDeltaBadge"; // min: Ed
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { BuildPreview } from "./BuildPreview"; // min: lx
 import { TierListRow } from "./TierListRow"; // min: dx
 import { fix } from "@/look/parts";
+import { remember, savedLane, savedRank } from "@/look/filters";
+import { LaneRankRow, ListTop } from "@/look/list";
 import { loc } from "@/i18n";
 
 export function MetaTierList({ view: e }: { view: string }) {
-  const [rank, setRank] = useState<TRank>("diamond_plus");
-  const [role, setRole] = useState("mid");
+  const [rank, setRank] = useState<TRank>(() => savedRank() ?? "diamond_plus");
+  const [lane, setLane] = useState<TRole>(() => savedLane() ?? "Baron");
+  const role: string = LANE_ROLE[lane];
   const live = useLiveTierRows(rank);
   const rows = useMemo(() => live.rows.filter((c) => c.role === role), [live.rows, role]);
   // Кнопки ролей — иконка и число чемпов (как на «Винрейте»)
-  const roleCount = useMemo(() => {
+  const laneCount = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const c of live.rows) m[c.role] = (m[c.role] ?? 0) + 1;
+    for (const c of live.rows) m[c.lane] = (m[c.lane] ?? 0) + 1;
     return m;
   }, [live.rows]);
   const builds = useBuilds();
@@ -42,35 +41,12 @@ export function MetaTierList({ view: e }: { view: string }) {
 
   return (
     <>
-      <div className="grid gap-2 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
-        <Segmented
-          fullWidth
-          className="md:w-max"
-          label="Роль"
-          value={role}
-          onChange={setRole}
-          options={ROLES.map((c) => ({
-            value: c.key,
-            label: (
-              <>
-                <span className="inline-flex items-center gap-1.5">
-                  <RoleIcon role={c.key} />
-                  <span className="hidden xl:inline">{c.label}</span>
-                  {roleCount[c.key] != null && <span className="tnum text-sm opacity-70">{roleCount[c.key]}</span>}
-                </span>
-              </>
-            ),
-            ariaLabel: c.label,
-          }))}
-        />
-        <Segmented fullWidth className="md:max-w-[440px]" label="Ранг" value={rank} onChange={(v) => setRank(v as TRank)} options={RANKS.map(rankOption)} />
-      </div>
-      {/* Полоса выбранного чемпа — только когда чемп выбран (пустое поле-подсказку убрали по просьбе владельца) */}
-      {d && (
-      <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div data-float="" className="surface flex h-[64px] items-center gap-3 rounded-lg px-3 shadow-raised">
-          {d ? (
-            <>
+      <div>
+      <ListTop
+        head={
+          // Выбранный чемп — строкой под фильтром: остаётся на виду, пока листаешь
+          d && (
+            <div className="nw-top-pick">
               <ChampIcon id={d.id} size={40} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5">
@@ -78,7 +54,7 @@ export function MetaTierList({ view: e }: { view: string }) {
                   <TierBadge tier={d.tier} size="sm" />
                   <TierDeltaBadge r={d} />
                 </span>
-                <span className="tnum flex gap-3 text-xs text-txt-3">
+                <span className="tnum flex gap-3 text-xs text-txt-2">
                   <span>
                     WR <WinRate value={d.wr} className="text-xs" />
                   </span>
@@ -87,14 +63,25 @@ export function MetaTierList({ view: e }: { view: string }) {
                 </span>
               </span>
               <BuildPreview build={buildOf(d)} map={tmap.data} />
-            </>
-          ) : (
-            null
-          )}
-        </div>
-      </div>
-      )}
-      <Card>
+            </div>
+          )
+        }
+      >
+        <LaneRankRow
+          lane={lane}
+          onLane={(l) => {
+            setLane(l);
+            remember({ lane: l });
+          }}
+          count={laneCount}
+          rank={rank}
+          onRank={(r) => {
+            setRank(r);
+            remember({ rank: r });
+          }}
+        />
+      </ListTop>
+      <Card className="nw-body">
         {/* Откуда тир: это не наш расчёт, а «сила чемпиона» из официального приложения Tencent */}
         <p data-src="" className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold">Тир-лист от Tencent</p>
         {(live.loading || live.error) && (
@@ -155,6 +142,7 @@ export function MetaTierList({ view: e }: { view: string }) {
         </TierRows>
         {live.date && <p className="mt-3 text-xs text-txt-3">Данные Tencent от {live.date}. Тир учитывает винрейт, пик и бан — поэтому и с винрейтом 48% можно стоять высоко. Серым — мало игр, цифры неточные. Сборка — лучшая по данным{rank === "all" ? " Алмаз+" : ""}.</p>}
       </Card>
+      </div>
     </>
   );
 }

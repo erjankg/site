@@ -3,15 +3,13 @@ import { useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Info } from "lucide-react"; // min: Vp
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { Panel as Card } from "@/components/Panel"; // min: q
-import { FilterChip as Chip } from "@/components/FilterChip"; // min: Ad
 import { EmptyState } from "@/components/EmptyState"; // min: bl
-import { SearchField } from "@/components/SearchField";
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { catalog, items, itemsById, type ItemCategory } from "@/data/catalog"; // min: va, Mn
 import { ITEM_CATEGORY_TABS } from "@/data/itemCategories"; // min: rx
 import { ItemCell } from "@/components/items/ItemCell"; // min: bx
 import { ItemTooltip, type ItemTooltipHandle } from "@/components/items/ItemTooltip"; // min: wx
-import { useNarrow } from "@/look/parts";
+import { Cells, ListTop, SearchRow } from "@/look/list";
 
 export function ItemsPage({ go: e }: { go: (route: string) => void }) {
   const [cat, setCat] = useState<ItemCategory>("AD");
@@ -39,8 +37,6 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
     return { full: sel.filter((d) => !isComp(d)).sort(byPrice), comps: sel.filter(isComp).sort(byPrice) };
   }, [cat, query, desc]);
   const tip = useRef<ItemTooltipHandle>(null);
-  // полные названия видов — только если влезают в сам ряд (на узком планшете ряд уже, чем на большом телефоне)
-  const [catRow, tight] = useNarrow<HTMLDivElement>(530);
 
   return (
     <>
@@ -48,26 +44,35 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
         title="Предметы"
         subtitle={`${items.length} предметов · официальные названия · сначала то, что чаще собирают. Клик — страница предмета.`}
       />
-      <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div className="surface flex flex-col gap-1 rounded-lg p-1 shadow-raised">
-          <SearchField value={query} onValueChange={setQuery} label="Поиск предмета" placeholder="Найти предмет…" />
-          <div ref={catRow} role="group" aria-label="Категория" data-tray="" className="grid grid-cols-5 gap-0.5 sm:flex sm:flex-wrap sm:gap-1.5">
-            {ITEM_CATEGORY_TABS.map((l) => (
-              <Chip
-                key={l.key}
-                className="!h-9 !w-full !flex-row !items-center !justify-center !px-0 !text-xs whitespace-nowrap sm:!w-auto sm:!px-3 sm:!text-sm"
-                active={cat === l.key}
-                onClick={() => (cat === l.key ? setDesc((v) => !v) : setCat(l.key))}
-              >
-                <span>{tight ? l.short : l.label}</span>
-                {cat !== l.key && <span className="tnum hidden pl-1 text-sm opacity-60 md:inline">{counts[l.key] ?? 0}</span>}
-                {cat === l.key && (desc ? <ArrowDown className="ml-0.5 inline size-3.5 shrink-0" /> : <ArrowUp className="ml-0.5 inline size-3.5 shrink-0" />)}
-              </Chip>
-            ))}
-          </div>
-        </div>
-      </div>
-      <Card>
+      <div>
+      <ListTop>
+        <SearchRow q={query} onQ={setQuery} label="Поиск предмета" placeholder="Найти предмет…">
+          {/* повторное нажатие на выбранный вид — обратный порядок цены */}
+          {(w) => (
+            <Cells
+              label="Категория"
+              value={query ? null : cat}
+              onPick={(k) => {
+                if (query) setQuery("");
+                if (cat === k && !query) setDesc((v) => !v);
+                else setCat(k);
+              }}
+              list={ITEM_CATEGORY_TABS.map((l) => ({
+                key: l.key,
+                title: l.label,
+                node: (
+                  <>
+                    <span>{w < 800 ? l.short : l.label}</span>
+                    {w >= 800 && cat !== l.key && <span className="nw-n">{counts[l.key] ?? 0}</span>}
+                    {cat === l.key && !query && (desc ? <ArrowDown className="size-3.5 shrink-0" /> : <ArrowUp className="size-3.5 shrink-0" />)}
+                  </>
+                ),
+              }))}
+            />
+          )}
+        </SearchRow>
+      </ListTop>
+      <Card className="nw-body">
         {list.full.length + list.comps.length ? (
           <div
             data-item-grid=""
@@ -97,6 +102,7 @@ export function ItemsPage({ go: e }: { go: (route: string) => void }) {
           <EmptyState title="Ничего не нашлось" hint="Попробуй другое название." />
         )}
       </Card>
+      </div>
       <p className="flex items-start gap-2 text-sm text-txt-3">
         <Info className="mt-0.5 size-4 shrink-0" />
         Цены, характеристики и описания — из игровых данных Tencent, патч {catalog.patch}. Обновляются каждую ночь.

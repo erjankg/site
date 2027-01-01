@@ -4,16 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChampAvatar } from "@/components/ChampAvatar";
-import { RoleIcon } from "@/components/RoleIcon";
-import { RankIcon } from "@/components/RankIcon";
-import { legQClass, textOnlyRank } from "@/components/rankOption";
-import type { RankKey } from "@/data/tierStats";
 import { useRatings, useIndex } from "./hooks";
-import { LANES, RANKS, LANE_ROLE } from "./resolve";
+import { RANKS, LANE_ROLE } from "./resolve";
 import { t, pct, fmtDateISO, useLang, loc } from "@/i18n";
 import type { TRank, TRole, RatingRow, IndexChampion } from "./types";
 import { ChampWinrates } from "./ChampWinrates";
 import { fix } from "@/look/parts";
+import { remember, savedLane, savedRank } from "@/look/filters";
+import { LaneRankRow, ListTop } from "@/look/list";
 
 // ПК от 1200px (lg): справа винрейт выбранного чемпиона (вкладки), клик по строке выбирает его, а не уходит на страницу.
 // Уже 1200 — тумблер «Общий винрейт / Винрейт чемпа»; клик по строке открывает винрейт этого чемпа.
@@ -30,21 +28,13 @@ function useWide() {
 }
 
 type SortKey = "wr" | "pr" | "br";
-// Ключи словаря для рангов (значения TRank → rank.*)
-const RANK_TKEY: Record<TRank, string> = {
-  diamond_plus: "diamond",
-  master_plus: "master",
-  challenger: "challenger",
-  apex: "apex",
-  all: "all",
-};
 
 export function WinRatePage({ go }: { go: (r: string) => void }) {
   const lang = useLang();
   const ratings = useRatings();
   const index = useIndex();
-  const [lane, setLane] = useState<TRole>("Baron");
-  const [rank, setRank] = useState<TRank>("diamond_plus");
+  const [lane, setLane] = useState<TRole>(() => savedLane() ?? "Baron");
+  const [rank, setRank] = useState<TRank>(() => savedRank() ?? "diamond_plus");
   const q = ""; // поиск на этой странице убран по просьбе владельца
   const [sort, setSort] = useState<SortKey>("wr");
   const [asc, setAsc] = useState(false);
@@ -142,59 +132,42 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
     <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-3">
 
       {(() => {
-        const lanesNode = (
-          // Правило: без горизонтальной прокрутки. Телефон — 5 равных кнопок (иконка над подписью), с 600 px — как было.
-          <div data-tray="" className="flex flex-wrap gap-1.5">
-            {LANES.map((l) => (
-              <button
-                key={l.key}
-                type="button"
-                onClick={() => setLane(l.key)}
-                aria-pressed={lane === l.key}
-                // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются
-                disabled={!!champRoles && !champRoles.includes(l.key)}
-                title={champRoles && !champRoles.includes(l.key) ? "Чемпион на этой линии не играет" : t("role." + l.role)}
-                className={cn(
-                  "press flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-1 text-sm disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:flex-none sm:px-2.5",
-                  lane === l.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-                )}
-              >
-                {/* Везде только иконка линии и число чемпов рядом; название — для читалок и в подсказке */}
-                <RoleIcon role={l.role} className="size-4 shrink-0" />
-                <span className="sr-only">{t("role." + l.role)}</span>
-                {laneCount[l.key] !== undefined && (
-                  <span className={cn("tnum text-sm", lane === l.key ? "opacity-60" : "text-txt-3")}>{laneCount[l.key]}</span>
-                )}
+        // Один ряд на оба вида и на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают.
+        // В «Винрейт чемпа»: линии, где у чемпа нет данных, не нажимаются; ранга «Все ранги» нет — по чемпу данные только по рангам.
+        const filters = (
+          <LaneRankRow
+            lane={lane}
+            onLane={(l) => {
+              setLane(l);
+              remember({ lane: l });
+            }}
+            count={laneCount}
+            off={(l) => !!champRoles && !champRoles.includes(l)}
+            rank={rank}
+            onRank={(r) => {
+              setRank(r);
+              remember({ rank: r });
+            }}
+            ranks={champMode ? RANKS.map((r) => r.key).filter((k) => k !== "all") : undefined}
+          />
+        );
+        // Названия столбцов: нажал — сортировка. Стоят на том же стекле, что и фильтр, и липнут вместе с ним.
+        const head = (
+          <div data-wr-row="head" className={cn("grid items-center gap-1 px-2.5 py-2 text-xs font-semibold text-txt-3", COLS)}>
+            <span className="text-center">#</span>
+            <span>{t("col.champion")}</span>
+            {(["wr", "pr", "br"] as SortKey[]).map((k) => (
+              <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("-my-2 flex items-center justify-center self-stretch rounded-t-md py-2 transition-colors hover:text-txt", wide && "hover:bg-txt/[0.06]", sort === k && "bg-txt/[0.06] text-txt")}>
+                {/* подпись строго по центру столбца; стрелка висит слева от неё и ничего не сдвигает */}
+                <span className="relative">
+                  {sort === k && (asc ? <ArrowUp className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" /> : <ArrowDown className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" />)}
+                  {t({ wr: "stat.wr", pr: "stat.pick", br: "stat.ban" }[k])}
+                </span>
               </button>
             ))}
           </div>
         );
-        const ranksNode = (
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            {/* без горизонтальной прокрутки; телефон — только иконки рангов («Все» — текстом) */}
-            <div data-tray="" className="flex min-w-0 flex-wrap gap-1.5">
-              {/* В «Винрейт чемпа» (телефон/планшет) ранга «Все ранги» нет: по чемпу данные только по рангам */}
-              {RANKS.filter((r) => !(champMode && r.key === "all")).map((r) => (
-                <button
-                  key={r.key}
-                  type="button"
-                  onClick={() => setRank(r.key)}
-                  title={t("rank." + RANK_TKEY[r.key])}
-                  aria-label={t("rank." + RANK_TKEY[r.key])}
-                  className={cn(
-                    "press h-9 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:flex-none sm:px-3 lg:px-2.5",
-                    rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-                  )}
-                >
-                  <span className="flex items-center justify-center gap-1">
-                    {!textOnlyRank(r.key) && <RankIcon rank={r.key as RankKey} size={16} />}
-                    <span className={cn(textOnlyRank(r.key) ? "text-xs sm:text-sm" : "sr-only", legQClass(r.key, rank === r.key))}>{t("rank." + RANK_TKEY[r.key])}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        );
+        const ready = !ratings.loading && !index.loading && !ratings.error;
         const listNode = (
           <div className="min-w-0">
             {ratings.loading || index.loading ? (
@@ -204,21 +177,7 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
                 {t("common.loadErr")}: {ratings.error}
               </p>
             ) : (
-              <div className={cn("surface rounded-xl", wide ? "overflow-clip" : "overflow-hidden")}>
-                {/* ПК: шапка колонок липнет к верху при прокрутке (как в Stats), сортировка подсвечивается при наведении */}
-                <div data-wr-row="head" className={cn("grid items-center gap-1 border-b border-line px-2.5 py-2 text-xs font-semibold text-txt-3 sm:text-xs", wide && "sticky top-[var(--sticky-top)] z-[5] bg-[#0b0e12]/90 backdrop-blur", COLS)}>
-                  <span className="text-center">#</span>
-                  <span>{t("col.champion")}</span>
-                  {(["wr", "pr", "br"] as SortKey[]).map((k) => (
-                    <button key={k} type="button" onClick={() => onSort(k)} title={{ wr: "Win rate", pr: "Pick rate", br: "Ban rate" }[k]} className={cn("-my-2 flex items-center justify-center self-stretch rounded-t-md py-2 uppercase transition-colors hover:text-txt", wide && "hover:bg-txt/[0.06]", sort === k && "bg-txt/[0.06] text-txt")}>
-                      {/* подпись строго по центру столбца; стрелка висит слева от неё и ничего не сдвигает */}
-                      <span className="relative">
-                        {sort === k && (asc ? <ArrowUp className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" /> : <ArrowDown className="absolute right-full top-1/2 mr-0.5 size-3 -translate-y-1/2" />)}
-                        <span className="normal-case">{t({ wr: "stat.wr", pr: "stat.pick", br: "stat.ban" }[k])}</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
+              <div className="surface nw-body overflow-clip">
                 {visible.length === 0 ? (
                   <p className="py-10 text-center text-sm text-txt-3">{q.trim() ? t("common.notfound") : t("wr.empty")}</p>
                 ) : (
@@ -242,12 +201,10 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
         const title = <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t("nav.winrate")}</h1>;
         const layout = (
           <div className="relative flex w-full flex-col gap-3">
-            {/* ПК: ранги справа от линий в один ряд (Эржан); не влезут — перенесутся строкой ниже */}
-            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2">
-              <div className="min-w-0">{lanesNode}</div>
-              <div className="min-w-0">{ranksNode}</div>
+            <div className="min-w-0">
+              <ListTop head={ready && head} solo={!ready}>{filters}</ListTop>
+              {listNode}
             </div>
-            <div className="min-w-0">{listNode}</div>
             <div className="min-w-0">{moversNode}</div>
           </div>
         );
@@ -295,16 +252,17 @@ export function WinRatePage({ go }: { go: (r: string) => void }) {
             {title}
             {/* Фильтры одни на оба вида и стоят на одном месте: переключаешь «Общий / Чемп» — линия и ранг не прыгают */}
             {modeNode}
-            {/* С 600 px — ранги справа от линий, если влезают; телефон — двумя строками, как было */}
-            <div data-stack="" className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-3">
-              <div className="w-full min-w-0 sm:w-auto">{lanesNode}</div>
-              <div className="w-full min-w-0 sm:w-auto">{ranksNode}</div>
-            </div>
             {mode === "champ" && selRow ? (
-              <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} onChangeChamp={setSel} />
+              <div className="min-w-0 [&>section]:mt-3">
+                <ListTop solo>{filters}</ListTop>
+                <ChampWinrates heroId={selRow.heroId} c={byId[selRow.heroId]} place={placeOf[selRow.heroId]} lane={lane} rank={rank} go={go} onChangeChamp={setSel} />
+              </div>
             ) : (
               <>
-                <div className="min-w-0">{listNode}</div>
+                <div className="min-w-0">
+                  <ListTop head={ready && head} solo={!ready}>{filters}</ListTop>
+                  {listNode}
+                </div>
                 <div className="min-w-0">{moversNode}</div>
               </>
             )}

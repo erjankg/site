@@ -7,21 +7,11 @@ import { BackLink } from "@/components/BackLink";
 import { ChampAvatar } from "@/components/ChampAvatar";
 import { GameIcon } from "@/components/GameIcon";
 import { RoleIcon } from "@/components/RoleIcon";
-import { RankIcon } from "@/components/RankIcon";
-import { legQClass, textOnlyRank } from "@/components/rankOption";
 import { TierBadge } from "@/components/TierBadge";
-import type { RankKey } from "@/data/tierStats";
 import { useHero, useMap, useIndex } from "./hooks";
-import { LANE_ROLE, RANKS, nameOf, iconOf } from "./resolve";
+import { LANE_ROLE, nameOf, iconOf } from "./resolve";
 import { t, pct as fmtPct, fmtDateISO, useLang, getLang, loc } from "@/i18n";
 
-const RANK_TKEY: Record<TRank, string> = {
-  diamond_plus: "diamond",
-  master_plus: "master",
-  challenger: "challenger",
-  apex: "apex",
-  all: "all",
-};
 const dataDate = (iso: string | undefined) => fmtDateISO(iso, getLang());
 import { HeroStatsTab } from "./HeroStatsTab";
 import { useSpellTexts } from "./spellTexts";
@@ -32,6 +22,9 @@ import { openQuick } from "@/lib/compareBus";
 import { resolveImg } from "@/lib/resolveImg";
 import type { TRank, TRole, HeroRankData, MatchupRow, CoreRow, BootRow, RuneRow, SpellRow, TencentMap } from "./types";
 import { ChampArt, fix, Tile, WrBar, wrTone } from "@/look/parts";
+import { remember, savedLane, savedRank } from "@/look/filters";
+import { Cells, LaneRankRow, ListTop } from "@/look/list";
+import { useMediaQuery } from "@/app/useRailMode";
 
 const pct = (n: number | null | undefined) => fmtPct(n ?? null, getLang());
 // короткая шапка таблицы: по-русски своими словами, на других языках — начало готового перевода («Matchups · WR vs…» → «Matchups»)
@@ -62,6 +55,7 @@ export function HeroPage({
   const hero = useHero(id);
   const map = useMap();
   const index = useIndex();
+  const pc = useMediaQuery("(min-width: 840px)");
   const roles = hero.data?.roles ?? [];
 
   const defLane = useMemo<TRole | null>(() => {
@@ -69,13 +63,17 @@ export function HeroPage({
     return [...roles].sort((a, b) => (b.ranks.diamond_plus?.pr ?? 0) - (a.ranks.diamond_plus?.pr ?? 0))[0].role;
   }, [roles]);
   const [laneSel, setLaneSel] = useState<TRole | null>(null);
-  const [rank, setRank] = useState<TRank>("diamond_plus");
+  const [rankSel, setRankSel] = useState<TRank>(() => savedRank() ?? "diamond_plus");
   const [tab, setTab] = useState<Tab>("core");
   // Три главные вкладки страницы чемпиона: Обзор (умения + популярная сборка) · Винрейты · Статы.
   const [main, setMain] = useState<"overview" | "wr" | "stats" | "patch">("overview");
-  const lane = laneSel ?? defLane;
+  // Линия и ранг — те, что выбраны на «Винрейте»; чемп на этой линии не играет — его основная
+  const kept = savedLane();
+  const lane = laneSel ?? (kept && roles.some((r) => r.role === kept) ? kept : defLane);
   const roleObj = roles.find((r) => r.role === lane);
-  const rankKeys = roleObj ? (Object.keys(roleObj.ranks) as TRank[]) : [];
+  const rankKeys = (Object.keys(roleObj?.ranks ?? {}) as TRank[]).filter((k): k is Exclude<TRank, "all"> => k !== "all");
+  // «Все ранги» у чемпа нет, а бывает, что нет и выбранного ранга — тогда Алмаз+
+  const rank = rankKeys.find((k) => k === rankSel) ?? "diamond_plus";
   const rk = roleObj?.ranks[rank];
 
   if (hero.loading) return <p className="py-16 text-center text-sm text-txt-3">{t("hero.loading")}</p>;
@@ -143,71 +141,50 @@ export function HeroPage({
         <p className="surface rounded-lg px-3 py-2 text-sm text-txt-2">{t("hero.notInRating")}</p>
       )}
 
-      {/* Главные вкладки */}
-      <div role="tablist" aria-label="Разделы чемпиона" data-tray="" className="surface grid grid-cols-4 gap-1 rounded-lg p-1 shadow-raised">
-        {(
-          [
-            ["overview", "Обзор"],
-            ["wr", "Винрейты"],
-            ["stats", "Статы"],
-            ["patch", t("nav.patch")],
-          ] as const
-        ).map(([k, label]) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={main === k}
-            onClick={() => setMain(k)}
-            className={cn(
-              "press flex h-10 min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold coarse:h-11",
-              main === k ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {/* Линия + ранг — один ряд, без горизонтальной прокрутки (если не влезет — перенос). Телефон: у рангов только иконки. Для «Статов» не нужен */}
-      {/* Линии и ранги — те же «лотки», что на «Винрейте» */}
-      {main === "wr" && (
-        <div data-stack="" className="flex flex-wrap items-center gap-2">
-          {roles.length > 1 && (
-            <div data-tray="" role="group" aria-label="Линия" className="nw-lanes">
-              {roles.map((r) => (
-                <button
-                  key={r.role}
-                  type="button"
-                  aria-pressed={lane === r.role}
-                  onClick={() => setLaneSel(r.role)}
-                  title={t("role." + LANE_ROLE[r.role])}
-                  className={cn("press flex items-center justify-center gap-1.5 text-sm font-semibold", lane === r.role ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-                >
-                  <RoleIcon role={LANE_ROLE[r.role]} className="size-4" />
-                  {t("role." + LANE_ROLE[r.role])}
-                </button>
-              ))}
-            </div>
-          )}
-          <div data-tray="" role="group" aria-label="Ранг" className="nw-ranks">
-            {RANKS.filter((r) => r.key !== "all" && rankKeys.includes(r.key)).map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                aria-pressed={rank === r.key}
-                onClick={() => setRank(r.key)}
-                title={t("rank." + RANK_TKEY[r.key])}
-                aria-label={t("rank." + RANK_TKEY[r.key])}
-                className={cn("press flex items-center justify-center text-sm font-semibold", rank === r.key ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-              >
-                {!textOnlyRank(r.key) ? <RankIcon rank={r.key as RankKey} size={18} /> : <span className={legQClass(r.key, rank === r.key)}>{t("rank." + RANK_TKEY[r.key])}</span>}
-              </button>
-            ))}
-          </div>
+      {/* Разделы и, во «Винрейтах», линия с рангом. ПК — одной строкой, телефон — друг под другом */}
+      <div className="nw-bar">
+        <div role="tablist" aria-label="Разделы чемпиона" data-tray="" className="grid grid-cols-4 gap-1">
+          {(
+            [
+              ["overview", "Обзор"],
+              ["wr", "Винрейты"],
+              ["stats", "Статы"],
+              ["patch", t("nav.patch")],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={main === k}
+              onClick={() => setMain(k)}
+              className={cn(
+                "press flex h-10 min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold coarse:h-11",
+                main === k ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
+              )}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      )}
-
+        {main === "wr" && (
+          <ListTop solo still>
+            <LaneRankRow
+              full={pc}
+              lanes={roles.map((r) => r.role)}
+              lane={lane}
+              words
+              onLane={setLaneSel} // линию здесь не запоминаем: вернулся к списку — там та же линия, что была
+              rank={rank}
+              ranks={rankKeys}
+              onRank={(r) => {
+                setRankSel(r);
+                remember({ rank: r });
+              }}
+            />
+          </ListTop>
+        )}
+      </div>
 
       {main === "overview" && <Overview heroId={id} champKey={d.nameEN} />}
       {main === "patch" && (
@@ -286,26 +263,13 @@ function AdaptiveTables({ blocks }: { blocks: { id: string; title: string; node:
           ))}
         </div>
       ) : (
-        <div className="flex flex-col gap-3">
-          <div role="tablist" data-tray="" className="surface grid gap-1 rounded-lg p-1 shadow-raised" style={{ gridTemplateColumns: `repeat(${blocks.length}, minmax(0, 1fr))` }}>
-            {blocks.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                role="tab"
-                aria-selected={cur === b.id}
-                onClick={() => setCur(b.id)}
-                className={cn(
-                  "press flex h-9 min-w-0 items-center justify-center rounded-[calc(var(--r-md)-4px)] px-2 text-sm font-semibold coarse:h-11",
-                  cur === b.id ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2",
-                )}
-              >
-                <span className="truncate">{b.title}</span>
-              </button>
-            ))}
-          </div>
+        // Подвкладки приклеены к своей таблице — одна карточка
+        <div className="nw-joined md:max-w-[36rem]">
+          <ListTop still>
+            <Cells label="Что показать" value={cur} onPick={setCur} list={blocks.map((b) => ({ key: b.id, title: b.title, node: <span className="truncate">{b.title}</span> }))} />
+          </ListTop>
           {blocks.map((b) => (
-            <div key={b.id} className={cn("min-w-0 max-w-[36rem]", cur !== b.id && "hidden")}>
+            <div key={b.id} className={cn("min-w-0", cur !== b.id && "hidden")}>
               {b.node}
             </div>
           ))}

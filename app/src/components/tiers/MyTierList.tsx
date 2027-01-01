@@ -5,12 +5,8 @@ import { Copy as Share2, RotateCcw as Trash2, Trash } from "lucide-react"; // mi
 import { cn } from "@/lib/utils"; // min: E
 import { toast } from "sonner"; // min: ya (ya.success)
 import { Panel as Card } from "@/components/Panel"; // min: q
-import { Button } from "@/components/ui/button"; // min: Z
-import { SegmentedControl as Segmented } from "@/components/SegmentedControl"; // min: Xe
-import { RoleIcon } from "@/components/RoleIcon"; // min: qa
 import { ChampAvatar as ChampIcon } from "@/components/ChampAvatar"; // min: Ie
 import { TierBadge } from "@/components/TierBadge"; // min: Qt
-import { ROLES } from "@/data/roles"; // min: dt
 import { CHAMPIONS as champions } from "@/data/champions"; // min: ma
 import { normalizeSearch } from "@/lib/normalizeSearch"; // min: ca
 import { TIERS } from "@/data/tiers"; // min: Ht
@@ -23,6 +19,10 @@ import { GameIcon } from "@/components/GameIcon";
 import { itemsById, runesById } from "@/data/catalog";
 import { entriesOf, filtersOf } from "@/data/tierFilters";
 import { FilterPills } from "./FilterPills";
+import { RoleFilter, type RoleFilterValue } from "@/tables/RoleFilter";
+import { ListTop } from "@/look/list";
+import { remember, savedLane } from "@/look/filters";
+import { LANE_ROLE, LANES } from "@/live/resolve";
 
 // kind: champs — доски по ролям; items/runes — доски по фильтру (вид предметов / мейн-доп рун).
 // Ключ доски: роль для чемпов ("top"), "items:AD", "runes:main" и т.п. для остальных.
@@ -37,7 +37,7 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
         if (kind === "champs" ? !r.includes(":") : r.startsWith(pre)) return r;
       }
     } catch {}
-    return kind === "champs" ? "top" : kind + ":all";
+    return kind === "champs" ? LANE_ROLE[savedLane() ?? "Baron"] : kind + ":all";
   });
   const filter = kind === "champs" ? "" : role.slice(kind.length + 1);
   const board: MyTierBoard = boards[role] ?? {};
@@ -96,37 +96,23 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
 
   return (
     <>
-      {kind === "champs" ? (
-        <div data-tray-wrap="" className="surface rounded-lg p-1 shadow-raised">
-          <Segmented
-            fullWidth
-            className="md:max-w-[440px]"
-            label="Роль"
-            value={role}
-            onChange={(g) => setRole(g)}
-            options={ROLES.map((g) => ({ value: g.key, label: <RoleIcon role={g.key} />, ariaLabel: g.label }))}
+      <div>
+      <ListTop>
+        {kind === "champs" ? (
+          <RoleFilter
+            role={role as RoleFilterValue}
+            setRole={(r) => {
+              setRole(r);
+              const l = LANES.find((x) => x.role === r);
+              if (l) remember({ lane: l.key });
+            }}
+            counts={{}}
           />
-        </div>
-      ) : (
-        <FilterPills
-          label={kind === "items" ? "Вид предметов" : "Тип рун"}
-          options={filtersOf(kind)}
-          value={filter}
-          onChange={(f) => setRole(`${kind}:${f}`)}
-        />
-      )}
-      <div className="flex items-center gap-1.5">
-        <Button variant="secondary" size="icon-sm" aria-label="Поделиться" title="Поделиться" onClick={share}>
-          <Share2 />
-        </Button>
-        <Button variant="secondary" size="icon-sm" aria-label="Очистить" title="Очистить" onClick={() => setBoard({})}>
-          <Trash2 />
-        </Button>
-        <span className="tnum text-xs text-txt-3">
-          {Object.keys(board).length}/{all.length}
-        </span>
-      </div>
-      <Card>
+        ) : (
+          <FilterPills label={kind === "items" ? "Вид предметов" : "Тип рун"} options={filtersOf(kind)} value={filter} onChange={(f) => setRole(`${kind}:${f}`)} />
+        )}
+      </ListTop>
+      <Card className="nw-body">
         <TierRows>
           {TIERS.map((g) => {
             const k = Object.keys(board).filter((y) => board[y] === g);
@@ -144,11 +130,21 @@ export function MyTierList({ kind = "champs" }: { kind?: "champs" | "items" | "r
           })}
         </TierRows>
       </Card>
-      {/* Подсказка, как расставлять: на телефоне иначе не понять, что иконку надо зажать */}
-      <p className="nw-hint">
-        <span className="sm:hidden">Зажми иконку пальцем и потяни на букву тира.</span>
-        <span className="hidden sm:inline">Перетащи иконку в ряд или зажми её и потяни на букву тира.</span>
-      </p>
+      </div>
+      {/* Подсказка, как расставлять (на телефоне иначе не понять, что иконку надо зажать), и действия со списком */}
+      <div className="flex items-center gap-2">
+        <p className="nw-hint min-w-0 flex-1">
+          <span className="sm:hidden">Зажми иконку пальцем и потяни на букву тира.</span>
+          <span className="hidden sm:inline">Перетащи иконку в ряд или зажми её и потяни на букву тира.</span>{" "}
+          <span className="whitespace-nowrap">Расставлено {Object.keys(board).length} из {all.length}.</span>
+        </p>
+        <button type="button" aria-label="Поделиться" title="Поделиться" onClick={share} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md text-txt-2">
+          <Share2 className="size-[17px]" />
+        </button>
+        <button type="button" aria-label="Очистить" title="Очистить" onClick={() => setBoard({})} className="press glass-ctl grid size-10 shrink-0 place-items-center rounded-md text-txt-2">
+          <Trash2 className="size-[17px]" />
+        </button>
+      </div>
       <Card>
         <div
           data-drop="pool"

@@ -148,6 +148,8 @@ const D: Record<string, Entry> = {
   "rank.master": { ru: "Мастер+", en: "Master+", es: "Maestro+", tr: "Usta+", pt: "Mestre+" },
   "rank.challenger": { ru: "Претендент+", en: "Challenger+", es: "Retador+", tr: "Şampiyon+", pt: "Desafiante+" },
   "rank.apex": { ru: "Leg Q", en: "Leg Q", es: "Leg Q", tr: "Leg Q", pt: "Leg Q" },
+  "rank.allShort": { ru: "Все", en: "All", es: "Todos", tr: "Tümü", pt: "Todos" },
+  "rank.challengerShort": { ru: "Прет.+", en: "Chall.+", es: "Ret.+", tr: "Şamp.+", pt: "Desaf.+" },
   "rank.all": { ru: "Все ранги", en: "All ranks", es: "Todos", tr: "Tümü", pt: "Todos" },
   // Колонки / общие
   "col.champion": { ru: "Чемпион", en: "Champion", es: "Campeón", tr: "Şampiyon", pt: "Campeão" },

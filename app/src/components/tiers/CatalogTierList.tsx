@@ -7,6 +7,7 @@ import { TIERS } from "@/data/tiers"; // min: Ht
 import { entriesOf, filtersOf } from "@/data/tierFilters";
 import { TierRows, TierRow } from "./TierRows"; // min: bc, wc
 import { FilterPills } from "./FilterPills";
+import { ListTop } from "@/look/list";
 import { loc } from "@/i18n";
 
 export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; go: (route: string) => void }) {
@@ -15,8 +16,11 @@ export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; g
   const tierOf = (s: number) => (s >= 25 ? "S+" : s >= 15 ? "S" : s >= 8 ? "A" : s >= 4 ? "B" : s >= 2 ? "C" : "D");
   return (
     <>
-      <FilterPills label={e === "items" ? "Вид предметов" : "Тип рун"} options={filtersOf(e)} value={filter} onChange={setFilter} />
-      <Card>
+      <div>
+      <ListTop>
+        <FilterPills label={e === "items" ? "Вид предметов" : "Тип рун"} options={filtersOf(e)} value={filter} onChange={setFilter} />
+      </ListTop>
+      <Card className="nw-body">
         <TierRows>
           {TIERS.map((s) => {
             const o = n.filter((i) => tierOf(i.usedN) === s).sort((i, l) => l.usedN - i.usedN);
@@ -48,6 +52,7 @@ export function CatalogTierList({ kind: e, go: a }: { kind: "items" | "runes"; g
           S+ — в 25+ сборках · S — 15+ · A — 8+ · B — 4+ · C — 2+ · D — в одной. Цифра под иконкой — число сборок.
         </p>
       </Card>
+      </div>
     </>
   );
 }

@@ -1,5 +1,4 @@
 // min: a1 — страницы «Винрейт» (#winrate) и «Статы» (#stats): шапка с переключателем «★ Мои» + таблица.
-import { Panel as Card } from "@/components/Panel"; // min: q
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
 import { StatsTable } from "@/tables/StatsTable"; // min: Ay
 import { FeedAd } from "./AdSlot";
@@ -16,10 +15,8 @@ export function StatsPage({ kind }: { kind: "winrate" | "stats"; favs?: string[]
             : "ХП, урон, броня, сопротивление магии, скорость атаки, дальность и скорость бега — на любом уровне."
         }
       />
-      <Card>
-        {/* «Винрейт» теперь отдельный живой экран (live/WinRatePage); здесь только «Статы». */}
-        <StatsTable stickyTop="var(--sticky-top)" only={only} />
-      </Card>
+      {/* «Винрейт» теперь отдельный живой экран (live/WinRatePage); здесь только «Статы». */}
+      <StatsTable only={only} />
       <FeedAd />
     </>
   );

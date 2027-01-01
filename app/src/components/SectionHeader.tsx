@@ -20,7 +20,7 @@ export function SectionHeader({ title, subtitle, actions, meta }: SectionHeaderP
           </p>
         )}
       </div>
-      {(actions || meta) && (
+      {actions && (
         <div data-sh-act="" className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
           {actions}
           {false && meta && <span className="tnum ml-auto shrink-0 text-xs text-txt-3">{meta}</span>}

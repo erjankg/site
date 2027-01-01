@@ -30,6 +30,8 @@ import {
   type NotesFile,
 } from "@/live/patchLive";
 import { Chev, PatchRow, PickSheet } from "@/look/parts";
+import { ListTop, SearchRow } from "@/look/list";
+import { FilterPills } from "@/components/tiers/FilterPills";
 import { useMediaQuery } from "@/app/useRailMode";
 
 // Патчи, для которых есть сравнение в цифрах (слепки 7.3 и 7.3h).
@@ -167,22 +169,27 @@ function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
     .filter((s) => s.groups.length && kind === "all");
 
   if (all.length === 0) return <p className="py-10 text-center text-sm text-txt-3">В этом патче изменений нет.</p>;
+  const kinds = (
+    <FilterPills
+      label="Что показать"
+      value={kind}
+      onChange={(k) => setKind(k as typeof kind)}
+      options={[{ key: "all", label: "Все" }, ...KIND_ORDER.filter((k) => counts[k]).map((k) => ({ key: k as string, label: KIND_LABEL[k], n: counts[k] }))]}
+    />
+  );
 
   return (
     <>
-      <div data-tray="wrap" className="flex flex-wrap items-center gap-1.5">
-        <Chip on={kind === "all"} onClick={() => setKind("all")} label="Все" />
-        {KIND_ORDER.filter((k) => counts[k]).map((k) => (
-          <Chip key={k} on={kind === k} onClick={() => setKind(k)} label={KIND_LABEL[k]} n={counts[k]} />
-        ))}
-        {big && (
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Найти чемпа или предмет"
-            className="glass-ctl h-8 min-w-0 flex-1 basis-40 rounded-md px-2.5 text-sm text-txt outline-none placeholder:text-txt-3"
-          />
-        )}
+      <div>
+        <ListTop solo className={big ? undefined : "nw-fit"}>
+          {big ? (
+            <SearchRow q={q} onQ={setQ} label="Найти чемпа или предмет" placeholder="Найти чемпа или предмет">
+              {() => kinds}
+            </SearchRow>
+          ) : (
+            kinds
+          )}
+        </ListTop>
       </div>
 
       {sections.map(({ k, groups }) =>
@@ -197,19 +204,6 @@ function NotesList({ file, map }: { file: NotesFile; map: TencentMap | null }) {
         <p className="py-6 text-center text-sm text-txt-3">Ничего не нашлось.</p>
       )}
     </>
-  );
-}
-
-function Chip({ on, onClick, label, n }: { on: boolean; onClick: () => void; label: string; n?: number }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn("press h-8 shrink-0 rounded-md px-2.5 text-xs font-semibold", on ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}
-    >
-      {label}
-      {n !== undefined && <span className="ml-1 opacity-60">{n}</span>}
-    </button>
   );
 }
 
@@ -373,22 +367,6 @@ function HistoryTab({ current }: { current: string }) {
       {mech.data && (
         <>
           <PatchRow list={patchesList} value={cur?.patch ?? ""} onPick={setSel} title="Все патчи" button={<><span className="sm:hidden">Все</span><span className="hidden sm:inline">Все патчи</span></>} />
-          {/* Телефон: 13 тем занимали 5 рядов — теперь один ряд: первые темы и «Темы», остальные в окне плиткой */}
-          {phone && (
-            <div data-tray="fit" role="group" aria-label="Тема">
-              {(["all", ...TAG_ORDER.filter((t) => counts[t])] as (NoteTag | "all")[])
-                .filter((t, i) => (tag === "all" || TAG_ORDER.indexOf(tag as NoteTag) < 2 ? i < 3 : t === "all" || t === tag))
-                .map((t) => (
-                  <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={cn("press text-[13px] font-semibold", tag === t ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2")}>
-                    {t === "all" ? "Всё" : TAG_LABEL[t]} <span className="opacity-60">{t === "all" ? rowsAll.length : counts[t]}</span>
-                  </button>
-                ))}
-              <button type="button" aria-haspopup="dialog" onClick={() => setTopics(true)} className="press glass-ctl flex items-center justify-center gap-0.5 text-[13px] font-semibold text-txt-2">
-                Темы
-                <Chev />
-              </button>
-            </div>
-          )}
           {topics && (
             <PickSheet
               title="Темы"
@@ -399,16 +377,36 @@ function HistoryTab({ current }: { current: string }) {
               onClose={() => setTopics(false)}
             />
           )}
-          {!(phone) && <div data-tray="wrap" className="flex flex-wrap gap-1.5">
-            <Chip on={tag === "all"} onClick={() => setTag("all")} label="Всё" n={rowsAll.length} />
-            {TAG_ORDER.filter((t) => counts[t]).map((t) => (
-              <Chip key={t} on={tag === t} onClick={() => setTag(t)} label={TAG_LABEL[t]} n={counts[t] ?? 0} />
-            ))}
-          </div>}
+          <div>
+          <ListTop solo={!cur}>
+            {phone ? (
+              // 13 тем занимали 5 рядов — теперь один ряд: первые темы и «Темы», остальные в окне плиткой
+              <div role="group" aria-label="Тема" className="nw-cells nw-cells-fit nw-topics">
+                {(["all", ...TAG_ORDER.filter((t) => counts[t])] as (NoteTag | "all")[])
+                  .filter((t, i) => (tag === "all" || TAG_ORDER.indexOf(tag as NoteTag) < 2 ? i < 3 : t === "all" || t === tag))
+                  .map((t) => (
+                    <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={cn("press", tag === t ? "bg-txt text-txt-inv" : "text-txt-2")}>
+                      {t === "all" ? "Всё" : TAG_LABEL[t]} <span className="nw-n">{t === "all" ? rowsAll.length : counts[t]}</span>
+                    </button>
+                  ))}
+                <button type="button" aria-haspopup="dialog" onClick={() => setTopics(true)} className="press text-txt-2">
+                  Темы
+                  <Chev className="!size-3.5" />
+                </button>
+              </div>
+            ) : (
+              <FilterPills
+                label="Тема"
+                value={tag}
+                onChange={(t) => setTag(t as NoteTag | "all")}
+                options={[{ key: "all", label: "Всё", n: rowsAll.length }, ...TAG_ORDER.filter((t) => counts[t]).map((t) => ({ key: t as string, label: TAG_LABEL[t], n: counts[t] ?? 0 }))]}
+              />
+            )}
+          </ListTop>
           {!cur ? (
-            <p className="surface rounded-xl py-8 text-center text-sm text-txt-3">Изменений нет.</p>
+            <p className="surface mt-3 rounded-xl py-8 text-center text-sm text-txt-3">Изменений нет.</p>
           ) : (
-            <div className="surface flex flex-col divide-y divide-line/60 rounded-xl">
+            <div className="surface nw-body flex flex-col divide-y divide-line/60">
               <p className="px-3 py-2 text-xs font-bold text-txt-2">
                 Патч {cur.patch}
                 {cur.date && <span className="ml-1.5 font-normal text-txt-3">{fmtDateISO(cur.date)}</span>}
@@ -431,6 +429,7 @@ function HistoryTab({ current }: { current: string }) {
               ))}
             </div>
           )}
+          </div>
         </>
       )}
     </>

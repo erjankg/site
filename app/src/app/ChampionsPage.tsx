@@ -4,10 +4,12 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils"; // min: E
 import { useIndex } from "@/live/hooks";
 import { useLiveTierRows } from "@/live/tierRows";
-import { LANE_ROLE } from "@/live/resolve";
+import { LANE_ROLE, LANES } from "@/live/resolve";
 import { Panel as Card } from "@/components/Panel"; // min: q
 import { SectionHeader as PageHeader } from "@/components/SectionHeader"; // min: wa
-import { RoleFilter as RoleChips } from "@/tables/RoleFilter"; // min: Ac
+import { RoleFilter as RoleChips, type RoleFilterValue } from "@/tables/RoleFilter"; // min: Ac
+import { remember, savedLane } from "@/look/filters";
+import { ListTop } from "@/look/list";
 import { ChampionIcon as ChampPortrait } from "@/components/ChampionIcon"; // min: Kp
 import { FeedAd } from "./AdSlot";
 import { fix, nameFit } from "@/look/parts";
@@ -17,7 +19,7 @@ import { byLoc, loc, useLang } from "@/i18n";
 const ChampTile = ({ id }: { id: string }) => <ChampPortrait id={id} className="rounded-md" />;
 
 export function ChampionsPage() {
-  const [role, setRole] = useState<string>("top");
+  const [role, setRole] = useState<string>(() => LANE_ROLE[savedLane() ?? "Baron"]);
   // Список и роли — из живого index.json; ключ чемпа = nameEN (иконка и ссылка #champion-<nameEN>).
   const index = useIndex();
   const live = useLiveTierRows("diamond_plus");
@@ -60,12 +62,19 @@ export function ChampionsPage() {
         subtitle="Нажми на чемпа — сборка, руны и матчапы. Цифра в иконке — винрейт (Алмаз+)."
         meta={DATA_DATE ? `WR Алмаз+ · данные ${DATA_DATE}` : "WR Алмаз+"}
       />
-      <div className="sticky top-[var(--sticky-top)] z-[6]">
-        <div data-tray-wrap="" className="surface rounded-lg p-1 shadow-raised">
-          <RoleChips role={role} setRole={setRole} counts={counts} />
-        </div>
-      </div>
-      <Card>
+      <div>
+      <ListTop>
+        <RoleChips
+          role={role as RoleFilterValue}
+          setRole={(r) => {
+            setRole(r);
+            const l = LANES.find((x) => x.role === r);
+            if (l) remember({ lane: l.key });
+          }}
+          counts={counts}
+        />
+      </ListTop>
+      <Card className="nw-body">
         {(index.loading || index.error) && (
           <p className={cn("mb-2 text-sm", index.error ? "text-bad" : "text-txt-3")}>
             {index.error ? "Не удалось загрузить список чемпионов. Обнови страницу чуть позже." : "Загружаю чемпионов…"}
@@ -98,6 +107,7 @@ export function ChampionsPage() {
           ))}
         </div>
       </Card>
+      </div>
       <FeedAd />
     </>
   );
