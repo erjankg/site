@@ -17,7 +17,7 @@ mkdirSync(OUT, { recursive: true });
 async function json(url) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(url);
+      const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.json();
     } catch (e) {
@@ -37,6 +37,15 @@ for (const [kind, file] of [['heroes', 'champions'], ['items', 'items']]) {
   const snap = await json(`${RAW}/data-patches/patches/${current}/${file}.json`);
   for (const [id, x] of Object.entries(map[kind])) if (!isRu(x.ru) && isRu(snap[id]?.names?.ru)) x.ru = snap[id].names.ru;
 }
+// Иконки — своя копия с нашего сайта (ветка new-site, app/public/ic): сервер Tencent game.gtimg.cn с 30.12.2026 часто не отвечает
+// машинам GitHub. Формула имени — как в app/scripts/fetch-icons.mjs. Копии ещё нет (новый предмет) — пробуем исходный адрес;
+// молчит — значка нет, карточку с ним не рисуем.
+const own = new Set(Object.entries(await json(`${RAW}/new-site/app/src/data/generated/local-icons.json`)).flatMap(([dir, list]) => list.map((f) => `${dir}-${f}`)));
+const ownName = (url) => url.replace(/[?#].*$/, '').split('/').slice(-2).join('-').replace(/\.(png|jpe?g|webp)$/i, '').replace(/[^\w.-]/g, '_');
+const alive = (url) => fetch(url, { signal: AbortSignal.timeout(10000) }).then(async (r) => r.ok && (await r.arrayBuffer()).byteLength > 0).catch(() => false);
+await Promise.all(['items', 'runes'].flatMap((kind) => Object.values(map[kind])).filter((x) => x.icon).map(async (x) => {
+  x.icon = own.has(ownName(x.icon)) ? `${RAW}/new-site/app/public/ic/${ownName(x.icon)}.webp` : (await alive(x.icon)) ? x.icon : null;
+}));
 const [ver] = await json('https://ddragon.leagueoflegends.com/api/versions.json');
 const ddRu = (await json(`https://ddragon.leagueoflegends.com/cdn/${ver}/data/ru_RU/champion.json`)).data;
 const dd = new Map(Object.keys(ddRu).map((k) => [k.toLowerCase(), k]));
@@ -107,13 +116,14 @@ let seq = 0; const waiting = new Map();
 ws.onmessage = (e) => { const m = JSON.parse(e.data); const w = waiting.get(m.id); if (w) { waiting.delete(m.id); m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); } };
 const cdp = (method, params = {}, sessionId) => new Promise((ok, no) => { const id = ++seq; waiting.set(id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
 
-// ждём шрифты и картинки; вернёт высоту или имя того, что не загрузилось
-const READY = `(async()=>{await Promise.all([...document.querySelectorAll('link')].map(l=>l.sheet?0:new Promise(r=>{l.onload=l.onerror=r})));await Promise.all(['500 28px Onest','800 92px Manrope'].map(f=>document.fonts.load(f,'Зед5%')));
-const u=document.querySelector('.art').style.backgroundImage.slice(5,-2);const a=new Image();a.src=u;const bad=[];await Promise.all([a,...document.images].map(i=>i.decode().catch(()=>bad.push(i.src))));
+// ждём шрифты и картинки; вернёт высоту или имя того, что не загрузилось. Ждём не дольше 20 с: один зависший адрес не должен вешать всё.
+// Не decode(): в скрытой вкладке Chrome его не выполняет никогда — на этом отрисовка 29.12.2026 и 01.01.2027 висела до отбоя через 20 минут.
+const READY = `(async()=>{const wait=p=>Promise.race([p,new Promise((_,no)=>setTimeout(no,20000))]);await Promise.all([...document.querySelectorAll('link')].map(l=>l.sheet?0:wait(new Promise(r=>{l.onload=l.onerror=r})).catch(()=>{})));await wait(Promise.all(['500 28px Onest','800 92px Manrope'].map(f=>document.fonts.load(f,'Зед5%')))).catch(()=>{});
+const u=document.querySelector('.art').style.backgroundImage.slice(5,-2);const a=new Image();a.src=u;const bad=[];await Promise.all([a,...document.images].map(i=>wait(new Promise((ok,no)=>{const t=()=>i.naturalWidth?ok():no();if(i.complete)t();else{i.onload=ok;i.onerror=no}})).catch(()=>bad.push(i.src))));
 if(!document.fonts.check('800 92px Manrope','Зед'))bad.push('шрифт');return bad.length?bad.join(' '):document.querySelector('.in').offsetHeight})()`;
 const done = {}; const failed = [];
 async function tab() {
-  const { targetId } = await cdp('Target.createTarget', { url: 'about:blank' });
+  const { targetId } = await cdp('Target.createTarget', { url: 'about:blank', newWindow: true }); // своё окно = страница видима, снимок не ждёт очереди
   const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true });
   const { frameTree } = await cdp('Page.getFrameTree', {}, sessionId);
   for (let j = jobs.shift(); j; j = jobs.shift()) {
