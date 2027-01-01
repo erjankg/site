@@ -14,7 +14,7 @@ const base = "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/";
 let ok = 0, bad = [];
 let i = 0;
 await Promise.all(Array.from({ length: 6 }, async () => { while (i < keys.length) {
-  const k = keys[i++]; const dd = ({ Kogmaw: "KogMaw", Ksante: "KSante" })[k] || k; const url = `${base}${k}_0.jpg`;
+  const k = keys[i++]; const dd = ({ Kogmaw: "KogMaw", Ksante: "KSante", Reksai: "RekSai" })[k] || k; const url = `${base}${dd}_0.jpg`; // те же исключения, что в src/data/splashArt.ts
   try { const r = await fetch(`${base}${dd}_0.jpg`); if (!r.ok) { bad.push(k); continue; }
     const out = await sharp(Buffer.from(await r.arrayBuffer())).resize(800, null, { withoutEnlargement: true }).webp({ quality: 55 }).toBuffer();
     writeFileSync(join(APP, "public-img/img", `splash-${k}.webp`), out); manifest[url] = `img/splash-${k}.webp`; ok++;

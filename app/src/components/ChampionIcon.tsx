@@ -13,6 +13,7 @@ const BY_LOOSE = Object.fromEntries(CHAMPIONS.map((c) => [loose(c.id), c]));
 
 // min: mw
 function fallbackIconUrl(id: string): string {
+  if (!id) return ""; // имя ещё не загрузилось
   return id === "Norra"
     ? "./champions/Norra.png"
     : `https://cdn.communitydragon.org/latest/champion/${id}/square`;
