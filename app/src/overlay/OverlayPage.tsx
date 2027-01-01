@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { useIndex, useRatings } from "@/live/hooks";
 import type { TRole } from "@/live/types";
 import { BuildPick } from "./BuildPick";
-import { loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type Donation, type OverlayState, type Pick, type RankIconName, type Scene } from "./overlay";
+import { DEMO, loadOverlay, newOverlayKey, overlayUrl, saveOverlay, type Block, type Donation, type OverlayState, type Pick, type RankIconName, type Scene } from "./overlay";
 
 const LANE: Record<TRole, string> = { Baron: "Топ", Jungle: "Лес", Mid: "Мид", Dragon: "АДК", Support: "Сапп" };
 const RANK_ICONS: [RankIconName, string][] = [["Diamond", "Алмаз"], ["Master", "Мастер"], ["Grandmaster", "Грандмастер"], ["Challenger", "Претендент"], ["Sovereign", "Суверен"]];
@@ -25,7 +25,8 @@ const btn = "press glass-ctl flex h-12 items-center justify-center gap-2 rounded
 const on = "bg-txt text-txt-inv";
 
 const MINE = ["Volibear", "Sion", "Fiora"]; // пока нет своих последних
-const TABS = [["match", "Матч"], ["show", "Что показывать"], ["scenes", "Заставки"], ["obs", "Настройки и OBS"]] as const;
+// третье — коротко, для телефона: все четыре видны сразу, без прокрутки вбок
+const TABS = [["match", "Матч", "Матч"], ["show", "Что показывать", "Показ"], ["scenes", "Заставки", "Заставки"], ["obs", "Настройки и OBS", "OBS"]] as const;
 type Tab = (typeof TABS)[number][0];
 
 export function OverlayPage() {
@@ -131,16 +132,24 @@ export function OverlayPage() {
     <section>
       {/* Всегда на виду: что сейчас на стриме */}
       <div className="sticky top-0 z-20 -mx-3 bg-bg/85 px-3 pb-3 pt-3 sm:-mx-5 sm:px-5">
-        <Preview url={overlayUrl(key, "game")} />
+        {DEMO ? (
+          <div className="glass-inset flex min-h-11 items-center justify-between gap-3 rounded-md px-3 text-sm text-txt-2">
+            <span>Демо. Здесь живой вид стрима</span>
+            <a href="#winrate" data-hit="" className="shrink-0 font-semibold text-txt underline decoration-line underline-offset-2">На сайт</a>
+          </div>
+        ) : (
+          <Preview url={overlayUrl(key, "game")} />
+        )}
         <div className="mt-2 flex items-center gap-2">
-          <div role="tablist" aria-label="Разделы пульта" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
-            {TABS.map(([k, name]) => (
-              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("press h-11 shrink-0 rounded-md px-3 text-sm font-semibold sm:px-4", tab === k ? on : "glass-ctl text-txt-2")}>
-                {name}
+          <div role="tablist" aria-label="Разделы пульта" data-tray="" className="flex min-w-0 flex-1 gap-1 md:flex-none">
+            {TABS.map(([k, name, short]) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} aria-label={name} className={cn("press h-11 min-w-0 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-semibold sm:px-3 md:flex-none md:px-4", tab === k ? on : "glass-ctl text-txt-2")}>
+                <span className="md:hidden">{short}</span>
+                <span className="hidden md:inline">{name}</span>
               </button>
             ))}
           </div>
-          <button type="button" disabled={!last} onClick={back} aria-label={last ? `Отменить: ${last.what}` : "Отменить"} className="press glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-semibold disabled:opacity-40">
+          <button type="button" disabled={!last} onClick={back} aria-label={last ? `Отменить: ${last.what}` : "Отменить"} className="press glass-ctl flex h-11 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-semibold disabled:opacity-40 md:ml-auto">
             <Undo2 className="size-5" />
             <span className="hidden sm:inline">{last ? `Отменить: ${last.what}` : "Отменить"}</span>
           </button>

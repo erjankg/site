@@ -63,13 +63,13 @@ export function GoldPage({ go }: { go: (r: string) => void }) {
             />
           </label>
         </div>
-        <div className="scroll-thin mt-3 flex gap-1.5 overflow-x-auto pb-1">
+        <div data-tray="wrap" className="mt-3 flex flex-wrap gap-1.5">
           {CATS.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCat(c)}
-              className={`press h-9 shrink-0 rounded-sm border px-3 text-sm ${cat === c ? "border-gold bg-gold/15 text-gold" : "border-line text-txt-2"}`}
+              className={`press h-9 rounded-md px-3 text-sm font-semibold ${cat === c ? "bg-txt text-txt-inv" : "glass-ctl text-txt-2"}`}
             >
               {c === "all" ? "Все" : ITEM_CATEGORY_LABEL[c as keyof typeof ITEM_CATEGORY_LABEL]}
             </button>
@@ -84,7 +84,7 @@ export function GoldPage({ go }: { go: (r: string) => void }) {
               className="press flex items-center gap-3 border-t border-line py-2 text-left first:border-t-0"
             >
               <GameIcon kind="items" name={i.en} size={36} />
-              <span className="min-w-0 flex-1 truncate text-sm">{loc(i)}</span>
+              <span className="min-w-0 flex-1 text-sm leading-snug">{loc(i)}</span>
               <span className="tnum w-12 text-right text-xs text-txt-3">{now.price}</span>
               <span className="tnum w-14 text-right text-sm font-semibold">{now.eff.toFixed(0)}%</span>
               <span

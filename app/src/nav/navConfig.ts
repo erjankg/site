@@ -1,7 +1,7 @@
 // Конфиг мобильной навигации: «таблетка» (3 любимых раздела + «Всё») и окно «Всё» (поиск + сетка всех разделов).
 import { Settings as SettingsIcon } from "lucide-react";
 import { type LucideIcon } from "lucide-react";
-import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon, Coins as GoldIcon, Activity as CurvesIcon } from "lucide-react";
+import { Users as ChampionsIcon, Package as ItemsIcon, ListOrdered as TierIcon, Percent as WinrateIcon, ChartColumn as StatsIcon, Hexagon as RunesIcon, Calculator as CalcIcon, ScrollText as PatchIcon, Map as MapIcon, Radio as CoachIcon, Swords as DraftIcon, UserPlus as UsersIcon, Trophy as TournamentsIcon, CircleUser as ProfileIcon, FileStack as DraftsIcon, Network as SitemapIcon, GitCompare as DiffIcon, Coins as GoldIcon, Activity as CurvesIcon, SlidersHorizontal as OverlayIcon } from "lucide-react";
 import { visible } from "./hidden";
 
 export type NavItem = [route: string, label: string, icon: LucideIcon];
@@ -42,6 +42,7 @@ const ALL_GROUPS: { title: string; items: NavItem[] }[] = [
       ["users", "Пользователи", UsersIcon],
       ["tournaments", "Турниры", TournamentsIcon],
       ["curves", "Кривые", CurvesIcon],
+      ["overlay", "Пульт стрима", OverlayIcon],
     ],
   },
   {
@@ -76,6 +77,7 @@ export const NAV_DESC: Record<string, string> = {
   users: "Игроки сайта, пригласить",
   tournaments: "Расписание и сетки",
   curves: "Сила и вейв-клир чемпов",
+  overlay: "Счёт, чемпион, сцены OBS",
   profile: "Ник, роль, ранг, история",
   settings: "Фон, язык, вид",
   drafts: "Сохранённые драфты",

@@ -17,8 +17,11 @@ export interface CurveSet {
 }
 export const emptyCurve = (): Curve => Array(N).fill(null);
 export const emptySet = (): CurveSet => ({ power: emptyCurve(), wave: emptyCurve() });
+// Макет: сервера нет, кривые живут в памяти вкладки
+const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
+const demo = new Map<string, CurveSet>(); // «патч|heroId»
 /** Подпись на экране: где хранится. */
-export const STORAGE_NOTE = "Сохраняется на сервер — ИИ драфтера видит кривые сразу. Сохранить можно, только войдя через Google своим аккаунтом.";
+export const STORAGE_NOTE = DEMO ? "Демо — без сервера: рисунок пропадёт, когда перезагрузишь страницу." : "Сохраняется на сервер — ИИ драфтера видит кривые сразу. Сохранить можно, только войдя через Google своим аккаунтом.";
 
 interface Row {
   hero_key: string;
@@ -50,6 +53,7 @@ const keyOfHero = async (heroId: string) => {
 
 /** Кривые чемпа в патче (null — ещё не рисовали). */
 export async function loadCurves(patch: string, heroId: string): Promise<CurveSet | null> {
+  if (DEMO) return demo.get(`${patch}|${heroId}`) ?? null;
   const rows = await rest(`select=kind,points&hero_key=eq.${q(await keyOfHero(heroId))}&patch=eq.${q(patch)}`);
   if (!rows.length) return null;
   const set = emptySet();
@@ -58,6 +62,7 @@ export async function loadCurves(patch: string, heroId: string): Promise<CurveSe
 }
 /** Чемпы (heroId), у которых в патче уже есть кривые. */
 export async function listDrawn(patch: string): Promise<string[]> {
+  if (DEMO) return [...demo.keys()].filter((k) => k.startsWith(`${patch}|`)).map((k) => k.split("|")[1]);
   const [rows, { idOf }] = await Promise.all([rest(`select=hero_key&patch=eq.${q(patch)}`), heroIds()]);
   return [...new Set(rows.map((r) => idOf[r.hero_key]).filter(Boolean))];
 }
@@ -97,6 +102,7 @@ export async function isCurveAdmin(): Promise<boolean> {
 }
 /** Сохранить кривые чемпа в патче. Пустая кривая (ничего не нарисовано) удаляется. */
 export async function saveCurves(patch: string, heroId: string, set: CurveSet): Promise<void> {
+  if (DEMO) return void demo.set(`${patch}|${heroId}`, set);
   const key = await keyOfHero(heroId);
   await ensureGoogle();
   for (const kind of ["power", "wave"] as const) {

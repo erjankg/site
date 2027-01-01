@@ -9,7 +9,9 @@ import { ChampAvatar } from "@/components/ChampAvatar";
 import { EntityPickerDialog } from "@/components/EntityPicker";
 import { useIndex } from "@/live/hooks";
 import { PATCHES } from "@/lib/patchHistory";
-import { emptySet, listDrawn, loadCurves, MINUTES, N, saveCurves, STEP, STORAGE_NOTE, type Curve, type CurveSet, type Kind } from "./curves";
+import { loadPatches, useLoad } from "@/live/patchLive";
+import { PatchRow } from "@/look/parts";
+import { emptySet, listDrawn, loadCurves, MINUTES, N, patchCmp, saveCurves, STEP, STORAGE_NOTE, type Curve, type CurveSet, type Kind } from "./curves";
 import { loc } from "@/i18n";
 
 const KINDS: { k: Kind; title: string; hint: string }[] = [
@@ -37,7 +39,17 @@ export function CurvesPage() {
   const [note, setNote] = useState<string | null>(null);
 
   const dirty = JSON.stringify(cur) !== JSON.stringify(saved ?? emptySet());
-  const prevPatch = PATCHES[PATCHES.indexOf(patch) - 1] ?? null;
+  // Патчи — живой список робота (от 7.3 и новее); пока не загрузился — из кода. Открывается на текущем патче игры.
+  const live = useLoad("patches", loadPatches).data;
+  const patches = useMemo(() => {
+    const l = (Array.isArray(live?.notes) ? live!.notes : []).filter((p) => patchCmp(p.patch, PATCHES[0]) >= 0).map((p) => ({ patch: p.patch, date: p.date as string | undefined }));
+    return (l.length ? l : PATCHES.map((p) => ({ patch: p, date: undefined }))).reverse(); // новые первыми
+  }, [live]);
+  const newest = live?.current;
+  useEffect(() => {
+    if (newest) setPatch(newest);
+  }, [newest]);
+  const prevPatch = patches[patches.findIndex((p) => p.patch === patch) + 1]?.patch ?? null;
 
   const refreshDrawn = useCallback(() => listDrawn(patch).then(setDrawn), [patch]);
   useEffect(() => {
@@ -95,7 +107,7 @@ export function CurvesPage() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Кривые чемпионов</h1>
-          <p className="text-sm text-txt-2">Рисуй от руки: по горизонтали минуты, по вертикали баллы 0–100. ИИ драфтера читает это как цифры. Видишь только ты.</p>
+          <p className="mt-1.5 text-sm leading-snug text-txt-2">Рисуй от руки: по горизонтали минуты, по вертикали баллы 0–100. ИИ драфтера читает это как цифры. Видишь только ты.</p>
         </div>
       </div>
 
@@ -111,21 +123,9 @@ export function CurvesPage() {
           <span className="truncate font-display text-lg font-extrabold">{hero ? nameOf(hero) : "Выбери чемпиона"}</span>
           <ChevronDown className="size-4 shrink-0 text-txt-3" />
         </button>
-        <div role="radiogroup" aria-label="Патч" className="glass-ctl grid w-full gap-1 rounded-md p-1 sm:flex sm:w-auto sm:flex-wrap" style={{ gridTemplateColumns: `repeat(${PATCHES.length}, minmax(0, 1fr))` }}>
-          {PATCHES.map((p) => (
-            <button
-              key={p}
-              type="button"
-              role="radio"
-              aria-checked={patch === p}
-              onClick={() => p !== patch && leave() && setPatch(p)}
-              className={cn("press h-9 min-w-0 rounded-[calc(var(--r-md)-4px)] px-1 text-xs font-semibold sm:px-2.5 sm:text-sm", patch === p ? "bg-txt text-txt-inv" : "text-txt-2")}
-            >
-              {p}
-            </button>
-          ))}
+        <div className="min-w-0 basis-full md:flex-1 md:basis-0">
+          <PatchRow list={patches} value={patch} current={newest} title="Все патчи" button="Все" onPick={(p) => p !== patch && leave() && setPatch(p)} />
         </div>
-        <span className="flex-1" />
         {hero && prevPatch && (
           <button type="button" onClick={copyPrev} className="press glass-ctl flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-txt-2" title={`Взять кривые этого чемпа из ${prevPatch}`}>
             <Copy className="size-4" />

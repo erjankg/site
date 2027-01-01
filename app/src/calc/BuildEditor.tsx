@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"; // min: Z
 import { GameIcon } from "@/components/GameIcon"; // min: be
 import { itemsById as ITEMS } from "@/data/catalog";
 import { itemPrice } from "@/calc/calcCatalog"; // min: Mn, Pc
-import { Pencil as PencilIcon, ArrowLeftRight as BootIcon, Sparkles as SparkIcon } from "lucide-react"; // min: Fg, I2, Dt
+import { Pencil as PencilIcon, ArrowLeftRight as BootIcon, Footprints, Sparkles as SparkIcon, Zap } from "lucide-react"; // min: Fg, I2, Dt
 import { recommendedBuild, SLOT_LABELS } from "./buildPresets"; // min: Hd, Uo
 import { loc } from "@/i18n";
 
@@ -63,7 +63,7 @@ export function BuildEditor({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="press flex h-10 min-w-0 flex-1 items-center justify-end gap-2 rounded-sm px-2 font-display font-bold uppercase tracking-wide"
+            className="press flex h-10 min-w-0 flex-1 items-center justify-end gap-2 rounded-sm px-2 font-display font-bold"
           >
             <span className="truncate">{build.name}</span>
             <PencilIcon className="size-4 shrink-0 text-txt-3" />
@@ -90,7 +90,7 @@ export function BuildEditor({
               {item ? (
                 <GameIcon kind="items" name={item.en} size={56} className="size-full border-0" />
               ) : (
-                <span className="text-xs leading-tight text-txt-3">{SLOT_LABELS[i]}</span>
+                <span className="grid place-items-center text-xs leading-tight text-txt-3">{i === 0 ? <Footprints className="size-4" /> : i === 6 ? <Zap className="size-4" /> : SLOT_LABELS[i]}</span>
               )}
               {i === 0 && item && (
                 <span className="absolute left-0.5 top-0.5 grid size-4 place-items-center rounded-pill bg-black/70">

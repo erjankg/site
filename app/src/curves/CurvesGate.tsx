@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { CurvesPage } from "./CurvesPage";
 import { isCurveAdmin } from "./curves";
 
-export function CurvesGate() {
+// В макете (VITE_LOCAL_IMG=1) сервера и входа нет — страница открыта сразу, рисунок живёт до перезагрузки (curves.ts).
+export const CurvesGate = import.meta.env.VITE_LOCAL_IMG === "1" ? CurvesPage : AdminGate;
+
+function AdminGate() {
   const [ok, setOk] = useState(false);
   useEffect(() => {
     let dead = false;

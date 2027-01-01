@@ -60,9 +60,12 @@ async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Promise<T
   if (r.error) throw new Error(r.error.message);
   return r.data as T;
 }
-export const loadOverlay = () => rpc<Overlay>("my_overlay");
+// Макет: сервера нет — пульт живёт на придуманных данных, в памяти вкладки
+export const DEMO = import.meta.env.VITE_LOCAL_IMG === "1";
+let demo: OverlayState = { me: "10058", enemy: "10001", role: "Baron", wins: 3, losses: 2, points: 1240, goal: 10, nick: "ERjanKG", twitch: "erjankg", topic: "Демо", recent: ["10058", "10125", "10032"] };
+export const loadOverlay = () => (DEMO ? Promise.resolve<Overlay>({ key: "demo", state: demo }) : rpc<Overlay>("my_overlay"));
 /** Меняет только присланные поля, возвращает всё состояние. */
-export const saveOverlay = (patch: OverlayState) => rpc<OverlayState>("save_overlay", { p_patch: patch });
-export const newOverlayKey = () => rpc<string>("new_overlay_key");
+export const saveOverlay = (patch: OverlayState) => (DEMO ? Promise.resolve((demo = { ...demo, ...patch })) : rpc<OverlayState>("save_overlay", { p_patch: patch }));
+export const newOverlayKey = () => (DEMO ? Promise.resolve("demo") : rpc<string>("new_overlay_key"));
 export const overlayUrl = (key: string, scene: Scene) =>
   `${location.origin}/overlay/${scene === "game" ? `?key=${key}` : scene === "draft" ? `?key=${key}&scene=draft` : `${scene}.html?key=${key}`}`;

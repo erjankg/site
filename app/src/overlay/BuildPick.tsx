@@ -43,12 +43,12 @@ export function BuildPick({ heroId, role, rank, picks, onPick }: { heroId: strin
         const label = kind === "build" ? "Сборка" : "Руны";
         const icons = (x: Row) => x.ids.map((id, i) => {
           const e = map.data![kind === "build" ? "items" : "runes"][id];
-          return <img key={i} src={resolveImg(iconOf(e))} alt={nameOf(e)} title={nameOf(e)} className={cn("size-8 shrink-0 object-cover", kind === "build" ? "rounded-md" : "rounded-full")} />;
+          return <img key={i} src={resolveImg(iconOf(e))} alt={nameOf(e)} title={nameOf(e)} className={cn("size-7 shrink-0 object-cover sm:size-8", kind === "build" ? "rounded-md" : "rounded-full")} />;
         });
         return (
           <div key={kind}>
             <button type="button" aria-expanded={open === kind} aria-label={`${label}: выбрать другой вариант`} onClick={() => setOpen(open === kind ? null : kind)} className="press glass-ctl flex min-h-12 w-full items-center gap-2 rounded-md px-3 py-2">
-              <span className="w-16 shrink-0 text-left text-sm font-semibold">{label}</span>
+              <span className="w-14 shrink-0 text-left text-sm font-semibold sm:w-16">{label}</span>
               <span className="flex min-w-0 flex-1 flex-wrap gap-1">{icons(cur)}</span>
               <span className="tnum text-sm font-bold">{pct(cur.wr)}</span>
               <ChevronDown className={cn("size-4 shrink-0 text-txt-3", open === kind && "rotate-180")} />

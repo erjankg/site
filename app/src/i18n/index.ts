@@ -130,6 +130,7 @@ const D: Record<string, Entry> = {
   "nav.draft": { ru: "Драфт", en: "Draft", es: "Draft", tr: "Draft", pt: "Draft" },
   "nav.patch": { ru: "Патч", en: "Patch", es: "Parche", tr: "Yama", pt: "Patch" },
   "nav.curves": { ru: "Кривые", en: "Curves", es: "Curvas", tr: "Eğriler", pt: "Curvas" },
+  "nav.overlay": { ru: "Пульт стрима", en: "Stream panel", es: "Panel de stream", tr: "Yayın paneli", pt: "Painel da live" },
   "nav.users": { ru: "Пользователи", en: "Players", es: "Jugadores", tr: "Oyuncular", pt: "Jogadores" },
   "nav.profile": { ru: "Профиль", en: "Profile", es: "Perfil", tr: "Profil", pt: "Perfil" },
   "nav.settings": { ru: "Настройки", en: "Settings", es: "Ajustes", tr: "Ayarlar", pt: "Config." },
