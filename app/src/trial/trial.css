@@ -247,6 +247,7 @@ html:root:root .hp-rows { border-radius: 18px; padding: 2px 12px; }
   .hp-foes > button { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding-left: 9px; padding-right: 4px; }
   html:root:root .hp-foes > button > :is(img, span[style]):first-child { width: 34px !important; height: 34px !important; }
   .hp-foe { font-size: 13px; }
+  .hp-mates span[data-name=long] { font-size: 12px; letter-spacing: -.06em; }
   .hp-set { gap: 5px; }
   .hp-few { gap: 5px; }
   html:root:root .hp-few :is(img, span[style]) { width: 30px !important; height: 30px !important; }

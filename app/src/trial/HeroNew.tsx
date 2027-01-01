@@ -18,7 +18,7 @@ import { ChangeHistory } from "@/live/ChangeHistory";
 import { Abilities, IdIcon, TabBody, type Tab } from "@/live/HeroPage";
 import { useHeroTab, type HeroTab } from "@/live/heroTab";
 import type { HeroRankData, MatchupRow, TencentMap, TRank, TRole } from "@/live/types";
-import { ChampArt, fix, wrTone } from "@/look/parts";
+import { ChampArt, fix, shortName, wrTone } from "@/look/parts";
 import { LaneRankRow, ListTop, RankPick, rankName } from "@/look/list";
 import { remember, savedLane, savedRank } from "@/look/filters";
 import { goBack, useKept } from "@/lib/navMemory";
@@ -272,9 +272,10 @@ function Overview({ rk, partners, src, of, map, go, open }: { rk?: HeroRankData;
       <Block key="mates" title={t("tab.partners")} count={mates.length} onAll={() => open("partners", t("tab.partners"))}>
         <div className="surface hp-mates">
           {mates.slice(0, 4).map((m) => (
-            <button key={m.heroId} type="button" onClick={() => go(`hero-${m.heroId}`)} className="press">
+            <button key={m.heroId} type="button" aria-label={`${nameOf(map.heroes[m.heroId], m.heroId)}, ${fix(m.wr)}%`} onClick={() => go(`hero-${m.heroId}`)} className="press">
               <ChampAvatar id={map.heroes[m.heroId]?.en ?? ""} size={52} />
-              <span data-name={fitName(nameOf(map.heroes[m.heroId], m.heroId))}>{nameOf(map.heroes[m.heroId], m.heroId)}</span>
+              {/* четыре в ряд: «Мисс Фортуна» целиком не влезает — пишем, как говорят игроки: «Фортуна» */}
+              <span data-name={fitName(shortName(nameOf(map.heroes[m.heroId], m.heroId)))}>{shortName(nameOf(map.heroes[m.heroId], m.heroId))}</span>
               <b className={cn("tnum", wrTone(m.wr))}>{fix(m.wr)}%</b>
             </button>
           ))}
