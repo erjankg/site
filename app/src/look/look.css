@@ -712,6 +712,14 @@ html:root:root .nw-pane [data-champ-list]::-webkit-scrollbar { display: none; }
   border-radius: 18px;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px -18px #000;
 }
+/* выпадающий список под кнопкой (ранги): столбик иконок шириной с кнопку; стекло только у него самого, страница вокруг чёткая */
+.nw-drop { outline: none; position: fixed; display: grid; gap: 2px; padding: 4px; border-radius: 18px; background: linear-gradient(180deg, rgb(255 255 255 / .17), rgb(255 255 255 / .07)), rgb(var(--g-tint) / .6); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(255 255 255 / .12), 0 20px 44px -16px #000; transform-origin: 50% 0; animation: nw-drop .12s ease-out; }
+.nw-drop[data-up] { transform-origin: 50% 100%; }
+.nw-drop > button { display: grid; place-items: center; width: 100%; height: 46px; border-radius: 14px; --press-r: 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.nw-rank[aria-expanded=true] { background: rgb(255 255 255 / .2); }
+@media (hover: hover) and (pointer: fine) { .nw-drop > button:not(.bg-txt):hover { background: rgb(255 255 255 / .12); } }
+@keyframes nw-drop { from { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .nw-drop { animation: none; } }
 html:root:has([data-scrim]) body { overflow: hidden; }
 /* нижняя панель под окном не нужна: её белая кнопка просвечивала сквозь стекло пятном */
 @media (max-width: 599px) { html:root:has([data-scrim]) :is(.wr-pill, .nw-veil) { opacity: 0; transition: opacity .12s ease-out; } }

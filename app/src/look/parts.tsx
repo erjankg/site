@@ -128,6 +128,103 @@ export function PickSheet({
     document.body,
   );
 }
+/** Выпадающий список прямо под кнопкой — для маленького выбора (ранги): у пальца, а не окном снизу, страница вокруг чёткая.
+ *  Закрывается сам: выбрал, нажал мимо, «Назад», Esc или начал листать. */
+export function DropList({
+  label,
+  at,
+  list,
+  value,
+  onPick,
+  onClose,
+}: {
+  label: string;
+  /** кнопка, под которой открываемся */
+  at: HTMLElement;
+  list: { key: string; title: string; node: React.ReactNode }[];
+  value: string;
+  onPick: (k: string) => void;
+  onClose: () => void;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; top: number; width: number; up: boolean } | null>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const b = at.getBoundingClientRect();
+    const w = Math.max(64, b.width); // край в край с кнопкой: список — её продолжение
+    const h = el.offsetHeight;
+    const up = b.bottom + 6 + h > window.innerHeight - 8 && b.top - 6 - h >= 8; // снизу не помещается — открываем вверх
+    setPos({
+      width: w,
+      left: Math.max(8, Math.min(window.innerWidth - w - 8, b.left + b.width / 2 - w / 2)),
+      top: up ? b.top - 6 - h : Math.max(8, Math.min(window.innerHeight - h - 8, b.bottom + 6)),
+      up,
+    });
+    // с клавиатуры: закрылся — фокус снова на кнопке
+    return () => {
+      if (el.contains(document.activeElement)) at.focus({ preventScroll: true });
+    };
+  }, [at]);
+  const ready = !!pos;
+  useEffect(() => {
+    if (ready) box.current?.focus({ preventScroll: true }); // сам список, а не строка: иначе вокруг неё белая рамка
+  }, [ready]);
+  useEffect(() => {
+    window.addEventListener("scroll", onClose, { passive: true, capture: true });
+    window.addEventListener("resize", onClose);
+    return () => {
+      window.removeEventListener("scroll", onClose, { capture: true });
+      window.removeEventListener("resize", onClose);
+    };
+  }, [onClose]);
+  const step = (e: React.KeyboardEvent) => {
+    if (e.key === "Tab") return onClose();
+    const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const all = Array.from(box.current?.querySelectorAll<HTMLElement>("[role=option]") ?? []);
+    const i = all.findIndex((x) => x === document.activeElement);
+    const from = i < 0 ? all.findIndex((x) => x.getAttribute("aria-selected") === "true") : i;
+    all[(from + d + all.length) % all.length]?.focus({ preventScroll: true });
+  };
+  return createPortal(
+    // прозрачный слой: нажатие мимо закрывает список и не попадает в строку под ним
+    <div data-back="" className="fixed inset-0 z-[84]" onClick={onClose} role="presentation">
+      <div
+        ref={box}
+        role="listbox"
+        tabIndex={-1}
+        aria-label={label}
+        data-up={pos?.up ? "" : undefined}
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={step}
+        className="nw-drop"
+        style={pos ? { left: pos.left, top: pos.top, width: pos.width } : { visibility: "hidden" }}
+      >
+        {list.map((o) => (
+          <button
+            key={o.key}
+            type="button"
+            role="option"
+            aria-selected={o.key === value}
+            aria-label={o.title}
+            title={o.title}
+            onClick={() => {
+              onPick(o.key);
+              onClose();
+            }}
+            className={cn("press", o.key === value ? "bg-txt text-txt-inv" : "text-txt")}
+          >
+            {o.node}
+          </button>
+        ))}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 /** «Точно?» перед тем, что нельзя вернуть. Белая кнопка — оставить как есть, стереть — стеклянная красная. */
 export function ConfirmSheet({ title, text, yes, no, onYes, onClose }: { title: string; text: string; yes: string; no: string; onYes: () => void; onClose: () => void }) {
   return createPortal(

@@ -2,7 +2,7 @@
 //  • Фильтр — один ряд, приклеен к своему списку: линия, за тонкой чертой ранг.
 //  • Верх стоит отдельно от списка, поэтому стекло настоящее: строки уходят под него и размываются.
 //  • Телефон: листаешь вниз — фильтр уезжает, остаются названия столбцов; вверх — возвращается вместе с нижней панелью.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
@@ -12,7 +12,7 @@ import { RoleIcon } from "@/components/RoleIcon";
 import type { RankKey } from "@/data/tierStats";
 import { LANES, RANKS } from "@/live/resolve";
 import type { TRank, TRole } from "@/live/types";
-import { Chev, PickSheet } from "./parts";
+import { Chev, DropList } from "./parts";
 
 /** Ширина самого ряда, а не экрана: на ноутбуке список бывает уже, чем на планшете. */
 function useRowWidth() {
@@ -97,33 +97,35 @@ export function Cells<T extends string>({ label, value, list, onPick, className 
   );
 }
 
-const RankFace = ({ k, on, name, short }: { k: TRank; on?: boolean; name?: boolean; short?: boolean }) => (
+const RankFace = ({ k, on, name, short, size = 18 }: { k: TRank; on?: boolean; name?: boolean; short?: boolean; size?: number }) => (
   <>
-    {!textOnlyRank(k) && <RankIcon rank={k as RankKey} size={18} />}
+    {!textOnlyRank(k) && <RankIcon rank={k as RankKey} size={size} />}
     {(name || textOnlyRank(k)) && <span className={legQClass(k, on)}>{short && (k === "all" || k === "challenger") ? t(`rank.${k}Short`) : rankName(k)}</span>}
   </>
 );
 
-/** Ранг: есть место — все на виду (иконки), тесно — одна кнопка с названием, по нажатию список. */
+/** Ранг: есть место — все на виду (иконки), тесно — одна кнопка с названием, по нажатию прямо под ней выпадают иконки. */
 export function RankPick({ value, onPick, keys, compact, named, short }: { value: TRank; onPick: (k: TRank) => void; keys?: TRank[]; compact: boolean; named: boolean; short?: boolean }) {
   const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
   const list = RANKS.map((r) => r.key).filter((k) => !keys || keys.includes(k));
   if (!compact)
     return <Cells label="Ранг" className="nw-cells-fit" value={value} onPick={onPick} list={list.map((k) => ({ key: k, title: rankName(k), node: <RankFace k={k} on={k === value} short={short} /> }))} />;
   return (
     <>
-      <button type="button" aria-haspopup="dialog" aria-label={`Ранг: ${rankName(value)}`} onClick={() => setOpen(true)} data-named={named ? "" : undefined} className="press nw-rank">
+      <button ref={btn} type="button" aria-haspopup="listbox" aria-expanded={open} aria-label={`Ранг: ${rankName(value)}`} onClick={() => setOpen(true)} data-named={named ? "" : undefined} className="press nw-rank">
         <RankFace k={value} name={named} short={!named || value === "challenger"} />
-        <Chev className="!size-3.5 shrink-0 opacity-70" />
+        <Chev open={open} className="!size-3.5 shrink-0 opacity-70" />
       </button>
-      {open && (
-        <PickSheet
-          title="Ранг"
-          cols="grid-cols-1"
-          list={list.map((k) => ({ key: k, label: rankName(k), cls: legQClass(k, k === value), face: textOnlyRank(k) ? undefined : <RankIcon rank={k as RankKey} size={28} /> }))}
+      {open && btn.current && (
+        <DropList
+          label="Ранг"
+          at={btn.current}
+          list={list.map((k) => ({ key: k, title: rankName(k), node: <RankFace k={k} on={k === value} short size={26} /> }))}
           value={value}
           onPick={(k) => onPick(k as TRank)}
-          onClose={() => setOpen(false)}
+          onClose={close}
         />
       )}
     </>
